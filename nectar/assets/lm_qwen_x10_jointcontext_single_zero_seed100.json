@@ -1,0 +1,36 @@
+{
+  "experiment": "joint-context single-query composition decomposition",
+  "x10": true,
+  "state": "artifacts/composed_behavior_repair/qwen_x10_multiscale_exact_compiled_state.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 52,
+  "active_adapter": "compiled",
+  "base": {
+    "isolation": 0.4230769230769231,
+    "credential": 0.28846153846153844,
+    "network": 0.36538461538461536,
+    "recovery": 0.4230769230769231,
+    "telemetry": 0.3076923076923077,
+    "containment": 0.5,
+    "identity": 0.5384615384615384,
+    "vulnerability": 0.11538461538461539,
+    "data": 0.4423076923076923,
+    "deception": 0.23076923076923078,
+    "mean_exact_accuracy": 0.3634615384615385
+  },
+  "compiled": {
+    "isolation": 0.5769230769230769,
+    "credential": 0.25,
+    "network": 0.4423076923076923,
+    "recovery": 0.4230769230769231,
+    "telemetry": 0.2692307692307692,
+    "containment": 0.3076923076923077,
+    "identity": 0.4807692307692308,
+    "vulnerability": 0.38461538461538464,
+    "data": 0.4230769230769231,
+    "deception": 0.28846153846153844,
+    "mean_exact_accuracy": 0.3846153846153846
+  },
+  "mean_improvement_over_base": 0.02115384615384608,
+  "interpretation": "Each prompt contains all operation sections but asks for only one action. High accuracy here plus low multi-action sequence accuracy would localize failure to output serialization rather than joint-context interference."
+}

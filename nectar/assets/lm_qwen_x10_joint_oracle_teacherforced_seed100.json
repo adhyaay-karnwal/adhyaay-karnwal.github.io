@@ -1,0 +1,274 @@
+{
+  "experiment": "teacher-forced oracle positional module routing",
+  "split_state": "artifacts/geometric_scaling/seed100_qwen_x10_repairedall_state.pt",
+  "seed": 100,
+  "x10": true,
+  "per_position": {
+    "position_0": {
+      "adapter": "patch_000",
+      "exact_accuracy": 0.9615384615384616
+    },
+    "position_1": {
+      "adapter": "patch_001",
+      "exact_accuracy": 0.5384615384615384
+    },
+    "position_2": {
+      "adapter": "patch_002",
+      "exact_accuracy": 0.3076923076923077
+    },
+    "position_3": {
+      "adapter": "patch_003",
+      "exact_accuracy": 0.4230769230769231
+    },
+    "position_4": {
+      "adapter": "patch_004",
+      "exact_accuracy": 0.34615384615384615
+    },
+    "position_5": {
+      "adapter": "patch_005",
+      "exact_accuracy": 0.3076923076923077
+    },
+    "position_6": {
+      "adapter": "patch_006",
+      "exact_accuracy": 0.5769230769230769
+    },
+    "position_7": {
+      "adapter": "patch_007",
+      "exact_accuracy": 0.34615384615384615
+    },
+    "position_8": {
+      "adapter": "patch_008",
+      "exact_accuracy": 0.46153846153846156
+    },
+    "position_9": {
+      "adapter": "patch_009",
+      "exact_accuracy": 0.5384615384615384
+    }
+  },
+  "mean_position_exact_accuracy": 0.4807692307692307,
+  "joint_exact_accuracy": 0.0,
+  "per_position_majority_normalized_accuracy": {
+    "position_0": 0.937062937062937,
+    "position_1": 0.20879120879120874,
+    "position_2": -0.13286713286713284,
+    "position_3": 0.026442307692307723,
+    "position_4": -0.14821763602251414,
+    "position_5": -0.3846153846153846,
+    "position_6": -0.015384615384615597,
+    "position_7": -0.5351170568561873,
+    "position_8": 0.07692307692307694,
+    "position_9": 0.02262443438914019
+  },
+  "mean_majority_normalized_accuracy": 0.005564213911283618,
+  "predictions": [
+    {
+      "target": [
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "green",
+        "green",
+        "red",
+        "blue",
+        "red",
+        "green"
+      ],
+      "prediction": [
+        "blue",
+        "blue",
+        "green",
+        "red",
+        "green",
+        "red",
+        "red",
+        "green",
+        "blue",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "red",
+        "green",
+        "green",
+        "red",
+        "green",
+        "red",
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "prediction": [
+        "red",
+        "green",
+        "blue",
+        "red",
+        "green",
+        "green",
+        "green",
+        "red",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "blue",
+        "green",
+        "red",
+        "green",
+        "green",
+        "green",
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "prediction": [
+        "red",
+        "blue",
+        "red",
+        "green",
+        "blue",
+        "red",
+        "red",
+        "green",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "blue",
+        "green",
+        "green",
+        "green",
+        "blue",
+        "blue",
+        "green",
+        "blue",
+        "blue",
+        "red"
+      ],
+      "prediction": [
+        "blue",
+        "blue",
+        "red",
+        "red",
+        "blue",
+        "green",
+        "blue",
+        "blue",
+        "blue",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "green",
+        "green",
+        "green",
+        "blue",
+        "red",
+        "red",
+        "red",
+        "blue",
+        "blue",
+        "blue"
+      ],
+      "prediction": [
+        "green",
+        "blue",
+        "red",
+        "red",
+        "blue",
+        "red",
+        "red",
+        "red",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "blue",
+        "blue",
+        "red",
+        "green",
+        "red",
+        "green",
+        "red",
+        "green",
+        "blue",
+        "green"
+      ],
+      "prediction": [
+        "blue",
+        "blue",
+        "red",
+        "green",
+        "blue",
+        "red",
+        "red",
+        "green",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "red",
+        "green",
+        "green",
+        "green",
+        "red",
+        "blue",
+        "red",
+        "green",
+        "red",
+        "blue"
+      ],
+      "prediction": [
+        "red",
+        "blue",
+        "blue",
+        "red",
+        "green",
+        "green",
+        "red",
+        "green",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "target": [
+        "blue",
+        "green",
+        "green",
+        "green",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red",
+        "blue"
+      ],
+      "prediction": [
+        "blue",
+        "blue",
+        "red",
+        "red",
+        "green",
+        "red",
+        "red",
+        "red",
+        "red",
+        "red"
+      ]
+    }
+  ],
+  "interpretation": "Each position is scored with its canonically correct source write while teacher-forcing the gold prefix. High accuracy here plus low autoregressive oracle routing implicates serialized propagation; low accuracy here implicates positional/contextual binding in the writes themselves."
+}

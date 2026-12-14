@@ -1,0 +1,38 @@
+{
+  "experiment": "base-model chance audit for hidden defensive-policy tasks",
+  "seed": 100,
+  "eval_seed": 40300,
+  "examples_per_task": 30,
+  "summary": {
+    "tasks": 5,
+    "mean_base_exact_accuracy": 0.3333333333333333,
+    "three_way_chance": 0.3333333333333333
+  },
+  "rows": [
+    {
+      "task": "lm-defense_isolation_alpha_class",
+      "base_exact_accuracy": 0.3333333333333333,
+      "labels": "['isolate', 'monitor', 'observe']"
+    },
+    {
+      "task": "lm-defense_credential_beta_class",
+      "base_exact_accuracy": 0.3333333333333333,
+      "labels": "['allow', 'disable', 'rotate']"
+    },
+    {
+      "task": "lm-defense_network_gamma_class",
+      "base_exact_accuracy": 0.3333333333333333,
+      "labels": "['block', 'permit', 'throttle']"
+    },
+    {
+      "task": "lm-defense_recovery_delta_class",
+      "base_exact_accuracy": 0.3333333333333333,
+      "labels": "['rebuild', 'restore', 'revert']"
+    },
+    {
+      "task": "lm-defense_telemetry_epsilon_class",
+      "base_exact_accuracy": 0.3333333333333333,
+      "labels": "['audit', 'escalate', 'log']"
+    }
+  ]
+}

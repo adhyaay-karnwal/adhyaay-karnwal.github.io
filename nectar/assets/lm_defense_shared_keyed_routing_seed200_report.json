@@ -1,0 +1,52 @@
+{
+  "experiment": "explicit certificate-scope routing for broad-replay subspace-trained programs",
+  "state": "artifacts/projected_subspace_training/seed200_broad_defense-policy-shared_scale0.25_state.pt",
+  "seed": 200,
+  "task_set": "defense-policy-shared",
+  "eval_seed_offset": 30000,
+  "routing_rule": "select the weight program whose certificate scope names the cipher operation in the instruction; abstain if no scope matches",
+  "summary": {
+    "mean_routed_exact_accuracy": 0.8307692307692308,
+    "mixed_stream_exact_accuracy": 0.8307692307692308,
+    "mean_base_exact_accuracy": 0.3269230769230769,
+    "routed_prompts": 260,
+    "abstentions": 0,
+    "misrouted_prompts": 0
+  },
+  "rows": [
+    {
+      "task": "lm-defense_shared_isolation_alpha_class",
+      "route_key": "shared_isolation_alpha",
+      "adapter": "patch_000",
+      "exact_accuracy": 0.6730769230769231
+    },
+    {
+      "task": "lm-defense_shared_credential_beta_class",
+      "route_key": "shared_credential_beta",
+      "adapter": "patch_001",
+      "exact_accuracy": 0.7692307692307693
+    },
+    {
+      "task": "lm-defense_shared_network_gamma_class",
+      "route_key": "shared_network_gamma",
+      "adapter": "patch_002",
+      "exact_accuracy": 0.9230769230769231
+    },
+    {
+      "task": "lm-defense_shared_recovery_delta_class",
+      "route_key": "shared_recovery_delta",
+      "adapter": "patch_003",
+      "exact_accuracy": 0.9615384615384616
+    },
+    {
+      "task": "lm-defense_shared_telemetry_epsilon_class",
+      "route_key": "shared_telemetry_epsilon",
+      "adapter": "patch_004",
+      "exact_accuracy": 0.8269230769230769
+    }
+  ],
+  "limits": [
+    "the cipher trigger is intentionally explicit; this validates certificate-scope routing, not learned scope inference",
+    "overlapping or ambiguous scopes require conflict certificates and abstention beyond this test"
+  ]
+}

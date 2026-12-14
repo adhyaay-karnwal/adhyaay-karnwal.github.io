@@ -1,0 +1,469 @@
+{
+  "experiment": "zero-shot simultaneous multi-policy composition evaluation",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_multiscale_exact_compiled_state.pt",
+  "seed": 100,
+  "confirmation_design": "fresh joint defensive scenarios in the same hash-held-out confirmation bucket; gold-prefix teacher-forced per-position forced choice",
+  "eval_examples": 52,
+  "base": {
+    "joint_exact_accuracy": 0.0,
+    "per_policy_exact_accuracy": {
+      "position_0": 0.3076923076923077,
+      "position_1": 0.34615384615384615,
+      "position_2": 0.34615384615384615,
+      "position_3": 0.4807692307692308,
+      "position_4": 0.25,
+      "position_5": 0.3076923076923077,
+      "position_6": 0.40384615384615385,
+      "position_7": 0.3076923076923077,
+      "position_8": 0.34615384615384615,
+      "position_9": 0.34615384615384615
+    },
+    "mean_position_exact_accuracy": 0.34423076923076923,
+    "predictions": [
+      {
+        "target": [
+          "green",
+          "green",
+          "green",
+          "red",
+          "green",
+          "blue",
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "red",
+          "green",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "blue",
+          "red",
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "red",
+          "blue",
+          "blue",
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "green",
+          "red",
+          "green",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "red",
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "red",
+          "red",
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "green",
+          "green",
+          "red",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "green",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "green",
+          "green",
+          "green",
+          "green",
+          "blue",
+          "green",
+          "red"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "green",
+          "blue",
+          "green",
+          "red",
+          "red",
+          "blue",
+          "red",
+          "blue",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "blue",
+          "green",
+          "green",
+          "blue",
+          "blue",
+          "red"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "red",
+          "red",
+          "green",
+          "green",
+          "green",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "red",
+          "red",
+          "red",
+          "green",
+          "green",
+          "green",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "green",
+          "red",
+          "green",
+          "green",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "red",
+          "green",
+          "blue",
+          "green",
+          "green",
+          "green",
+          "green",
+          "red"
+        ]
+      }
+    ]
+  },
+  "compiled": {
+    "joint_exact_accuracy": 0.0,
+    "per_policy_exact_accuracy": {
+      "position_0": 0.4807692307692308,
+      "position_1": 0.34615384615384615,
+      "position_2": 0.3076923076923077,
+      "position_3": 0.23076923076923078,
+      "position_4": 0.2692307692307692,
+      "position_5": 0.23076923076923078,
+      "position_6": 0.21153846153846154,
+      "position_7": 0.3076923076923077,
+      "position_8": 0.21153846153846154,
+      "position_9": 0.34615384615384615
+    },
+    "mean_position_exact_accuracy": 0.29423076923076924,
+    "predictions": [
+      {
+        "target": [
+          "green",
+          "green",
+          "green",
+          "red",
+          "green",
+          "blue",
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "prediction": [
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "blue",
+          "red",
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "blue"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "green",
+          "green",
+          "green",
+          "blue",
+          "green",
+          "green",
+          "green",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "green",
+          "red",
+          "green",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "green"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "green",
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "red",
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "red",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "green",
+          "green",
+          "red",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "green",
+          "blue"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "green",
+          "blue",
+          "green",
+          "red",
+          "red",
+          "blue",
+          "red",
+          "blue",
+          "blue"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "red",
+          "red",
+          "red",
+          "green",
+          "green",
+          "green",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "green",
+          "red",
+          "green",
+          "green",
+          "green",
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green",
+          "green",
+          "green"
+        ]
+      }
+    ]
+  },
+  "joint_improvement_over_base": 0.0,
+  "mean_position_improvement_over_base": -0.04999999999999999,
+  "capability_domain_effects": {
+    "confirmation_wikitext": -0.07432539412174366,
+    "confirmation_gutenberg_prose": -0.0048126183627230645,
+    "confirmation_cpython_stdlib_code": 0.047470522053361996,
+    "confirmation_requests_library_code": -0.04184509448151097
+  },
+  "worst_domain_effect": -0.07432539412174366,
+  "interpretation": "This is the stricter simultaneous-composition probe: all five policies must be executed in one fixed-order response. It is not directly comparable to independent single-policy exactness because joint exactness is the product-like intersection of five positions."
+}

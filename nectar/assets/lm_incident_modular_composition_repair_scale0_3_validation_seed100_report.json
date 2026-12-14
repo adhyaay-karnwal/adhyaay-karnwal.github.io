@@ -1,0 +1,100 @@
+{
+  "experiment": "composition-aware behavioral repair of modular incident programs",
+  "seed": 100,
+  "state": "artifacts/incident_response_program/seed100_modular_incident_programs_v2_state.pt",
+  "compile_scale": 0.3,
+  "method": "input_output",
+  "correction_examples": 84,
+  "new_correction_examples": 0,
+  "validation_rows": [
+    {
+      "repair_epochs": 0,
+      "exact_accuracy": 0.010416666666666666,
+      "oracle_improvement": -0.08333333333333333,
+      "domain_effects": {
+        "validation_wikitext": -0.01469165784459392,
+        "validation_gutenberg_prose": -0.1306616513416019,
+        "validation_cpython_stdlib_code": 0.32783702409433335,
+        "validation_requests_library_code": 1.0730403092343923
+      },
+      "worst_domain_effect": -0.1306616513416019,
+      "rollout": {
+        "pass_rate": 0.0,
+        "mean_reward": -1.435,
+        "mean_availability": 1.0,
+        "mean_actions": 2.0,
+        "action_distribution": {
+          "wait": 64
+        },
+        "failure_counts": {
+          "data exfiltration": 13,
+          "lateral spread": 19
+        }
+      },
+      "training_loss": 0.0
+    },
+    {
+      "repair_epochs": 1,
+      "exact_accuracy": 0.5416666666666666,
+      "oracle_improvement": 0.44791666666666663,
+      "domain_effects": {
+        "validation_wikitext": 0.08012224094259057,
+        "validation_gutenberg_prose": -0.042450983763297145,
+        "validation_cpython_stdlib_code": 0.398722973668566,
+        "validation_requests_library_code": 1.0129162552358122
+      },
+      "worst_domain_effect": -0.042450983763297145,
+      "rollout": {
+        "pass_rate": 0.15625,
+        "mean_reward": -0.8871875000000001,
+        "mean_availability": 0.8990624999999999,
+        "mean_actions": 2.875,
+        "action_distribution": {
+          "audit": 22,
+          "block": 15,
+          "isolate": 28,
+          "rotate": 5,
+          "throttle": 22
+        },
+        "failure_counts": {
+          "lateral spread": 21,
+          "ransomware detonation": 1
+        }
+      },
+      "training_loss": 2.1734296657004446
+    },
+    {
+      "repair_epochs": 2,
+      "exact_accuracy": 0.6770833333333334,
+      "oracle_improvement": 0.5833333333333334,
+      "domain_effects": {
+        "validation_wikitext": 0.10205304812029503,
+        "validation_gutenberg_prose": -0.03694180508593625,
+        "validation_cpython_stdlib_code": 0.40646812533355847,
+        "validation_requests_library_code": 1.021856779417899
+      },
+      "worst_domain_effect": -0.03694180508593625,
+      "rollout": {
+        "pass_rate": 0.40625,
+        "mean_reward": -0.18437500000000007,
+        "mean_availability": 0.8668750000000001,
+        "mean_actions": 3.40625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 19,
+          "isolate": 18,
+          "rebuild": 2,
+          "rotate": 10,
+          "throttle": 10
+        },
+        "failure_counts": {
+          "data exfiltration": 2,
+          "lateral spread": 11
+        }
+      },
+      "training_loss": 1.2944454584481582
+    }
+  ],
+  "validation_only": true
+}

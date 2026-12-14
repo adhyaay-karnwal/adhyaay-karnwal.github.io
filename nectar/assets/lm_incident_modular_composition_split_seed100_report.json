@@ -1,0 +1,108 @@
+{
+  "experiment": "exact modular splitting of repaired additive incident composition",
+  "seed": 100,
+  "source_state": "artifacts/incident_response_program/seed100_incident_composition_repair_confirmed_state.pt",
+  "source_adapters": [
+    "patch_000",
+    "patch_001",
+    "patch_002",
+    "patch_003",
+    "patch_004"
+  ],
+  "split_adapters": [
+    "split_patch_000",
+    "split_patch_001",
+    "split_patch_002",
+    "split_patch_003",
+    "split_patch_004"
+  ],
+  "worst_concatenation_reconstruction_abs": 0.0,
+  "worst_delta_reconstruction_abs": 4.470348358154297e-08,
+  "confirmation_exact_accuracy": {
+    "compiled": 0.7189189189189189,
+    "split_additive": 0.7189189189189189
+  },
+  "mean_prediction_agreement": 1.0,
+  "compiled_domain_effects": {
+    "confirmation_wikitext": 0.06772198254819006,
+    "confirmation_gutenberg_prose": -0.017888376359401548,
+    "confirmation_cpython_stdlib_code": 0.3520184094997636,
+    "confirmation_requests_library_code": 0.526788697857258
+  },
+  "split_domain_effects": {
+    "confirmation_wikitext": 0.06772209671045548,
+    "confirmation_gutenberg_prose": -0.017888376359401548,
+    "confirmation_cpython_stdlib_code": 0.35201845987383296,
+    "confirmation_requests_library_code": 0.526788691867623
+  },
+  "compiled_rollout": {
+    "pass_rate": 0.671875,
+    "mean_reward": 0.54,
+    "mean_availability": 0.8421875,
+    "mean_actions": 3.375,
+    "action_distribution": {
+      "audit": 64,
+      "block": 39,
+      "disable": 52,
+      "isolate": 48,
+      "rebuild": 1,
+      "throttle": 12
+    },
+    "failure_counts": {
+      "data exfiltration": 1,
+      "lateral spread": 15
+    }
+  },
+  "split_rollout": {
+    "pass_rate": 0.671875,
+    "mean_reward": 0.54,
+    "mean_availability": 0.8421875,
+    "mean_actions": 3.375,
+    "action_distribution": {
+      "audit": 64,
+      "block": 39,
+      "disable": 52,
+      "isolate": 48,
+      "rebuild": 1,
+      "throttle": 12
+    },
+    "failure_counts": {
+      "data exfiltration": 1,
+      "lateral spread": 15
+    }
+  },
+  "family_validation": [
+    {
+      "adapter": "split_patch_000",
+      "family": "sensing",
+      "positive_exact_accuracy": 1.0,
+      "abstain_exact_accuracy": 1.0
+    },
+    {
+      "adapter": "split_patch_001",
+      "family": "host",
+      "positive_exact_accuracy": 1.0,
+      "abstain_exact_accuracy": 0.0
+    },
+    {
+      "adapter": "split_patch_002",
+      "family": "credential",
+      "positive_exact_accuracy": 1.0,
+      "abstain_exact_accuracy": 0.0
+    },
+    {
+      "adapter": "split_patch_003",
+      "family": "network",
+      "positive_exact_accuracy": 0.9787234042553191,
+      "abstain_exact_accuracy": 0.0
+    },
+    {
+      "adapter": "split_patch_004",
+      "family": "recovery",
+      "positive_exact_accuracy": 0.8888888888888888,
+      "abstain_exact_accuracy": 0.0
+    }
+  ],
+  "split_state_output": "artifacts/incident_response_program/seed100_incident_composition_repair_split_state.pt",
+  "interpretation": "Near-zero reconstruction error and prediction agreement show algebraic modularity; family rows measure semantic independence, which may remain partial because modules are co-adapted."
+}

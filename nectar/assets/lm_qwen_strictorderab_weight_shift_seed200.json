@@ -1,0 +1,25 @@
+{
+  "experiment": "strict-order repair weight-shift decomposition",
+  "source_state": "artifacts/composed_behavior_repair/seed200_qwen_mixed_rank_repair_final_scale050_state.pt",
+  "rows": {
+    "output_only": {
+      "state": "artifacts/composed_behavior_repair/seed200_qwen_joint_strictorder_repair_iw3lr1_state_epochs4.pt",
+      "factor_delta_frobenius_norm": {
+        "lora_A": 0.0,
+        "lora_B": 5.384690046255653
+      }
+    },
+    "input_output": {
+      "state": "artifacts/composed_behavior_repair/seed200_qwen_joint_strictorderab_repair_iw3lr1_state_epochs4.pt",
+      "factor_delta_frobenius_norm": {
+        "lora_A": 3.151380599199948,
+        "lora_B": 4.991551373999594
+      }
+    }
+  },
+  "direct_output_only_vs_input_output_difference": {
+    "lora_A": 3.151380599199948,
+    "lora_B": 3.897619884209826
+  },
+  "interpretation": "Input+output repair changes lora_A by a small amount relative to its base norm while also altering the lora_B trajectory. Behavioral improvement therefore supports input-side binding as a hypothesis, but weight shifts alone do not isolate causality; an input-only control is required."
+}

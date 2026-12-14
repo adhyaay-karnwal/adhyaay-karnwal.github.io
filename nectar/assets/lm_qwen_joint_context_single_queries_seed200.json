@@ -1,0 +1,24 @@
+{
+  "experiment": "joint-context single-query composition decomposition",
+  "state": "artifacts/composed_behavior_repair/seed200_qwen_mixed_rank_repair_final_scale050_state.pt",
+  "seed": 200,
+  "eval_examples_per_policy": 52,
+  "base": {
+    "isolation": 0.2692307692307692,
+    "credential": 0.3269230769230769,
+    "network": 0.3076923076923077,
+    "recovery": 0.3076923076923077,
+    "telemetry": 0.19230769230769232,
+    "mean_exact_accuracy": 0.28076923076923077
+  },
+  "compiled": {
+    "isolation": 0.4807692307692308,
+    "credential": 0.4230769230769231,
+    "network": 0.3076923076923077,
+    "recovery": 0.6730769230769231,
+    "telemetry": 0.5384615384615384,
+    "mean_exact_accuracy": 0.48461538461538467
+  },
+  "mean_improvement_over_base": 0.2038461538461539,
+  "interpretation": "Each prompt contains all five operation sections but asks for only one action. High accuracy here plus low multi-action sequence accuracy would localize failure to output serialization rather than joint-context interference."
+}

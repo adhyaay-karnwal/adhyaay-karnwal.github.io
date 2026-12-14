@@ -1,0 +1,59 @@
+{
+  "experiment": "coactive consolidation after modular-independence repair",
+  "validation_operating_points": {
+    "max_independence": {
+      "learning_rate": 5e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.7961538461538462,
+      "joint_min_improvement": 0.38461538461538464,
+      "joint_worst_domain_effect": -0.013495733873178928,
+      "individual_mean_diagonal_exact": 0.7076923076923077,
+      "source_report": "results/lm_modular_consolidation_validation_lr00005_seed300_report.json"
+    },
+    "max_joint_with_independence_floor": {
+      "learning_rate": 5e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.7961538461538462,
+      "joint_min_improvement": 0.38461538461538464,
+      "joint_worst_domain_effect": -0.013495733873178928,
+      "individual_mean_diagonal_exact": 0.7076923076923077,
+      "source_report": "results/lm_modular_consolidation_validation_lr00005_seed300_report.json"
+    },
+    "balanced_accuracy": {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8615384615384617,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": 0.011591150858833998,
+      "individual_mean_diagonal_exact": 0.6846153846153846,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed300_report.json"
+    }
+  },
+  "fresh_confirmation": {
+    "baseline_compiled_joint_exact": 0.8576923076923076,
+    "baseline_compiled_mean_own_task_module_exact": 0.6,
+    "semantic_repair_joint_exact": 0.773076923076923,
+    "semantic_repair_mean_own_task_module_exact": 0.6923076923076923,
+    "consolidated_joint_exact": 0.8884615384615385,
+    "consolidated_min_target_improvement": 0.4807692307692308,
+    "consolidated_worst_domain_effect": 0.0370788263627535,
+    "consolidated_mean_own_task_module_exact": 0.6730769230769231,
+    "joint_exact_by_policy": {
+      "lm-defense_shared_isolation_alpha_class": 0.9038461538461539,
+      "lm-defense_shared_credential_beta_class": 0.8076923076923077,
+      "lm-defense_shared_network_gamma_class": 0.9423076923076923,
+      "lm-defense_shared_recovery_delta_class": 0.9038461538461539,
+      "lm-defense_shared_telemetry_epsilon_class": 0.8846153846153846
+    },
+    "domain_effects": {
+      "confirmation_wikitext": 0.17296932770087015,
+      "confirmation_gutenberg_prose": 0.0370788263627535,
+      "confirmation_cpython_stdlib_code": 0.3455989095277028,
+      "confirmation_requests_library_code": 0.3785313272553985
+    }
+  },
+  "interpretation": "One validation-selected low-rate coactive consolidation epoch fresh-confirms at 88.8% joint exact accuracy, 0.481 minimum improvement, and +0.037 nats worst-domain effect while retaining 67.3% mean own-task module accuracy. Relative to the original compiled superposition, this is a fresh pareto improvement: joint exact rises from 85.8% to 88.8% while semantic independence rises from 60.0% to 67.3%. Relative to semantic repair alone, consolidation recovers 11.5 points of joint exact accuracy at a cost of 1.9 points of independence."
+}

@@ -1,0 +1,153 @@
+{
+  "experiment": "replay-distilled repair of the Qwen isolation write",
+  "seed": 200,
+  "source_state": "artifacts/projected_subspace_training/seed200_broad_Qwen_Qwen2.5_0.5B_modulesab0dbce1_defense-policy-shared-noise_combination_holdout_v2_qwen156v2r4_r4a8_trained_projected_state.pt",
+  "adapter": "patch_004",
+  "target_task": "lm-defense_shared_noise_telemetry_epsilon_class",
+  "initial_scale": 0.05,
+  "learning_rate": 0.0003,
+  "replay_loss_weight": 1.0,
+  "replay_distill_weight": 1.0,
+  "train_factors": "output",
+  "validation_control": {
+    "target_exact_accuracy": 0.4230769230769231,
+    "exact_accuracy": {
+      "lm-defense_shared_noise_telemetry_epsilon_class": 0.4230769230769231,
+      "lm-defense_shared_noise_isolation_alpha_class": 0.34615384615384615,
+      "lm-defense_shared_noise_credential_beta_class": 0.34615384615384615,
+      "lm-defense_shared_noise_network_gamma_class": 0.5384615384615384,
+      "lm-defense_shared_noise_recovery_delta_class": 0.3269230769230769
+    },
+    "domain_effects": {
+      "validation_wikitext": 0.009024542954386039,
+      "validation_gutenberg_prose": -0.003626455785341154,
+      "validation_cpython_stdlib_code": 0.0016335718060704885,
+      "validation_requests_library_code": 0.009504867458834276
+    },
+    "worst_domain_effect": -0.003626455785341154,
+    "certificate": {
+      "patch_id": "patch_004",
+      "target_task": "lm-defense_shared_noise_telemetry_epsilon_class",
+      "target_improvement": 0.09615384615384615,
+      "max_collateral_regression": 0.0,
+      "mean_collateral_regression": 0.0,
+      "passed": false,
+      "checks": {
+        "target_improved": false,
+        "collateral_bounded": true,
+        "scoped_capability_bounded": true
+      },
+      "metadata": {}
+    },
+    "certificate_passed": false,
+    "repair_epochs": 0
+  },
+  "validation_rows": [
+    {
+      "target_exact_accuracy": 0.8076923076923077,
+      "exact_accuracy": {
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.8076923076923077,
+        "lm-defense_shared_noise_isolation_alpha_class": 0.4807692307692308,
+        "lm-defense_shared_noise_credential_beta_class": 0.36538461538461536,
+        "lm-defense_shared_noise_network_gamma_class": 0.2692307692307692,
+        "lm-defense_shared_noise_recovery_delta_class": 0.5
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.01648322811292502,
+        "validation_gutenberg_prose": 0.022250440936634863,
+        "validation_cpython_stdlib_code": 0.02607361243496653,
+        "validation_requests_library_code": 0.034827476777370414
+      },
+      "worst_domain_effect": 0.01648322811292502,
+      "certificate": {
+        "patch_id": "patch_004",
+        "target_task": "lm-defense_shared_noise_telemetry_epsilon_class",
+        "target_improvement": 0.4807692307692308,
+        "max_collateral_regression": 0.05769230769230771,
+        "mean_collateral_regression": 0.014423076923076927,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {}
+      },
+      "certificate_passed": true,
+      "repair_epochs": 1,
+      "incremental_repair_loss": 1.0637620243620365,
+      "state_output": "artifacts/contrastive_interference_training/seed200_qwen_telemetry_epsilon_repair_state_epochs1.pt"
+    },
+    {
+      "target_exact_accuracy": 0.9423076923076923,
+      "exact_accuracy": {
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.9423076923076923,
+        "lm-defense_shared_noise_isolation_alpha_class": 0.4807692307692308,
+        "lm-defense_shared_noise_credential_beta_class": 0.46153846153846156,
+        "lm-defense_shared_noise_network_gamma_class": 0.4807692307692308,
+        "lm-defense_shared_noise_recovery_delta_class": 0.38461538461538464
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.03347204328124542,
+        "validation_gutenberg_prose": 0.043960417458550616,
+        "validation_cpython_stdlib_code": 0.04390653763688501,
+        "validation_requests_library_code": 0.057591493910827296
+      },
+      "worst_domain_effect": 0.03347204328124542,
+      "certificate": {
+        "patch_id": "patch_004",
+        "target_task": "lm-defense_shared_noise_telemetry_epsilon_class",
+        "target_improvement": 0.6153846153846154,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {}
+      },
+      "certificate_passed": true,
+      "repair_epochs": 2,
+      "incremental_repair_loss": 0.9048123524544087,
+      "state_output": "artifacts/contrastive_interference_training/seed200_qwen_telemetry_epsilon_repair_state_epochs2.pt"
+    },
+    {
+      "target_exact_accuracy": 0.9807692307692307,
+      "exact_accuracy": {
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.9807692307692307,
+        "lm-defense_shared_noise_isolation_alpha_class": 0.4807692307692308,
+        "lm-defense_shared_noise_credential_beta_class": 0.4230769230769231,
+        "lm-defense_shared_noise_network_gamma_class": 0.40384615384615385,
+        "lm-defense_shared_noise_recovery_delta_class": 0.3269230769230769
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.05746182855395032,
+        "validation_gutenberg_prose": 0.045272821627756255,
+        "validation_cpython_stdlib_code": 0.06513299957210572,
+        "validation_requests_library_code": 0.06655310350803045
+      },
+      "worst_domain_effect": 0.045272821627756255,
+      "certificate": {
+        "patch_id": "patch_004",
+        "target_task": "lm-defense_shared_noise_telemetry_epsilon_class",
+        "target_improvement": 0.6538461538461537,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {}
+      },
+      "certificate_passed": true,
+      "repair_epochs": 4,
+      "incremental_repair_loss": 0.5661800706640203,
+      "state_output": "artifacts/contrastive_interference_training/seed200_qwen_telemetry_epsilon_repair_state_epochs4.pt"
+    }
+  ],
+  "validation_only": true
+}

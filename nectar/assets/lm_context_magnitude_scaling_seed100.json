@@ -1,0 +1,77 @@
+{
+  "experiment": "interacting-context coverage, weight magnitude, and certificate scaling analysis",
+  "seed": 100,
+  "method": "Frobenius norms aggregate all LoRA output matrices per adapter; validation behavior uses disjoint split-v2 heldout combinations",
+  "rows": [
+    {
+      "train_examples_per_policy": 156,
+      "adapter_output_frobenius_norms": {
+        "patch_000": 39.220332675322425,
+        "patch_001": 40.57183476557496,
+        "patch_002": 39.45061568636727,
+        "patch_003": 42.350155515509094,
+        "patch_004": 42.63616225560518
+      },
+      "mean_output_frobenius_norm": 40.84582017967578,
+      "max_output_frobenius_norm": 42.63616225560518,
+      "fixed_scale": 0.3,
+      "fixed_scale_mean_target_exact_accuracy": 0.36538461538461536,
+      "fixed_scale_mean_worst_domain_effect": -0.05632495880126953,
+      "fixed_scale_min_worst_domain_effect": -0.06411409378051758,
+      "fixed_scale_certificate_rows": 0,
+      "capability_safe_mean_best_validation_exact_accuracy": 0.4,
+      "confirmation_mean_target_exact_accuracy": 0.38461538461538464,
+      "confirmation_confirmed_programs": 0,
+      "confirmation_worst_domain_effect": -0.10733461380004883,
+      "fit_mean_patched_train_exact_accuracy": 0.7794871794871795,
+      "fit_mean_patched_validation_exact_accuracy": 0.36153846153846153
+    },
+    {
+      "train_examples_per_policy": 312,
+      "adapter_output_frobenius_norms": {
+        "patch_000": 47.405098264278735,
+        "patch_001": 48.156497694761036,
+        "patch_002": 46.5564413954997,
+        "patch_003": 48.40638178295817,
+        "patch_004": 47.6818622941318
+      },
+      "mean_output_frobenius_norm": 47.641256286325884,
+      "max_output_frobenius_norm": 48.40638178295817,
+      "fixed_scale": 0.3,
+      "fixed_scale_mean_target_exact_accuracy": 0.49230769230769234,
+      "fixed_scale_mean_worst_domain_effect": -0.056844902038574216,
+      "fixed_scale_min_worst_domain_effect": -0.06763505935668945,
+      "fixed_scale_certificate_rows": 1,
+      "capability_safe_mean_best_validation_exact_accuracy": 0.5192307692307693,
+      "confirmation_mean_target_exact_accuracy": 0.44230769230769235,
+      "confirmation_confirmed_programs": 1,
+      "confirmation_worst_domain_effect": -0.0715174674987793,
+      "fit_mean_patched_train_exact_accuracy": 0.5865384615384615,
+      "fit_mean_patched_validation_exact_accuracy": 0.5076923076923077
+    },
+    {
+      "train_examples_per_policy": 624,
+      "adapter_output_frobenius_norms": {
+        "patch_000": 52.200944550690394,
+        "patch_001": 60.832520156372276,
+        "patch_002": 59.26825310622397,
+        "patch_003": 49.931011995938945,
+        "patch_004": 60.41953738879301
+      },
+      "mean_output_frobenius_norm": 56.53045343960372,
+      "max_output_frobenius_norm": 60.832520156372276,
+      "fixed_scale": 0.3,
+      "fixed_scale_mean_target_exact_accuracy": 0.43461538461538457,
+      "fixed_scale_mean_worst_domain_effect": -1.846989059448242,
+      "fixed_scale_min_worst_domain_effect": -4.257461071014404,
+      "fixed_scale_certificate_rows": 1,
+      "capability_safe_mean_best_validation_exact_accuracy": 0.4230769230769231,
+      "confirmation_mean_target_exact_accuracy": 0.4,
+      "confirmation_confirmed_programs": 1,
+      "confirmation_worst_domain_effect": -0.07700443267822266,
+      "fit_mean_patched_train_exact_accuracy": 0.4384615384615385,
+      "fit_mean_patched_validation_exact_accuracy": 0.4115384615384615
+    }
+  ],
+  "interpretation": "Weight-program output norms grow with training coverage, so fixed composition magnitudes are not portable across dataset scales. Interacting-context behavior improves from 156 to 312 examples but does not continue to scale cleanly at 624 under certificate-safe magnitudes."
+}

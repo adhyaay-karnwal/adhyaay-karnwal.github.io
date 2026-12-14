@@ -1,0 +1,25 @@
+{
+  "seed100": {
+    "exact_accuracy": {
+      "isolation": 0.9807692307692306,
+      "credential": 0.5384615384615384,
+      "network": 0.8653846153846154,
+      "recovery": 0.6538461538461539,
+      "telemetry": 0.7884615384615384
+    },
+    "mean_exact_accuracy": 0.7653846153846152,
+    "worst_domain_effect": -0.05713499998170901
+  },
+  "seed200": {
+    "exact_accuracy": {
+      "isolation": 0.9038461538461539,
+      "credential": 0.7692307692307694,
+      "network": 0.5961538461538461,
+      "recovery": 0.9615384615384616,
+      "telemetry": 1.0
+    },
+    "mean_exact_accuracy": 0.8461538461538461,
+    "worst_domain_effect": -0.06443343553893222
+  },
+  "interpretation": "Across seeds 100/200, all five Qwen defensive-policy writes now pass strict fresh certificates when write geometry, magnitude, and validation-controlled replay-distilled repair are treated as compiler parameters. Seed 200 uses a merged rank-4 credential/network/recovery/telemetry library plus a repaired rank-8 isolation write. This is replicated write-level coverage, not yet certificate-safe co-active composition."
+}

@@ -1,0 +1,17 @@
+{
+  "seed100": {
+    "method": "exact mixed-rank compilation plus validation-selected global scale 0.5x",
+    "mean_exact_accuracy": 0.7153846153846153,
+    "min_target_improvement": 0.23076923076923073,
+    "worst_domain_effect": -0.018367568770451204,
+    "additional_randomized_certificates": "2/2"
+  },
+  "seed200": {
+    "method": "safe-scale composition-aware repair followed by validation-selected post-repair scale 0.5x",
+    "mean_exact_accuracy": 0.976923076923077,
+    "min_target_improvement": 0.6346153846153846,
+    "worst_domain_effect": 0.026002990661945002,
+    "additional_randomized_certificates": "2/2"
+  },
+  "interpretation": "Certificate-safe additive composition of mixed-rank Qwen write libraries now replicates across seeds 100/200. Seed 100 uses exact compilation plus magnitude allocation; seed 200 requires composition-aware repair from a safe-scale initialization followed by post-repair magnitude allocation. Both pass fresh confirmation and 2/2 additional randomized composition certificates. This remains small-model forced-choice compositional evidence, not real cyber capability."
+}

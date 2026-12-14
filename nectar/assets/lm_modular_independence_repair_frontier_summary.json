@@ -1,0 +1,67 @@
+{
+  "experiment": "modular-independence repair frontier",
+  "seed100": {
+    "baseline_fresh_joint_exact": 0.8115384615384615,
+    "baseline_fresh_mean_own_task_module_exact": 0.6230769230769231,
+    "learning_rate": 5e-05,
+    "module_epochs": 1,
+    "fresh_joint_exact": 0.8038461538461539,
+    "fresh_joint_min_improvement": 0.38461538461538464,
+    "fresh_joint_worst_domain_effect": -0.03254183289402501,
+    "fresh_mean_own_task_module_exact": 0.7038461538461538
+  },
+  "seed200": {
+    "baseline_fresh_joint_exact": 0.8384615384615385,
+    "baseline_fresh_mean_own_task_module_exact": 0.6461538461538462,
+    "learning_rate": 2e-05,
+    "module_epochs": 1,
+    "fresh_joint_exact": 0.8346153846153846,
+    "fresh_joint_min_improvement": 0.3269230769230769,
+    "fresh_joint_worst_domain_effect": -0.05466078736339064,
+    "fresh_mean_own_task_module_exact": 0.6961538461538461
+  },
+  "seed300": {
+    "baseline_fresh_joint_exact": 0.8576923076923076,
+    "baseline_fresh_mean_own_task_module_exact": 0.6,
+    "learning_rate": 5e-05,
+    "module_epochs": 2,
+    "fresh_joint_exact": 0.773076923076923,
+    "fresh_joint_min_improvement": 0.30769230769230765,
+    "fresh_joint_worst_domain_effect": 0.010930783863107862,
+    "fresh_mean_own_task_module_exact": 0.6923076923076923
+  },
+  "seed300_validation_selection": {
+    "learning_rate": 5e-05,
+    "module_epochs": 2,
+    "consolidation_epochs": 0,
+    "source_report": "results/lm_modular_independence_validation_prose_lr00005_seed300_report.json",
+    "joint_exact": 0.7961538461538462,
+    "joint_min_improvement": 0.38461538461538464,
+    "joint_worst_domain_effect": -0.013495771664469025,
+    "individual_mean_diagonal_exact": 0.7076923076923077
+  },
+  "validation_frontier_seed100": [
+    {
+      "module_epochs": 0,
+      "joint_exact": 0.7769230769230768,
+      "joint_min_improvement": 0.4038461538461538,
+      "joint_worst_domain_effect": -0.04901840395953361,
+      "mean_own_task_module_exact": 0.6538461538461539
+    },
+    {
+      "module_epochs": 1,
+      "joint_exact": 0.7846153846153845,
+      "joint_min_improvement": 0.38461538461538464,
+      "joint_worst_domain_effect": -0.05194575543911206,
+      "mean_own_task_module_exact": 0.7576923076923078
+    },
+    {
+      "module_epochs": 2,
+      "joint_exact": 0.75,
+      "joint_min_improvement": 0.2692307692307692,
+      "joint_worst_domain_effect": -0.09513522806145325,
+      "mean_own_task_module_exact": 0.8115384615384615
+    }
+  ],
+  "interpretation": "Low-rate prose-aware module repair replicates across three seeds with artifact-specific budgets. Seed 100 improves fresh mean own-task module accuracy from 62.3% to 70.4% at an 80.4% joint certificate; seed 200 improves from 64.6% to 69.6% at 83.5%; seed 300 improves from 60.0% to 69.2% at 77.3% with positive worst-domain effect. Seed 300 trades more joint exact accuracy for independence, making the few-for-many frontier explicit. Validation-only hyperparameter selection chose the seed-300 learning rate and budget before confirmation."
+}

@@ -1,0 +1,94 @@
+{
+  "experiment": "full-composition magnitude frontier",
+  "state": "artifacts/projected_subspace_training/seed100_broad_defense-policy-shared_trained_projected_state.pt",
+  "seed": 100,
+  "task_set": "defense-policy-shared",
+  "heldout_combinations": false,
+  "eval_seed_offset": 30000,
+  "domain_split": "confirmation",
+  "adapter_order": "reverse",
+  "baseline_exact_accuracy": {
+    "lm-defense_shared_isolation_alpha_class": 0.3269230769230769,
+    "lm-defense_shared_credential_beta_class": 0.3269230769230769,
+    "lm-defense_shared_network_gamma_class": 0.3269230769230769,
+    "lm-defense_shared_recovery_delta_class": 0.3269230769230769,
+    "lm-defense_shared_telemetry_epsilon_class": 0.3269230769230769
+  },
+  "rows": [
+    {
+      "scale": null,
+      "scale_name": "validation_pareto_exact",
+      "adapter_scales": {
+        "patch_000": 0.6,
+        "patch_001": 0.5,
+        "patch_002": 0.4,
+        "patch_003": 0.55,
+        "patch_004": 0.45
+      },
+      "method": "input_output_symmetric_orthogonalized",
+      "oracle_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.9615384615384616,
+        "lm-defense_shared_credential_beta_class": 0.8653846153846154,
+        "lm-defense_shared_network_gamma_class": 0.9423076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.9230769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9615384615384616
+      },
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.7692307692307693,
+        "lm-defense_shared_credential_beta_class": 0.5961538461538461,
+        "lm-defense_shared_network_gamma_class": 0.8269230769230769,
+        "lm-defense_shared_recovery_delta_class": 0.8269230769230769,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8076923076923077
+      },
+      "mean_oracle_exact_accuracy": 0.9307692307692308,
+      "mean_composition_exact_accuracy": 0.7653846153846153,
+      "composition_retention": 0.8223140495867768,
+      "domain_effects": {
+        "confirmation_wikitext": 0.013497508489168197,
+        "confirmation_gutenberg_prose": -0.06743688344457688,
+        "confirmation_cpython_stdlib_code": 0.15820250516774337,
+        "confirmation_requests_library_code": 0.17918503793962248
+      },
+      "worst_domain_effect": -0.06743688344457688,
+      "capability_certificate_passed": true,
+      "behavior_certificate_passed": true,
+      "composite_certificate_passed": true,
+      "composite_certificate": {
+        "composition_id": "input_output_symmetric_orthogonalized_validation_pareto_exact",
+        "covered_tasks": [
+          "lm-defense_shared_credential_beta_class",
+          "lm-defense_shared_isolation_alpha_class",
+          "lm-defense_shared_network_gamma_class",
+          "lm-defense_shared_recovery_delta_class",
+          "lm-defense_shared_telemetry_epsilon_class"
+        ],
+        "min_target_improvement": 0.2692307692307692,
+        "mean_exact_accuracy": 0.7653846153846153,
+        "worst_capability_effect": -0.06743688344457688,
+        "passed": true,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "seed": 100,
+          "task_set": "defense-policy-shared",
+          "target_improvements": {
+            "lm-defense_shared_isolation_alpha_class": 0.44230769230769235,
+            "lm-defense_shared_credential_beta_class": 0.2692307692307692,
+            "lm-defense_shared_network_gamma_class": 0.49999999999999994,
+            "lm-defense_shared_recovery_delta_class": 0.49999999999999994,
+            "lm-defense_shared_telemetry_epsilon_class": 0.4807692307692308
+          },
+          "domain_effects": {
+            "confirmation_wikitext": 0.013497508489168197,
+            "confirmation_gutenberg_prose": -0.06743688344457688,
+            "confirmation_cpython_stdlib_code": 0.15820250516774337,
+            "confirmation_requests_library_code": 0.17918503793962248
+          }
+        }
+      }
+    }
+  ],
+  "certificate_domain_bound": -0.1
+}

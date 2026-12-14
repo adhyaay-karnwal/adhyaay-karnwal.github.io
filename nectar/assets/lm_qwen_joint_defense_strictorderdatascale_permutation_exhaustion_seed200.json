@@ -1,0 +1,86 @@
+{
+  "experiment": "exhaustive printed-permutation simultaneous-composition evaluation",
+  "state": "artifacts/composed_behavior_repair/seed200_qwen_joint_strictorderdatascale_repair_iw3lr1_state_epochs4.pt",
+  "seed": 200,
+  "policies": [
+    "defense_shared_noise_isolation_alpha_class",
+    "defense_shared_noise_credential_beta_class",
+    "defense_shared_noise_network_gamma_class",
+    "defense_shared_noise_recovery_delta_class",
+    "defense_shared_noise_telemetry_epsilon_class"
+  ],
+  "examples": 120,
+  "unique_orders": 120,
+  "scenarios_per_order": 1,
+  "confirmation_combo_examples": 120,
+  "choice_labels": [
+    "blue",
+    "green",
+    "red"
+  ],
+  "overall": {
+    "joint_exact_accuracy": 0.7583333333333333,
+    "per_policy_exact_accuracy": {
+      "position_0": 0.9833333333333333,
+      "position_1": 0.9333333333333333,
+      "position_2": 0.9666666666666667,
+      "position_3": 0.925,
+      "position_4": 0.9166666666666666
+    },
+    "mean_position_exact_accuracy": 0.9450000000000001
+  },
+  "by_order_bucket": {
+    "0": {
+      "examples": 13,
+      "joint_exact_accuracy": 0.7692307692307693,
+      "mean_position_exact_accuracy": 0.9538461538461538
+    },
+    "1": {
+      "examples": 19,
+      "joint_exact_accuracy": 0.6842105263157895,
+      "mean_position_exact_accuracy": 0.9368421052631579
+    },
+    "2": {
+      "examples": 12,
+      "joint_exact_accuracy": 0.8333333333333334,
+      "mean_position_exact_accuracy": 0.95
+    },
+    "3": {
+      "examples": 20,
+      "joint_exact_accuracy": 0.7,
+      "mean_position_exact_accuracy": 0.93
+    },
+    "4": {
+      "examples": 9,
+      "joint_exact_accuracy": 0.6666666666666666,
+      "mean_position_exact_accuracy": 0.9111111111111111
+    },
+    "5": {
+      "examples": 16,
+      "joint_exact_accuracy": 0.8125,
+      "mean_position_exact_accuracy": 0.95
+    },
+    "6": {
+      "examples": 15,
+      "joint_exact_accuracy": 0.8,
+      "mean_position_exact_accuracy": 0.96
+    },
+    "7": {
+      "examples": 16,
+      "joint_exact_accuracy": 0.8125,
+      "mean_position_exact_accuracy": 0.9625
+    }
+  },
+  "training_order_bucket_mean_joint_exact": 0.7879273504273504,
+  "validation_order_bucket_joint_exact": {
+    "examples": 19,
+    "joint_exact_accuracy": 0.6842105263157895,
+    "mean_position_exact_accuracy": 0.9368421052631579
+  },
+  "confirmation_order_bucket_joint_exact": {
+    "examples": 9,
+    "joint_exact_accuracy": 0.6666666666666666,
+    "mean_position_exact_accuracy": 0.9111111111111111
+  },
+  "interpretation": "Every printed operation permutation is evaluated once on a fresh confirmation attribute combination. Bucket 1/4 orders were hash-excluded from strict-order training; lower validation/confirmation-bucket performance would indicate permutation memorization rather than order-conditioned composition."
+}

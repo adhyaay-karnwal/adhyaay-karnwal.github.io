@@ -1,0 +1,63 @@
+{
+  "seed": 100,
+  "comparison": "fresh confirmation of full-library contrastive training, prior-only fixed transferred magnitudes, validation-reselected prior magnitudes, and a patch-0 full-negative repair pass",
+  "treatments": {
+    "full-library": {
+      "mean_exact_accuracy": 0.8038461538461539,
+      "composition_retention": 0.9247787610619468,
+      "min_target_improvement": 0.3269230769230769,
+      "worst_domain_effect": -0.04909832004714332,
+      "certificate_passed": true,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6730769230769231,
+        "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+        "lm-defense_shared_network_gamma_class": 0.8461538461538461,
+        "lm-defense_shared_recovery_delta_class": 0.8846153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9615384615384616
+      }
+    },
+    "prior fixed": {
+      "mean_exact_accuracy": 0.6538461538461539,
+      "composition_retention": 0.7906976744186046,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.04866519143536596,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.4423076923076923,
+        "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+        "lm-defense_shared_network_gamma_class": 0.6923076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.6730769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8076923076923077
+      }
+    },
+    "prior reselected": {
+      "mean_exact_accuracy": 0.6230769230769231,
+      "composition_retention": 0.7714285714285715,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.023236376059577957,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5961538461538461,
+        "lm-defense_shared_credential_beta_class": 0.75,
+        "lm-defense_shared_network_gamma_class": 0.4423076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.7307692307692307,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    "patch-0 repair": {
+      "mean_exact_accuracy": 0.6423076923076924,
+      "composition_retention": 0.7877358490566039,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.05049791813892135,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.4423076923076923,
+        "lm-defense_shared_credential_beta_class": 0.6153846153846154,
+        "lm-defense_shared_network_gamma_class": 0.6730769230769231,
+        "lm-defense_shared_recovery_delta_class": 0.7115384615384616,
+        "lm-defense_shared_telemetry_epsilon_class": 0.7692307692307693
+      }
+    }
+  },
+  "interpretation": "Validation-only reselection found a prior-only vector with 64.6% validation exact accuracy and 0.231 validation minimum improvement, but fresh confirmation fell to 62.3% exact accuracy and 0.115 minimum improvement because the network policy degraded. No evaluated validation vector reached a 0.05 minimum-improvement safety margin. A 10-epoch patch-0 repair pass with full-library covariance negatives also failed: isolation remained 44.2% and the repaired vector confirmed at 64.2% exact accuracy with 0.115 minimum improvement. Continual composition therefore appears to need composition-aware repair, rehearsal, routing, or future-task anticipation rather than simple magnitude reallocation or one-adapter covariance repair."
+}

@@ -1,0 +1,77 @@
+{
+  "experiment": "composition-aware behavioral repair replication and causal controls",
+  "fresh_confirmation": {
+    "seed100_unrepaired": {
+      "mean_exact_accuracy": 0.6538461538461539,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.04866502817588003,
+      "certificate_passed": false
+    },
+    "seed100_compiled_repair": {
+      "mean_exact_accuracy": 0.7846153846153845,
+      "min_target_improvement": 0.4230769230769231,
+      "worst_domain_effect": -0.061573249562050236,
+      "certificate_passed": true
+    },
+    "seed100_compiled_repair_with_replay_distillation": {
+      "mean_exact_accuracy": 0.8115384615384615,
+      "min_target_improvement": 0.4038461538461538,
+      "worst_domain_effect": -0.03190072304520619,
+      "certificate_passed": true
+    },
+    "seed200_unrepaired": {
+      "mean_exact_accuracy": 0.7923076923076924,
+      "min_target_improvement": 0.2884615384615385,
+      "worst_domain_effect": -0.03104596904523671,
+      "certificate_passed": true
+    },
+    "seed200_compiled_repair": {
+      "mean_exact_accuracy": 0.8384615384615385,
+      "min_target_improvement": 0.30769230769230765,
+      "worst_domain_effect": -0.053071444915580024,
+      "certificate_passed": true
+    },
+    "seed300_unrepaired": {
+      "mean_exact_accuracy": 0.6961538461538461,
+      "min_target_improvement": 0.038461538461538436,
+      "worst_domain_effect": -0.04819880407886856,
+      "certificate_passed": false
+    },
+    "seed300_compiled_repair_with_replay_distillation": {
+      "mean_exact_accuracy": 0.8846153846153847,
+      "min_target_improvement": 0.4615384615384615,
+      "worst_domain_effect": -0.03491489971853756,
+      "certificate_passed": true
+    },
+    "seed300_compiled_repair_with_prose_aware_replay_distillation": {
+      "mean_exact_accuracy": 0.8576923076923076,
+      "min_target_improvement": 0.4615384615384615,
+      "worst_domain_effect": 0.033116645056419536,
+      "certificate_passed": true
+    }
+  },
+  "scratch_control_validation": [
+    {
+      "repair_epochs": 1,
+      "mean_exact_accuracy": 0.34615384615384615,
+      "min_target_improvement": 0.019230769230769218,
+      "worst_domain_effect": -0.09358388441601129,
+      "eligible_under_selection_margins": false
+    },
+    {
+      "repair_epochs": 2,
+      "mean_exact_accuracy": 0.45384615384615384,
+      "min_target_improvement": 0.019230769230769218,
+      "worst_domain_effect": 0.0057774262550545075,
+      "eligible_under_selection_margins": false
+    },
+    {
+      "repair_epochs": 4,
+      "mean_exact_accuracy": 0.5846153846153846,
+      "min_target_improvement": 0.13461538461538464,
+      "worst_domain_effect": -0.014320306103638991,
+      "eligible_under_selection_margins": false
+    }
+  ],
+  "interpretation": "Compiled composition-aware repair passes fresh confirmation in seeds 100, 200, and 300 (78.5%, 83.8%, and 88.5% mean exact). Replay distillation strengthens the seed-100 repaired artifact to 81.2% exact with -0.032 nats collateral. A same-rank scratch monolithic adapter trained with the same seed-100 repair recipe never satisfies validation safety margins and reaches only 58.5% validation exact after four epochs, showing that modular initialization is causally important. The seed-200 unrepaired control already passes certification (79.2%), while seeds 100 and 300 fail, so future-task failure is seed/vector-dependent rather than universal. Seed 300 requires low-rate replay distillation; higher-rate or non-distilled repair improves validation behavior but misses conservative collateral margins. Adding disjoint prose replay creates a second seed-300 operating point with 85.8% exact and positive worst-domain effect (+0.033 nats), versus 88.5% exact and -0.035 nats without prose replay."
+}

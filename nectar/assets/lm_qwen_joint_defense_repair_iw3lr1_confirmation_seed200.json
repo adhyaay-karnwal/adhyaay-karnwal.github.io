@@ -1,0 +1,170 @@
+{
+  "experiment": "fresh-split confirmation of validation-selected joint simultaneous-composition repair",
+  "state": "artifacts/composed_behavior_repair/seed200_qwen_joint_repair_iw3lr1_state_epochs4.pt",
+  "seed": 200,
+  "confirmation_design": "fresh joint and independent scenarios from the hash-held-out confirmation bucket plus disjoint confirmation capability domains",
+  "result": {
+    "joint": {
+      "joint_exact_accuracy": 0.9230769230769231,
+      "per_policy_exact_accuracy": {
+        "isolation": 0.9807692307692307,
+        "credential": 1.0,
+        "network": 1.0,
+        "recovery": 0.9423076923076923,
+        "telemetry": 1.0
+      },
+      "mean_position_exact_accuracy": 0.9846153846153847,
+      "predictions": [
+        {
+          "target": [
+            "red",
+            "red",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "prediction": [
+            "red",
+            "red",
+            "blue",
+            "blue",
+            "red"
+          ]
+        },
+        {
+          "target": [
+            "blue",
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "prediction": [
+            "blue",
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "target": [
+            "green",
+            "green",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "prediction": [
+            "green",
+            "green",
+            "red",
+            "blue",
+            "blue"
+          ]
+        },
+        {
+          "target": [
+            "red",
+            "blue",
+            "green",
+            "blue",
+            "green"
+          ],
+          "prediction": [
+            "red",
+            "blue",
+            "green",
+            "blue",
+            "green"
+          ]
+        },
+        {
+          "target": [
+            "blue",
+            "blue",
+            "green",
+            "blue",
+            "red"
+          ],
+          "prediction": [
+            "blue",
+            "blue",
+            "green",
+            "blue",
+            "red"
+          ]
+        },
+        {
+          "target": [
+            "green",
+            "green",
+            "red",
+            "green",
+            "green"
+          ],
+          "prediction": [
+            "green",
+            "green",
+            "red",
+            "green",
+            "green"
+          ]
+        },
+        {
+          "target": [
+            "blue",
+            "green",
+            "green",
+            "blue",
+            "red"
+          ],
+          "prediction": [
+            "blue",
+            "green",
+            "green",
+            "blue",
+            "red"
+          ]
+        },
+        {
+          "target": [
+            "blue",
+            "red",
+            "green",
+            "red",
+            "red"
+          ],
+          "prediction": [
+            "blue",
+            "red",
+            "green",
+            "red",
+            "red"
+          ]
+        }
+      ]
+    },
+    "independent_exact_accuracy": {
+      "lm-defense_shared_noise_isolation_alpha_class": 0.9615384615384616,
+      "lm-defense_shared_noise_credential_beta_class": 1.0,
+      "lm-defense_shared_noise_network_gamma_class": 0.9615384615384616,
+      "lm-defense_shared_noise_recovery_delta_class": 0.9807692307692307,
+      "lm-defense_shared_noise_telemetry_epsilon_class": 1.0
+    },
+    "independent_mean_exact_accuracy": 0.9807692307692308,
+    "joint_exact_improvement": 0.9230769230769231,
+    "mean_position_improvement": 0.626923076923077,
+    "min_position_improvement": 0.5192307692307692,
+    "independent_mean_delta_vs_control": -0.0038461538461538325,
+    "domain_effects": {
+      "confirmation_wikitext": 0.043151887419699,
+      "confirmation_gutenberg_prose": 0.07746604843222027,
+      "confirmation_cpython_stdlib_code": 0.020422869841679514,
+      "confirmation_requests_library_code": 0.03290961756635058
+    },
+    "worst_domain_effect": 0.020422869841679514,
+    "joint_compiler_gate_passed": true
+  },
+  "interpretation": "This confirms the validation-selected multi-objective operating point. The strict compiler gate additionally requires independent behavior within five points of the pre-repair control; failure is reported explicitly rather than hidden."
+}

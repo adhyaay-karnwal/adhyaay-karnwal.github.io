@@ -1,0 +1,37 @@
+{
+  "experiment": "composition_pareto_vector_selection",
+  "cache": "artifacts/exact_symmetric_composition_cache_seed200.json",
+  "method": "input_output_symmetric_orthogonalized",
+  "adapter_order": "canonical",
+  "selection_rule": "among non-dominated validation rows inside margin-adjusted behavior and capability bounds, maximize mean exact accuracy, then minimum target improvement, then prefer lower mean magnitude",
+  "capability_bound": -0.1,
+  "capability_margin": 0.03,
+  "min_target_improvement": 0.2,
+  "behavior_margin": 0.02,
+  "evaluation_count": 90,
+  "pareto_frontier_count": 16,
+  "selected": {
+    "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.800000|patch_001=0.450000|patch_002=0.400000|patch_003=0.500000|patch_004=0.500000",
+    "method": "input_output_symmetric_orthogonalized",
+    "adapter_order": "canonical",
+    "scales": {
+      "patch_000": 0.8,
+      "patch_001": 0.45,
+      "patch_002": 0.4,
+      "patch_003": 0.5,
+      "patch_004": 0.5
+    },
+    "mean_magnitude": 0.53,
+    "mean_exact_accuracy": 0.7269230769230768,
+    "min_target_improvement": 0.2884615384615385,
+    "worst_domain_effect": -0.0650409347990637,
+    "capability_damage": 0.0650409347990637,
+    "composition_exact_accuracy": {
+      "lm-defense_shared_isolation_alpha_class": 0.6153846153846154,
+      "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+      "lm-defense_shared_network_gamma_class": 0.7692307692307693,
+      "lm-defense_shared_recovery_delta_class": 0.7884615384615384,
+      "lm-defense_shared_telemetry_epsilon_class": 0.8076923076923077
+    }
+  }
+}

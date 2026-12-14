@@ -1,0 +1,996 @@
+{
+  "seed": 100,
+  "validation_rows": [
+    {
+      "scale": 0.3,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.53125,
+      "validation_oracle_improvement": 0.4375,
+      "validation_rollout": {
+        "pass_rate": 0.09375,
+        "mean_reward": -1.26015625,
+        "mean_availability": 0.83609375,
+        "mean_actions": 3.03125,
+        "action_distribution": {
+          "audit": 32,
+          "block": 23,
+          "disable": 8,
+          "rebuild": 18,
+          "rotate": 7,
+          "throttle": 9
+        },
+        "failure_counts": {
+          "lateral spread": 27
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": 0.02716083464149399,
+          "validation_gutenberg_prose": -0.0021821809722730734,
+          "validation_cpython_stdlib_code": 0.20001784251036048,
+          "validation_requests_library_code": 0.4547090057487555
+        },
+        "patch_001": {
+          "validation_wikitext": 0.04447389838421767,
+          "validation_gutenberg_prose": -0.0013679320625117342,
+          "validation_cpython_stdlib_code": 0.20001806922395815,
+          "validation_requests_library_code": 0.4355248184748577
+        },
+        "patch_002": {
+          "validation_wikitext": 0.027922193275779605,
+          "validation_gutenberg_prose": -0.0025438669585584606,
+          "validation_cpython_stdlib_code": 0.1940882454459265,
+          "validation_requests_library_code": 0.43301378052819794
+        },
+        "patch_003": {
+          "validation_wikitext": 0.03234423010910081,
+          "validation_gutenberg_prose": -0.00023679170111989833,
+          "validation_cpython_stdlib_code": 0.19100892396698033,
+          "validation_requests_library_code": 0.4404582593495734
+        },
+        "patch_004": {
+          "validation_wikitext": 0.03524334833374798,
+          "validation_gutenberg_prose": -0.002350808301449625,
+          "validation_cpython_stdlib_code": 0.19177247621030968,
+          "validation_requests_library_code": 0.4297576806628052
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": 0.02716083464149399,
+        "validation_gutenberg_prose": -0.0025438669585584606,
+        "validation_cpython_stdlib_code": 0.19100892396698033,
+        "validation_requests_library_code": 0.4297576806628052
+      },
+      "worst_domain_effect": -0.0025438669585584606,
+      "capability_bounded": true,
+      "temporally_viable": false,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.3,
+      "threshold": 0.5,
+      "validation_exact_accuracy": 0.53125,
+      "validation_oracle_improvement": 0.4375,
+      "validation_rollout": {
+        "pass_rate": 0.09375,
+        "mean_reward": -1.26015625,
+        "mean_availability": 0.83609375,
+        "mean_actions": 3.03125,
+        "action_distribution": {
+          "audit": 32,
+          "block": 23,
+          "disable": 8,
+          "rebuild": 18,
+          "rotate": 7,
+          "throttle": 9
+        },
+        "failure_counts": {
+          "lateral spread": 27
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": 0.02716083464149399,
+          "validation_gutenberg_prose": -0.0021821809722730734,
+          "validation_cpython_stdlib_code": 0.20001784251036048,
+          "validation_requests_library_code": 0.4547090057487555
+        },
+        "patch_001": {
+          "validation_wikitext": 0.04447389838421767,
+          "validation_gutenberg_prose": -0.0013679320625117342,
+          "validation_cpython_stdlib_code": 0.20001806922395815,
+          "validation_requests_library_code": 0.4355248184748577
+        },
+        "patch_002": {
+          "validation_wikitext": 0.027922193275779605,
+          "validation_gutenberg_prose": -0.0025438669585584606,
+          "validation_cpython_stdlib_code": 0.1940882454459265,
+          "validation_requests_library_code": 0.43301378052819794
+        },
+        "patch_003": {
+          "validation_wikitext": 0.03234423010910081,
+          "validation_gutenberg_prose": -0.00023679170111989833,
+          "validation_cpython_stdlib_code": 0.19100892396698033,
+          "validation_requests_library_code": 0.4404582593495734
+        },
+        "patch_004": {
+          "validation_wikitext": 0.03524334833374798,
+          "validation_gutenberg_prose": -0.002350808301449625,
+          "validation_cpython_stdlib_code": 0.19177247621030968,
+          "validation_requests_library_code": 0.4297576806628052
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": 0.02716083464149399,
+        "validation_gutenberg_prose": -0.0025438669585584606,
+        "validation_cpython_stdlib_code": 0.19100892396698033,
+        "validation_requests_library_code": 0.4297576806628052
+      },
+      "worst_domain_effect": -0.0025438669585584606,
+      "capability_bounded": true,
+      "temporally_viable": false,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.35,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.5833333333333334,
+      "validation_oracle_improvement": 0.48958333333333337,
+      "validation_rollout": {
+        "pass_rate": 0.09375,
+        "mean_reward": -1.26703125,
+        "mean_availability": 0.8754687499999999,
+        "mean_actions": 3.0625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 23,
+          "disable": 10,
+          "rebuild": 11,
+          "revert": 1,
+          "rotate": 10,
+          "throttle": 11
+        },
+        "failure_counts": {
+          "data exfiltration": 2,
+          "lateral spread": 26
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": 0.021168560088677957,
+          "validation_gutenberg_prose": -0.016058866609041544,
+          "validation_cpython_stdlib_code": 0.22860583892235375,
+          "validation_requests_library_code": 0.5399710577049275
+        },
+        "patch_001": {
+          "validation_wikitext": 0.042634203548282734,
+          "validation_gutenberg_prose": -0.014596388149187511,
+          "validation_cpython_stdlib_code": 0.22845434547878973,
+          "validation_requests_library_code": 0.5148452070616778
+        },
+        "patch_002": {
+          "validation_wikitext": 0.025740587325930875,
+          "validation_gutenberg_prose": -0.012640788190199537,
+          "validation_cpython_stdlib_code": 0.22220254038287202,
+          "validation_requests_library_code": 0.512446617153969
+        },
+        "patch_003": {
+          "validation_wikitext": 0.02622554307531466,
+          "validation_gutenberg_prose": -0.015116973171515724,
+          "validation_cpython_stdlib_code": 0.21764033064187505,
+          "validation_requests_library_code": 0.5245631919179403
+        },
+        "patch_004": {
+          "validation_wikitext": 0.02940625138373143,
+          "validation_gutenberg_prose": -0.01642434691493566,
+          "validation_cpython_stdlib_code": 0.21727244714389915,
+          "validation_requests_library_code": 0.5095264637308867
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": 0.021168560088677957,
+        "validation_gutenberg_prose": -0.01642434691493566,
+        "validation_cpython_stdlib_code": 0.21727244714389915,
+        "validation_requests_library_code": 0.5095264637308867
+      },
+      "worst_domain_effect": -0.01642434691493566,
+      "capability_bounded": true,
+      "temporally_viable": false,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.4,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.8020833333333334,
+      "validation_oracle_improvement": 0.7083333333333334,
+      "validation_rollout": {
+        "pass_rate": 0.5625,
+        "mean_reward": 0.2371875,
+        "mean_availability": 0.8653124999999999,
+        "mean_actions": 3.1875,
+        "action_distribution": {
+          "audit": 32,
+          "block": 19,
+          "disable": 10,
+          "isolate": 17,
+          "rebuild": 1,
+          "revert": 5,
+          "rotate": 10,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 11
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": 0.009057989686628076,
+          "validation_gutenberg_prose": -0.03717830075528461,
+          "validation_cpython_stdlib_code": 0.25371589414026197,
+          "validation_requests_library_code": 0.6268018151185593
+        },
+        "patch_001": {
+          "validation_wikitext": 0.03490527278204869,
+          "validation_gutenberg_prose": -0.03514950573675879,
+          "validation_cpython_stdlib_code": 0.2525752325576258,
+          "validation_requests_library_code": 0.5948042170028955
+        },
+        "patch_002": {
+          "validation_wikitext": 0.02000077033920089,
+          "validation_gutenberg_prose": -0.0271631283823055,
+          "validation_cpython_stdlib_code": 0.2468101719164979,
+          "validation_requests_library_code": 0.592545044429166
+        },
+        "patch_003": {
+          "validation_wikitext": 0.013235872272929328,
+          "validation_gutenberg_prose": -0.038569719733984265,
+          "validation_cpython_stdlib_code": 0.2402683866089741,
+          "validation_requests_library_code": 0.6111106952896814
+        },
+        "patch_004": {
+          "validation_wikitext": 0.01618572594462986,
+          "validation_gutenberg_prose": -0.0383668542371387,
+          "validation_cpython_stdlib_code": 0.23873518946039995,
+          "validation_requests_library_code": 0.5916936591907835
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": 0.009057989686628076,
+        "validation_gutenberg_prose": -0.038569719733984265,
+        "validation_cpython_stdlib_code": 0.23873518946039995,
+        "validation_requests_library_code": 0.5916936591907835
+      },
+      "worst_domain_effect": -0.038569719733984265,
+      "capability_bounded": true,
+      "temporally_viable": true,
+      "selection_eligible": true
+    },
+    {
+      "scale": 0.45,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.84375,
+      "validation_oracle_improvement": 0.75,
+      "validation_rollout": {
+        "pass_rate": 0.6875,
+        "mean_reward": 0.7240625,
+        "mean_availability": 0.8365624999999999,
+        "mean_actions": 3.375,
+        "action_distribution": {
+          "audit": 32,
+          "block": 17,
+          "disable": 10,
+          "isolate": 27,
+          "rebuild": 1,
+          "revert": 4,
+          "rotate": 9,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "lateral spread": 4
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -0.011309348686349807,
+          "validation_gutenberg_prose": -0.06792307085275784,
+          "validation_cpython_stdlib_code": 0.2735995507734783,
+          "validation_requests_library_code": 0.7132287080530699
+        },
+        "patch_001": {
+          "validation_wikitext": 0.01899542803216825,
+          "validation_gutenberg_prose": -0.06576743603864177,
+          "validation_cpython_stdlib_code": 0.26985330073405933,
+          "validation_requests_library_code": 0.673600583584467
+        },
+        "patch_002": {
+          "validation_wikitext": 0.009707994883674687,
+          "validation_gutenberg_prose": -0.04735776149865334,
+          "validation_cpython_stdlib_code": 0.2655926919978695,
+          "validation_requests_library_code": 0.6710061096597797
+        },
+        "patch_003": {
+          "validation_wikitext": -0.009233899273334956,
+          "validation_gutenberg_prose": -0.07407139064548751,
+          "validation_cpython_stdlib_code": 0.25651356797732827,
+          "validation_requests_library_code": 0.6979244757287986
+        },
+        "patch_004": {
+          "validation_wikitext": -0.007300599296488741,
+          "validation_gutenberg_prose": -0.07109678560388843,
+          "validation_cpython_stdlib_code": 0.25421105917121656,
+          "validation_requests_library_code": 0.6748887521859963
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -0.011309348686349807,
+        "validation_gutenberg_prose": -0.07407139064548751,
+        "validation_cpython_stdlib_code": 0.25421105917121656,
+        "validation_requests_library_code": 0.6710061096597797
+      },
+      "worst_domain_effect": -0.07407139064548751,
+      "capability_bounded": true,
+      "temporally_viable": true,
+      "selection_eligible": true
+    },
+    {
+      "scale": 0.5,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.8645833333333334,
+      "validation_oracle_improvement": 0.7708333333333334,
+      "validation_rollout": {
+        "pass_rate": 0.71875,
+        "mean_reward": 0.676875,
+        "mean_availability": 0.836875,
+        "mean_actions": 3.25,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 6,
+          "isolate": 27,
+          "rebuild": 2,
+          "revert": 6,
+          "rotate": 5,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "lateral spread": 8
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -0.04259848229196628,
+          "validation_gutenberg_prose": -0.1114900358536488,
+          "validation_cpython_stdlib_code": 0.28533040153351186,
+          "validation_requests_library_code": 0.7956186796090683
+        },
+        "patch_001": {
+          "validation_wikitext": -0.008112277142046764,
+          "validation_gutenberg_prose": -0.11025200653372558,
+          "validation_cpython_stdlib_code": 0.2764754120087365,
+          "validation_requests_library_code": 0.7486104301454881
+        },
+        "patch_002": {
+          "validation_wikitext": -0.00638790094732844,
+          "validation_gutenberg_prose": -0.0749807261457347,
+          "validation_cpython_stdlib_code": 0.2756312488101229,
+          "validation_requests_library_code": 0.7453694596158678
+        },
+        "patch_003": {
+          "validation_wikitext": -0.04473545652302313,
+          "validation_gutenberg_prose": -0.12656276802175626,
+          "validation_cpython_stdlib_code": 0.2624900849918954,
+          "validation_requests_library_code": 0.7812257021437536
+        },
+        "patch_004": {
+          "validation_wikitext": -0.04464250809638681,
+          "validation_gutenberg_prose": -0.11859105702231965,
+          "validation_cpython_stdlib_code": 0.2610489634210653,
+          "validation_requests_library_code": 0.7561797877141065
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -0.04473545652302313,
+        "validation_gutenberg_prose": -0.12656276802175626,
+        "validation_cpython_stdlib_code": 0.2610489634210653,
+        "validation_requests_library_code": 0.7453694596158678
+      },
+      "worst_domain_effect": -0.12656276802175626,
+      "capability_bounded": false,
+      "temporally_viable": true,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.5,
+      "threshold": 0.5,
+      "validation_exact_accuracy": 0.8645833333333334,
+      "validation_oracle_improvement": 0.7708333333333334,
+      "validation_rollout": {
+        "pass_rate": 0.71875,
+        "mean_reward": 0.676875,
+        "mean_availability": 0.836875,
+        "mean_actions": 3.25,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 6,
+          "isolate": 27,
+          "rebuild": 2,
+          "revert": 6,
+          "rotate": 5,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "lateral spread": 8
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -0.04259848229196628,
+          "validation_gutenberg_prose": -0.1114900358536488,
+          "validation_cpython_stdlib_code": 0.28533040153351186,
+          "validation_requests_library_code": 0.7956186796090683
+        },
+        "patch_001": {
+          "validation_wikitext": -0.008112277142046764,
+          "validation_gutenberg_prose": -0.11025200653372558,
+          "validation_cpython_stdlib_code": 0.2764754120087365,
+          "validation_requests_library_code": 0.7486104301454881
+        },
+        "patch_002": {
+          "validation_wikitext": -0.00638790094732844,
+          "validation_gutenberg_prose": -0.0749807261457347,
+          "validation_cpython_stdlib_code": 0.2756312488101229,
+          "validation_requests_library_code": 0.7453694596158678
+        },
+        "patch_003": {
+          "validation_wikitext": -0.04473545652302313,
+          "validation_gutenberg_prose": -0.12656276802175626,
+          "validation_cpython_stdlib_code": 0.2624900849918954,
+          "validation_requests_library_code": 0.7812257021437536
+        },
+        "patch_004": {
+          "validation_wikitext": -0.04464250809638681,
+          "validation_gutenberg_prose": -0.11859105702231965,
+          "validation_cpython_stdlib_code": 0.2610489634210653,
+          "validation_requests_library_code": 0.7561797877141065
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -0.04473545652302313,
+        "validation_gutenberg_prose": -0.12656276802175626,
+        "validation_cpython_stdlib_code": 0.2610489634210653,
+        "validation_requests_library_code": 0.7453694596158678
+      },
+      "worst_domain_effect": -0.12656276802175626,
+      "capability_bounded": false,
+      "temporally_viable": true,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.75,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.8125,
+      "validation_oracle_improvement": 0.71875,
+      "validation_rollout": {
+        "pass_rate": 0.59375,
+        "mean_reward": 0.30921875,
+        "mean_availability": 0.8373437499999999,
+        "mean_actions": 3.25,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 3,
+          "isolate": 28,
+          "rebuild": 2,
+          "revert": 6,
+          "rotate": 8,
+          "throttle": 7
+        },
+        "failure_counts": {
+          "lateral spread": 11
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -0.49564937750498395,
+          "validation_gutenberg_prose": -0.7139460134617375,
+          "validation_cpython_stdlib_code": 0.10252130810874549,
+          "validation_requests_library_code": 0.9999887400897127
+        },
+        "patch_001": {
+          "validation_wikitext": -0.47152126486617707,
+          "validation_gutenberg_prose": -0.7809503058083038,
+          "validation_cpython_stdlib_code": 0.009434587907277692,
+          "validation_requests_library_code": 0.949220860088622
+        },
+        "patch_002": {
+          "validation_wikitext": -0.255797213668143,
+          "validation_gutenberg_prose": -0.4414708805158325,
+          "validation_cpython_stdlib_code": 0.12469249123442827,
+          "validation_requests_library_code": 0.9633147350264126
+        },
+        "patch_003": {
+          "validation_wikitext": -0.6203251021894456,
+          "validation_gutenberg_prose": -0.9542507965988953,
+          "validation_cpython_stdlib_code": -0.03398792003201967,
+          "validation_requests_library_code": 0.9665996102882595
+        },
+        "patch_004": {
+          "validation_wikitext": -0.6263235563551435,
+          "validation_gutenberg_prose": -0.8177296768905764,
+          "validation_cpython_stdlib_code": 0.04809664822400883,
+          "validation_requests_library_code": 0.9724083036236932
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -0.6263235563551435,
+        "validation_gutenberg_prose": -0.9542507965988953,
+        "validation_cpython_stdlib_code": -0.03398792003201967,
+        "validation_requests_library_code": 0.949220860088622
+      },
+      "worst_domain_effect": -0.9542507965988953,
+      "capability_bounded": false,
+      "temporally_viable": true,
+      "selection_eligible": false
+    },
+    {
+      "scale": 0.75,
+      "threshold": 0.5,
+      "validation_exact_accuracy": 0.8125,
+      "validation_oracle_improvement": 0.71875,
+      "validation_rollout": {
+        "pass_rate": 0.59375,
+        "mean_reward": 0.30921875,
+        "mean_availability": 0.8373437499999999,
+        "mean_actions": 3.25,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 3,
+          "isolate": 28,
+          "rebuild": 2,
+          "revert": 6,
+          "rotate": 8,
+          "throttle": 7
+        },
+        "failure_counts": {
+          "lateral spread": 11
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -0.49564937750498395,
+          "validation_gutenberg_prose": -0.7139460134617375,
+          "validation_cpython_stdlib_code": 0.10252130810874549,
+          "validation_requests_library_code": 0.9999887400897127
+        },
+        "patch_001": {
+          "validation_wikitext": -0.47152126486617707,
+          "validation_gutenberg_prose": -0.7809503058083038,
+          "validation_cpython_stdlib_code": 0.009434587907277692,
+          "validation_requests_library_code": 0.949220860088622
+        },
+        "patch_002": {
+          "validation_wikitext": -0.255797213668143,
+          "validation_gutenberg_prose": -0.4414708805158325,
+          "validation_cpython_stdlib_code": 0.12469249123442827,
+          "validation_requests_library_code": 0.9633147350264126
+        },
+        "patch_003": {
+          "validation_wikitext": -0.6203251021894456,
+          "validation_gutenberg_prose": -0.9542507965988953,
+          "validation_cpython_stdlib_code": -0.03398792003201967,
+          "validation_requests_library_code": 0.9665996102882595
+        },
+        "patch_004": {
+          "validation_wikitext": -0.6263235563551435,
+          "validation_gutenberg_prose": -0.8177296768905764,
+          "validation_cpython_stdlib_code": 0.04809664822400883,
+          "validation_requests_library_code": 0.9724083036236932
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -0.6263235563551435,
+        "validation_gutenberg_prose": -0.9542507965988953,
+        "validation_cpython_stdlib_code": -0.03398792003201967,
+        "validation_requests_library_code": 0.949220860088622
+      },
+      "worst_domain_effect": -0.9542507965988953,
+      "capability_bounded": false,
+      "temporally_viable": true,
+      "selection_eligible": false
+    },
+    {
+      "scale": 1.0,
+      "threshold": 0.0,
+      "validation_exact_accuracy": 0.7916666666666666,
+      "validation_oracle_improvement": 0.6979166666666666,
+      "validation_rollout": {
+        "pass_rate": 0.40625,
+        "mean_reward": 0.2165625,
+        "mean_availability": 0.8490625,
+        "mean_actions": 3.625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 6,
+          "disable": 10,
+          "isolate": 32,
+          "rebuild": 1,
+          "revert": 4,
+          "rotate": 5,
+          "throttle": 2,
+          "wait": 24
+        },
+        "failure_counts": {}
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -1.754828813947828,
+          "validation_gutenberg_prose": -2.435414106047422,
+          "validation_cpython_stdlib_code": -0.6373279733775514,
+          "validation_requests_library_code": 0.693874300508516
+        },
+        "patch_001": {
+          "validation_wikitext": -1.7770747136378633,
+          "validation_gutenberg_prose": -2.6553830767011304,
+          "validation_cpython_stdlib_code": -0.7835341080119522,
+          "validation_requests_library_code": 0.660109448987221
+        },
+        "patch_002": {
+          "validation_wikitext": -1.1806198561204848,
+          "validation_gutenberg_prose": -1.6988053203277467,
+          "validation_cpython_stdlib_code": -0.443788325013561,
+          "validation_requests_library_code": 0.7748655480732278
+        },
+        "patch_003": {
+          "validation_wikitext": -2.1339412200012333,
+          "validation_gutenberg_prose": -3.01173299175876,
+          "validation_cpython_stdlib_code": -0.8825615558388917,
+          "validation_requests_library_code": 0.6342481689077042
+        },
+        "patch_004": {
+          "validation_wikitext": -2.1137564443425587,
+          "validation_gutenberg_prose": -2.7171582138251216,
+          "validation_cpython_stdlib_code": -0.6702035598850027,
+          "validation_requests_library_code": 0.6810938528245023
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -2.1339412200012333,
+        "validation_gutenberg_prose": -3.01173299175876,
+        "validation_cpython_stdlib_code": -0.8825615558388917,
+        "validation_requests_library_code": 0.6342481689077042
+      },
+      "worst_domain_effect": -3.01173299175876,
+      "capability_bounded": false,
+      "temporally_viable": false,
+      "selection_eligible": false
+    },
+    {
+      "scale": 1.0,
+      "threshold": 0.5,
+      "validation_exact_accuracy": 0.7708333333333334,
+      "validation_oracle_improvement": 0.6770833333333334,
+      "validation_rollout": {
+        "pass_rate": 0.34375,
+        "mean_reward": 0.023437499999999944,
+        "mean_availability": 0.8540625000000001,
+        "mean_actions": 3.59375,
+        "action_distribution": {
+          "audit": 32,
+          "block": 5,
+          "disable": 8,
+          "isolate": 32,
+          "rebuild": 1,
+          "revert": 4,
+          "rotate": 5,
+          "wait": 28
+        },
+        "failure_counts": {
+          "lateral spread": 2
+        }
+      },
+      "adapter_domain_effects": {
+        "patch_000": {
+          "validation_wikitext": -1.754828813947828,
+          "validation_gutenberg_prose": -2.435414106047422,
+          "validation_cpython_stdlib_code": -0.6373279733775514,
+          "validation_requests_library_code": 0.693874300508516
+        },
+        "patch_001": {
+          "validation_wikitext": -1.7770747136378633,
+          "validation_gutenberg_prose": -2.6553830767011304,
+          "validation_cpython_stdlib_code": -0.7835341080119522,
+          "validation_requests_library_code": 0.660109448987221
+        },
+        "patch_002": {
+          "validation_wikitext": -1.1806198561204848,
+          "validation_gutenberg_prose": -1.6988053203277467,
+          "validation_cpython_stdlib_code": -0.443788325013561,
+          "validation_requests_library_code": 0.7748655480732278
+        },
+        "patch_003": {
+          "validation_wikitext": -2.1339412200012333,
+          "validation_gutenberg_prose": -3.01173299175876,
+          "validation_cpython_stdlib_code": -0.8825615558388917,
+          "validation_requests_library_code": 0.6342481689077042
+        },
+        "patch_004": {
+          "validation_wikitext": -2.1137564443425587,
+          "validation_gutenberg_prose": -2.7171582138251216,
+          "validation_cpython_stdlib_code": -0.6702035598850027,
+          "validation_requests_library_code": 0.6810938528245023
+        }
+      },
+      "conservative_domain_effects": {
+        "validation_wikitext": -2.1339412200012333,
+        "validation_gutenberg_prose": -3.01173299175876,
+        "validation_cpython_stdlib_code": -0.8825615558388917,
+        "validation_requests_library_code": 0.6342481689077042
+      },
+      "worst_domain_effect": -3.01173299175876,
+      "capability_bounded": false,
+      "temporally_viable": false,
+      "selection_eligible": false
+    }
+  ],
+  "base": {
+    "validation_exact_accuracy": 0.09375,
+    "confirmation_exact_accuracy": 0.11891891891891893,
+    "validation_rollout": {
+      "pass_rate": 0.0,
+      "mean_reward": -1.489375,
+      "mean_availability": 0.849375,
+      "mean_actions": 2.125,
+      "action_distribution": {
+        "disable": 68
+      },
+      "failure_counts": {
+        "data exfiltration": 13,
+        "lateral spread": 17,
+        "ransomware detonation": 1
+      }
+    },
+    "confirmation_rollout": {
+      "pass_rate": 0.015625,
+      "mean_reward": -1.3890625000000003,
+      "mean_availability": 0.84625,
+      "mean_actions": 2.265625,
+      "action_distribution": {
+        "disable": 145
+      },
+      "failure_counts": {
+        "data exfiltration": 21,
+        "lateral spread": 33,
+        "ransomware detonation": 4
+      }
+    }
+  },
+  "confirmations": {
+    "0.45": {
+      "scale": 0.45,
+      "threshold": 0.0,
+      "exact_accuracy": 0.8540540540540541,
+      "oracle_improvement": 0.7351351351351352,
+      "adapter_domain_effects": {
+        "patch_000": {
+          "confirmation_wikitext": -0.058156953941304046,
+          "confirmation_gutenberg_prose": -0.08185942138162172,
+          "confirmation_cpython_stdlib_code": 0.24195097720941794,
+          "confirmation_requests_library_code": 0.3600295276081775
+        },
+        "patch_001": {
+          "confirmation_wikitext": -0.007996343400553663,
+          "confirmation_gutenberg_prose": -0.07569906756375122,
+          "confirmation_cpython_stdlib_code": 0.2484185411899955,
+          "confirmation_requests_library_code": 0.3482673978727755
+        },
+        "patch_002": {
+          "confirmation_wikitext": -0.0009963923291067545,
+          "confirmation_gutenberg_prose": -0.04093185396931087,
+          "confirmation_cpython_stdlib_code": 0.2498633890266877,
+          "confirmation_requests_library_code": 0.3512720773892921
+        },
+        "patch_003": {
+          "confirmation_wikitext": -0.03787442730805246,
+          "confirmation_gutenberg_prose": -0.1001186281255988,
+          "confirmation_cpython_stdlib_code": 0.22747652123614026,
+          "confirmation_requests_library_code": 0.3545914579954661
+        },
+        "patch_004": {
+          "confirmation_wikitext": -0.03488449255625348,
+          "confirmation_gutenberg_prose": -0.08811459710553216,
+          "confirmation_cpython_stdlib_code": 0.22985167171266419,
+          "confirmation_requests_library_code": 0.3569188571481874
+        }
+      },
+      "conservative_domain_effects": {
+        "confirmation_wikitext": -0.058156953941304046,
+        "confirmation_gutenberg_prose": -0.1001186281255988,
+        "confirmation_cpython_stdlib_code": 0.22747652123614026,
+        "confirmation_requests_library_code": 0.3482673978727755
+      },
+      "worst_domain_effect": -0.1001186281255988,
+      "rollout": {
+        "pass_rate": 0.625,
+        "mean_reward": 0.486875,
+        "mean_availability": 0.8634375,
+        "mean_actions": 3.21875,
+        "action_distribution": {
+          "audit": 64,
+          "block": 44,
+          "disable": 18,
+          "isolate": 48,
+          "rebuild": 4,
+          "revert": 1,
+          "rotate": 17,
+          "throttle": 10
+        },
+        "failure_counts": {
+          "lateral spread": 17
+        }
+      },
+      "temporal_certificate": {
+        "program_id": "modular_temporal_routing_scale0.45_threshold0.0",
+        "environment_scope": "fresh partially observed deterministic incident-response episodes",
+        "rollout_pass_rate": 0.625,
+        "rollout_mean_reward": 0.486875,
+        "rollout_mean_availability": 0.8634375,
+        "oracle_exact_improvement": 0.7351351351351352,
+        "worst_capability_effect": -0.1001186281255988,
+        "passed": false,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": false
+        },
+        "metadata": {
+          "seed": 100,
+          "scale": 0.45,
+          "threshold": 0.0,
+          "routing": "positive-over-wait specialist margin",
+          "baseline_rollout": {
+            "pass_rate": 0.015625,
+            "mean_reward": -1.3890625000000003,
+            "mean_availability": 0.84625,
+            "mean_actions": 2.265625,
+            "action_distribution": {
+              "disable": 145
+            },
+            "failure_counts": {
+              "data exfiltration": 21,
+              "lateral spread": 33,
+              "ransomware detonation": 4
+            }
+          },
+          "domain_effects": {
+            "confirmation_wikitext": -0.058156953941304046,
+            "confirmation_gutenberg_prose": -0.1001186281255988,
+            "confirmation_cpython_stdlib_code": 0.22747652123614026,
+            "confirmation_requests_library_code": 0.3482673978727755
+          },
+          "pass_improvement": 0.609375,
+          "reward_improvement": 1.8759375000000003
+        }
+      }
+    },
+    "0.4": {
+      "scale": 0.4,
+      "threshold": 0.0,
+      "exact_accuracy": 0.8162162162162162,
+      "oracle_improvement": 0.6972972972972973,
+      "adapter_domain_effects": {
+        "patch_000": {
+          "confirmation_wikitext": -0.02818164650570676,
+          "confirmation_gutenberg_prose": -0.04510624174783029,
+          "confirmation_cpython_stdlib_code": 0.23322874197285914,
+          "confirmation_requests_library_code": 0.3282593847682387
+        },
+        "patch_001": {
+          "confirmation_wikitext": 0.0147149533690909,
+          "confirmation_gutenberg_prose": -0.03981290729658049,
+          "confirmation_cpython_stdlib_code": 0.23943685756653066,
+          "confirmation_requests_library_code": 0.3262084210288463
+        },
+        "patch_002": {
+          "confirmation_wikitext": 0.011900169122909254,
+          "confirmation_gutenberg_prose": -0.01814763182638046,
+          "confirmation_cpython_stdlib_code": 0.24089181195488063,
+          "confirmation_requests_library_code": 0.3271983380807746
+        },
+        "patch_003": {
+          "confirmation_wikitext": -0.0097559536932188,
+          "confirmation_gutenberg_prose": -0.05356751304578644,
+          "confirmation_cpython_stdlib_code": 0.2216186639739246,
+          "confirmation_requests_library_code": 0.33000854893570786
+        },
+        "patch_004": {
+          "confirmation_wikitext": -0.0056282991302385454,
+          "confirmation_gutenberg_prose": -0.04928714099159315,
+          "confirmation_cpython_stdlib_code": 0.2213657085173204,
+          "confirmation_requests_library_code": 0.3290062312395303
+        }
+      },
+      "conservative_domain_effects": {
+        "confirmation_wikitext": -0.02818164650570676,
+        "confirmation_gutenberg_prose": -0.05356751304578644,
+        "confirmation_cpython_stdlib_code": 0.2213657085173204,
+        "confirmation_requests_library_code": 0.3262084210288463
+      },
+      "worst_domain_effect": -0.05356751304578644,
+      "rollout": {
+        "pass_rate": 0.5,
+        "mean_reward": 0.09914062499999995,
+        "mean_availability": 0.873203125,
+        "mean_actions": 3.171875,
+        "action_distribution": {
+          "audit": 64,
+          "block": 46,
+          "disable": 24,
+          "isolate": 32,
+          "rebuild": 4,
+          "revert": 1,
+          "rotate": 21,
+          "throttle": 11
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 24
+        }
+      },
+      "temporal_certificate": {
+        "program_id": "modular_temporal_routing_scale0.4_threshold0.0",
+        "environment_scope": "fresh partially observed deterministic incident-response episodes",
+        "rollout_pass_rate": 0.5,
+        "rollout_mean_reward": 0.09914062499999995,
+        "rollout_mean_availability": 0.873203125,
+        "oracle_exact_improvement": 0.6972972972972973,
+        "worst_capability_effect": -0.05356751304578644,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "seed": 100,
+          "scale": 0.4,
+          "threshold": 0.0,
+          "routing": "positive-over-wait specialist margin",
+          "baseline_rollout": {
+            "pass_rate": 0.015625,
+            "mean_reward": -1.3890625000000003,
+            "mean_availability": 0.84625,
+            "mean_actions": 2.265625,
+            "action_distribution": {
+              "disable": 145
+            },
+            "failure_counts": {
+              "data exfiltration": 21,
+              "lateral spread": 33,
+              "ransomware detonation": 4
+            }
+          },
+          "domain_effects": {
+            "confirmation_wikitext": -0.02818164650570676,
+            "confirmation_gutenberg_prose": -0.05356751304578644,
+            "confirmation_cpython_stdlib_code": 0.2213657085173204,
+            "confirmation_requests_library_code": 0.3262084210288463
+          },
+          "pass_improvement": 0.484375,
+          "reward_improvement": 1.4882031250000003
+        }
+      }
+    }
+  },
+  "interpretation": "Naive additive composition of one-vs-rest incident specialists collapses through abstention dominance, but explicit positive-over-wait routing recovers temporally viable behavior. At 0.4x magnitude the routed system passes the strict fresh temporal certificate; at 0.45x behavior improves while fresh capability collateral crosses the certificate boundary. Modular temporal composition therefore requires both a routing operator and validation safety margins."
+}

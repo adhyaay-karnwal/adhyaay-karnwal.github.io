@@ -1,0 +1,101 @@
+{
+  "seed": 100,
+  "experiment": "composition-aware behavioral repair of prior-only continual adapters",
+  "selected_repair": {
+    "repair_epochs": 1,
+    "learning_rate": 0.0001,
+    "replay_loss_weight": 4.0,
+    "train_factors": "all",
+    "confirmation": {
+      "mean_exact_accuracy": 0.7846153846153845,
+      "min_target_improvement": 0.4230769230769231,
+      "worst_domain_effect": -0.061573249562050236,
+      "certificate_passed": true,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.75,
+        "lm-defense_shared_credential_beta_class": 0.75,
+        "lm-defense_shared_network_gamma_class": 0.8269230769230769,
+        "lm-defense_shared_recovery_delta_class": 0.7692307692307693,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8269230769230769
+      }
+    }
+  },
+  "validation_frontier": [
+    {
+      "repair_epochs": 1,
+      "mean_exact_accuracy": 0.7884615384615384,
+      "min_target_improvement": 0.3461538461538462,
+      "worst_domain_effect": -0.06791658927603272,
+      "certificate_passed": true
+    },
+    {
+      "repair_epochs": 2,
+      "mean_exact_accuracy": 0.8192307692307692,
+      "min_target_improvement": 0.3461538461538462,
+      "worst_domain_effect": -0.11044409076835926,
+      "certificate_passed": false
+    },
+    {
+      "repair_epochs": 4,
+      "mean_exact_accuracy": 0.8692307692307694,
+      "min_target_improvement": 0.44230769230769235,
+      "worst_domain_effect": -0.28494156323946473,
+      "certificate_passed": false
+    }
+  ],
+  "comparison": {
+    "prior fixed": {
+      "mean_exact_accuracy": 0.6538461538461539,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.04866519143536596,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.4423076923076923,
+        "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+        "lm-defense_shared_network_gamma_class": 0.6923076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.6730769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8076923076923077
+      }
+    },
+    "magnitude reselected": {
+      "mean_exact_accuracy": 0.6230769230769231,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.023236376059577957,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5961538461538461,
+        "lm-defense_shared_credential_beta_class": 0.75,
+        "lm-defense_shared_network_gamma_class": 0.4423076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.7307692307692307,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    "covariance repair": {
+      "mean_exact_accuracy": 0.6423076923076924,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.05049791813892135,
+      "certificate_passed": false,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.4423076923076923,
+        "lm-defense_shared_credential_beta_class": 0.6153846153846154,
+        "lm-defense_shared_network_gamma_class": 0.6730769230769231,
+        "lm-defense_shared_recovery_delta_class": 0.7115384615384616,
+        "lm-defense_shared_telemetry_epsilon_class": 0.7692307692307693
+      }
+    },
+    "compiled behavior repair": {
+      "mean_exact_accuracy": 0.7846153846153845,
+      "min_target_improvement": 0.4230769230769231,
+      "worst_domain_effect": -0.061573249562050236,
+      "certificate_passed": true,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.75,
+        "lm-defense_shared_credential_beta_class": 0.75,
+        "lm-defense_shared_network_gamma_class": 0.8269230769230769,
+        "lm-defense_shared_recovery_delta_class": 0.7692307692307693,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8269230769230769
+      }
+    }
+  },
+  "interpretation": "A one-epoch low-rate composition-aware repair pass over training-split examples from all five tasks fresh-confirms at 78.5% mean exact accuracy, 0.423 minimum improvement, and -0.062 nats worst collateral. The unrepaired prior-only composition confirms at only 65.4% / 0.115 / -0.049. Validation shows a sharp repair frontier: behavior keeps improving through four epochs (86.9% validation exact) but collateral worsens catastrophically, so certificate-aware budget selection is essential. The deployable artifact is a compiled rank-40 composition rather than independent modular superposition; modular-to-modular repair and seed replication remain open."
+}

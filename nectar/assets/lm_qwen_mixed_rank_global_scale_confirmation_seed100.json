@@ -1,0 +1,163 @@
+{
+  "experiment": "fresh-split confirmation of globally scaled exact mixed-rank Qwen additive composition",
+  "state": "artifacts/composed_behavior_repair/seed100_qwen_mixed_rank_library_state.pt",
+  "seed": 100,
+  "selected_scale": 0.5,
+  "compile_metadata": {
+    "modules": 120,
+    "total_rank": 24,
+    "alpha": 24,
+    "parts": [
+      {
+        "adapter": "patch_000",
+        "source": "isolation",
+        "rank": 8,
+        "alpha": 16,
+        "native_scale": 2.0,
+        "external_scale": 1.0
+      },
+      {
+        "adapter": "patch_001",
+        "source": "rank4",
+        "rank": 4,
+        "alpha": 8,
+        "native_scale": 2.0,
+        "external_scale": 0.1
+      },
+      {
+        "adapter": "patch_002",
+        "source": "rank4",
+        "rank": 4,
+        "alpha": 8,
+        "native_scale": 2.0,
+        "external_scale": 0.15
+      },
+      {
+        "adapter": "patch_003",
+        "source": "rank4",
+        "rank": 4,
+        "alpha": 8,
+        "native_scale": 2.0,
+        "external_scale": 0.15
+      },
+      {
+        "adapter": "patch_004",
+        "source": "rank4",
+        "rank": 4,
+        "alpha": 8,
+        "native_scale": 2.0,
+        "external_scale": 0.1
+      }
+    ],
+    "max_abs_reconstruction_error": 1.1175870895385742e-08
+  },
+  "confirmation_design": "task eval seed offset 30000 with hash-held-out confirmation combinations plus disjoint confirmation capability domains",
+  "results": {
+    "scaled": {
+      "composition_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.8269230769230769,
+        "lm-defense_shared_noise_credential_beta_class": 0.7115384615384616,
+        "lm-defense_shared_noise_network_gamma_class": 0.6730769230769231,
+        "lm-defense_shared_noise_recovery_delta_class": 0.7884615384615384,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.5769230769230769
+      },
+      "mean_exact_accuracy": 0.7153846153846153,
+      "domain_effects": {
+        "confirmation_wikitext": 0.016538167993920272,
+        "confirmation_gutenberg_prose": -0.010962226323895763,
+        "confirmation_cpython_stdlib_code": -0.00765125783115872,
+        "confirmation_requests_library_code": -0.018367568770451204
+      },
+      "worst_domain_effect": -0.018367568770451204,
+      "composite_certificate": {
+        "composition_id": "compiled",
+        "covered_tasks": [
+          "lm-defense_shared_noise_credential_beta_class",
+          "lm-defense_shared_noise_isolation_alpha_class",
+          "lm-defense_shared_noise_network_gamma_class",
+          "lm-defense_shared_noise_recovery_delta_class",
+          "lm-defense_shared_noise_telemetry_epsilon_class"
+        ],
+        "min_target_improvement": 0.23076923076923073,
+        "mean_exact_accuracy": 0.7153846153846153,
+        "worst_capability_effect": -0.018367568770451204,
+        "passed": true,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "target_improvements": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.49999999999999994,
+            "lm-defense_shared_noise_credential_beta_class": 0.38461538461538464,
+            "lm-defense_shared_noise_network_gamma_class": 0.326923076923077,
+            "lm-defense_shared_noise_recovery_delta_class": 0.4615384615384615,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.23076923076923073
+          },
+          "domain_effects": {
+            "confirmation_wikitext": 0.016538167993920272,
+            "confirmation_gutenberg_prose": -0.010962226323895763,
+            "confirmation_cpython_stdlib_code": -0.00765125783115872,
+            "confirmation_requests_library_code": -0.018367568770451204
+          }
+        }
+      },
+      "composite_certificate_passed": true,
+      "min_target_improvement": 0.23076923076923073,
+      "scale": 0.5
+    },
+    "unscaled_control": {
+      "composition_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.8269230769230769,
+        "lm-defense_shared_noise_credential_beta_class": 0.6923076923076923,
+        "lm-defense_shared_noise_network_gamma_class": 0.6538461538461539,
+        "lm-defense_shared_noise_recovery_delta_class": 0.5769230769230769,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.6153846153846154
+      },
+      "mean_exact_accuracy": 0.6730769230769231,
+      "domain_effects": {
+        "confirmation_wikitext": -0.19937633640213237,
+        "confirmation_gutenberg_prose": -0.26637242875397815,
+        "confirmation_cpython_stdlib_code": -0.25431820378695624,
+        "confirmation_requests_library_code": -0.3943177267330795
+      },
+      "worst_domain_effect": -0.3943177267330795,
+      "composite_certificate": {
+        "composition_id": "compiled",
+        "covered_tasks": [
+          "lm-defense_shared_noise_credential_beta_class",
+          "lm-defense_shared_noise_isolation_alpha_class",
+          "lm-defense_shared_noise_network_gamma_class",
+          "lm-defense_shared_noise_recovery_delta_class",
+          "lm-defense_shared_noise_telemetry_epsilon_class"
+        ],
+        "min_target_improvement": 0.24999999999999994,
+        "mean_exact_accuracy": 0.6730769230769231,
+        "worst_capability_effect": -0.3943177267330795,
+        "passed": false,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": false
+        },
+        "metadata": {
+          "target_improvements": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.49999999999999994,
+            "lm-defense_shared_noise_credential_beta_class": 0.36538461538461536,
+            "lm-defense_shared_noise_network_gamma_class": 0.3076923076923077,
+            "lm-defense_shared_noise_recovery_delta_class": 0.24999999999999994,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.2692307692307693
+          },
+          "domain_effects": {
+            "confirmation_wikitext": -0.19937633640213237,
+            "confirmation_gutenberg_prose": -0.26637242875397815,
+            "confirmation_cpython_stdlib_code": -0.25431820378695624,
+            "confirmation_requests_library_code": -0.3943177267330795
+          }
+        }
+      },
+      "composite_certificate_passed": false,
+      "min_target_improvement": 0.24999999999999994,
+      "scale": 1.0
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "experiment": "train-fit versus heldout-combination generalization measurement",
+  "seed": 100,
+  "task_set": "defense-policy-shared-noise",
+  "state": "artifacts/contrastive_interference_training/seed100_qwen_defense_shared_noise_combination_contrastive_state.pt",
+  "scale": "per_adapter",
+  "scale_map": "results/lm_contrastive_qwen_noise_combination_selected_magnitudes_seed100.json",
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "task": "lm-defense_shared_noise_isolation_alpha_class",
+      "train_examples": 156,
+      "train_unique_combinations": 141,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.3717948717948718,
+      "validation_examples": 52,
+      "validation_unique_combinations": 34,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.36538461538461536
+    },
+    {
+      "adapter": "patch_001",
+      "task": "lm-defense_shared_noise_credential_beta_class",
+      "train_examples": 156,
+      "train_unique_combinations": 140,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.4807692307692308,
+      "validation_examples": 52,
+      "validation_unique_combinations": 39,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.28846153846153844
+    },
+    {
+      "adapter": "patch_002",
+      "task": "lm-defense_shared_noise_network_gamma_class",
+      "train_examples": 156,
+      "train_unique_combinations": 142,
+      "base_train_exact_accuracy": 0.34615384615384615,
+      "patched_train_exact_accuracy": 0.44871794871794873,
+      "validation_examples": 52,
+      "validation_unique_combinations": 43,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.5769230769230769
+    },
+    {
+      "adapter": "patch_003",
+      "task": "lm-defense_shared_noise_recovery_delta_class",
+      "train_examples": 156,
+      "train_unique_combinations": 142,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.3333333333333333,
+      "validation_examples": 52,
+      "validation_unique_combinations": 41,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_004",
+      "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+      "train_examples": 156,
+      "train_unique_combinations": 148,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.4358974358974359,
+      "validation_examples": 52,
+      "validation_unique_combinations": 45,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.4230769230769231
+    }
+  ],
+  "summary": {
+    "mean_patched_train_exact_accuracy": 0.41410256410256413,
+    "mean_patched_validation_exact_accuracy": 0.39615384615384613,
+    "mean_base_train_exact_accuracy": 0.33589743589743587,
+    "mean_base_validation_exact_accuracy": 0.3269230769230769
+  }
+}

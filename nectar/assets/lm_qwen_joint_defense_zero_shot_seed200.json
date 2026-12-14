@@ -1,0 +1,299 @@
+{
+  "experiment": "zero-shot simultaneous multi-policy composition evaluation",
+  "state": "artifacts/composed_behavior_repair/seed200_qwen_mixed_rank_repair_final_scale050_state.pt",
+  "seed": 200,
+  "confirmation_design": "fresh joint defensive scenarios in the same hash-held-out confirmation bucket; gold-prefix teacher-forced per-position forced choice",
+  "eval_examples": 52,
+  "base": {
+    "joint_exact_accuracy": 0.0,
+    "per_policy_exact_accuracy": {
+      "isolation": 0.46153846153846156,
+      "credential": 0.2692307692307692,
+      "network": 0.40384615384615385,
+      "recovery": 0.36538461538461536,
+      "telemetry": 0.28846153846153844
+    },
+    "mean_position_exact_accuracy": 0.35769230769230764,
+    "predictions": [
+      {
+        "target": [
+          "red",
+          "red",
+          "blue",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "red",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "green",
+          "green",
+          "red",
+          "blue",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "green",
+          "red",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "blue",
+          "green",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "green",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "green",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "green",
+          "green",
+          "red",
+          "green",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "green",
+          "red",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "green",
+          "green",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "red",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "red",
+          "green",
+          "red",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "green",
+          "blue",
+          "green"
+        ]
+      }
+    ]
+  },
+  "compiled": {
+    "joint_exact_accuracy": 0.0,
+    "per_policy_exact_accuracy": {
+      "isolation": 0.4807692307692308,
+      "credential": 0.28846153846153844,
+      "network": 0.2692307692307692,
+      "recovery": 0.5576923076923077,
+      "telemetry": 0.4230769230769231
+    },
+    "mean_position_exact_accuracy": 0.40384615384615385,
+    "predictions": [
+      {
+        "target": [
+          "red",
+          "red",
+          "blue",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "green",
+          "green",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "green",
+          "green",
+          "red",
+          "blue",
+          "blue"
+        ],
+        "prediction": [
+          "blue",
+          "blue",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "red",
+          "blue",
+          "green",
+          "blue",
+          "green"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "blue",
+          "green",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "green",
+          "green",
+          "red",
+          "green",
+          "green"
+        ],
+        "prediction": [
+          "green",
+          "blue",
+          "blue",
+          "blue",
+          "blue"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "green",
+          "green",
+          "blue",
+          "red"
+        ],
+        "prediction": [
+          "blue",
+          "green",
+          "blue",
+          "blue",
+          "green"
+        ]
+      },
+      {
+        "target": [
+          "blue",
+          "red",
+          "green",
+          "red",
+          "red"
+        ],
+        "prediction": [
+          "red",
+          "green",
+          "green",
+          "blue",
+          "blue"
+        ]
+      }
+    ]
+  },
+  "joint_improvement_over_base": 0.0,
+  "mean_position_improvement_over_base": 0.04615384615384621,
+  "capability_domain_effects": {
+    "confirmation_wikitext": -0.039083591649230254,
+    "confirmation_gutenberg_prose": -0.07002631613811694,
+    "confirmation_cpython_stdlib_code": -0.024788843984629327,
+    "confirmation_requests_library_code": -0.03978425531244989
+  },
+  "worst_domain_effect": -0.07002631613811694,
+  "interpretation": "This is the stricter simultaneous-composition probe: all five policies must be executed in one fixed-order response. It is not directly comparable to independent single-policy exactness because joint exactness is the product-like intersection of five positions."
+}

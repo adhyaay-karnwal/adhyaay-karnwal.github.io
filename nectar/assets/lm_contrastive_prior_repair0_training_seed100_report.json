@@ -1,0 +1,158 @@
+{
+  "experiment": "continual future-task interference repair",
+  "seed": 100,
+  "task_set": "defense-policy-shared",
+  "prior_state": "artifacts/contrastive_interference_training/seed100_defense_shared_contrastive_prior_state.pt",
+  "state": "artifacts/contrastive_interference_training/seed100_defense_shared_contrastive_prior_repair0_state.pt",
+  "repair_index": 0,
+  "repair_adapter": "patch_000",
+  "repair_task": "lm-defense_shared_isolation_alpha_class",
+  "repair_epochs": 10,
+  "repair_loss": 0.4643642544746399,
+  "projector_metadata": {
+    "base_model.model.transformer.h.0.attn.c_attn": {
+      "contrast_positive_components": 89,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.23568937182426453
+    },
+    "base_model.model.transformer.h.0.attn.c_proj": {
+      "contrast_positive_components": 53,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.4829774498939514
+    },
+    "base_model.model.transformer.h.0.mlp.c_fc": {
+      "contrast_positive_components": 71,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.35348498821258545
+    },
+    "base_model.model.transformer.h.0.mlp.c_proj": {
+      "contrast_positive_components": 108,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3236750364303589
+    },
+    "base_model.model.transformer.h.1.attn.c_attn": {
+      "contrast_positive_components": 49,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.5397413372993469
+    },
+    "base_model.model.transformer.h.1.attn.c_proj": {
+      "contrast_positive_components": 67,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.4422866702079773
+    },
+    "base_model.model.transformer.h.1.mlp.c_fc": {
+      "contrast_positive_components": 83,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3507906496524811
+    },
+    "base_model.model.transformer.h.1.mlp.c_proj": {
+      "contrast_positive_components": 145,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3154844045639038
+    },
+    "base_model.model.transformer.h.2.attn.c_attn": {
+      "contrast_positive_components": 69,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.43079254031181335
+    },
+    "base_model.model.transformer.h.2.attn.c_proj": {
+      "contrast_positive_components": 82,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.390425443649292
+    },
+    "base_model.model.transformer.h.2.mlp.c_fc": {
+      "contrast_positive_components": 92,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.34316423535346985
+    },
+    "base_model.model.transformer.h.2.mlp.c_proj": {
+      "contrast_positive_components": 205,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.26763445138931274
+    },
+    "base_model.model.transformer.h.3.attn.c_attn": {
+      "contrast_positive_components": 82,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.39868733286857605
+    },
+    "base_model.model.transformer.h.3.attn.c_proj": {
+      "contrast_positive_components": 100,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.41938886046409607
+    },
+    "base_model.model.transformer.h.3.mlp.c_fc": {
+      "contrast_positive_components": 110,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.32640910148620605
+    },
+    "base_model.model.transformer.h.3.mlp.c_proj": {
+      "contrast_positive_components": 204,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.2860410213470459
+    },
+    "base_model.model.transformer.h.4.attn.c_attn": {
+      "contrast_positive_components": 99,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.35673558712005615
+    },
+    "base_model.model.transformer.h.4.attn.c_proj": {
+      "contrast_positive_components": 84,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.4466802775859833
+    },
+    "base_model.model.transformer.h.4.mlp.c_fc": {
+      "contrast_positive_components": 106,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3568834662437439
+    },
+    "base_model.model.transformer.h.4.mlp.c_proj": {
+      "contrast_positive_components": 178,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.31252214312553406
+    },
+    "base_model.model.transformer.h.5.attn.c_attn": {
+      "contrast_positive_components": 111,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3262508511543274
+    },
+    "base_model.model.transformer.h.5.attn.c_proj": {
+      "contrast_positive_components": 50,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.5703883171081543
+    },
+    "base_model.model.transformer.h.5.mlp.c_fc": {
+      "contrast_positive_components": 90,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.3888571858406067
+    },
+    "base_model.model.transformer.h.5.mlp.c_proj": {
+      "contrast_positive_components": 123,
+      "own_token_positions": 3189,
+      "negative_token_positions": 35372,
+      "top_positive_fraction": 0.37816527485847473
+    }
+  }
+}

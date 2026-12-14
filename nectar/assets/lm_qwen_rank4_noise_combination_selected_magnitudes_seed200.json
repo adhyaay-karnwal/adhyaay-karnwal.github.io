@@ -1,0 +1,60 @@
+{
+  "experiment": "per-adapter magnitude selection from validation sweeps",
+  "seed": 200,
+  "task_set": "defense-policy-shared-noise",
+  "source_reports": [
+    "results/lm_qwen_rank4_noise_combination_validation_sweep_seed200.json",
+    "results/lm_qwen_rank4_noise_combination_validation_sweep_seed200.json"
+  ],
+  "selection_rule": "highest certificate-passing scale on validation sweep data; uncertified adapters fall back to minimum validation collateral regression; confirmation uses disjoint task and capability splits",
+  "scale_map": {
+    "patch_000": 0.025,
+    "patch_001": 0.2,
+    "patch_002": 0.1,
+    "patch_003": 0.025,
+    "patch_004": 0.05
+  },
+  "selection_rows": [
+    {
+      "adapter": "patch_000",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.34615384615384615,
+      "validation_worst_domain_effect": -0.002295520934429529,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_001",
+      "selected_scale": 0.2,
+      "validation_target_exact_accuracy": 0.6538461538461539,
+      "validation_worst_domain_effect": -0.0927980950793379,
+      "certificate_selected": true
+    },
+    {
+      "adapter": "patch_002",
+      "selected_scale": 0.1,
+      "validation_target_exact_accuracy": 0.6538461538461539,
+      "validation_worst_domain_effect": -0.02178865333277047,
+      "certificate_selected": true
+    },
+    {
+      "adapter": "patch_003",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.3269230769230769,
+      "validation_worst_domain_effect": 0.0016250096647483225,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_004",
+      "selected_scale": 0.05,
+      "validation_target_exact_accuracy": 0.4423076923076923,
+      "validation_worst_domain_effect": -0.004680568513166339,
+      "certificate_selected": false
+    }
+  ],
+  "summary": {
+    "programs": 5,
+    "mean_validation_target_exact_accuracy": 0.48461538461538456,
+    "worst_validation_domain_effect": -0.0927980950793379,
+    "certificate_selected_programs": 2
+  }
+}

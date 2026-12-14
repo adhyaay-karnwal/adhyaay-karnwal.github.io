@@ -1,0 +1,18 @@
+{
+  "experiment": "exact mixed-rank splitting and semantic modularity of the certified seed-200 Qwen composition",
+  "worst_delta_reconstruction_abs": 7.450580596923828e-09,
+  "mean_prediction_agreement": 1.0,
+  "compiled_mean_exact_accuracy": 0.976923076923077,
+  "split_mean_exact_accuracy": 0.976923076923077,
+  "split_certificate_passed": true,
+  "own_task_module_mean_exact": 0.7538461538461538,
+  "cross_task_module_mean_exact": 0.43653846153846154,
+  "leave_one_out_mean_exact_drop": {
+    "split_patch_000": 0.02692307692307705,
+    "split_patch_001": 0.01538461538461533,
+    "split_patch_002": 0.015384615384615552,
+    "split_patch_003": 0.03846153846153855,
+    "split_patch_004": 0.050000000000000044
+  },
+  "interpretation": "The repaired composition is algebraically modular: rank-block splitting reconstructs it exactly and preserves 100% prediction agreement/certification. Semantic independence is partial rather than complete: own-task module exactness is much higher than cross-task exactness, but co-adaptation remains and lesion effects are relatively diffuse because the joint artifact is behaviorally saturated."
+}

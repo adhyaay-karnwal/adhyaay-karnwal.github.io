@@ -1,0 +1,59 @@
+{
+  "experiment": "per-adapter magnitude selection from validation sweeps",
+  "seed": 100,
+  "task_set": "defense-policy-shared-noise",
+  "source_reports": [
+    "results/lm_contrastive_qwen_noise_combination_validation_sweep_seed100.json"
+  ],
+  "selection_rule": "highest certificate-passing scale on validation sweep data; uncertified adapters fall back to minimum validation collateral regression; confirmation uses disjoint task and capability splits",
+  "scale_map": {
+    "patch_000": 0.05,
+    "patch_001": 0.05,
+    "patch_002": 0.025,
+    "patch_003": 0.025,
+    "patch_004": 0.025
+  },
+  "selection_rows": [
+    {
+      "adapter": "patch_000",
+      "selected_scale": 0.05,
+      "validation_target_exact_accuracy": 0.36538461538461536,
+      "validation_worst_domain_effect": -0.05555842585241777,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_001",
+      "selected_scale": 0.05,
+      "validation_target_exact_accuracy": 0.28846153846153844,
+      "validation_worst_domain_effect": -0.060963767548539494,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_002",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.5769230769230769,
+      "validation_worst_domain_effect": -0.00500447643420765,
+      "certificate_selected": true
+    },
+    {
+      "adapter": "patch_003",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.3269230769230769,
+      "validation_worst_domain_effect": -0.04837287719491545,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_004",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.4230769230769231,
+      "validation_worst_domain_effect": 0.001323317994876838,
+      "certificate_selected": false
+    }
+  ],
+  "summary": {
+    "programs": 5,
+    "mean_validation_target_exact_accuracy": 0.39615384615384613,
+    "worst_validation_domain_effect": -0.060963767548539494,
+    "certificate_selected_programs": 1
+  }
+}

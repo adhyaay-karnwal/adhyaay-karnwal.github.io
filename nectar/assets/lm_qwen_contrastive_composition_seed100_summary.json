@@ -1,0 +1,18 @@
+{
+  "experiment": "Qwen contrastive compositional write control",
+  "standard": {
+    "fresh_confirmed_programs": 1,
+    "fresh_mean_exact": 0.40769230769230774,
+    "train_exact": 0.38076923076923075,
+    "unseen_validation_exact": 0.4,
+    "worst_confirmation_domain_effect": -0.09932241705431544
+  },
+  "contrastive": {
+    "fresh_confirmed_programs": 0,
+    "fresh_mean_exact": 0.44230769230769235,
+    "train_exact": 0.41410256410256413,
+    "unseen_validation_exact": 0.39615384615384613,
+    "worst_confirmation_domain_effect": -0.0758892305573422
+  },
+  "interpretation": "Discriminative interference-aware contrastive training does not widen Qwen's certificate-safe compositional frontier. Fresh mean exact rises slightly from 40.8% to 44.2%, but strict confirmed programs fall from 1/5 to 0/5 because no selected program reaches the 0.2 target-improvement threshold. Train/unseen decomposition remains weak-but-flat (41.4% / 39.6%), and the network write jumps from almost no validation collateral at 0.025\u00d7 to -0.655 nats at 0.05\u00d7."
+}

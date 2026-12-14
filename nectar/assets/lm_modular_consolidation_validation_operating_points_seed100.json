@@ -1,0 +1,82 @@
+{
+  "experiment": "validation-only consolidation operating-point selection",
+  "source_reports": [
+    "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+  ],
+  "candidate_count": 3,
+  "independence_tolerance": 0.02,
+  "baseline": {
+    "learning_rate": 2e-05,
+    "module_epochs": 0,
+    "consolidation_epochs": 0,
+    "joint_exact": 0.7846153846153845,
+    "joint_min_improvement": 0.38461538461538464,
+    "joint_worst_domain_effect": -0.05194965776030003,
+    "individual_mean_diagonal_exact": 0.7576923076923078,
+    "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+  },
+  "operating_points": {
+    "max_independence": {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.7846153846153845,
+      "joint_min_improvement": 0.38461538461538464,
+      "joint_worst_domain_effect": -0.05194965776030003,
+      "individual_mean_diagonal_exact": 0.7576923076923078,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    },
+    "max_joint_with_independence_floor": {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8269230769230769,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": -0.02729773762250165,
+      "individual_mean_diagonal_exact": 0.7384615384615385,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    },
+    "balanced_accuracy": {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8269230769230769,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": -0.02729773762250165,
+      "individual_mean_diagonal_exact": 0.7384615384615385,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    }
+  },
+  "validation_frontier": [
+    {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.7846153846153845,
+      "joint_min_improvement": 0.38461538461538464,
+      "joint_worst_domain_effect": -0.05194965776030003,
+      "individual_mean_diagonal_exact": 0.7576923076923078,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    },
+    {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8269230769230769,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": -0.02729773762250165,
+      "individual_mean_diagonal_exact": 0.7384615384615385,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    },
+    {
+      "learning_rate": 2e-05,
+      "module_epochs": 0,
+      "consolidation_epochs": 2,
+      "joint_exact": 0.8346153846153846,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": -0.01702291278201784,
+      "individual_mean_diagonal_exact": 0.7230769230769231,
+      "source_report": "results/lm_modular_consolidation_validation_lr00002_seed100_report.json"
+    }
+  ]
+}

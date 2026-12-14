@@ -1,0 +1,69 @@
+{
+  "experiment": "validation frontier for simultaneous five-policy Qwen composition repair",
+  "rows": [
+    {
+      "label": "unrepaired composition",
+      "repair_epochs": 0,
+      "joint_exact": 5.769230769230769,
+      "mean_position": 43.46153846153846,
+      "independent": 98.46153846153847,
+      "worst_domain": 0.030954873241513692,
+      "series": "lr3e-4 iw1"
+    },
+    {
+      "label": "lr3e-4 iw1 e1",
+      "repair_epochs": 1,
+      "joint_exact": 3.8461538461538463,
+      "mean_position": 57.692307692307686,
+      "independent": 87.69230769230771,
+      "worst_domain": 0.01656680920929654,
+      "series": "lr3e-4 iw1"
+    },
+    {
+      "label": "lr3e-4 iw1 e2",
+      "repair_epochs": 2,
+      "joint_exact": 32.69230769230769,
+      "mean_position": 81.53846153846153,
+      "independent": 85.0,
+      "worst_domain": -0.016037152520993025,
+      "series": "lr3e-4 iw1"
+    },
+    {
+      "label": "lr3e-4 iw3 e1",
+      "repair_epochs": 1,
+      "joint_exact": 9.615384615384617,
+      "mean_position": 68.84615384615384,
+      "independent": 85.76923076923076,
+      "worst_domain": 0.0174771642057876,
+      "series": "lr3e-4 iw3"
+    },
+    {
+      "label": "lr3e-4 iw3 e2",
+      "repair_epochs": 2,
+      "joint_exact": 38.46153846153847,
+      "mean_position": 83.07692307692307,
+      "independent": 84.61538461538461,
+      "worst_domain": -0.02239551620527047,
+      "series": "lr3e-4 iw3"
+    },
+    {
+      "label": "lr1e-4 iw3 e2",
+      "repair_epochs": 2,
+      "joint_exact": 55.769230769230774,
+      "mean_position": 88.07692307692307,
+      "independent": 94.23076923076923,
+      "worst_domain": 0.02723213057302587,
+      "series": "lr1e-4 iw3"
+    },
+    {
+      "label": "lr1e-4 iw3 e4",
+      "repair_epochs": 4,
+      "joint_exact": 84.61538461538461,
+      "mean_position": 96.92307692307693,
+      "independent": 96.92307692307693,
+      "worst_domain": 0.012263386436296209,
+      "series": "lr1e-4 iw3"
+    }
+  ],
+  "interpretation": "The horizontal axis is retention of the original independent-policy behavior; the vertical axis is simultaneous joint execution. Point size encodes exact all-five-correct sequences. A strict compiler should select operating points explicitly rather than scalarizing these objectives prematurely."
+}

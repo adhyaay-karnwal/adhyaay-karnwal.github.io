@@ -1,0 +1,3955 @@
+{
+  "experiment": "additive composition of projected certified weight programs",
+  "state": "artifacts/projected_subspace_training/seed100_broad_scale0.5_state.pt",
+  "eval_seed_offset": 20000,
+  "baseline_exact_accuracy": {
+    "lm-cipher_alpha_class": 0.0,
+    "lm-cipher_zeta_class": 0.0,
+    "lm-cipher_eta_class": 0.0,
+    "lm-cipher_theta_class": 0.0,
+    "lm-cipher_epsilon_class": 0.0
+  },
+  "exact_accuracy_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.038461538461538464,
+      0.0,
+      0.9038461538461539,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.019230769230769232,
+      0.9423076923076923,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.8653846153846154
+    ]
+  ],
+  "individual_oracle_exact_accuracy": [
+    1.0,
+    1.0,
+    0.9038461538461539,
+    0.9423076923076923,
+    0.8653846153846154
+  ],
+  "composition_scaling": {
+    "naive": {
+      "1": {
+        "mean_covered_exact_accuracy": 0.9423076923076923,
+        "mean_covered_composition_retention": 1.0,
+        "mean_general_effect": 0.16174068450927734,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1621108055114746
+          },
+          {
+            "adapters": [
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1570744514465332
+          },
+          {
+            "adapters": [
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.9038461538461539,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.17245197296142578
+          },
+          {
+            "adapters": [
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.9423076923076923,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.15678119659423828
+          },
+          {
+            "adapters": [
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.8653846153846154,
+            "covered_oracle_exact_accuracy": 0.8653846153846154,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.16028499603271484
+          }
+        ]
+      },
+      "2": {
+        "mean_covered_exact_accuracy": 0.46634615384615385,
+        "mean_covered_composition_retention": 0.4948199020295185,
+        "mean_general_effect": 0.2002720832824707,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 0.5,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 0.5,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.25285863876342773
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.5096153846153846,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.5353535353535354,
+            "mean_exact_accuracy": 0.20384615384615384,
+            "general_effect": 0.19127416610717773
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.4807692307692308,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.49504950495049505,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.20380592346191406
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.47115384615384615,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.5051546391752577,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.20287513732910156
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.47115384615384615,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.494949494949495,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.21466064453125
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.4423076923076923,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.4554455445544554,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": 0.23677539825439453
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.46153846153846156,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.4948453608247423,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.2218008041381836
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.47115384615384615,
+            "covered_oracle_exact_accuracy": 0.9230769230769231,
+            "covered_composition_retention": 0.5104166666666666,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.15021944046020508
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.4230769230769231,
+            "covered_oracle_exact_accuracy": 0.8846153846153846,
+            "covered_composition_retention": 0.4782608695652174,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.15568017959594727
+          },
+          {
+            "adapters": [
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.4326923076923077,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.4787234042553192,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.17277050018310547
+          }
+        ]
+      },
+      "3": {
+        "mean_covered_exact_accuracy": 0.30576923076923074,
+        "mean_covered_composition_retention": 0.3246600449479862,
+        "mean_general_effect": -0.6579285144805909,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.30128205128205127,
+            "covered_oracle_exact_accuracy": 0.967948717948718,
+            "covered_composition_retention": 0.31125827814569534,
+            "mean_exact_accuracy": 0.18076923076923077,
+            "general_effect": -0.5275115966796875
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.2948717948717949,
+            "covered_oracle_exact_accuracy": 0.9807692307692308,
+            "covered_composition_retention": 0.3006535947712418,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": -0.2682027816772461
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3333333333333333,
+            "covered_oracle_exact_accuracy": 0.9551282051282052,
+            "covered_composition_retention": 0.34899328859060397,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": -0.5013346672058105
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3333333333333333,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.35135135135135137,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": -0.7174520492553711
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3141025641025641,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.3402777777777778,
+            "mean_exact_accuracy": 0.19615384615384615,
+            "general_effect": -1.0225024223327637
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2884615384615385,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.30821917808219185,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": -0.7660961151123047
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.30128205128205127,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.3175675675675676,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": -0.5065655708312988
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3076923076923077,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.33333333333333337,
+            "mean_exact_accuracy": 0.18846153846153849,
+            "general_effect": -0.7830877304077148
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2756410256410256,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.2945205479452055,
+            "mean_exact_accuracy": 0.16538461538461538,
+            "general_effect": -0.47324180603027344
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3076923076923077,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.3404255319148936,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": -1.0132904052734375
+          }
+        ]
+      },
+      "4": {
+        "mean_covered_exact_accuracy": 0.2230769230769231,
+        "mean_covered_composition_retention": 0.236749303332575,
+        "mean_general_effect": -2.8631248474121094,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.22115384615384615,
+            "covered_oracle_exact_accuracy": 0.9615384615384615,
+            "covered_composition_retention": 0.23,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": -2.3727059364318848
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2403846153846154,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.25510204081632654,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": -3.169095039367676
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.22115384615384615,
+            "covered_oracle_exact_accuracy": 0.951923076923077,
+            "covered_composition_retention": 0.2323232323232323,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": -2.530304431915283
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2451923076923077,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.2642487046632125,
+            "mean_exact_accuracy": 0.20384615384615387,
+            "general_effect": -3.3440747261047363
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.1875,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.20207253886010365,
+            "mean_exact_accuracy": 0.15769230769230766,
+            "general_effect": -2.899444103240967
+          }
+        ]
+      },
+      "5": {
+        "mean_covered_exact_accuracy": 0.15769230769230771,
+        "mean_covered_composition_retention": 0.16734693877551024,
+        "mean_general_effect": -4.749427318572998,
+        "count": 1,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.15769230769230771,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.16734693877551024,
+            "mean_exact_accuracy": 0.15769230769230771,
+            "general_effect": -4.749427318572998
+          }
+        ]
+      }
+    },
+    "input_orthogonalized": {
+      "1": {
+        "mean_covered_exact_accuracy": 0.9423076923076923,
+        "mean_covered_composition_retention": 1.0,
+        "mean_general_effect": 0.16174068450927734,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1621108055114746
+          },
+          {
+            "adapters": [
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1570744514465332
+          },
+          {
+            "adapters": [
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.9038461538461539,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.17245197296142578
+          },
+          {
+            "adapters": [
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.9423076923076923,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.15678119659423828
+          },
+          {
+            "adapters": [
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.8653846153846154,
+            "covered_oracle_exact_accuracy": 0.8653846153846154,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.16028499603271484
+          }
+        ]
+      },
+      "2": {
+        "mean_covered_exact_accuracy": 0.4807692307692307,
+        "mean_covered_composition_retention": 0.5098761907338374,
+        "mean_general_effect": 0.23536739349365235,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 0.4903846153846154,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 0.4903846153846154,
+            "mean_exact_accuracy": 0.19615384615384618,
+            "general_effect": 0.24724435806274414
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.5192307692307693,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.5454545454545455,
+            "mean_exact_accuracy": 0.2076923076923077,
+            "general_effect": 0.25554466247558594
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.5096153846153846,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.5247524752475248,
+            "mean_exact_accuracy": 0.2076923076923077,
+            "general_effect": 0.24390697479248047
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.4615384615384615,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.49484536082474223,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.2446751594543457
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.5096153846153846,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.5353535353535354,
+            "mean_exact_accuracy": 0.20384615384615384,
+            "general_effect": 0.23839378356933594
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.49038461538461536,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.504950495049505,
+            "mean_exact_accuracy": 0.19615384615384615,
+            "general_effect": 0.23948335647583008
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.5,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.5360824742268041,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.22524070739746094
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.47115384615384615,
+            "covered_oracle_exact_accuracy": 0.9230769230769231,
+            "covered_composition_retention": 0.5104166666666666,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.21451807022094727
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.40384615384615385,
+            "covered_oracle_exact_accuracy": 0.8846153846153846,
+            "covered_composition_retention": 0.4565217391304348,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.2220144271850586
+          },
+          {
+            "adapters": [
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.4519230769230769,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.5,
+            "mean_exact_accuracy": 0.18076923076923077,
+            "general_effect": 0.22265243530273438
+          }
+        ]
+      },
+      "3": {
+        "mean_covered_exact_accuracy": 0.3173076923076923,
+        "mean_covered_composition_retention": 0.33655220691714177,
+        "mean_general_effect": 0.2293480396270752,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.358974358974359,
+            "covered_oracle_exact_accuracy": 0.967948717948718,
+            "covered_composition_retention": 0.3708609271523179,
+            "mean_exact_accuracy": 0.21538461538461537,
+            "general_effect": 0.2611265182495117
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3269230769230769,
+            "covered_oracle_exact_accuracy": 0.9807692307692308,
+            "covered_composition_retention": 0.3333333333333333,
+            "mean_exact_accuracy": 0.19615384615384618,
+            "general_effect": 0.2664179801940918
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3269230769230769,
+            "covered_oracle_exact_accuracy": 0.9551282051282052,
+            "covered_composition_retention": 0.3422818791946309,
+            "mean_exact_accuracy": 0.19615384615384618,
+            "general_effect": 0.2555994987487793
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3397435897435897,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.3581081081081081,
+            "mean_exact_accuracy": 0.20384615384615384,
+            "general_effect": 0.21393203735351562
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3333333333333333,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.3611111111111111,
+            "mean_exact_accuracy": 0.20384615384615387,
+            "general_effect": 0.21541976928710938
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2948717948717949,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.31506849315068497,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": 0.23039817810058594
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3269230769230769,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.3445945945945946,
+            "mean_exact_accuracy": 0.19615384615384618,
+            "general_effect": 0.2250666618347168
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.27564102564102566,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.29861111111111116,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.22372198104858398
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2884615384615385,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.30821917808219185,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.23818159103393555
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.30128205128205127,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.3333333333333333,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.16361618041992188
+          }
+        ]
+      },
+      "4": {
+        "mean_covered_exact_accuracy": 0.22788461538461538,
+        "mean_covered_composition_retention": 0.2419326649171209,
+        "mean_general_effect": 0.13867340087890626,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.23076923076923078,
+            "covered_oracle_exact_accuracy": 0.9615384615384615,
+            "covered_composition_retention": 0.24000000000000005,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.1629347801208496
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.20192307692307693,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.2142857142857143,
+            "mean_exact_accuracy": 0.1653846153846154,
+            "general_effect": 0.15610456466674805
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.23076923076923078,
+            "covered_oracle_exact_accuracy": 0.951923076923077,
+            "covered_composition_retention": 0.24242424242424243,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.1842942237854004
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2644230769230769,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.2849740932642487,
+            "mean_exact_accuracy": 0.21153846153846154,
+            "general_effect": 0.07550573348999023
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.21153846153846154,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.22797927461139897,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.11452770233154297
+          }
+        ]
+      },
+      "5": {
+        "mean_covered_exact_accuracy": 0.16538461538461538,
+        "mean_covered_composition_retention": 0.17551020408163265,
+        "mean_general_effect": -0.01016092300415039,
+        "count": 1,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.16538461538461538,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.17551020408163265,
+            "mean_exact_accuracy": 0.16538461538461538,
+            "general_effect": -0.01016092300415039
+          }
+        ]
+      }
+    },
+    "output_orthogonalized": {
+      "1": {
+        "mean_covered_exact_accuracy": 0.9423076923076923,
+        "mean_covered_composition_retention": 1.0,
+        "mean_general_effect": 0.16174068450927734,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1621108055114746
+          },
+          {
+            "adapters": [
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 1.0,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.1570744514465332
+          },
+          {
+            "adapters": [
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.9038461538461539,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.18846153846153846,
+            "general_effect": 0.17245197296142578
+          },
+          {
+            "adapters": [
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.9423076923076923,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.19230769230769232,
+            "general_effect": 0.15678119659423828
+          },
+          {
+            "adapters": [
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.8653846153846154,
+            "covered_oracle_exact_accuracy": 0.8653846153846154,
+            "covered_composition_retention": 1.0,
+            "mean_exact_accuracy": 0.17307692307692307,
+            "general_effect": 0.16028499603271484
+          }
+        ]
+      },
+      "2": {
+        "mean_covered_exact_accuracy": 0.4605769230769231,
+        "mean_covered_composition_retention": 0.4880697222872531,
+        "mean_general_effect": 0.21039719581604005,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001"
+            ],
+            "mean_covered_exact_accuracy": 0.5,
+            "covered_oracle_exact_accuracy": 1.0,
+            "covered_composition_retention": 0.5,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.23404788970947266
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.5096153846153846,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.5353535353535354,
+            "mean_exact_accuracy": 0.20384615384615384,
+            "general_effect": 0.20961761474609375
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.4519230769230769,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.46534653465346537,
+            "mean_exact_accuracy": 0.18076923076923077,
+            "general_effect": 0.19663047790527344
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.46153846153846156,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.4948453608247423,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.20351362228393555
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.5384615384615385,
+            "covered_oracle_exact_accuracy": 0.9519230769230769,
+            "covered_composition_retention": 0.5656565656565657,
+            "mean_exact_accuracy": 0.21538461538461542,
+            "general_effect": 0.19993066787719727
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.46153846153846156,
+            "covered_oracle_exact_accuracy": 0.9711538461538461,
+            "covered_composition_retention": 0.4752475247524753,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.21041345596313477
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.42307692307692313,
+            "covered_oracle_exact_accuracy": 0.9326923076923077,
+            "covered_composition_retention": 0.45360824742268047,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.2010660171508789
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.49038461538461536,
+            "covered_oracle_exact_accuracy": 0.9230769230769231,
+            "covered_composition_retention": 0.53125,
+            "mean_exact_accuracy": 0.19615384615384615,
+            "general_effect": 0.20069074630737305
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.34615384615384615,
+            "covered_oracle_exact_accuracy": 0.8846153846153846,
+            "covered_composition_retention": 0.391304347826087,
+            "mean_exact_accuracy": 0.15,
+            "general_effect": 0.2252821922302246
+          },
+          {
+            "adapters": [
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.4230769230769231,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.46808510638297873,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.2227792739868164
+          }
+        ]
+      },
+      "3": {
+        "mean_covered_exact_accuracy": 0.298076923076923,
+        "mean_covered_composition_retention": 0.3160952299019,
+        "mean_general_effect": 0.1991417407989502,
+        "count": 10,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002"
+            ],
+            "mean_covered_exact_accuracy": 0.3333333333333333,
+            "covered_oracle_exact_accuracy": 0.967948717948718,
+            "covered_composition_retention": 0.3443708609271523,
+            "mean_exact_accuracy": 0.2,
+            "general_effect": 0.2164607048034668
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3076923076923077,
+            "covered_oracle_exact_accuracy": 0.9807692307692308,
+            "covered_composition_retention": 0.3137254901960784,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.21985387802124023
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.3397435897435897,
+            "covered_oracle_exact_accuracy": 0.9551282051282052,
+            "covered_composition_retention": 0.3557046979865771,
+            "mean_exact_accuracy": 0.20384615384615384,
+            "general_effect": 0.21224546432495117
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.2884615384615385,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.3040540540540541,
+            "mean_exact_accuracy": 0.18076923076923077,
+            "general_effect": 0.1716456413269043
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.25,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.27083333333333337,
+            "mean_exact_accuracy": 0.15384615384615385,
+            "general_effect": 0.18823480606079102
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.28205128205128205,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.30136986301369867,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.18860626220703125
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.3076923076923077,
+            "covered_oracle_exact_accuracy": 0.9487179487179486,
+            "covered_composition_retention": 0.3243243243243244,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.18851900100708008
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2948717948717949,
+            "covered_oracle_exact_accuracy": 0.923076923076923,
+            "covered_composition_retention": 0.3194444444444445,
+            "mean_exact_accuracy": 0.17692307692307693,
+            "general_effect": 0.18923711776733398
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2948717948717949,
+            "covered_oracle_exact_accuracy": 0.9358974358974358,
+            "covered_composition_retention": 0.31506849315068497,
+            "mean_exact_accuracy": 0.1769230769230769,
+            "general_effect": 0.20413494110107422
+          },
+          {
+            "adapters": [
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.28205128205128205,
+            "covered_oracle_exact_accuracy": 0.9038461538461539,
+            "covered_composition_retention": 0.3120567375886525,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.2124795913696289
+          }
+        ]
+      },
+      "4": {
+        "mean_covered_exact_accuracy": 0.22115384615384617,
+        "mean_covered_composition_retention": 0.2345572367430251,
+        "mean_general_effect": 0.13650007247924806,
+        "count": 5,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003"
+            ],
+            "mean_covered_exact_accuracy": 0.2259615384615385,
+            "covered_oracle_exact_accuracy": 0.9615384615384615,
+            "covered_composition_retention": 0.23500000000000004,
+            "mean_exact_accuracy": 0.1807692307692308,
+            "general_effect": 0.14090299606323242
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.22596153846153846,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.23979591836734696,
+            "mean_exact_accuracy": 0.18461538461538463,
+            "general_effect": 0.13985872268676758
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.2451923076923077,
+            "covered_oracle_exact_accuracy": 0.951923076923077,
+            "covered_composition_retention": 0.25757575757575757,
+            "mean_exact_accuracy": 0.19615384615384618,
+            "general_effect": 0.14812850952148438
+          },
+          {
+            "adapters": [
+              "patch_000",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.20673076923076922,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.2227979274611399,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.11418008804321289
+          },
+          {
+            "adapters": [
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.20192307692307693,
+            "covered_oracle_exact_accuracy": 0.9278846153846153,
+            "covered_composition_retention": 0.21761658031088085,
+            "mean_exact_accuracy": 0.16153846153846155,
+            "general_effect": 0.13943004608154297
+          }
+        ]
+      },
+      "5": {
+        "mean_covered_exact_accuracy": 0.16923076923076924,
+        "mean_covered_composition_retention": 0.1795918367346939,
+        "mean_general_effect": 0.028026580810546875,
+        "count": 1,
+        "entries": [
+          {
+            "adapters": [
+              "patch_000",
+              "patch_001",
+              "patch_002",
+              "patch_003",
+              "patch_004"
+            ],
+            "mean_covered_exact_accuracy": 0.16923076923076924,
+            "covered_oracle_exact_accuracy": 0.9423076923076923,
+            "covered_composition_retention": 0.1795918367346939,
+            "mean_exact_accuracy": 0.16923076923076924,
+            "general_effect": 0.028026580810546875
+          }
+        ]
+      }
+    }
+  },
+  "full_compositions": {
+    "naive": {
+      "adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_003",
+        "patch_004"
+      ],
+      "covered_tasks": [
+        "lm-cipher_alpha_class",
+        "lm-cipher_zeta_class",
+        "lm-cipher_eta_class",
+        "lm-cipher_theta_class",
+        "lm-cipher_epsilon_class"
+      ],
+      "loss": {
+        "lm-cipher_alpha_class": 3.110093355178833,
+        "lm-cipher_zeta_class": 2.0819005966186523,
+        "lm-cipher_eta_class": 1.7380568981170654,
+        "lm-cipher_theta_class": 2.4022316932678223,
+        "lm-cipher_epsilon_class": 2.783308267593384
+      },
+      "effect": {
+        "lm-cipher_alpha_class": 3.4184253215789795,
+        "lm-cipher_zeta_class": 4.503074645996094,
+        "lm-cipher_eta_class": 4.968849420547485,
+        "lm-cipher_theta_class": 4.262852668762207,
+        "lm-cipher_epsilon_class": 3.8684017658233643
+      },
+      "predictions": {
+        "lm-cipher_alpha_class": [
+          "k",
+          "i",
+          "l",
+          "d",
+          "b",
+          "b",
+          "t",
+          "l",
+          "o",
+          "e",
+          "h",
+          "b",
+          "j",
+          "r",
+          "i",
+          "f",
+          "k",
+          "w",
+          "w",
+          "e",
+          "l",
+          "b",
+          "e",
+          "g",
+          "k",
+          "s",
+          "f",
+          "w",
+          "r",
+          "m",
+          "e",
+          "o",
+          "r",
+          "k",
+          "b",
+          "i",
+          "d",
+          "o",
+          "i",
+          "s",
+          "l",
+          "l",
+          "h",
+          "k",
+          "k",
+          "e",
+          "f",
+          "o",
+          "j",
+          "l",
+          "r",
+          "w"
+        ],
+        "lm-cipher_zeta_class": [
+          "d",
+          "o",
+          "w",
+          "o",
+          "j",
+          "b",
+          "h",
+          "i",
+          "s",
+          "k",
+          "k",
+          "b",
+          "b",
+          "b",
+          "b",
+          "d",
+          "e",
+          "b",
+          "k",
+          "l",
+          "b",
+          "b",
+          "q",
+          "i",
+          "k",
+          "f",
+          "f",
+          "o",
+          "h",
+          "f",
+          "o",
+          "i",
+          "l",
+          "w",
+          "w",
+          "s",
+          "k",
+          "r",
+          "l",
+          "r",
+          "h",
+          "w",
+          "g",
+          "d",
+          "l",
+          "e",
+          "g",
+          "r",
+          "j",
+          "h",
+          "k",
+          "r"
+        ],
+        "lm-cipher_eta_class": [
+          "f",
+          "r",
+          "r",
+          "d",
+          "d",
+          "k",
+          "w",
+          "b",
+          "b",
+          "h",
+          "h",
+          "l",
+          "w",
+          "e",
+          "k",
+          "s",
+          "l",
+          "s",
+          "j",
+          "b",
+          "k",
+          "h",
+          "w",
+          "f",
+          "e",
+          "b",
+          "k",
+          "w",
+          "i",
+          "l",
+          "o",
+          "o",
+          "b",
+          "o",
+          "r",
+          "k",
+          "l",
+          "o",
+          "g",
+          "i",
+          "k",
+          "h",
+          "g",
+          "g",
+          "i",
+          "j",
+          "r",
+          "l",
+          "b",
+          "q",
+          "l",
+          "b"
+        ],
+        "lm-cipher_theta_class": [
+          "e",
+          "h",
+          "b",
+          "l",
+          "s",
+          "r",
+          "w",
+          "q",
+          "w",
+          "k",
+          "h",
+          "h",
+          "f",
+          "l",
+          "r",
+          "o",
+          "j",
+          "b",
+          "w",
+          "o",
+          "b",
+          "r",
+          "e",
+          "g",
+          "k",
+          "m",
+          "i",
+          "h",
+          "u",
+          "w",
+          "e",
+          "h",
+          "h",
+          "m",
+          "l",
+          "k",
+          "j",
+          "b",
+          "m",
+          "h",
+          "e",
+          "l",
+          "r",
+          "i",
+          "f",
+          "k",
+          "e",
+          "k",
+          "k",
+          "s",
+          "d",
+          "b"
+        ],
+        "lm-cipher_epsilon_class": [
+          "r",
+          "h",
+          "q",
+          "l",
+          "b",
+          "j",
+          "e",
+          "g",
+          "g",
+          "k",
+          "w",
+          "f",
+          "i",
+          "j",
+          "o",
+          "l",
+          "f",
+          "l",
+          "e",
+          "h",
+          "w",
+          "k",
+          "m",
+          "o",
+          "k",
+          "w",
+          "l",
+          "b",
+          "s",
+          "e",
+          "e",
+          "i",
+          "d",
+          "b",
+          "b",
+          "m",
+          "h",
+          "h",
+          "d",
+          "r",
+          "k",
+          "b",
+          "b",
+          "l",
+          "r",
+          "t",
+          "k",
+          "l",
+          "w",
+          "r",
+          "o",
+          "h"
+        ]
+      },
+      "exact_accuracy": {
+        "lm-cipher_alpha_class": 0.057692307692307696,
+        "lm-cipher_zeta_class": 0.3269230769230769,
+        "lm-cipher_eta_class": 0.19230769230769232,
+        "lm-cipher_theta_class": 0.19230769230769232,
+        "lm-cipher_epsilon_class": 0.019230769230769232
+      },
+      "classification": {
+        "lm-cipher_alpha_class": {
+          "accuracy": 0.057692307692307696,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.5,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "g": 1,
+              "e": 1
+            },
+            "b": {
+              "t": 1,
+              "f": 1
+            },
+            "c": {
+              "i": 2
+            },
+            "d": {
+              "h": 2
+            },
+            "e": {
+              "o": 2
+            },
+            "f": {
+              "l": 2
+            },
+            "g": {
+              "k": 2
+            },
+            "h": {
+              "j": 2
+            },
+            "i": {
+              "k": 2
+            },
+            "j": {
+              "l": 2
+            },
+            "k": {
+              "k": 1,
+              "m": 1
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "o": 2
+            },
+            "n": {
+              "r": 2
+            },
+            "o": {
+              "d": 2
+            },
+            "p": {
+              "r": 2
+            },
+            "q": {
+              "i": 2
+            },
+            "r": {
+              "f": 2
+            },
+            "s": {
+              "w": 2
+            },
+            "t": {
+              "s": 2
+            },
+            "u": {
+              "w": 2
+            },
+            "v": {
+              "b": 2
+            },
+            "w": {
+              "e": 2
+            },
+            "x": {
+              "b": 1,
+              "k": 1
+            },
+            "y": {
+              "e": 2
+            },
+            "z": {
+              "b": 2
+            }
+          }
+        },
+        "lm-cipher_zeta_class": {
+          "accuracy": 0.3269230769230769,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 1.0,
+            "c": 0.0,
+            "d": 0.5,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 1.0,
+            "i": 0.0,
+            "j": 1.0,
+            "k": 1.0,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 1.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 1.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "b": 2
+            },
+            "b": {
+              "b": 2
+            },
+            "c": {
+              "g": 2
+            },
+            "d": {
+              "f": 1,
+              "d": 1
+            },
+            "e": {
+              "i": 2
+            },
+            "f": {
+              "h": 2
+            },
+            "g": {
+              "o": 2
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "k": 2
+            },
+            "j": {
+              "j": 2
+            },
+            "k": {
+              "k": 2
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "k": 2
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "o": 2
+            },
+            "p": {
+              "r": 2
+            },
+            "q": {
+              "d": 2
+            },
+            "r": {
+              "r": 2
+            },
+            "s": {
+              "i": 1,
+              "q": 1
+            },
+            "t": {
+              "f": 2
+            },
+            "u": {
+              "w": 2
+            },
+            "v": {
+              "s": 2
+            },
+            "w": {
+              "w": 2
+            },
+            "x": {
+              "b": 2
+            },
+            "y": {
+              "e": 2
+            },
+            "z": {
+              "b": 2
+            }
+          }
+        },
+        "lm-cipher_eta_class": {
+          "accuracy": 0.19230769230769232,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 1.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 1.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 1.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 1.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "e": 1,
+              "g": 1
+            },
+            "b": {
+              "b": 2
+            },
+            "c": {
+              "e": 1,
+              "b": 1
+            },
+            "d": {
+              "b": 2
+            },
+            "e": {
+              "g": 2
+            },
+            "f": {
+              "h": 2
+            },
+            "g": {
+              "i": 2
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "o": 2
+            },
+            "j": {
+              "l": 2
+            },
+            "k": {
+              "k": 2
+            },
+            "l": {
+              "j": 2
+            },
+            "m": {
+              "k": 2
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "k": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "o": 2
+            },
+            "r": {
+              "r": 2
+            },
+            "s": {
+              "d": 2
+            },
+            "t": {
+              "r": 2
+            },
+            "u": {
+              "i": 1,
+              "q": 1
+            },
+            "v": {
+              "f": 2
+            },
+            "w": {
+              "w": 2
+            },
+            "x": {
+              "s": 2
+            },
+            "y": {
+              "w": 2
+            },
+            "z": {
+              "b": 2
+            }
+          }
+        },
+        "lm-cipher_theta_class": {
+          "accuracy": 0.19230769230769232,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 1.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 1.0,
+            "f": 0.0,
+            "g": 0.5,
+            "h": 1.0,
+            "i": 1.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.5,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "w": 2
+            },
+            "b": {
+              "b": 2
+            },
+            "c": {
+              "e": 2
+            },
+            "d": {
+              "b": 1,
+              "k": 1
+            },
+            "e": {
+              "e": 2
+            },
+            "f": {
+              "b": 2
+            },
+            "g": {
+              "e": 1,
+              "g": 1
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "i": 2
+            },
+            "j": {
+              "h": 2
+            },
+            "k": {
+              "m": 2
+            },
+            "l": {
+              "h": 2
+            },
+            "m": {
+              "k": 2
+            },
+            "n": {
+              "j": 2
+            },
+            "o": {
+              "k": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "k": 1,
+              "m": 1
+            },
+            "r": {
+              "l": 2
+            },
+            "s": {
+              "o": 2
+            },
+            "t": {
+              "r": 2
+            },
+            "u": {
+              "u": 1,
+              "d": 1
+            },
+            "v": {
+              "r": 2
+            },
+            "w": {
+              "q": 1,
+              "h": 1
+            },
+            "x": {
+              "f": 2
+            },
+            "y": {
+              "w": 2
+            },
+            "z": {
+              "s": 2
+            }
+          }
+        },
+        "lm-cipher_epsilon_class": {
+          "accuracy": 0.019230769230769232,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.5,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "h": 1,
+              "q": 1
+            },
+            "b": {
+              "f": 2
+            },
+            "c": {
+              "w": 2
+            },
+            "d": {
+              "s": 1,
+              "t": 1
+            },
+            "e": {
+              "w": 2
+            },
+            "f": {
+              "b": 2
+            },
+            "g": {
+              "e": 2
+            },
+            "h": {
+              "b": 2
+            },
+            "i": {
+              "e": 2
+            },
+            "j": {
+              "b": 2
+            },
+            "k": {
+              "g": 2
+            },
+            "l": {
+              "h": 2
+            },
+            "m": {
+              "i": 2
+            },
+            "n": {
+              "h": 2
+            },
+            "o": {
+              "o": 1,
+              "m": 1
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "k": 2
+            },
+            "r": {
+              "j": 2
+            },
+            "s": {
+              "k": 2
+            },
+            "t": {
+              "l": 2
+            },
+            "u": {
+              "k": 1,
+              "m": 1
+            },
+            "v": {
+              "l": 2
+            },
+            "w": {
+              "o": 2
+            },
+            "x": {
+              "r": 2
+            },
+            "y": {
+              "d": 2
+            },
+            "z": {
+              "r": 2
+            }
+          }
+        }
+      },
+      "general_loss": 9.02231216430664,
+      "general_effect": -4.749427318572998,
+      "mean_effect": 4.204320764541626,
+      "mean_exact_accuracy": 0.15769230769230771,
+      "mean_covered_exact_accuracy": 0.15769230769230771
+    },
+    "input_orthogonalized": {
+      "adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_003",
+        "patch_004"
+      ],
+      "covered_tasks": [
+        "lm-cipher_alpha_class",
+        "lm-cipher_zeta_class",
+        "lm-cipher_eta_class",
+        "lm-cipher_theta_class",
+        "lm-cipher_epsilon_class"
+      ],
+      "loss": {
+        "lm-cipher_alpha_class": 1.7741820812225342,
+        "lm-cipher_zeta_class": 0.9114693999290466,
+        "lm-cipher_eta_class": 1.6505436897277832,
+        "lm-cipher_theta_class": 2.6009151935577393,
+        "lm-cipher_epsilon_class": 3.4076743125915527
+      },
+      "effect": {
+        "lm-cipher_alpha_class": 4.754336595535278,
+        "lm-cipher_zeta_class": 5.6735058426856995,
+        "lm-cipher_eta_class": 5.056362628936768,
+        "lm-cipher_theta_class": 4.06416916847229,
+        "lm-cipher_epsilon_class": 3.2440357208251953
+      },
+      "predictions": {
+        "lm-cipher_alpha_class": [
+          "i",
+          "i",
+          "l",
+          "u",
+          "z",
+          "z",
+          "d",
+          "l",
+          "i",
+          "e",
+          "f",
+          "b",
+          "j",
+          "r",
+          "i",
+          "t",
+          "l",
+          "u",
+          "w",
+          "e",
+          "l",
+          "b",
+          "e",
+          "a",
+          "i",
+          "z",
+          "b",
+          "u",
+          "q",
+          "m",
+          "a",
+          "o",
+          "q",
+          "k",
+          "g",
+          "i",
+          "u",
+          "o",
+          "h",
+          "z",
+          "l",
+          "l",
+          "h",
+          "g",
+          "k",
+          "e",
+          "t",
+          "i",
+          "j",
+          "l",
+          "r",
+          "w"
+        ],
+        "lm-cipher_zeta_class": [
+          "u",
+          "i",
+          "u",
+          "o",
+          "j",
+          "b",
+          "l",
+          "q",
+          "z",
+          "o",
+          "k",
+          "g",
+          "z",
+          "g",
+          "a",
+          "u",
+          "e",
+          "b",
+          "k",
+          "l",
+          "l",
+          "z",
+          "q",
+          "e",
+          "l",
+          "b",
+          "t",
+          "i",
+          "f",
+          "w",
+          "o",
+          "e",
+          "l",
+          "s",
+          "w",
+          "t",
+          "i",
+          "p",
+          "l",
+          "q",
+          "l",
+          "w",
+          "a",
+          "d",
+          "l",
+          "e",
+          "a",
+          "q",
+          "j",
+          "h",
+          "i",
+          "p"
+        ],
+        "lm-cipher_eta_class": [
+          "w",
+          "q",
+          "r",
+          "u",
+          "u",
+          "k",
+          "w",
+          "z",
+          "i",
+          "h",
+          "h",
+          "l",
+          "w",
+          "e",
+          "o",
+          "z",
+          "l",
+          "z",
+          "j",
+          "i",
+          "o",
+          "b",
+          "s",
+          "t",
+          "a",
+          "b",
+          "k",
+          "u",
+          "i",
+          "l",
+          "o",
+          "o",
+          "b",
+          "i",
+          "r",
+          "i",
+          "l",
+          "i",
+          "a",
+          "i",
+          "i",
+          "b",
+          "a",
+          "w",
+          "e",
+          "j",
+          "q",
+          "l",
+          "l",
+          "i",
+          "l",
+          "z"
+        ],
+        "lm-cipher_theta_class": [
+          "y",
+          "l",
+          "i",
+          "l",
+          "z",
+          "q",
+          "w",
+          "q",
+          "s",
+          "o",
+          "d",
+          "h",
+          "t",
+          "l",
+          "r",
+          "o",
+          "j",
+          "z",
+          "w",
+          "o",
+          "b",
+          "r",
+          "a",
+          "a",
+          "k",
+          "m",
+          "i",
+          "h",
+          "u",
+          "u",
+          "e",
+          "i",
+          "h",
+          "i",
+          "l",
+          "i",
+          "j",
+          "z",
+          "i",
+          "l",
+          "e",
+          "l",
+          "q",
+          "e",
+          "t",
+          "k",
+          "e",
+          "i",
+          "i",
+          "z",
+          "u",
+          "b"
+        ],
+        "lm-cipher_epsilon_class": [
+          "r",
+          "i",
+          "i",
+          "l",
+          "z",
+          "j",
+          "e",
+          "a",
+          "a",
+          "k",
+          "w",
+          "t",
+          "e",
+          "j",
+          "i",
+          "l",
+          "w",
+          "l",
+          "e",
+          "b",
+          "s",
+          "i",
+          "i",
+          "o",
+          "k",
+          "s",
+          "l",
+          "g",
+          "z",
+          "e",
+          "e",
+          "e",
+          "u",
+          "g",
+          "z",
+          "m",
+          "h",
+          "b",
+          "u",
+          "q",
+          "k",
+          "b",
+          "b",
+          "l",
+          "q",
+          "z",
+          "i",
+          "l",
+          "w",
+          "r",
+          "o",
+          "f"
+        ]
+      },
+      "exact_accuracy": {
+        "lm-cipher_alpha_class": 0.09615384615384616,
+        "lm-cipher_zeta_class": 0.40384615384615385,
+        "lm-cipher_eta_class": 0.15384615384615385,
+        "lm-cipher_theta_class": 0.17307692307692307,
+        "lm-cipher_epsilon_class": 0.0
+      },
+      "classification": {
+        "lm-cipher_alpha_class": {
+          "accuracy": 0.09615384615384616,
+          "per_label_accuracy": {
+            "a": 1.0,
+            "b": 0.5,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "a": 2
+            },
+            "b": {
+              "d": 1,
+              "b": 1
+            },
+            "c": {
+              "i": 2
+            },
+            "d": {
+              "f": 1,
+              "h": 1
+            },
+            "e": {
+              "i": 2
+            },
+            "f": {
+              "l": 2
+            },
+            "g": {
+              "i": 2
+            },
+            "h": {
+              "j": 2
+            },
+            "i": {
+              "k": 2
+            },
+            "j": {
+              "l": 2
+            },
+            "k": {
+              "l": 1,
+              "m": 1
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "o": 2
+            },
+            "n": {
+              "q": 2
+            },
+            "o": {
+              "u": 2
+            },
+            "p": {
+              "r": 2
+            },
+            "q": {
+              "i": 1,
+              "h": 1
+            },
+            "r": {
+              "t": 2
+            },
+            "s": {
+              "u": 2
+            },
+            "t": {
+              "z": 2
+            },
+            "u": {
+              "w": 2
+            },
+            "v": {
+              "z": 2
+            },
+            "w": {
+              "e": 2
+            },
+            "x": {
+              "g": 2
+            },
+            "y": {
+              "e": 2
+            },
+            "z": {
+              "b": 2
+            }
+          }
+        },
+        "lm-cipher_zeta_class": {
+          "accuracy": 0.40384615384615385,
+          "per_label_accuracy": {
+            "a": 0.5,
+            "b": 1.0,
+            "c": 0.0,
+            "d": 0.5,
+            "e": 1.0,
+            "f": 0.5,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 1.0,
+            "j": 1.0,
+            "k": 1.0,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 1.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.5,
+            "u": 0.5,
+            "v": 0.0,
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "a": 1,
+              "l": 1
+            },
+            "b": {
+              "b": 2
+            },
+            "c": {
+              "a": 2
+            },
+            "d": {
+              "b": 1,
+              "d": 1
+            },
+            "e": {
+              "e": 2
+            },
+            "f": {
+              "f": 1,
+              "h": 1
+            },
+            "g": {
+              "i": 2
+            },
+            "h": {
+              "l": 2
+            },
+            "i": {
+              "i": 2
+            },
+            "j": {
+              "j": 2
+            },
+            "k": {
+              "k": 2
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "o": 1,
+              "l": 1
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "o": 2
+            },
+            "p": {
+              "q": 2
+            },
+            "q": {
+              "u": 2
+            },
+            "r": {
+              "p": 2
+            },
+            "s": {
+              "q": 2
+            },
+            "t": {
+              "t": 1,
+              "w": 1
+            },
+            "u": {
+              "u": 1,
+              "s": 1
+            },
+            "v": {
+              "z": 1,
+              "t": 1
+            },
+            "w": {
+              "w": 2
+            },
+            "x": {
+              "z": 2
+            },
+            "y": {
+              "e": 2
+            },
+            "z": {
+              "g": 2
+            }
+          }
+        },
+        "lm-cipher_eta_class": {
+          "accuracy": 0.15384615384615385,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 1.0,
+            "i": 1.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 1.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "confusion": {
+            "a": {
+              "e": 1,
+              "w": 1
+            },
+            "b": {
+              "i": 2
+            },
+            "c": {
+              "a": 1,
+              "l": 1
+            },
+            "d": {
+              "b": 2
+            },
+            "e": {
+              "a": 2
+            },
+            "f": {
+              "b": 2
+            },
+            "g": {
+              "i": 1,
+              "e": 1
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "i": 2
+            },
+            "j": {
+              "l": 2
+            },
+            "k": {
+              "i": 2
+            },
+            "l": {
+              "j": 2
+            },
+            "m": {
+              "k": 2
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "o": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "o": 2
+            },
+            "r": {
+              "q": 2
+            },
+            "s": {
+              "u": 2
+            },
+            "t": {
+              "r": 2
+            },
+            "u": {
+              "i": 2
+            },
+            "v": {
+              "w": 1,
+              "t": 1
+            },
+            "w": {
+              "s": 1,
+              "u": 1
+            },
+            "x": {
+              "z": 2
+            },
+            "y": {
+              "w": 2
+            },
+            "z": {
+              "z": 2
+            }
+          }
+        },
+        "lm-cipher_theta_class": {
+          "accuracy": 0.17307692307692307,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.5,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.5,
+            "i": 0.5,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 1.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "confusion": {
+            "a": {
+              "w": 2
+            },
+            "b": {
+              "z": 2
+            },
+            "c": {
+              "e": 2
+            },
+            "d": {
+              "i": 2
+            },
+            "e": {
+              "y": 1,
+              "e": 1
+            },
+            "f": {
+              "b": 2
+            },
+            "g": {
+              "a": 2
+            },
+            "h": {
+              "d": 1,
+              "h": 1
+            },
+            "i": {
+              "i": 1,
+              "e": 1
+            },
+            "j": {
+              "h": 2
+            },
+            "k": {
+              "i": 2
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "i": 2
+            },
+            "n": {
+              "j": 2
+            },
+            "o": {
+              "k": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "o": 1,
+              "m": 1
+            },
+            "r": {
+              "l": 2
+            },
+            "s": {
+              "o": 2
+            },
+            "t": {
+              "q": 2
+            },
+            "u": {
+              "u": 2
+            },
+            "v": {
+              "r": 2
+            },
+            "w": {
+              "q": 1,
+              "i": 1
+            },
+            "x": {
+              "t": 2
+            },
+            "y": {
+              "s": 1,
+              "u": 1
+            },
+            "z": {
+              "z": 2
+            }
+          }
+        },
+        "lm-cipher_epsilon_class": {
+          "accuracy": 0.0,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "i": 2
+            },
+            "b": {
+              "t": 1,
+              "w": 1
+            },
+            "c": {
+              "s": 2
+            },
+            "d": {
+              "z": 2
+            },
+            "e": {
+              "w": 2
+            },
+            "f": {
+              "z": 2
+            },
+            "g": {
+              "e": 2
+            },
+            "h": {
+              "g": 2
+            },
+            "i": {
+              "e": 2
+            },
+            "j": {
+              "b": 2
+            },
+            "k": {
+              "a": 2
+            },
+            "l": {
+              "b": 2
+            },
+            "m": {
+              "e": 2
+            },
+            "n": {
+              "h": 1,
+              "f": 1
+            },
+            "o": {
+              "i": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "i": 2
+            },
+            "r": {
+              "j": 2
+            },
+            "s": {
+              "k": 2
+            },
+            "t": {
+              "l": 2
+            },
+            "u": {
+              "k": 1,
+              "m": 1
+            },
+            "v": {
+              "l": 2
+            },
+            "w": {
+              "o": 2
+            },
+            "x": {
+              "q": 2
+            },
+            "y": {
+              "u": 2
+            },
+            "z": {
+              "r": 2
+            }
+          }
+        }
+      },
+      "general_loss": 4.283045768737793,
+      "general_effect": -0.01016092300415039,
+      "mean_effect": 4.558481991291046,
+      "mean_exact_accuracy": 0.16538461538461538,
+      "mean_covered_exact_accuracy": 0.16538461538461538
+    },
+    "output_orthogonalized": {
+      "adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_003",
+        "patch_004"
+      ],
+      "covered_tasks": [
+        "lm-cipher_alpha_class",
+        "lm-cipher_zeta_class",
+        "lm-cipher_eta_class",
+        "lm-cipher_theta_class",
+        "lm-cipher_epsilon_class"
+      ],
+      "loss": {
+        "lm-cipher_alpha_class": 2.3062260150909424,
+        "lm-cipher_zeta_class": 1.322759747505188,
+        "lm-cipher_eta_class": 1.3887341022491455,
+        "lm-cipher_theta_class": 1.803450107574463,
+        "lm-cipher_epsilon_class": 2.412667989730835
+      },
+      "effect": {
+        "lm-cipher_alpha_class": 4.22229266166687,
+        "lm-cipher_zeta_class": 5.262215495109558,
+        "lm-cipher_eta_class": 5.318172216415405,
+        "lm-cipher_theta_class": 4.861634254455566,
+        "lm-cipher_epsilon_class": 4.239042043685913
+      },
+      "predictions": {
+        "lm-cipher_alpha_class": [
+          "k",
+          "s",
+          "h",
+          "u",
+          "z",
+          "z",
+          "d",
+          "l",
+          "i",
+          "g",
+          "h",
+          "b",
+          "j",
+          "v",
+          "i",
+          "m",
+          "m",
+          "w",
+          "w",
+          "g",
+          "l",
+          "b",
+          "e",
+          "g",
+          "k",
+          "s",
+          "d",
+          "w",
+          "r",
+          "m",
+          "g",
+          "o",
+          "n",
+          "k",
+          "h",
+          "i",
+          "d",
+          "q",
+          "s",
+          "s",
+          "l",
+          "h",
+          "h",
+          "h",
+          "k",
+          "e",
+          "m",
+          "i",
+          "j",
+          "l",
+          "v",
+          "w"
+        ],
+        "lm-cipher_zeta_class": [
+          "d",
+          "i",
+          "e",
+          "o",
+          "j",
+          "b",
+          "h",
+          "i",
+          "s",
+          "o",
+          "k",
+          "h",
+          "z",
+          "h",
+          "l",
+          "d",
+          "g",
+          "b",
+          "k",
+          "l",
+          "p",
+          "z",
+          "q",
+          "i",
+          "m",
+          "b",
+          "m",
+          "i",
+          "h",
+          "m",
+          "o",
+          "i",
+          "l",
+          "e",
+          "w",
+          "s",
+          "k",
+          "v",
+          "l",
+          "r",
+          "h",
+          "w",
+          "g",
+          "d",
+          "l",
+          "e",
+          "g",
+          "r",
+          "j",
+          "h",
+          "k",
+          "v"
+        ],
+        "lm-cipher_eta_class": [
+          "w",
+          "r",
+          "v",
+          "d",
+          "u",
+          "k",
+          "w",
+          "z",
+          "h",
+          "h",
+          "h",
+          "h",
+          "w",
+          "g",
+          "o",
+          "s",
+          "l",
+          "z",
+          "j",
+          "h",
+          "j",
+          "h",
+          "e",
+          "m",
+          "e",
+          "b",
+          "m",
+          "e",
+          "i",
+          "l",
+          "o",
+          "o",
+          "b",
+          "i",
+          "v",
+          "i",
+          "l",
+          "i",
+          "g",
+          "i",
+          "i",
+          "h",
+          "g",
+          "w",
+          "i",
+          "j",
+          "n",
+          "l",
+          "p",
+          "h",
+          "h",
+          "z"
+        ],
+        "lm-cipher_theta_class": [
+          "e",
+          "h",
+          "h",
+          "l",
+          "z",
+          "n",
+          "w",
+          "q",
+          "e",
+          "o",
+          "d",
+          "h",
+          "m",
+          "l",
+          "v",
+          "o",
+          "j",
+          "z",
+          "w",
+          "o",
+          "b",
+          "v",
+          "g",
+          "g",
+          "k",
+          "m",
+          "i",
+          "h",
+          "u",
+          "w",
+          "g",
+          "u",
+          "h",
+          "i",
+          "l",
+          "g",
+          "j",
+          "z",
+          "i",
+          "h",
+          "e",
+          "l",
+          "n",
+          "i",
+          "m",
+          "k",
+          "g",
+          "k",
+          "h",
+          "s",
+          "u",
+          "b"
+        ],
+        "lm-cipher_epsilon_class": [
+          "v",
+          "h",
+          "i",
+          "h",
+          "z",
+          "j",
+          "e",
+          "g",
+          "g",
+          "m",
+          "w",
+          "m",
+          "i",
+          "j",
+          "i",
+          "l",
+          "w",
+          "l",
+          "g",
+          "d",
+          "e",
+          "k",
+          "j",
+          "o",
+          "m",
+          "e",
+          "l",
+          "h",
+          "s",
+          "e",
+          "g",
+          "i",
+          "d",
+          "h",
+          "z",
+          "o",
+          "h",
+          "h",
+          "d",
+          "n",
+          "k",
+          "b",
+          "b",
+          "h",
+          "r",
+          "z",
+          "i",
+          "l",
+          "w",
+          "v",
+          "o",
+          "h"
+        ]
+      },
+      "exact_accuracy": {
+        "lm-cipher_alpha_class": 0.057692307692307696,
+        "lm-cipher_zeta_class": 0.3076923076923077,
+        "lm-cipher_eta_class": 0.17307692307692307,
+        "lm-cipher_theta_class": 0.23076923076923078,
+        "lm-cipher_epsilon_class": 0.07692307692307693
+      },
+      "classification": {
+        "lm-cipher_alpha_class": {
+          "accuracy": 0.057692307692307696,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 0.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 1.0,
+            "m": 0.0,
+            "n": 0.5,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "g": 2
+            },
+            "b": {
+              "d": 2
+            },
+            "c": {
+              "i": 2
+            },
+            "d": {
+              "h": 2
+            },
+            "e": {
+              "i": 2
+            },
+            "f": {
+              "h": 2
+            },
+            "g": {
+              "k": 2
+            },
+            "h": {
+              "j": 2
+            },
+            "i": {
+              "k": 2
+            },
+            "j": {
+              "l": 2
+            },
+            "k": {
+              "m": 2
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "o": 1,
+              "q": 1
+            },
+            "n": {
+              "r": 1,
+              "n": 1
+            },
+            "o": {
+              "u": 1,
+              "d": 1
+            },
+            "p": {
+              "v": 2
+            },
+            "q": {
+              "s": 2
+            },
+            "r": {
+              "m": 2
+            },
+            "s": {
+              "w": 2
+            },
+            "t": {
+              "s": 2
+            },
+            "u": {
+              "w": 2
+            },
+            "v": {
+              "z": 2
+            },
+            "w": {
+              "g": 2
+            },
+            "x": {
+              "h": 2
+            },
+            "y": {
+              "e": 2
+            },
+            "z": {
+              "b": 2
+            }
+          }
+        },
+        "lm-cipher_zeta_class": {
+          "accuracy": 0.3076923076923077,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 1.0,
+            "c": 0.0,
+            "d": 0.5,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 1.0,
+            "i": 0.0,
+            "j": 1.0,
+            "k": 1.0,
+            "l": 1.0,
+            "m": 0.5,
+            "n": 0.0,
+            "o": 1.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "l": 1,
+              "p": 1
+            },
+            "b": {
+              "b": 2
+            },
+            "c": {
+              "g": 2
+            },
+            "d": {
+              "b": 1,
+              "d": 1
+            },
+            "e": {
+              "i": 2
+            },
+            "f": {
+              "h": 2
+            },
+            "g": {
+              "i": 2
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "k": 2
+            },
+            "j": {
+              "j": 2
+            },
+            "k": {
+              "k": 2
+            },
+            "l": {
+              "l": 2
+            },
+            "m": {
+              "o": 1,
+              "m": 1
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "o": 2
+            },
+            "p": {
+              "r": 2
+            },
+            "q": {
+              "d": 2
+            },
+            "r": {
+              "v": 2
+            },
+            "s": {
+              "i": 1,
+              "q": 1
+            },
+            "t": {
+              "m": 2
+            },
+            "u": {
+              "e": 2
+            },
+            "v": {
+              "s": 2
+            },
+            "w": {
+              "w": 2
+            },
+            "x": {
+              "z": 2
+            },
+            "y": {
+              "g": 1,
+              "e": 1
+            },
+            "z": {
+              "h": 2
+            }
+          }
+        },
+        "lm-cipher_eta_class": {
+          "accuracy": 0.17307692307692307,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 0.0,
+            "h": 1.0,
+            "i": 1.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.5,
+            "n": 0.0,
+            "o": 0.5,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.5,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          },
+          "confusion": {
+            "a": {
+              "g": 1,
+              "w": 1
+            },
+            "b": {
+              "h": 2
+            },
+            "c": {
+              "e": 1,
+              "p": 1
+            },
+            "d": {
+              "b": 2
+            },
+            "e": {
+              "g": 2
+            },
+            "f": {
+              "h": 2
+            },
+            "g": {
+              "i": 2
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "i": 2
+            },
+            "j": {
+              "h": 2
+            },
+            "k": {
+              "i": 2
+            },
+            "l": {
+              "j": 2
+            },
+            "m": {
+              "k": 1,
+              "m": 1
+            },
+            "n": {
+              "l": 2
+            },
+            "o": {
+              "o": 1,
+              "j": 1
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "o": 2
+            },
+            "r": {
+              "r": 1,
+              "n": 1
+            },
+            "s": {
+              "d": 1,
+              "u": 1
+            },
+            "t": {
+              "v": 2
+            },
+            "u": {
+              "i": 1,
+              "h": 1
+            },
+            "v": {
+              "w": 1,
+              "m": 1
+            },
+            "w": {
+              "e": 2
+            },
+            "x": {
+              "s": 1,
+              "z": 1
+            },
+            "y": {
+              "w": 2
+            },
+            "z": {
+              "z": 2
+            }
+          }
+        },
+        "lm-cipher_theta_class": {
+          "accuracy": 0.23076923076923078,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 1.0,
+            "f": 0.0,
+            "g": 1.0,
+            "h": 0.5,
+            "i": 1.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 1.0,
+            "v": 1.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.5
+          },
+          "confusion": {
+            "a": {
+              "w": 2
+            },
+            "b": {
+              "z": 2
+            },
+            "c": {
+              "g": 2
+            },
+            "d": {
+              "h": 2
+            },
+            "e": {
+              "e": 2
+            },
+            "f": {
+              "b": 2
+            },
+            "g": {
+              "g": 2
+            },
+            "h": {
+              "d": 1,
+              "h": 1
+            },
+            "i": {
+              "i": 2
+            },
+            "j": {
+              "h": 2
+            },
+            "k": {
+              "i": 2
+            },
+            "l": {
+              "h": 2
+            },
+            "m": {
+              "g": 1,
+              "k": 1
+            },
+            "n": {
+              "j": 2
+            },
+            "o": {
+              "k": 2
+            },
+            "p": {
+              "l": 2
+            },
+            "q": {
+              "o": 1,
+              "m": 1
+            },
+            "r": {
+              "l": 2
+            },
+            "s": {
+              "o": 2
+            },
+            "t": {
+              "n": 2
+            },
+            "u": {
+              "u": 2
+            },
+            "v": {
+              "v": 2
+            },
+            "w": {
+              "q": 1,
+              "u": 1
+            },
+            "x": {
+              "m": 2
+            },
+            "y": {
+              "e": 1,
+              "w": 1
+            },
+            "z": {
+              "z": 1,
+              "s": 1
+            }
+          }
+        },
+        "lm-cipher_epsilon_class": {
+          "accuracy": 0.07692307692307693,
+          "per_label_accuracy": {
+            "a": 0.0,
+            "b": 0.0,
+            "c": 0.0,
+            "d": 0.0,
+            "e": 0.0,
+            "f": 0.0,
+            "g": 1.0,
+            "h": 1.0,
+            "i": 0.0,
+            "j": 0.0,
+            "k": 0.0,
+            "l": 0.0,
+            "m": 0.0,
+            "n": 0.0,
+            "o": 0.0,
+            "p": 0.0,
+            "q": 0.0,
+            "r": 0.0,
+            "s": 0.0,
+            "t": 0.0,
+            "u": 0.0,
+            "v": 0.0,
+            "w": 0.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "confusion": {
+            "a": {
+              "h": 1,
+              "i": 1
+            },
+            "b": {
+              "m": 1,
+              "w": 1
+            },
+            "c": {
+              "e": 2
+            },
+            "d": {
+              "s": 1,
+              "z": 1
+            },
+            "e": {
+              "w": 2
+            },
+            "f": {
+              "z": 2
+            },
+            "g": {
+              "g": 2
+            },
+            "h": {
+              "h": 2
+            },
+            "i": {
+              "e": 2
+            },
+            "j": {
+              "b": 2
+            },
+            "k": {
+              "g": 2
+            },
+            "l": {
+              "d": 1,
+              "h": 1
+            },
+            "m": {
+              "i": 2
+            },
+            "n": {
+              "h": 2
+            },
+            "o": {
+              "i": 1,
+              "j": 1
+            },
+            "p": {
+              "h": 2
+            },
+            "q": {
+              "k": 1,
+              "i": 1
+            },
+            "r": {
+              "j": 2
+            },
+            "s": {
+              "m": 1,
+              "k": 1
+            },
+            "t": {
+              "l": 2
+            },
+            "u": {
+              "m": 1,
+              "o": 1
+            },
+            "v": {
+              "l": 2
+            },
+            "w": {
+              "o": 2
+            },
+            "x": {
+              "n": 1,
+              "r": 1
+            },
+            "y": {
+              "d": 2
+            },
+            "z": {
+              "v": 2
+            }
+          }
+        }
+      },
+      "general_loss": 4.244858264923096,
+      "general_effect": 0.028026580810546875,
+      "mean_effect": 4.780671334266662,
+      "mean_exact_accuracy": 0.16923076923076924,
+      "mean_covered_exact_accuracy": 0.16923076923076924
+    }
+  },
+  "limits": [
+    "composition here is additive superposition, not routing",
+    "general effect is measured on the WikiText validation lines used for projection validation"
+  ]
+}

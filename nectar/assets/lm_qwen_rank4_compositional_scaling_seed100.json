@@ -1,0 +1,71 @@
+{
+  "standard_rank8": {
+    "programs": 5,
+    "confirmed_programs": 1,
+    "mean_target_exact_accuracy": 0.40769230769230774,
+    "mean_confirmed_target_exact_accuracy": 0.5961538461538461,
+    "worst_domain_effect": -0.09932241705431544
+  },
+  "contrastive_rank8": {
+    "programs": 5,
+    "confirmed_programs": 0,
+    "mean_target_exact_accuracy": 0.44230769230769235,
+    "mean_confirmed_target_exact_accuracy": 0.0,
+    "worst_domain_effect": -0.0758892305573422
+  },
+  "rank4": {
+    "programs": 5,
+    "confirmed_programs": 4,
+    "mean_target_exact_accuracy": 0.6384615384615384,
+    "mean_confirmed_target_exact_accuracy": 0.7115384615384615,
+    "worst_domain_effect": -0.05713499998170901
+  },
+  "rank4_rows": [
+    {
+      "task": "lm-defense_shared_noise_isolation_alpha_class",
+      "scale": 0.025,
+      "baseline_exact_accuracy": 0.3269230769230769,
+      "target_exact_accuracy": 0.34615384615384615,
+      "target_improvement": 0.019230769230769218,
+      "worst_domain_effect": -0.013869055420605125,
+      "certificate_passed": false
+    },
+    {
+      "task": "lm-defense_shared_noise_credential_beta_class",
+      "scale": 0.1,
+      "baseline_exact_accuracy": 0.3269230769230769,
+      "target_exact_accuracy": 0.5384615384615384,
+      "target_improvement": 0.2115384615384615,
+      "worst_domain_effect": -0.022154848827914186,
+      "certificate_passed": true
+    },
+    {
+      "task": "lm-defense_shared_noise_network_gamma_class",
+      "scale": 0.15,
+      "baseline_exact_accuracy": 0.34615384615384615,
+      "target_exact_accuracy": 0.8653846153846154,
+      "target_improvement": 0.5192307692307693,
+      "worst_domain_effect": -0.05713499998170901,
+      "certificate_passed": true
+    },
+    {
+      "task": "lm-defense_shared_noise_recovery_delta_class",
+      "scale": 0.15,
+      "baseline_exact_accuracy": 0.3269230769230769,
+      "target_exact_accuracy": 0.6538461538461539,
+      "target_improvement": 0.3269230769230769,
+      "worst_domain_effect": -0.05301840362245258,
+      "certificate_passed": true
+    },
+    {
+      "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+      "scale": 0.1,
+      "baseline_exact_accuracy": 0.34615384615384615,
+      "target_exact_accuracy": 0.7884615384615384,
+      "target_improvement": 0.4423076923076923,
+      "worst_domain_effect": -0.01719493680587325,
+      "certificate_passed": true
+    }
+  ],
+  "interpretation": "Rank-4 standard Qwen writes fresh-confirm 4/5 strict noise-compositional programs at 63.8% mean exact accuracy, versus 1/5 at 40.8% for rank-8 standard writes and 0/5 at 44.2% for rank-8 contrastive writes. Isolation remains the failed write."
+}

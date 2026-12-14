@@ -1,0 +1,48 @@
+{
+  "experiment": "additional heldout-randomization robustness evaluation of individual weight programs",
+  "state": "artifacts/contrastive_interference_training/seed100_qwen_standard_isolation_repair_s005_state.pt",
+  "seed": 100,
+  "scale_map": {
+    "patch_000": 1.0
+  },
+  "rows": [
+    {
+      "eval_seed": 40100,
+      "programs": 1,
+      "confirmed_programs": 1,
+      "mean_target_exact_accuracy": 0.9807692307692307,
+      "worst_domain_effect": -0.07707909574342331,
+      "adapter_rows": [
+        {
+          "adapter": "patch_000",
+          "task": "lm-defense_shared_noise_isolation_alpha_class",
+          "target_exact_accuracy": 0.9807692307692307,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": -0.07707909574342331,
+          "certificate_passed": true
+        }
+      ]
+    },
+    {
+      "eval_seed": 50100,
+      "programs": 1,
+      "confirmed_programs": 1,
+      "mean_target_exact_accuracy": 0.9423076923076923,
+      "worst_domain_effect": -0.04638376611388928,
+      "adapter_rows": [
+        {
+          "adapter": "patch_000",
+          "task": "lm-defense_shared_noise_isolation_alpha_class",
+          "target_exact_accuracy": 0.9423076923076923,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": -0.04638376611388928,
+          "certificate_passed": true
+        }
+      ]
+    }
+  ],
+  "certificates_passed": 2,
+  "certificates_total": 2,
+  "mean_target_exact_accuracy": 0.9615384615384615,
+  "scope": "fresh random case/sample offsets within the same hash-held-out confirmation combination bucket plus shifted scoped capability holdouts"
+}

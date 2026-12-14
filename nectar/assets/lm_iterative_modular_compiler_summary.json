@@ -1,0 +1,97 @@
+{
+  "experiment": "iterative module-specialization and coactive-consolidation compiler cycles",
+  "seed300_validation_frontier": [
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.8615384615384617,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": 0.011600989561814323,
+      "mean_own_task_module_exact": 0.6846153846153846
+    },
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.873076923076923,
+      "joint_min_improvement": 0.49999999999999994,
+      "joint_worst_domain_effect": 0.017224825901307028,
+      "mean_own_task_module_exact": 0.6846153846153846
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.8423076923076923,
+      "joint_min_improvement": 0.44230769230769235,
+      "joint_worst_domain_effect": 0.0013495443769455662,
+      "mean_own_task_module_exact": 0.7307692307692307
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8846153846153847,
+      "joint_min_improvement": 0.5192307692307692,
+      "joint_worst_domain_effect": 0.01287391524770598,
+      "mean_own_task_module_exact": 0.7230769230769231
+    }
+  ],
+  "fresh_confirmation": {
+    "seed100": {
+      "baseline_compiled_joint_exact": 0.8115384615384615,
+      "baseline_compiled_mean_own_task_module_exact": 0.6230769230769231,
+      "semantic_repair_joint_exact": 0.8038461538461539,
+      "semantic_repair_mean_own_task_module_exact": 0.7038461538461538,
+      "first_cycle_joint_exact": 0.8461538461538461,
+      "first_cycle_mean_own_task_module_exact": 0.676923076923077,
+      "iterative_joint_exact": 0.85,
+      "iterative_min_target_improvement": 0.4615384615384615,
+      "iterative_worst_domain_effect": 0.00685391077666786,
+      "iterative_mean_own_task_module_exact": 0.7230769230769231,
+      "individual_exact_by_module": {
+        "split_patch_000": 0.5384615384615384,
+        "split_patch_001": 0.5769230769230769,
+        "split_patch_002": 0.8653846153846154,
+        "split_patch_003": 0.7884615384615384,
+        "split_patch_004": 0.8461538461538461
+      }
+    },
+    "seed200": {
+      "baseline_compiled_joint_exact": 0.8384615384615385,
+      "baseline_compiled_mean_own_task_module_exact": 0.6461538461538462,
+      "semantic_repair_joint_exact": 0.8346153846153846,
+      "semantic_repair_mean_own_task_module_exact": 0.6961538461538461,
+      "first_cycle_joint_exact": 0.8615384615384615,
+      "first_cycle_mean_own_task_module_exact": 0.676923076923077,
+      "iterative_joint_exact": 0.8615384615384615,
+      "iterative_min_target_improvement": 0.38461538461538464,
+      "iterative_worst_domain_effect": 0.031951249068863596,
+      "iterative_mean_own_task_module_exact": 0.7115384615384616,
+      "individual_exact_by_module": {
+        "split_patch_000": 0.36538461538461536,
+        "split_patch_001": 0.6346153846153846,
+        "split_patch_002": 0.8461538461538461,
+        "split_patch_003": 0.8653846153846154,
+        "split_patch_004": 0.8461538461538461
+      }
+    },
+    "seed300": {
+      "baseline_compiled_joint_exact": 0.8576923076923076,
+      "baseline_compiled_mean_own_task_module_exact": 0.6,
+      "semantic_repair_joint_exact": 0.773076923076923,
+      "semantic_repair_mean_own_task_module_exact": 0.6923076923076923,
+      "first_cycle_joint_exact": 0.8884615384615385,
+      "first_cycle_mean_own_task_module_exact": 0.6730769230769231,
+      "iterative_joint_exact": 0.9,
+      "iterative_min_target_improvement": 0.5192307692307692,
+      "iterative_worst_domain_effect": 0.03943139934340678,
+      "iterative_mean_own_task_module_exact": 0.7153846153846154,
+      "individual_exact_by_module": {
+        "split_patch_000": 0.4807692307692308,
+        "split_patch_001": 0.4230769230769231,
+        "split_patch_002": 0.9038461538461539,
+        "split_patch_003": 0.8653846153846154,
+        "split_patch_004": 0.9038461538461539
+      }
+    }
+  },
+  "interpretation": "Validation-selected specialization/consolidation cycles fresh-confirm across all three seeds. Joint exact / own-task module exact move from 81.2% / 62.3% to 85.0% / 72.3% in seed 100, from 83.8% / 64.6% to 86.2% / 71.2% in seed 200, and from 85.8% / 60.0% to 90.0% / 71.5% in seed 300. These are pareto improvements over the original compiled superpositions, with worst-domain effects of +0.007, +0.032, and +0.039 nats. Validation shows the mechanism directly: module specialization raises independence but costs joint behavior, while coactive consolidation restores joint behavior without giving back most independence. Semantic independence remains partial because some early modules remain weak, but iterative compilation improves both deployment behavior and modular separability."
+}

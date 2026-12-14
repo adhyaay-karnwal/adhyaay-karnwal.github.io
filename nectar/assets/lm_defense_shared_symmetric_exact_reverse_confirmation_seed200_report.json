@@ -1,0 +1,94 @@
+{
+  "experiment": "full-composition magnitude frontier",
+  "state": "artifacts/projected_subspace_training/seed200_broad_defense-policy-shared_trained_projected_state.pt",
+  "seed": 200,
+  "task_set": "defense-policy-shared",
+  "heldout_combinations": false,
+  "eval_seed_offset": 30000,
+  "domain_split": "confirmation",
+  "adapter_order": "reverse",
+  "baseline_exact_accuracy": {
+    "lm-defense_shared_isolation_alpha_class": 0.3269230769230769,
+    "lm-defense_shared_credential_beta_class": 0.3269230769230769,
+    "lm-defense_shared_network_gamma_class": 0.3269230769230769,
+    "lm-defense_shared_recovery_delta_class": 0.3269230769230769,
+    "lm-defense_shared_telemetry_epsilon_class": 0.3269230769230769
+  },
+  "rows": [
+    {
+      "scale": null,
+      "scale_name": "exact_input_output_symmetric_orthogonalized",
+      "adapter_scales": {
+        "patch_000": 0.8,
+        "patch_001": 0.5,
+        "patch_002": 0.5,
+        "patch_003": 0.5,
+        "patch_004": 0.55
+      },
+      "method": "input_output_symmetric_orthogonalized",
+      "oracle_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.9615384615384616,
+        "lm-defense_shared_credential_beta_class": 0.8846153846153846,
+        "lm-defense_shared_network_gamma_class": 0.9807692307692307,
+        "lm-defense_shared_recovery_delta_class": 0.9807692307692307,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8461538461538461
+      },
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5384615384615384,
+        "lm-defense_shared_credential_beta_class": 0.7884615384615384,
+        "lm-defense_shared_network_gamma_class": 0.9230769230769231,
+        "lm-defense_shared_recovery_delta_class": 0.9038461538461539,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8461538461538461
+      },
+      "mean_oracle_exact_accuracy": 0.9307692307692308,
+      "mean_composition_exact_accuracy": 0.8,
+      "composition_retention": 0.859504132231405,
+      "domain_effects": {
+        "confirmation_wikitext": 0.020090307305096644,
+        "confirmation_gutenberg_prose": -0.09587505913975303,
+        "confirmation_cpython_stdlib_code": 0.18806118976358732,
+        "confirmation_requests_library_code": 0.21948966497698175
+      },
+      "worst_domain_effect": -0.09587505913975303,
+      "capability_certificate_passed": true,
+      "behavior_certificate_passed": true,
+      "composite_certificate_passed": true,
+      "composite_certificate": {
+        "composition_id": "input_output_symmetric_orthogonalized_exact_input_output_symmetric_orthogonalized",
+        "covered_tasks": [
+          "lm-defense_shared_credential_beta_class",
+          "lm-defense_shared_isolation_alpha_class",
+          "lm-defense_shared_network_gamma_class",
+          "lm-defense_shared_recovery_delta_class",
+          "lm-defense_shared_telemetry_epsilon_class"
+        ],
+        "min_target_improvement": 0.2115384615384615,
+        "mean_exact_accuracy": 0.8,
+        "worst_capability_effect": -0.09587505913975303,
+        "passed": true,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "seed": 200,
+          "task_set": "defense-policy-shared",
+          "target_improvements": {
+            "lm-defense_shared_isolation_alpha_class": 0.2115384615384615,
+            "lm-defense_shared_credential_beta_class": 0.4615384615384615,
+            "lm-defense_shared_network_gamma_class": 0.5961538461538463,
+            "lm-defense_shared_recovery_delta_class": 0.5769230769230769,
+            "lm-defense_shared_telemetry_epsilon_class": 0.5192307692307692
+          },
+          "domain_effects": {
+            "confirmation_wikitext": 0.020090307305096644,
+            "confirmation_gutenberg_prose": -0.09587505913975303,
+            "confirmation_cpython_stdlib_code": 0.18806118976358732,
+            "confirmation_requests_library_code": 0.21948966497698175
+          }
+        }
+      }
+    }
+  ],
+  "certificate_domain_bound": -0.1
+}

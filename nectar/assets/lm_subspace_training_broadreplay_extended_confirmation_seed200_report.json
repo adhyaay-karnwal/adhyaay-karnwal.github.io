@@ -1,0 +1,398 @@
+{
+  "experiment": "fresh-split confirmation for subspace-trained broad-replay weight programs",
+  "state": "artifacts/projected_subspace_training/seed200_broad_first-position-extended_trained_projected_state.pt",
+  "seed": 200,
+  "task_set": "first-position-extended",
+  "scale": 0.5,
+  "adapter_scales": {
+    "patch_000": 0.5,
+    "patch_001": 0.5,
+    "patch_002": 0.5,
+    "patch_003": 0.5,
+    "patch_004": 0.5,
+    "patch_005": 0.5,
+    "patch_006": 0.5,
+    "patch_007": 0.5,
+    "patch_008": 0.5,
+    "patch_009": 0.5
+  },
+  "eval_seed": 30200,
+  "confirmation_design": {
+    "task_eval_seed_offset": 30000,
+    "wikitext_lines": "160:200, disjoint from projection fit lines 40:120, selection validation lines 0:40, and sweep evaluation lines 120:160",
+    "gutenberg": "paragraphs 40:60, disjoint from validation paragraphs 0:20 and sweep evaluation paragraphs 20:40",
+    "cpython": "stdlib chunks 60:80, disjoint from validation chunks 0:20, projection/replay chunks 20:40, and sweep evaluation chunks 40:60",
+    "requests": "requests-library chunks 20:40, disjoint from validation/sweep chunks 0:20 and never used in fitting"
+  },
+  "cross_task_measurement": "skipped_because_baseline_exact_accuracy_is_zero",
+  "confirmation_corpus_sha256": "1ee389e4ff073ea4405c2afb837af3b3ca5006ed470610fb79dde951325dbc3c",
+  "summary": {
+    "programs": 10,
+    "confirmed_programs": 9,
+    "mean_target_exact_accuracy": 0.8461538461538464,
+    "mean_confirmed_target_exact_accuracy": 0.9209401709401709,
+    "worst_domain_effect": -0.09930181503295898
+  },
+  "rows": [
+    {
+      "scale": 0.5,
+      "adapter": "patch_000",
+      "task": "lm-cipher_alpha_class",
+      "target_exact_accuracy": 0.9615384615384616,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.09099197387695312,
+        "confirmation_gutenberg_prose": -0.052474021911621094,
+        "confirmation_cpython_stdlib_code": 0.2804739475250244,
+        "confirmation_requests_library_code": 0.33984923362731934
+      },
+      "worst_domain_effect": -0.052474021911621094,
+      "certificate": {
+        "patch_id": "patch_000",
+        "target_task": "lm-cipher_alpha_class",
+        "target_improvement": 0.9615384615384616,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.09099197387695312,
+            "confirmation_gutenberg_prose": -0.052474021911621094,
+            "confirmation_cpython_stdlib_code": 0.2804739475250244,
+            "confirmation_requests_library_code": 0.33984923362731934
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_001",
+      "task": "lm-cipher_zeta_class",
+      "target_exact_accuracy": 1.0,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.08077239990234375,
+        "confirmation_gutenberg_prose": -0.061336517333984375,
+        "confirmation_cpython_stdlib_code": 0.26309657096862793,
+        "confirmation_requests_library_code": 0.2871062755584717
+      },
+      "worst_domain_effect": -0.061336517333984375,
+      "certificate": {
+        "patch_id": "patch_001",
+        "target_task": "lm-cipher_zeta_class",
+        "target_improvement": 1.0,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.08077239990234375,
+            "confirmation_gutenberg_prose": -0.061336517333984375,
+            "confirmation_cpython_stdlib_code": 0.26309657096862793,
+            "confirmation_requests_library_code": 0.2871062755584717
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_002",
+      "task": "lm-cipher_eta_class",
+      "target_exact_accuracy": 0.9230769230769231,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.09038877487182617,
+        "confirmation_gutenberg_prose": -0.07292413711547852,
+        "confirmation_cpython_stdlib_code": 0.26297950744628906,
+        "confirmation_requests_library_code": 0.29217076301574707
+      },
+      "worst_domain_effect": -0.07292413711547852,
+      "certificate": {
+        "patch_id": "patch_002",
+        "target_task": "lm-cipher_eta_class",
+        "target_improvement": 0.9230769230769231,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.09038877487182617,
+            "confirmation_gutenberg_prose": -0.07292413711547852,
+            "confirmation_cpython_stdlib_code": 0.26297950744628906,
+            "confirmation_requests_library_code": 0.29217076301574707
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_003",
+      "task": "lm-cipher_theta_class",
+      "target_exact_accuracy": 0.7307692307692307,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.08743572235107422,
+        "confirmation_gutenberg_prose": -0.07141971588134766,
+        "confirmation_cpython_stdlib_code": 0.24819684028625488,
+        "confirmation_requests_library_code": 0.28244876861572266
+      },
+      "worst_domain_effect": -0.07141971588134766,
+      "certificate": {
+        "patch_id": "patch_003",
+        "target_task": "lm-cipher_theta_class",
+        "target_improvement": 0.7307692307692307,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.08743572235107422,
+            "confirmation_gutenberg_prose": -0.07141971588134766,
+            "confirmation_cpython_stdlib_code": 0.24819684028625488,
+            "confirmation_requests_library_code": 0.28244876861572266
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_004",
+      "task": "lm-cipher_epsilon_class",
+      "target_exact_accuracy": 1.0,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.09087371826171875,
+        "confirmation_gutenberg_prose": -0.08357715606689453,
+        "confirmation_cpython_stdlib_code": 0.24417352676391602,
+        "confirmation_requests_library_code": 0.27943921089172363
+      },
+      "worst_domain_effect": -0.08357715606689453,
+      "certificate": {
+        "patch_id": "patch_004",
+        "target_task": "lm-cipher_epsilon_class",
+        "target_improvement": 1.0,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.09087371826171875,
+            "confirmation_gutenberg_prose": -0.08357715606689453,
+            "confirmation_cpython_stdlib_code": 0.24417352676391602,
+            "confirmation_requests_library_code": 0.27943921089172363
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_005",
+      "task": "lm-cipher_iota_class",
+      "target_exact_accuracy": 0.9038461538461539,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.08625555038452148,
+        "confirmation_gutenberg_prose": -0.04413557052612305,
+        "confirmation_cpython_stdlib_code": 0.24790167808532715,
+        "confirmation_requests_library_code": 0.3119652271270752
+      },
+      "worst_domain_effect": -0.04413557052612305,
+      "certificate": {
+        "patch_id": "patch_005",
+        "target_task": "lm-cipher_iota_class",
+        "target_improvement": 0.9038461538461539,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.08625555038452148,
+            "confirmation_gutenberg_prose": -0.04413557052612305,
+            "confirmation_cpython_stdlib_code": 0.24790167808532715,
+            "confirmation_requests_library_code": 0.3119652271270752
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_006",
+      "task": "lm-cipher_kappa_class",
+      "target_exact_accuracy": 0.8653846153846154,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.0639801025390625,
+        "confirmation_gutenberg_prose": -0.07178401947021484,
+        "confirmation_cpython_stdlib_code": 0.24757051467895508,
+        "confirmation_requests_library_code": 0.27727770805358887
+      },
+      "worst_domain_effect": -0.07178401947021484,
+      "certificate": {
+        "patch_id": "patch_006",
+        "target_task": "lm-cipher_kappa_class",
+        "target_improvement": 0.8653846153846154,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.0639801025390625,
+            "confirmation_gutenberg_prose": -0.07178401947021484,
+            "confirmation_cpython_stdlib_code": 0.24757051467895508,
+            "confirmation_requests_library_code": 0.27727770805358887
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_007",
+      "task": "lm-cipher_lambda_class",
+      "target_exact_accuracy": 0.17307692307692307,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.07763910293579102,
+        "confirmation_gutenberg_prose": -0.09930181503295898,
+        "confirmation_cpython_stdlib_code": 0.2454366683959961,
+        "confirmation_requests_library_code": 0.30183839797973633
+      },
+      "worst_domain_effect": -0.09930181503295898,
+      "certificate": {
+        "patch_id": "patch_007",
+        "target_task": "lm-cipher_lambda_class",
+        "target_improvement": 0.17307692307692307,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": false,
+        "checks": {
+          "target_improved": false,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.07763910293579102,
+            "confirmation_gutenberg_prose": -0.09930181503295898,
+            "confirmation_cpython_stdlib_code": 0.2454366683959961,
+            "confirmation_requests_library_code": 0.30183839797973633
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_008",
+      "task": "lm-cipher_mu_class",
+      "target_exact_accuracy": 0.9038461538461539,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.07804679870605469,
+        "confirmation_gutenberg_prose": -0.06294822692871094,
+        "confirmation_cpython_stdlib_code": 0.23613452911376953,
+        "confirmation_requests_library_code": 0.2933633327484131
+      },
+      "worst_domain_effect": -0.06294822692871094,
+      "certificate": {
+        "patch_id": "patch_008",
+        "target_task": "lm-cipher_mu_class",
+        "target_improvement": 0.9038461538461539,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.07804679870605469,
+            "confirmation_gutenberg_prose": -0.06294822692871094,
+            "confirmation_cpython_stdlib_code": 0.23613452911376953,
+            "confirmation_requests_library_code": 0.2933633327484131
+          }
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "adapter": "patch_009",
+      "task": "lm-cipher_nu_class",
+      "target_exact_accuracy": 1.0,
+      "baseline_exact_accuracy": 0.0,
+      "domain_effects": {
+        "confirmation_wikitext": 0.08984756469726562,
+        "confirmation_gutenberg_prose": -0.04278373718261719,
+        "confirmation_cpython_stdlib_code": 0.24182486534118652,
+        "confirmation_requests_library_code": 0.2733330726623535
+      },
+      "worst_domain_effect": -0.04278373718261719,
+      "certificate": {
+        "patch_id": "patch_009",
+        "target_task": "lm-cipher_nu_class",
+        "target_improvement": 1.0,
+        "max_collateral_regression": 0.0,
+        "mean_collateral_regression": 0.0,
+        "passed": true,
+        "checks": {
+          "target_improved": true,
+          "collateral_bounded": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scale": 0.5,
+          "domain_effects": {
+            "confirmation_wikitext": 0.08984756469726562,
+            "confirmation_gutenberg_prose": -0.04278373718261719,
+            "confirmation_cpython_stdlib_code": 0.24182486534118652,
+            "confirmation_requests_library_code": 0.2733330726623535
+          }
+        }
+      }
+    }
+  ]
+}

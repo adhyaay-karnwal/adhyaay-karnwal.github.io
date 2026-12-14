@@ -1,0 +1,68 @@
+{
+  "experiment": "iterative module-specialization and coactive-consolidation compiler cycle",
+  "validation_frontier": [
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.8615384615384617,
+      "joint_min_improvement": 0.4230769230769231,
+      "joint_worst_domain_effect": 0.011600989561814323,
+      "mean_own_task_module_exact": 0.6846153846153846
+    },
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.873076923076923,
+      "joint_min_improvement": 0.49999999999999994,
+      "joint_worst_domain_effect": 0.017224825901307028,
+      "mean_own_task_module_exact": 0.6846153846153846
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 0,
+      "joint_exact": 0.8423076923076923,
+      "joint_min_improvement": 0.44230769230769235,
+      "joint_worst_domain_effect": 0.0013495443769455662,
+      "mean_own_task_module_exact": 0.7307692307692307
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 1,
+      "joint_exact": 0.8846153846153847,
+      "joint_min_improvement": 0.5192307692307692,
+      "joint_worst_domain_effect": 0.01287391524770598,
+      "mean_own_task_module_exact": 0.7230769230769231
+    }
+  ],
+  "fresh_confirmation": {
+    "baseline_compiled_joint_exact": 0.8576923076923076,
+    "baseline_compiled_mean_own_task_module_exact": 0.6,
+    "first_cycle_joint_exact": 0.8884615384615385,
+    "first_cycle_mean_own_task_module_exact": 0.6730769230769231,
+    "iterative_joint_exact": 0.9,
+    "iterative_min_target_improvement": 0.5192307692307692,
+    "iterative_worst_domain_effect": 0.03943139934340678,
+    "iterative_mean_own_task_module_exact": 0.7153846153846154,
+    "joint_exact_by_policy": {
+      "lm-defense_shared_isolation_alpha_class": 0.9038461538461539,
+      "lm-defense_shared_credential_beta_class": 0.8461538461538461,
+      "lm-defense_shared_network_gamma_class": 0.9615384615384616,
+      "lm-defense_shared_recovery_delta_class": 0.9038461538461539,
+      "lm-defense_shared_telemetry_epsilon_class": 0.8846153846153846
+    },
+    "individual_exact_by_module": {
+      "split_patch_000": 0.4807692307692308,
+      "split_patch_001": 0.4230769230769231,
+      "split_patch_002": 0.9038461538461539,
+      "split_patch_003": 0.8653846153846154,
+      "split_patch_004": 0.9038461538461539
+    },
+    "domain_effects": {
+      "confirmation_wikitext": 0.1793627259129913,
+      "confirmation_gutenberg_prose": 0.03943139934340678,
+      "confirmation_cpython_stdlib_code": 0.3558746035085716,
+      "confirmation_requests_library_code": 0.3913166944587796
+    }
+  },
+  "interpretation": "A second validation-selected specialization/consolidation cycle fresh-confirms at 90.0% joint exact accuracy, 0.519 minimum improvement, +0.039 nats worst-domain effect, and 71.5% mean own-task module accuracy. Relative to the original compiled superposition, this is a pareto improvement from 85.8% / 60.0% to 90.0% / 71.5%. Validation shows the compiler mechanism directly: module specialization raises independence from 68.5% to 73.1% but costs joint behavior, while one coactive consolidation epoch restores joint behavior to 88.5% validation while retaining 72.3% independence."
+}

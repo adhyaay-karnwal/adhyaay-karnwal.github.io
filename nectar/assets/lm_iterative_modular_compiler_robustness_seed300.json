@@ -1,0 +1,66 @@
+{
+  "experiment": "additional heldout-randomization robustness evaluation of a saved modular composition",
+  "state": "artifacts/contrastive_interference_training/seed300_iterative_modular_consolidation_balanced_state.pt",
+  "seed": 300,
+  "rows": [
+    {
+      "eval_seed": 40300,
+      "joint_exact": 0.8846153846153847,
+      "joint_min_improvement": 0.4807692307692308,
+      "joint_worst_domain_effect": 0.03714452636190302,
+      "joint_certificate_passed": true,
+      "mean_own_task_module_exact": 0.7076923076923078,
+      "joint_exact_by_policy": {
+        "lm-defense_shared_isolation_alpha_class": 0.9423076923076923,
+        "lm-defense_shared_credential_beta_class": 0.8076923076923077,
+        "lm-defense_shared_network_gamma_class": 0.8461538461538461,
+        "lm-defense_shared_recovery_delta_class": 0.9038461538461539,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      },
+      "individual_exact_by_module": {
+        "split_patch_000": 0.5192307692307693,
+        "split_patch_001": 0.38461538461538464,
+        "split_patch_002": 0.7692307692307693,
+        "split_patch_003": 0.9423076923076923,
+        "split_patch_004": 0.9230769230769231
+      },
+      "domain_effects": {
+        "shift0_wikitext": 0.18285900212674022,
+        "shift0_gutenberg_prose": 0.03714452636190302,
+        "shift0_cpython_stdlib_code": 0.28904015726215704,
+        "shift0_requests_library_code": 0.30728566291886894
+      }
+    },
+    {
+      "eval_seed": 50300,
+      "joint_exact": 0.8653846153846155,
+      "joint_min_improvement": 0.36538461538461536,
+      "joint_worst_domain_effect": 0.03630470850460554,
+      "joint_certificate_passed": true,
+      "mean_own_task_module_exact": 0.75,
+      "joint_exact_by_policy": {
+        "lm-defense_shared_isolation_alpha_class": 0.9230769230769231,
+        "lm-defense_shared_credential_beta_class": 0.6923076923076923,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.9230769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      },
+      "individual_exact_by_module": {
+        "split_patch_000": 0.5576923076923077,
+        "split_patch_001": 0.5,
+        "split_patch_002": 0.8653846153846154,
+        "split_patch_003": 0.9230769230769231,
+        "split_patch_004": 0.9038461538461539
+      },
+      "domain_effects": {
+        "shift1_wikitext": 0.14235107676760927,
+        "shift1_gutenberg_prose": 0.03630470850460554,
+        "shift1_cpython_stdlib_code": 0.3853978348220348,
+        "shift1_requests_library_code": 0.3494336855859119
+      }
+    }
+  ],
+  "mean_joint_exact": 0.8750000000000001,
+  "mean_own_task_module_exact": 0.7288461538461539,
+  "certificates_passed": 2
+}

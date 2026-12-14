@@ -1,0 +1,764 @@
+{
+  "experiment": "exact composition few-for-many Pareto analysis",
+  "cache": "artifacts/contrastive_symmetric_exact_composition_extended_cache_seed100.json",
+  "method": "input_output_symmetric_orthogonalized",
+  "evaluation_count": 71,
+  "pareto_frontier_count": 28,
+  "pareto_frontier": [
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.150000|patch_001=0.200000|patch_002=0.200000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.15,
+        "patch_001": 0.2,
+        "patch_002": 0.2,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.19,
+      "mean_exact_accuracy": 0.5538461538461539,
+      "min_target_improvement": 0.13461538461538464,
+      "worst_domain_effect": -0.01684786723210241,
+      "capability_damage": 0.01684786723210241,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.46153846153846156,
+        "lm-defense_shared_network_gamma_class": 0.5192307692307693,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.200000|patch_001=0.200000|patch_002=0.200000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.2,
+        "patch_001": 0.2,
+        "patch_002": 0.2,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.2,
+      "mean_exact_accuracy": 0.5615384615384615,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.018726468919874506,
+      "capability_damage": 0.018726468919874506,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6538461538461539,
+        "lm-defense_shared_credential_beta_class": 0.4423076923076923,
+        "lm-defense_shared_network_gamma_class": 0.4807692307692308,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.200000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.2,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.21000000000000002,
+      "mean_exact_accuracy": 0.5653846153846154,
+      "min_target_improvement": 0.15384615384615385,
+      "worst_domain_effect": -0.020906112688682477,
+      "capability_damage": 0.020906112688682477,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6346153846153846,
+        "lm-defense_shared_credential_beta_class": 0.5,
+        "lm-defense_shared_network_gamma_class": 0.4807692307692308,
+        "lm-defense_shared_recovery_delta_class": 0.6153846153846154,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.250000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.25,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.22000000000000003,
+      "mean_exact_accuracy": 0.5807692307692307,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.021639117364653515,
+      "capability_damage": 0.021639117364653515,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6346153846153846,
+        "lm-defense_shared_credential_beta_class": 0.4423076923076923,
+        "lm-defense_shared_network_gamma_class": 0.6153846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.6153846153846154,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.150000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.15,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.22999999999999998,
+      "mean_exact_accuracy": 0.5961538461538461,
+      "min_target_improvement": 0.09615384615384615,
+      "worst_domain_effect": -0.021906243985998053,
+      "capability_damage": 0.021906243985998053,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.4230769230769231,
+        "lm-defense_shared_network_gamma_class": 0.7884615384615384,
+        "lm-defense_shared_recovery_delta_class": 0.5961538461538461,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.300000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.3,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.22999999999999998,
+      "mean_exact_accuracy": 0.6,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.022657349207833022,
+      "capability_damage": 0.022657349207833022,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6346153846153846,
+        "lm-defense_shared_credential_beta_class": 0.4423076923076923,
+        "lm-defense_shared_network_gamma_class": 0.6923076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.250000|patch_002=0.200000|patch_003=0.200000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.25,
+        "patch_002": 0.2,
+        "patch_003": 0.2,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.22000000000000003,
+      "mean_exact_accuracy": 0.5769230769230769,
+      "min_target_improvement": 0.13461538461538464,
+      "worst_domain_effect": -0.022956721803062408,
+      "capability_damage": 0.022956721803062408,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6538461538461539,
+        "lm-defense_shared_credential_beta_class": 0.5384615384615384,
+        "lm-defense_shared_network_gamma_class": 0.46153846153846156,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.150000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.15,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.21000000000000002,
+      "mean_exact_accuracy": 0.6000000000000001,
+      "min_target_improvement": 0.038461538461538436,
+      "worst_domain_effect": -0.02331567755390207,
+      "capability_damage": 0.02331567755390207,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6538461538461539,
+        "lm-defense_shared_credential_beta_class": 0.5576923076923077,
+        "lm-defense_shared_network_gamma_class": 0.36538461538461536,
+        "lm-defense_shared_recovery_delta_class": 0.8269230769230769,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.150000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.15,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.24,
+      "mean_exact_accuracy": 0.6038461538461538,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": -0.02364384525954133,
+      "capability_damage": 0.02364384525954133,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.4423076923076923,
+        "lm-defense_shared_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_recovery_delta_class": 0.5961538461538461,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.200000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.2,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.22000000000000003,
+      "mean_exact_accuracy": 0.6076923076923078,
+      "min_target_improvement": 0.13461538461538464,
+      "worst_domain_effect": -0.02379482813185252,
+      "capability_damage": 0.02379482813185252,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6153846153846154,
+        "lm-defense_shared_credential_beta_class": 0.5576923076923077,
+        "lm-defense_shared_network_gamma_class": 0.46153846153846156,
+        "lm-defense_shared_recovery_delta_class": 0.8076923076923077,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.200000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.2,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.24,
+      "mean_exact_accuracy": 0.6076923076923078,
+      "min_target_improvement": 0.15384615384615385,
+      "worst_domain_effect": -0.023820376525855558,
+      "capability_damage": 0.023820376525855558,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.4807692307692308,
+        "lm-defense_shared_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_recovery_delta_class": 0.5961538461538461,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.250000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.25,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.22999999999999998,
+      "mean_exact_accuracy": 0.6384615384615385,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.024556141818504962,
+      "capability_damage": 0.024556141818504962,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.6153846153846154,
+        "lm-defense_shared_credential_beta_class": 0.5576923076923077,
+        "lm-defense_shared_network_gamma_class": 0.6153846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.8076923076923077,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.300000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.3,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.24,
+      "mean_exact_accuracy": 0.6384615384615384,
+      "min_target_improvement": 0.24999999999999994,
+      "worst_domain_effect": -0.025603753055077227,
+      "capability_damage": 0.025603753055077227,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5961538461538461,
+        "lm-defense_shared_credential_beta_class": 0.5769230769230769,
+        "lm-defense_shared_network_gamma_class": 0.6923076923076923,
+        "lm-defense_shared_recovery_delta_class": 0.7307692307692307,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.350000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.35,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.25,
+      "mean_exact_accuracy": 0.6461538461538463,
+      "min_target_improvement": 0.24999999999999994,
+      "worst_domain_effect": -0.02694279145342282,
+      "capability_damage": 0.02694279145342282,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.6153846153846154,
+        "lm-defense_shared_network_gamma_class": 0.7692307692307693,
+        "lm-defense_shared_recovery_delta_class": 0.6730769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.300000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.3,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.26,
+      "mean_exact_accuracy": 0.65,
+      "min_target_improvement": 0.24999999999999994,
+      "worst_domain_effect": -0.028580103165063875,
+      "capability_damage": 0.028580103165063875,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.5961538461538461,
+        "lm-defense_shared_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_recovery_delta_class": 0.6923076923076923,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5769230769230769
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.350000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.35,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.27,
+      "mean_exact_accuracy": 0.6538461538461539,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.03142172399193388,
+      "capability_damage": 0.03142172399193388,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.5576923076923077,
+        "lm-defense_shared_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_recovery_delta_class": 0.75,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5769230769230769
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.150000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.4,
+        "patch_004": 0.15
+      },
+      "mean_magnitude": 0.28,
+      "mean_exact_accuracy": 0.6807692307692307,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.034568655463087516,
+      "capability_damage": 0.034568655463087516,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.6346153846153846,
+        "lm-defense_shared_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_recovery_delta_class": 0.8269230769230769,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5576923076923077
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.200000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.4,
+        "patch_004": 0.2
+      },
+      "mean_magnitude": 0.29000000000000004,
+      "mean_exact_accuracy": 0.6884615384615385,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.03641514233498011,
+      "capability_damage": 0.03641514233498011,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.6346153846153846,
+        "lm-defense_shared_network_gamma_class": 0.8269230769230769,
+        "lm-defense_shared_recovery_delta_class": 0.8461538461538461,
+        "lm-defense_shared_telemetry_epsilon_class": 0.5576923076923077
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.300000|patch_004=0.400000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.3,
+        "patch_004": 0.4
+      },
+      "mean_magnitude": 0.31,
+      "mean_exact_accuracy": 0.6923076923076923,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.04076976931734233,
+      "capability_damage": 0.04076976931734233,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.5769230769230769,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.6730769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.7884615384615384
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.150000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.15,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.3,
+      "mean_exact_accuracy": 0.7076923076923076,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.040782958848030404,
+      "capability_damage": 0.040782958848030404,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.5961538461538461,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.8846153846153846
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.200000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.2,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.31,
+      "mean_exact_accuracy": 0.7153846153846153,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.04284758816046974,
+      "capability_damage": 0.04284758816046974,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.5961538461538461,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.250000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.25,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.32,
+      "mean_exact_accuracy": 0.7192307692307691,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.04523037604426072,
+      "capability_damage": 0.04523037604426072,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.6153846153846154,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.400000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.4,
+        "patch_004": 0.4
+      },
+      "mean_magnitude": 0.33,
+      "mean_exact_accuracy": 0.7384615384615384,
+      "min_target_improvement": 0.2115384615384615,
+      "worst_domain_effect": -0.04700747255030446,
+      "capability_damage": 0.04700747255030446,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5384615384615384,
+        "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.8461538461538461,
+        "lm-defense_shared_telemetry_epsilon_class": 0.7884615384615384
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.350000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.35,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.33999999999999997,
+      "mean_exact_accuracy": 0.7576923076923077,
+      "min_target_improvement": 0.24999999999999994,
+      "worst_domain_effect": -0.05094973468558184,
+      "capability_damage": 0.05094973468558184,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.6538461538461539,
+        "lm-defense_shared_network_gamma_class": 0.8653846153846154,
+        "lm-defense_shared_recovery_delta_class": 0.7692307692307693,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.4,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.35,
+      "mean_exact_accuracy": 0.776923076923077,
+      "min_target_improvement": 0.24999999999999994,
+      "worst_domain_effect": -0.054285193193579495,
+      "capability_damage": 0.054285193193579495,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5769230769230769,
+        "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+        "lm-defense_shared_network_gamma_class": 0.8846153846153846,
+        "lm-defense_shared_recovery_delta_class": 0.8269230769230769,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.500000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.5,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.37,
+      "mean_exact_accuracy": 0.7923076923076924,
+      "min_target_improvement": 0.23076923076923078,
+      "worst_domain_effect": -0.061914756674125826,
+      "capability_damage": 0.061914756674125826,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+        "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+        "lm-defense_shared_network_gamma_class": 0.9038461538461539,
+        "lm-defense_shared_recovery_delta_class": 0.9038461538461539,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.600000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.4,
+        "patch_004": 0.6
+      },
+      "mean_magnitude": 0.37,
+      "mean_exact_accuracy": 0.7769230769230768,
+      "min_target_improvement": 0.2692307692307692,
+      "worst_domain_effect": -0.06295480187215308,
+      "capability_damage": 0.06295480187215308,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5961538461538461,
+        "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+        "lm-defense_shared_network_gamma_class": 0.9038461538461539,
+        "lm-defense_shared_recovery_delta_class": 0.7884615384615384,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+      }
+    },
+    {
+      "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.600000|patch_004=0.500000",
+      "method": "input_output_symmetric_orthogonalized",
+      "adapter_order": "canonical",
+      "scales": {
+        "patch_000": 0.25,
+        "patch_001": 0.2,
+        "patch_002": 0.4,
+        "patch_003": 0.6,
+        "patch_004": 0.5
+      },
+      "mean_magnitude": 0.39,
+      "mean_exact_accuracy": 0.7961538461538462,
+      "min_target_improvement": 0.2115384615384615,
+      "worst_domain_effect": -0.07084719747559642,
+      "capability_damage": 0.07084719747559642,
+      "composition_exact_accuracy": {
+        "lm-defense_shared_isolation_alpha_class": 0.5384615384615384,
+        "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+        "lm-defense_shared_network_gamma_class": 0.9038461538461539,
+        "lm-defense_shared_recovery_delta_class": 0.9230769230769231,
+        "lm-defense_shared_telemetry_epsilon_class": 0.9423076923076923
+      }
+    }
+  ],
+  "best_mean_exact": {
+    "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.600000|patch_004=0.500000",
+    "method": "input_output_symmetric_orthogonalized",
+    "adapter_order": "canonical",
+    "scales": {
+      "patch_000": 0.25,
+      "patch_001": 0.2,
+      "patch_002": 0.4,
+      "patch_003": 0.6,
+      "patch_004": 0.5
+    },
+    "mean_magnitude": 0.39,
+    "mean_exact_accuracy": 0.7961538461538462,
+    "min_target_improvement": 0.2115384615384615,
+    "worst_domain_effect": -0.07084719747559642,
+    "capability_damage": 0.07084719747559642,
+    "composition_exact_accuracy": {
+      "lm-defense_shared_isolation_alpha_class": 0.5384615384615384,
+      "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+      "lm-defense_shared_network_gamma_class": 0.9038461538461539,
+      "lm-defense_shared_recovery_delta_class": 0.9230769230769231,
+      "lm-defense_shared_telemetry_epsilon_class": 0.9423076923076923
+    }
+  },
+  "best_min_target_improvement": {
+    "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.250000|patch_001=0.200000|patch_002=0.400000|patch_003=0.400000|patch_004=0.600000",
+    "method": "input_output_symmetric_orthogonalized",
+    "adapter_order": "canonical",
+    "scales": {
+      "patch_000": 0.25,
+      "patch_001": 0.2,
+      "patch_002": 0.4,
+      "patch_003": 0.4,
+      "patch_004": 0.6
+    },
+    "mean_magnitude": 0.37,
+    "mean_exact_accuracy": 0.7769230769230768,
+    "min_target_improvement": 0.2692307692307692,
+    "worst_domain_effect": -0.06295480187215308,
+    "capability_damage": 0.06295480187215308,
+    "composition_exact_accuracy": {
+      "lm-defense_shared_isolation_alpha_class": 0.5961538461538461,
+      "lm-defense_shared_credential_beta_class": 0.6730769230769231,
+      "lm-defense_shared_network_gamma_class": 0.9038461538461539,
+      "lm-defense_shared_recovery_delta_class": 0.7884615384615384,
+      "lm-defense_shared_telemetry_epsilon_class": 0.9230769230769231
+    }
+  },
+  "safest": {
+    "key": "input_output_symmetric_orthogonalized|canonical|patch_000=0.150000|patch_001=0.200000|patch_002=0.200000|patch_003=0.200000|patch_004=0.200000",
+    "method": "input_output_symmetric_orthogonalized",
+    "adapter_order": "canonical",
+    "scales": {
+      "patch_000": 0.15,
+      "patch_001": 0.2,
+      "patch_002": 0.2,
+      "patch_003": 0.2,
+      "patch_004": 0.2
+    },
+    "mean_magnitude": 0.19,
+    "mean_exact_accuracy": 0.5538461538461539,
+    "min_target_improvement": 0.13461538461538464,
+    "worst_domain_effect": -0.01684786723210241,
+    "capability_damage": 0.01684786723210241,
+    "composition_exact_accuracy": {
+      "lm-defense_shared_isolation_alpha_class": 0.5576923076923077,
+      "lm-defense_shared_credential_beta_class": 0.46153846153846156,
+      "lm-defense_shared_network_gamma_class": 0.5192307692307693,
+      "lm-defense_shared_recovery_delta_class": 0.6346153846153846,
+      "lm-defense_shared_telemetry_epsilon_class": 0.5961538461538461
+    }
+  },
+  "objectives": {
+    "maximize": [
+      "mean_exact_accuracy",
+      "min_target_improvement",
+      "worst_domain_effect"
+    ],
+    "minimize": [
+      "mean_magnitude"
+    ]
+  },
+  "limitation": "The frontier is over evaluated validation vectors only; it is not proof of global optimality and requires disjoint confirmation before certification."
+}

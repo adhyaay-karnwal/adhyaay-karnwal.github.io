@@ -1,0 +1,60 @@
+{
+  "experiment": "per-adapter magnitude selection from validation sweeps",
+  "seed": 100,
+  "task_set": "defense-policy-shared-noise",
+  "source_reports": [
+    "results/lm_qwen_rank4_noise_combination_validation_sweep_seed100.json",
+    "results/lm_qwen_rank4_noise_combination_validation_sweep_seed100.json"
+  ],
+  "selection_rule": "highest certificate-passing scale on validation sweep data; uncertified adapters fall back to minimum validation collateral regression with 0.02 nats of validation safety margin; confirmation uses disjoint task and capability splits",
+  "scale_map": {
+    "patch_000": 0.025,
+    "patch_001": 0.1,
+    "patch_002": 0.15,
+    "patch_003": 0.15,
+    "patch_004": 0.1
+  },
+  "selection_rows": [
+    {
+      "adapter": "patch_000",
+      "selected_scale": 0.025,
+      "validation_target_exact_accuracy": 0.3269230769230769,
+      "validation_worst_domain_effect": -0.008407638988403576,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_001",
+      "selected_scale": 0.1,
+      "validation_target_exact_accuracy": 0.4423076923076923,
+      "validation_worst_domain_effect": -0.023658932003907562,
+      "certificate_selected": false
+    },
+    {
+      "adapter": "patch_002",
+      "selected_scale": 0.15,
+      "validation_target_exact_accuracy": 0.8076923076923077,
+      "validation_worst_domain_effect": -0.054427579583328,
+      "certificate_selected": true
+    },
+    {
+      "adapter": "patch_003",
+      "selected_scale": 0.15,
+      "validation_target_exact_accuracy": 0.6538461538461539,
+      "validation_worst_domain_effect": -0.049912114222435466,
+      "certificate_selected": true
+    },
+    {
+      "adapter": "patch_004",
+      "selected_scale": 0.1,
+      "validation_target_exact_accuracy": 0.6730769230769231,
+      "validation_worst_domain_effect": -0.0078028998157853025,
+      "certificate_selected": true
+    }
+  ],
+  "summary": {
+    "programs": 5,
+    "mean_validation_target_exact_accuracy": 0.5807692307692307,
+    "worst_validation_domain_effect": -0.054427579583328,
+    "certificate_selected_programs": 3
+  }
+}

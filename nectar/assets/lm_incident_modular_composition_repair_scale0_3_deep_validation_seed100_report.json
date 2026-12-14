@@ -1,0 +1,137 @@
+{
+  "experiment": "composition-aware behavioral repair of modular incident programs",
+  "seed": 100,
+  "state": "artifacts/incident_response_program/seed100_modular_incident_programs_v2_state.pt",
+  "compile_scale": 0.3,
+  "method": "input_output",
+  "correction_examples": 84,
+  "new_correction_examples": 0,
+  "correction_training_examples": 84,
+  "validation_rows": [
+    {
+      "repair_epochs": 2,
+      "exact_accuracy": 0.7395833333333334,
+      "oracle_improvement": 0.6458333333333334,
+      "domain_effects": {
+        "validation_wikitext": 0.0959787403327832,
+        "validation_gutenberg_prose": -0.034931765291796424,
+        "validation_cpython_stdlib_code": 0.4080763822091349,
+        "validation_requests_library_code": 1.0206794136057467
+      },
+      "worst_domain_effect": -0.034931765291796424,
+      "rollout": {
+        "pass_rate": 0.75,
+        "mean_reward": 0.66703125,
+        "mean_availability": 0.8145312499999999,
+        "mean_actions": 3.40625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 17,
+          "disable": 22,
+          "isolate": 24,
+          "rebuild": 5,
+          "throttle": 9
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 7
+        }
+      },
+      "validation_certificate_passed": true,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": true,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "training_loss": 1.2989209412403826
+    },
+    {
+      "repair_epochs": 3,
+      "exact_accuracy": 0.71875,
+      "oracle_improvement": 0.625,
+      "domain_effects": {
+        "validation_wikitext": 0.11363537445116201,
+        "validation_gutenberg_prose": -0.028390384591079787,
+        "validation_cpython_stdlib_code": 0.4412690353193258,
+        "validation_requests_library_code": 1.0472041576872717
+      },
+      "worst_domain_effect": -0.028390384591079787,
+      "rollout": {
+        "pass_rate": 0.59375,
+        "mean_reward": 0.24531250000000004,
+        "mean_availability": 0.8478125,
+        "mean_actions": 3.1875,
+        "action_distribution": {
+          "audit": 32,
+          "block": 18,
+          "disable": 4,
+          "isolate": 25,
+          "rebuild": 6,
+          "rotate": 9,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 12
+        }
+      },
+      "validation_certificate_passed": true,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": true,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "training_loss": 1.2559313431101025
+    },
+    {
+      "repair_epochs": 4,
+      "exact_accuracy": 0.7916666666666666,
+      "oracle_improvement": 0.6979166666666666,
+      "domain_effects": {
+        "validation_wikitext": 0.13214617914446514,
+        "validation_gutenberg_prose": -0.029189593678958126,
+        "validation_cpython_stdlib_code": 0.45426288781500324,
+        "validation_requests_library_code": 1.0634176027887072
+      },
+      "worst_domain_effect": -0.029189593678958126,
+      "rollout": {
+        "pass_rate": 0.625,
+        "mean_reward": 0.4096875,
+        "mean_availability": 0.8121875000000001,
+        "mean_actions": 3.28125,
+        "action_distribution": {
+          "audit": 32,
+          "block": 17,
+          "disable": 8,
+          "isolate": 21,
+          "rebuild": 13,
+          "rotate": 4,
+          "throttle": 10
+        },
+        "failure_counts": {
+          "lateral spread": 9
+        }
+      },
+      "validation_certificate_passed": true,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": true,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "training_loss": 1.078844280737751
+    }
+  ],
+  "validation_only": true
+}

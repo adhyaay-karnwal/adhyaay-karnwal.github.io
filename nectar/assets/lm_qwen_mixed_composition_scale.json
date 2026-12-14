@@ -1,0 +1,48 @@
+{
+  "seed100_validation_selected_scale": 0.5,
+  "seed100_confirmation": {
+    "mean_exact_accuracy": 0.7153846153846153,
+    "min_target_improvement": 0.23076923076923073,
+    "worst_domain_effect": -0.018367568770451204,
+    "certificate_passed": true,
+    "per_policy_exact_accuracy": {
+      "lm-defense_shared_noise_isolation_alpha_class": 0.8269230769230769,
+      "lm-defense_shared_noise_credential_beta_class": 0.7115384615384616,
+      "lm-defense_shared_noise_network_gamma_class": 0.6730769230769231,
+      "lm-defense_shared_noise_recovery_delta_class": 0.7884615384615384,
+      "lm-defense_shared_noise_telemetry_epsilon_class": 0.5769230769230769
+    }
+  },
+  "seed100_additional_randomized_certificates": "2/2",
+  "seed200_validation_rows": [
+    {
+      "scale": 0.25,
+      "mean_exact_accuracy": 0.6230769230769231,
+      "min_target_improvement": 0.11538461538461536,
+      "worst_domain_effect": 0.04550067642981448,
+      "certificate_passed": false
+    },
+    {
+      "scale": 0.5,
+      "mean_exact_accuracy": 0.6115384615384615,
+      "min_target_improvement": 0.13461538461538464,
+      "worst_domain_effect": 0.014672002293437902,
+      "certificate_passed": false
+    },
+    {
+      "scale": 0.75,
+      "mean_exact_accuracy": 0.5692307692307692,
+      "min_target_improvement": 0.19230769230769235,
+      "worst_domain_effect": -0.17372870901913684,
+      "certificate_passed": false
+    },
+    {
+      "scale": 1.0,
+      "mean_exact_accuracy": 0.49230769230769234,
+      "min_target_improvement": 0.0,
+      "worst_domain_effect": -0.8479867207111123,
+      "certificate_passed": false
+    }
+  ],
+  "interpretation": "Exact mixed-rank compilation plus validation-only global magnitude allocation fresh-confirms seed-100 co-active Qwen composition at 71.5% mean exact accuracy, 0.231 minimum improvement, and -0.018 nats worst scoped collateral, with 2/2 additional randomized certificates. The same fixed global magnitude is not yet portable to seed 200, where behavior is safe but below the strict floor; composition-aware repair/allocation remains necessary."
+}

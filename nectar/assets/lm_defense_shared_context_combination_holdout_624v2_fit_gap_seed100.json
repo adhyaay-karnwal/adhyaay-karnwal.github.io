@@ -1,0 +1,76 @@
+{
+  "experiment": "train-fit versus heldout-combination generalization measurement",
+  "seed": 100,
+  "task_set": "defense-policy-shared-context",
+  "state": "artifacts/projected_subspace_training/seed100_broad_defense-policy-shared-context_combination_holdout_v2_context624v2_trained_projected_state.pt",
+  "scale": "per_adapter",
+  "scale_map": "results/lm_subspace_training_broadreplay_defense_shared_context_combination_holdout_624v2_seed100_selected_magnitudes.json",
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "task": "lm-defense_shared_context_isolation_alpha_class",
+      "train_examples": 624,
+      "train_unique_combinations": 352,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.38782051282051283,
+      "validation_examples": 52,
+      "validation_unique_combinations": 37,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.2692307692307692
+    },
+    {
+      "adapter": "patch_001",
+      "task": "lm-defense_shared_context_credential_beta_class",
+      "train_examples": 624,
+      "train_unique_combinations": 338,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.33653846153846156,
+      "validation_examples": 52,
+      "validation_unique_combinations": 40,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_002",
+      "task": "lm-defense_shared_context_network_gamma_class",
+      "train_examples": 624,
+      "train_unique_combinations": 415,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.6618589743589743,
+      "validation_examples": 52,
+      "validation_unique_combinations": 44,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.6346153846153846
+    },
+    {
+      "adapter": "patch_003",
+      "task": "lm-defense_shared_context_recovery_delta_class",
+      "train_examples": 624,
+      "train_unique_combinations": 422,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.4551282051282051,
+      "validation_examples": 52,
+      "validation_unique_combinations": 45,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.5
+    },
+    {
+      "adapter": "patch_004",
+      "task": "lm-defense_shared_context_telemetry_epsilon_class",
+      "train_examples": 624,
+      "train_unique_combinations": 482,
+      "base_train_exact_accuracy": 0.3333333333333333,
+      "patched_train_exact_accuracy": 0.35096153846153844,
+      "validation_examples": 52,
+      "validation_unique_combinations": 41,
+      "base_validation_exact_accuracy": 0.3269230769230769,
+      "patched_validation_exact_accuracy": 0.3269230769230769
+    }
+  ],
+  "summary": {
+    "mean_patched_train_exact_accuracy": 0.4384615384615385,
+    "mean_patched_validation_exact_accuracy": 0.4115384615384615,
+    "mean_base_train_exact_accuracy": 0.3333333333333333,
+    "mean_base_validation_exact_accuracy": 0.3269230769230769
+  }
+}

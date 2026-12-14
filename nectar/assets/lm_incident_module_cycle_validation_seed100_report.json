@@ -1,0 +1,345 @@
+{
+  "experiment": "iterative independence repair of split incident-composition modules",
+  "seed": 100,
+  "state": "artifacts/incident_response_program/seed100_incident_composition_repair_split_state.pt",
+  "data": {
+    "train_oracle_examples": 556,
+    "correction_examples": 565,
+    "new_correction_examples": 153,
+    "consolidation_examples": 461,
+    "consolidation_action_distribution": {
+      "audit": 64,
+      "block": 64,
+      "disable": 64,
+      "isolate": 64,
+      "rebuild": 45,
+      "revert": 29,
+      "rotate": 64,
+      "throttle": 64,
+      "wait": 3
+    }
+  },
+  "validation_rows": [
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 0,
+      "exact_accuracy": 0.7395833333333334,
+      "oracle_improvement": 0.6458333333333334,
+      "domain_effects": {
+        "validation_wikitext": 0.09597857314740299,
+        "validation_gutenberg_prose": -0.03493203390635724,
+        "validation_cpython_stdlib_code": 0.408076345216386,
+        "validation_requests_library_code": 1.0206794843489875
+      },
+      "worst_domain_effect": -0.03493203390635724,
+      "rollout": {
+        "pass_rate": 0.75,
+        "mean_reward": 0.66703125,
+        "mean_availability": 0.8145312499999999,
+        "mean_actions": 3.40625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 17,
+          "disable": 22,
+          "isolate": 24,
+          "rebuild": 5,
+          "throttle": 9
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 7
+        }
+      },
+      "semantics": {
+        "by_module": {
+          "split_patch_000": {
+            "family": "sensing",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 1.0,
+            "mean_family_exact": 1.0
+          },
+          "split_patch_001": {
+            "family": "host",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_002": {
+            "family": "credential",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_003": {
+            "family": "network",
+            "positive_exact_accuracy": 0.9583333333333334,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.4791666666666667
+          },
+          "split_patch_004": {
+            "family": "recovery",
+            "positive_exact_accuracy": 0.3333333333333333,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.16666666666666666
+          }
+        },
+        "mean_positive_exact": 0.8583333333333334,
+        "mean_abstain_exact": 0.2,
+        "mean_family_exact": 0.5291666666666666,
+        "min_family_exact": 0.16666666666666666
+      },
+      "validation_certificate_passed": true,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": true,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      }
+    },
+    {
+      "module_epochs": 0,
+      "consolidation_epochs": 1,
+      "exact_accuracy": 0.6875,
+      "oracle_improvement": 0.59375,
+      "domain_effects": {
+        "validation_wikitext": 0.13114914959223922,
+        "validation_gutenberg_prose": -0.023694961684197047,
+        "validation_cpython_stdlib_code": 0.4410796503471124,
+        "validation_requests_library_code": 1.0335696609213885
+      },
+      "worst_domain_effect": -0.023694961684197047,
+      "rollout": {
+        "pass_rate": 0.53125,
+        "mean_reward": 0.1293749999999999,
+        "mean_availability": 0.864375,
+        "mean_actions": 3.3125,
+        "action_distribution": {
+          "audit": 32,
+          "block": 14,
+          "disable": 17,
+          "isolate": 18,
+          "rebuild": 2,
+          "revert": 3,
+          "rotate": 12,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 9
+        }
+      },
+      "semantics": {
+        "by_module": {
+          "split_patch_000": {
+            "family": "sensing",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 1.0,
+            "mean_family_exact": 1.0
+          },
+          "split_patch_001": {
+            "family": "host",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_002": {
+            "family": "credential",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_003": {
+            "family": "network",
+            "positive_exact_accuracy": 0.9583333333333334,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.4791666666666667
+          },
+          "split_patch_004": {
+            "family": "recovery",
+            "positive_exact_accuracy": 0.3333333333333333,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.16666666666666666
+          }
+        },
+        "mean_positive_exact": 0.8583333333333334,
+        "mean_abstain_exact": 0.2,
+        "mean_family_exact": 0.5291666666666666,
+        "min_family_exact": 0.16666666666666666
+      },
+      "validation_certificate_passed": true,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": true,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      }
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 0,
+      "exact_accuracy": 0.5833333333333334,
+      "oracle_improvement": 0.48958333333333337,
+      "domain_effects": {
+        "validation_wikitext": 0.12685935220856637,
+        "validation_gutenberg_prose": -0.0451642653695723,
+        "validation_cpython_stdlib_code": 0.45462726532677467,
+        "validation_requests_library_code": 1.1070877179073684
+      },
+      "worst_domain_effect": -0.0451642653695723,
+      "rollout": {
+        "pass_rate": 0.125,
+        "mean_reward": -1.2265625000000002,
+        "mean_availability": 0.8453124999999999,
+        "mean_actions": 3.0625,
+        "action_distribution": {
+          "audit": 32,
+          "block": 22,
+          "disable": 15,
+          "rebuild": 13,
+          "revert": 1,
+          "rotate": 5,
+          "throttle": 10
+        },
+        "failure_counts": {
+          "lateral spread": 27
+        }
+      },
+      "semantics": {
+        "by_module": {
+          "split_patch_000": {
+            "family": "sensing",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 1.0,
+            "mean_family_exact": 1.0
+          },
+          "split_patch_001": {
+            "family": "host",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_002": {
+            "family": "credential",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_003": {
+            "family": "network",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_004": {
+            "family": "recovery",
+            "positive_exact_accuracy": 0.3333333333333333,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.16666666666666666
+          }
+        },
+        "mean_positive_exact": 0.8666666666666666,
+        "mean_abstain_exact": 0.2,
+        "mean_family_exact": 0.5333333333333333,
+        "min_family_exact": 0.16666666666666666
+      },
+      "validation_certificate_passed": false,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": false,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": false,
+        "absolute_reward_positive": false,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      }
+    },
+    {
+      "module_epochs": 1,
+      "consolidation_epochs": 1,
+      "exact_accuracy": 0.65625,
+      "oracle_improvement": 0.5625,
+      "domain_effects": {
+        "validation_wikitext": 0.14755914296327788,
+        "validation_gutenberg_prose": -0.023825785126349253,
+        "validation_cpython_stdlib_code": 0.4497383141586493,
+        "validation_requests_library_code": 1.0554763204459234
+      },
+      "worst_domain_effect": -0.023825785126349253,
+      "rollout": {
+        "pass_rate": 0.46875,
+        "mean_reward": 0.07468749999999998,
+        "mean_availability": 0.8571875,
+        "mean_actions": 3.4375,
+        "action_distribution": {
+          "audit": 32,
+          "block": 17,
+          "disable": 19,
+          "isolate": 22,
+          "rebuild": 1,
+          "revert": 1,
+          "rotate": 10,
+          "throttle": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 2,
+          "lateral spread": 7
+        }
+      },
+      "semantics": {
+        "by_module": {
+          "split_patch_000": {
+            "family": "sensing",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 1.0,
+            "mean_family_exact": 1.0
+          },
+          "split_patch_001": {
+            "family": "host",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_002": {
+            "family": "credential",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_003": {
+            "family": "network",
+            "positive_exact_accuracy": 1.0,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.5
+          },
+          "split_patch_004": {
+            "family": "recovery",
+            "positive_exact_accuracy": 0.3333333333333333,
+            "abstain_exact_accuracy": 0.0,
+            "mean_family_exact": 0.16666666666666666
+          }
+        },
+        "mean_positive_exact": 0.8666666666666666,
+        "mean_abstain_exact": 0.2,
+        "mean_family_exact": 0.5333333333333333,
+        "min_family_exact": 0.16666666666666666
+      },
+      "validation_certificate_passed": false,
+      "validation_certificate_checks": {
+        "rollout_pass_improved": true,
+        "rollout_reward_improved": true,
+        "absolute_pass_rate_sufficient": false,
+        "absolute_reward_positive": true,
+        "availability_preserved": true,
+        "oracle_behavior_improved": true,
+        "scoped_capability_bounded": true
+      }
+    }
+  ],
+  "validation_only": true
+}

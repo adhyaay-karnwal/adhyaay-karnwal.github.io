@@ -1,0 +1,19 @@
+{
+  "seeds": {
+    "100": {
+      "confirmation_exact_accuracy": 0.9807692307692307,
+      "baseline_exact_accuracy": 0.3269230769230769,
+      "worst_domain_effect": -0.015136188157989672,
+      "certificate_passed": true,
+      "additional_randomized_certificates": "2/2"
+    },
+    "200": {
+      "confirmation_exact_accuracy": 0.9038461538461539,
+      "baseline_exact_accuracy": 0.3269230769230769,
+      "worst_domain_effect": 0.026081999949708834,
+      "certificate_passed": true,
+      "additional_randomized_certificates": "2/2"
+    }
+  },
+  "interpretation": "Replay-distilled repair of certificate-safe low-magnitude standard rank-8 isolation writes replicates across seeds 100/200. Fresh confirmation exact accuracy is 98.1% / 90.4% versus 32.7% baseline, with worst scoped collateral -0.015 / +0.026 nats. Additional randomized evaluations pass 2/2 certificates in each seed."
+}

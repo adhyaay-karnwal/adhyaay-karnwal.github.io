@@ -1,0 +1,62 @@
+{
+  "initial_control": {
+    "exact_accuracy": 0.4230769230769231,
+    "worst_domain_effect": -0.017295318908407964,
+    "certificate_passed": false
+  },
+  "validation_rows": [
+    {
+      "repair_epochs": 1,
+      "exact_accuracy": 0.40384615384615385,
+      "target_improvement": 0.07692307692307693,
+      "worst_domain_effect": -0.06066095215583145,
+      "certificate_passed": false,
+      "domain_effects": {
+        "validation_wikitext": 0.009517220767930823,
+        "validation_gutenberg_prose": 0.029138213985568928,
+        "validation_cpython_stdlib_code": -0.021482093626681742,
+        "validation_requests_library_code": -0.06066095215583145
+      }
+    },
+    {
+      "repair_epochs": 2,
+      "exact_accuracy": 0.8653846153846154,
+      "target_improvement": 0.5384615384615385,
+      "worst_domain_effect": 0.015189608798940935,
+      "certificate_passed": true,
+      "domain_effects": {
+        "validation_wikitext": 0.015189608798940935,
+        "validation_gutenberg_prose": 0.03494351026214648,
+        "validation_cpython_stdlib_code": 0.03733023087901133,
+        "validation_requests_library_code": 0.017139066144900905
+      }
+    },
+    {
+      "repair_epochs": 4,
+      "exact_accuracy": 0.9807692307692307,
+      "target_improvement": 0.6538461538461537,
+      "worst_domain_effect": -0.01758418613464352,
+      "certificate_passed": true,
+      "domain_effects": {
+        "validation_wikitext": 0.029039640373440978,
+        "validation_gutenberg_prose": 0.047093784416115,
+        "validation_cpython_stdlib_code": 0.017342003621259927,
+        "validation_requests_library_code": -0.01758418613464352
+      }
+    }
+  ],
+  "fresh_confirmation": {
+    "exact_accuracy": 0.9807692307692307,
+    "baseline_exact_accuracy": 0.3269230769230769,
+    "target_improvement": 0.6538461538461537,
+    "worst_domain_effect": -0.015136188157989672,
+    "certificate_passed": true,
+    "domain_effects": {
+      "confirmation_wikitext": 0.03298429105591394,
+      "confirmation_gutenberg_prose": 0.0464329402338608,
+      "confirmation_cpython_stdlib_code": -0.015136188157989672,
+      "confirmation_requests_library_code": 0.0015397948649393811
+    }
+  },
+  "interpretation": "Starting from the certificate-safe low-magnitude standard rank-8 isolation write, replay-distilled repair fresh-confirms at 98.1% exact accuracy versus 32.7% baseline with -0.015 nats worst scoped collateral. This differs sharply from repair of the high-behavior contrastive artifact, which moved along a catastrophic-collateral frontier."
+}

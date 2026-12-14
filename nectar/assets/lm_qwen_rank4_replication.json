@@ -1,0 +1,103 @@
+{
+  "seed100": {
+    "programs": 5,
+    "confirmed_programs": 4,
+    "mean_target_exact_accuracy": 0.6384615384615384,
+    "mean_confirmed_target_exact_accuracy": 0.7115384615384615,
+    "worst_domain_effect": -0.05713499998170901
+  },
+  "seed200": {
+    "programs": 5,
+    "confirmed_programs": 2,
+    "mean_target_exact_accuracy": 0.46923076923076934,
+    "mean_confirmed_target_exact_accuracy": 0.6826923076923077,
+    "worst_domain_effect": -0.06443343553893222
+  },
+  "rows": {
+    "100": [
+      {
+        "task": "lm-defense_shared_noise_isolation_alpha_class",
+        "scale": 0.025,
+        "target_exact_accuracy": 0.34615384615384615,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.013869055420605125,
+        "certificate_passed": false
+      },
+      {
+        "task": "lm-defense_shared_noise_credential_beta_class",
+        "scale": 0.1,
+        "target_exact_accuracy": 0.5384615384615384,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.022154848827914186,
+        "certificate_passed": true
+      },
+      {
+        "task": "lm-defense_shared_noise_network_gamma_class",
+        "scale": 0.15,
+        "target_exact_accuracy": 0.8653846153846154,
+        "baseline_exact_accuracy": 0.34615384615384615,
+        "worst_domain_effect": -0.05713499998170901,
+        "certificate_passed": true
+      },
+      {
+        "task": "lm-defense_shared_noise_recovery_delta_class",
+        "scale": 0.15,
+        "target_exact_accuracy": 0.6538461538461539,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.05301840362245258,
+        "certificate_passed": true
+      },
+      {
+        "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+        "scale": 0.1,
+        "target_exact_accuracy": 0.7884615384615384,
+        "baseline_exact_accuracy": 0.34615384615384615,
+        "worst_domain_effect": -0.01719493680587325,
+        "certificate_passed": true
+      }
+    ],
+    "200": [
+      {
+        "task": "lm-defense_shared_noise_isolation_alpha_class",
+        "scale": 0.025,
+        "target_exact_accuracy": 0.3269230769230769,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.001989459167546226,
+        "certificate_passed": false
+      },
+      {
+        "task": "lm-defense_shared_noise_credential_beta_class",
+        "scale": 0.2,
+        "target_exact_accuracy": 0.7692307692307693,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.06443343553893222,
+        "certificate_passed": true
+      },
+      {
+        "task": "lm-defense_shared_noise_network_gamma_class",
+        "scale": 0.1,
+        "target_exact_accuracy": 0.5961538461538461,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.03254755801800391,
+        "certificate_passed": true
+      },
+      {
+        "task": "lm-defense_shared_noise_recovery_delta_class",
+        "scale": 0.025,
+        "target_exact_accuracy": 0.3269230769230769,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.0005448133332683902,
+        "certificate_passed": false
+      },
+      {
+        "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+        "scale": 0.05,
+        "target_exact_accuracy": 0.3269230769230769,
+        "baseline_exact_accuracy": 0.3269230769230769,
+        "worst_domain_effect": -0.004286487365129155,
+        "certificate_passed": false
+      }
+    ]
+  },
+  "interpretation": "Rank-4 Qwen compositional writes replicate positively but incompletely: credential and network pass in both seeds, while recovery and telemetry pass in seed 100 but remain at baseline in seed 200. Confirmed-program mean exact is 71.2% in seed 100 and 68.3% in seed 200, but library mean falls from 63.8% to 46.9%. Per-write repair or rank allocation is required."
+}

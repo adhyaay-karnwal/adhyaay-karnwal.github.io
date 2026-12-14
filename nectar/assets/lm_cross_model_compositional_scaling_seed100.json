@@ -1,0 +1,240 @@
+{
+  "experiment": "cross-model compositional-generalization magnitude frontier comparison",
+  "seed": 100,
+  "task_set": "defense-policy-shared-noise",
+  "distilgpt2": {
+    "scale_summaries": [
+      {
+        "scale": 0.1,
+        "mean_target_exact_accuracy": 0.5230769230769231,
+        "certified_programs": 3,
+        "worst_domain_effect": -0.008187294006347656,
+        "mean_worst_domain_effect": -0.005916690826416016
+      },
+      {
+        "scale": 0.15,
+        "mean_target_exact_accuracy": 0.6192307692307693,
+        "certified_programs": 4,
+        "worst_domain_effect": -0.016721725463867188,
+        "mean_worst_domain_effect": -0.013303375244140625
+      },
+      {
+        "scale": 0.2,
+        "mean_target_exact_accuracy": 0.6923076923076923,
+        "certified_programs": 5,
+        "worst_domain_effect": -0.028869152069091797,
+        "mean_worst_domain_effect": -0.024343204498291016
+      },
+      {
+        "scale": 0.25,
+        "mean_target_exact_accuracy": 0.7807692307692308,
+        "certified_programs": 5,
+        "worst_domain_effect": -0.046207427978515625,
+        "mean_worst_domain_effect": -0.03980875015258789
+      },
+      {
+        "scale": 0.3,
+        "mean_target_exact_accuracy": 0.8346153846153846,
+        "certified_programs": 5,
+        "worst_domain_effect": -0.07265949249267578,
+        "mean_worst_domain_effect": -0.060726070404052736
+      },
+      {
+        "scale": 0.35,
+        "mean_target_exact_accuracy": 0.8538461538461538,
+        "certified_programs": 4,
+        "worst_domain_effect": -0.10854148864746094,
+        "mean_worst_domain_effect": -0.08845539093017578
+      },
+      {
+        "scale": 0.4,
+        "mean_target_exact_accuracy": 0.8923076923076924,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.15652227401733398,
+        "mean_worst_domain_effect": -0.12479400634765625
+      },
+      {
+        "scale": 0.45,
+        "mean_target_exact_accuracy": 0.9038461538461539,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.22002840042114258,
+        "mean_worst_domain_effect": -0.1720973014831543
+      },
+      {
+        "scale": 0.5,
+        "mean_target_exact_accuracy": 0.9153846153846154,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.3033256530761719,
+        "mean_worst_domain_effect": -0.2334427833557129
+      },
+      {
+        "scale": 0.75,
+        "mean_target_exact_accuracy": 0.9538461538461538,
+        "certified_programs": 0,
+        "worst_domain_effect": -1.2249813079833984,
+        "mean_worst_domain_effect": -0.9189780235290528
+      },
+      {
+        "scale": 1.0,
+        "mean_target_exact_accuracy": 0.9461538461538461,
+        "certified_programs": 0,
+        "worst_domain_effect": -3.4368538856506348,
+        "mean_worst_domain_effect": -2.706795597076416
+      }
+    ],
+    "adapter_output_norms": {
+      "patch_000": {
+        "frobenius_norm": 39.519065758419366,
+        "rms": 0.06860948916392251
+      },
+      "patch_001": {
+        "frobenius_norm": 40.053550018057976,
+        "rms": 0.0695374132257951
+      },
+      "patch_002": {
+        "frobenius_norm": 36.031461280011406,
+        "rms": 0.06255462027779758
+      },
+      "patch_003": {
+        "frobenius_norm": 37.44424827268348,
+        "rms": 0.06500737547340882
+      },
+      "patch_004": {
+        "frobenius_norm": 38.91352649955999,
+        "rms": 0.06755820572840278
+      }
+    }
+  },
+  "qwen2_5_0_5b": {
+    "scale_summaries": [
+      {
+        "scale": 0.025,
+        "mean_target_exact_accuracy": 0.39230769230769236,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.001621686401696465,
+        "mean_worst_domain_effect": -0.00023984998909662992
+      },
+      {
+        "scale": 0.05,
+        "mean_target_exact_accuracy": 0.4115384615384615,
+        "certified_programs": 1,
+        "worst_domain_effect": -0.3751609617981222,
+        "mean_worst_domain_effect": -0.08115497085971697
+      },
+      {
+        "scale": 0.075,
+        "mean_target_exact_accuracy": 0.43076923076923074,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.5336842208169035,
+        "mean_worst_domain_effect": -0.17838621889272846
+      },
+      {
+        "scale": 0.1,
+        "mean_target_exact_accuracy": 0.3576923076923077,
+        "certified_programs": 0,
+        "worst_domain_effect": -0.7443039866331285,
+        "mean_worst_domain_effect": -0.37729603190196903
+      },
+      {
+        "scale": 0.125,
+        "mean_target_exact_accuracy": 0.35769230769230764,
+        "certified_programs": 0,
+        "worst_domain_effect": -1.4526541102063524,
+        "mean_worst_domain_effect": -1.0611479776467057
+      },
+      {
+        "scale": 0.15,
+        "mean_target_exact_accuracy": 0.3230769230769231,
+        "certified_programs": 0,
+        "worst_domain_effect": -3.4543045293885983,
+        "mean_worst_domain_effect": -1.9249333392180303
+      },
+      {
+        "scale": 0.2,
+        "mean_target_exact_accuracy": 0.3384615384615385,
+        "certified_programs": 0,
+        "worst_domain_effect": -7.102400102959753,
+        "mean_worst_domain_effect": -5.317407659742935
+      },
+      {
+        "scale": 0.25,
+        "mean_target_exact_accuracy": 0.35,
+        "certified_programs": 0,
+        "worst_domain_effect": -9.573020089877256,
+        "mean_worst_domain_effect": -7.426919003882899
+      },
+      {
+        "scale": 0.3,
+        "mean_target_exact_accuracy": 0.35,
+        "certified_programs": 0,
+        "worst_domain_effect": -7.657568186334094,
+        "mean_worst_domain_effect": -7.097813069636376
+      },
+      {
+        "scale": 0.35,
+        "mean_target_exact_accuracy": 0.3384615384615385,
+        "certified_programs": 0,
+        "worst_domain_effect": -8.165172261875517,
+        "mean_worst_domain_effect": -7.250797957049022
+      },
+      {
+        "scale": 0.4,
+        "mean_target_exact_accuracy": 0.33076923076923076,
+        "certified_programs": 0,
+        "worst_domain_effect": -7.847983536003248,
+        "mean_worst_domain_effect": -6.9630681039811275
+      },
+      {
+        "scale": 0.45,
+        "mean_target_exact_accuracy": 0.3384615384615385,
+        "certified_programs": 0,
+        "worst_domain_effect": -7.320478583963482,
+        "mean_worst_domain_effect": -6.610436131464816
+      },
+      {
+        "scale": 0.5,
+        "mean_target_exact_accuracy": 0.3923076923076923,
+        "certified_programs": 0,
+        "worst_domain_effect": -6.852125822850267,
+        "mean_worst_domain_effect": -6.399908813386048
+      },
+      {
+        "scale": 0.75,
+        "mean_target_exact_accuracy": 0.44230769230769235,
+        "certified_programs": 0,
+        "worst_domain_effect": -6.5625423149935305,
+        "mean_worst_domain_effect": -5.965931821399028
+      },
+      {
+        "scale": 1.0,
+        "mean_target_exact_accuracy": 0.47307692307692306,
+        "certified_programs": 0,
+        "worst_domain_effect": -7.381216599391056,
+        "mean_worst_domain_effect": -6.115106818965478
+      }
+    ],
+    "adapter_output_norms": {
+      "patch_000": {
+        "frobenius_norm": 43.642451951806315,
+        "rms": 0.029183195674498254
+      },
+      "patch_001": {
+        "frobenius_norm": 49.83033627376031,
+        "rms": 0.033320961333910736
+      },
+      "patch_002": {
+        "frobenius_norm": 52.76690190729807,
+        "rms": 0.03528460832581611
+      },
+      "patch_003": {
+        "frobenius_norm": 48.117044943827345,
+        "rms": 0.03217530351926576
+      },
+      "patch_004": {
+        "frobenius_norm": 47.962758213796675,
+        "rms": 0.03207213379274728
+      }
+    }
+  },
+  "interpretation": "distilgpt2 exhibits a gradual behavior/collateral magnitude frontier with certificate-passing scales, while Qwen2.5-0.5B shows a sharp collateral cliff before comparable compositional behavior emerges. Temporal transfer therefore does not imply compositional weight-program transfer."
+}

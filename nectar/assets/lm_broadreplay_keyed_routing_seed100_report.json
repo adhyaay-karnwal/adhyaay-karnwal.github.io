@@ -1,0 +1,51 @@
+{
+  "experiment": "explicit certificate-scope routing for broad-replay subspace-trained programs",
+  "state": "artifacts/projected_subspace_training/seed100_broad_scale0.5_state.pt",
+  "seed": 100,
+  "eval_seed_offset": 30000,
+  "routing_rule": "select the weight program whose certificate scope names the cipher operation in the instruction; abstain if no scope matches",
+  "summary": {
+    "mean_routed_exact_accuracy": 0.9384615384615385,
+    "mixed_stream_exact_accuracy": 0.9384615384615385,
+    "mean_base_exact_accuracy": 0.0,
+    "routed_prompts": 260,
+    "abstentions": 0,
+    "misrouted_prompts": 0
+  },
+  "rows": [
+    {
+      "task": "lm-cipher_alpha_class",
+      "route_key": "alpha",
+      "adapter": "patch_000",
+      "exact_accuracy": 1.0
+    },
+    {
+      "task": "lm-cipher_zeta_class",
+      "route_key": "zeta",
+      "adapter": "patch_001",
+      "exact_accuracy": 1.0
+    },
+    {
+      "task": "lm-cipher_eta_class",
+      "route_key": "eta",
+      "adapter": "patch_002",
+      "exact_accuracy": 0.9423076923076923
+    },
+    {
+      "task": "lm-cipher_theta_class",
+      "route_key": "theta",
+      "adapter": "patch_003",
+      "exact_accuracy": 0.9423076923076923
+    },
+    {
+      "task": "lm-cipher_epsilon_class",
+      "route_key": "epsilon",
+      "adapter": "patch_004",
+      "exact_accuracy": 0.8076923076923077
+    }
+  ],
+  "limits": [
+    "the cipher trigger is intentionally explicit; this validates certificate-scope routing, not learned scope inference",
+    "overlapping or ambiguous scopes require conflict certificates and abstention beyond this test"
+  ]
+}

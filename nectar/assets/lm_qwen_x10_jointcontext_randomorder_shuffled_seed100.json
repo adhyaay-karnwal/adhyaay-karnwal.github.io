@@ -1,0 +1,476 @@
+{
+  "experiment": "individual-write joint-context single-query decomposition",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_repairfinal_state_seed100.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 52,
+  "base": {
+    "isolation": 0.4230769230769231,
+    "credential": 0.25,
+    "network": 0.38461538461538464,
+    "recovery": 0.2692307692307692,
+    "telemetry": 0.21153846153846154,
+    "containment": 0.4423076923076923,
+    "identity": 0.5576923076923077,
+    "vulnerability": 0.25,
+    "data": 0.4230769230769231,
+    "deception": 0.25,
+    "mean_exact_accuracy": 0.34615384615384615,
+    "per_operation_majority_baseline_accuracy": {
+      "isolation": 0.3888888888888889,
+      "credential": 0.4166666666666667,
+      "network": 0.3888888888888889,
+      "recovery": 0.4074074074074074,
+      "telemetry": 0.4305555555555556,
+      "containment": 0.5,
+      "identity": 0.5833333333333334,
+      "vulnerability": 0.5740740740740741,
+      "data": 0.4166666666666667,
+      "deception": 0.5277777777777778
+    },
+    "mean_majority_baseline_accuracy": 0.46342592592592596,
+    "per_operation_majority_normalized_accuracy": {
+      "isolation": 0.05594405594405592,
+      "credential": -0.2857142857142858,
+      "network": -0.006993006993006968,
+      "recovery": -0.23317307692307693,
+      "telemetry": -0.3846153846153847,
+      "containment": -0.11538461538461542,
+      "identity": -0.06153846153846159,
+      "vulnerability": -0.7608695652173912,
+      "data": 0.010989010989010952,
+      "deception": -0.5882352941176471
+    },
+    "mean_majority_normalized_accuracy": -0.23695906235708025
+  },
+  "individual_write_exact_accuracy": {
+    "patch_000": 0.4423076923076923,
+    "patch_001": 0.9230769230769231,
+    "patch_002": 0.8269230769230769,
+    "patch_003": 0.9615384615384616,
+    "patch_004": 0.9423076923076923,
+    "patch_005": 0.9423076923076923,
+    "patch_006": 0.8846153846153846,
+    "patch_007": 0.8461538461538461,
+    "patch_008": 0.9230769230769231,
+    "patch_009": 0.8461538461538461
+  },
+  "individual_write_majority_normalized_accuracy": {
+    "patch_000": 0.08741258741258737,
+    "patch_001": 0.8681318681318682,
+    "patch_002": 0.7167832167832167,
+    "patch_003": 0.9350961538461541,
+    "patch_004": 0.898686679174484,
+    "patch_005": 0.8846153846153846,
+    "patch_006": 0.723076923076923,
+    "patch_007": 0.6387959866220736,
+    "patch_008": 0.8681318681318682,
+    "patch_009": 0.67420814479638
+  },
+  "individual_write_mean_exact_accuracy": 0.8538461538461538,
+  "individual_write_mean_majority_normalized_accuracy": 0.729493881259094,
+  "externally_routed_joint_exact_accuracy": 0.17307692307692307,
+  "incorrect_prediction_rows": {
+    "patch_000": [
+      {
+        "index": 2,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 3,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 5,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 7,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 8,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 9,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 11,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 12,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 14,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 15,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 16,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 17,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 18,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 20,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 21,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 22,
+        "target": "red",
+        "prediction": "green"
+      },
+      {
+        "index": 23,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 34,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 36,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 37,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 39,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 40,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 42,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 43,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 46,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 47,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 49,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 50,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 51,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ],
+    "patch_001": [
+      {
+        "index": 9,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 19,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 32,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 46,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ],
+    "patch_002": [
+      {
+        "index": 9,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 13,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 16,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 18,
+        "target": "red",
+        "prediction": "green"
+      },
+      {
+        "index": 21,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 26,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 27,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 44,
+        "target": "red",
+        "prediction": "green"
+      },
+      {
+        "index": 50,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_003": [
+      {
+        "index": 21,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 41,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ],
+    "patch_004": [
+      {
+        "index": 1,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 6,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 39,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_005": [
+      {
+        "index": 12,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 28,
+        "target": "red",
+        "prediction": "green"
+      },
+      {
+        "index": 37,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ],
+    "patch_006": [
+      {
+        "index": 15,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 17,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 21,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 22,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 37,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 38,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_007": [
+      {
+        "index": 2,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 3,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 14,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 23,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 31,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 32,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 35,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 39,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ],
+    "patch_008": [
+      {
+        "index": 9,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 15,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 32,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 38,
+        "target": "blue",
+        "prediction": "green"
+      }
+    ],
+    "patch_009": [
+      {
+        "index": 1,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 6,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 12,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 16,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 18,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 29,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 36,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 43,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ]
+  },
+  "base_mean_exact_accuracy": 0.34615384615384615,
+  "interpretation": "Each row activates exactly one certified source write and evaluates only its matching operation inside the full ten-section joint context. High individual accuracy plus low co-active accuracy implicates superposition interference; low individual accuracy implicates missing joint-context binding in the source writes themselves. Externally routed joint exactness concatenates the independently predicted operation labels without autoregressive serialization."
+}

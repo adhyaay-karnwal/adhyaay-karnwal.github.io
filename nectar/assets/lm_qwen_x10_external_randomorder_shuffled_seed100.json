@@ -1,0 +1,34 @@
+{
+  "experiment": "external section-level decomposition of ten-policy joint prompts",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_repairfinal_state_seed100.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 52,
+  "individual_write_exact_accuracy": {
+    "patch_000": 0.9807692307692307,
+    "patch_001": 1.0,
+    "patch_002": 0.9615384615384616,
+    "patch_003": 0.9423076923076923,
+    "patch_004": 0.9423076923076923,
+    "patch_005": 0.9807692307692307,
+    "patch_006": 1.0,
+    "patch_007": 0.9038461538461539,
+    "patch_008": 1.0,
+    "patch_009": 0.7884615384615384
+  },
+  "individual_write_majority_normalized_accuracy": {
+    "patch_000": 0.9685314685314683,
+    "patch_001": 1.0,
+    "patch_002": 0.937062937062937,
+    "patch_003": 0.9026442307692307,
+    "patch_004": 0.898686679174484,
+    "patch_005": 0.9615384615384615,
+    "patch_006": 1.0,
+    "patch_007": 0.774247491638796,
+    "patch_008": 1.0,
+    "patch_009": 0.5520361990950226
+  },
+  "individual_write_mean_exact_accuracy": 0.95,
+  "individual_write_mean_majority_normalized_accuracy": 0.89947474678104,
+  "externally_decomposed_joint_exact_accuracy": 0.6153846153846154,
+  "interpretation": "Each joint prompt is deterministically parsed into operation sections, each section is rewritten as the corresponding independent operation query, and the certified source write for that operation predicts one label; joint exactness concatenates those independent predictions. This validates a modular decomposition operator for separable sections. It does not solve monolithic co-active execution, interacting-context binding, or cases where operation sections cannot be isolated."
+}

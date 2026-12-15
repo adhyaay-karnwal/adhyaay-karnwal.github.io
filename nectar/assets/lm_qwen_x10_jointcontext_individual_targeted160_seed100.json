@@ -1,0 +1,242 @@
+{
+  "experiment": "individual-write joint-context single-query decomposition",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_writerepair_targeted160_merged_state_seed100.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 52,
+  "base": {
+    "isolation": 0.4230769230769231,
+    "credential": 0.28846153846153844,
+    "network": 0.36538461538461536,
+    "recovery": 0.4230769230769231,
+    "telemetry": 0.3076923076923077,
+    "containment": 0.5,
+    "identity": 0.5384615384615384,
+    "vulnerability": 0.11538461538461539,
+    "data": 0.4423076923076923,
+    "deception": 0.23076923076923078,
+    "mean_exact_accuracy": 0.3634615384615385,
+    "per_operation_majority_baseline_accuracy": {
+      "isolation": 0.3888888888888889,
+      "credential": 0.4166666666666667,
+      "network": 0.3888888888888889,
+      "recovery": 0.4074074074074074,
+      "telemetry": 0.4305555555555556,
+      "containment": 0.5,
+      "identity": 0.5833333333333334,
+      "vulnerability": 0.5740740740740741,
+      "data": 0.4166666666666667,
+      "deception": 0.5277777777777778
+    },
+    "mean_majority_baseline_accuracy": 0.46342592592592596,
+    "per_operation_majority_normalized_accuracy": {
+      "isolation": 0.05594405594405592,
+      "credential": -0.2197802197802199,
+      "network": -0.038461538461538505,
+      "recovery": 0.026442307692307723,
+      "telemetry": -0.2157598499061914,
+      "containment": 0.0,
+      "identity": -0.10769230769230785,
+      "vulnerability": -1.0769230769230769,
+      "data": 0.043956043956043904,
+      "deception": -0.6289592760180995
+    },
+    "mean_majority_normalized_accuracy": -0.21612338611890264
+  },
+  "individual_write_exact_accuracy": {
+    "patch_000": 1.0,
+    "patch_001": 1.0,
+    "patch_002": 0.9615384615384616,
+    "patch_003": 0.9807692307692307,
+    "patch_004": 0.9038461538461539,
+    "patch_005": 1.0,
+    "patch_006": 0.9038461538461539,
+    "patch_007": 0.8846153846153846,
+    "patch_008": 1.0,
+    "patch_009": 0.7884615384615384
+  },
+  "individual_write_majority_normalized_accuracy": {
+    "patch_000": 1.0,
+    "patch_001": 1.0,
+    "patch_002": 0.937062937062937,
+    "patch_003": 0.967548076923077,
+    "patch_004": 0.8311444652908068,
+    "patch_005": 1.0,
+    "patch_006": 0.7692307692307693,
+    "patch_007": 0.7290969899665551,
+    "patch_008": 1.0,
+    "patch_009": 0.5520361990950226
+  },
+  "individual_write_mean_exact_accuracy": 0.9423076923076923,
+  "individual_write_mean_majority_normalized_accuracy": 0.8786119437569168,
+  "externally_routed_joint_exact_accuracy": 0.5769230769230769,
+  "incorrect_prediction_rows": {
+    "patch_000": [],
+    "patch_001": [],
+    "patch_002": [
+      {
+        "index": 12,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 37,
+        "target": "green",
+        "prediction": "red"
+      }
+    ],
+    "patch_003": [
+      {
+        "index": 12,
+        "target": "blue",
+        "prediction": "green"
+      }
+    ],
+    "patch_004": [
+      {
+        "index": 14,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 27,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 33,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 44,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 49,
+        "target": "green",
+        "prediction": "red"
+      }
+    ],
+    "patch_005": [],
+    "patch_006": [
+      {
+        "index": 10,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 22,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 23,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 44,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 49,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_007": [
+      {
+        "index": 0,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 17,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 24,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 39,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 42,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 48,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ],
+    "patch_008": [],
+    "patch_009": [
+      {
+        "index": 4,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 12,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 19,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 21,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 30,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 33,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 38,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 39,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 44,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 48,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 51,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ]
+  },
+  "base_mean_exact_accuracy": 0.3634615384615385,
+  "interpretation": "Each row activates exactly one certified source write and evaluates only its matching operation inside the full ten-section joint context. High individual accuracy plus low co-active accuracy implicates superposition interference; low individual accuracy implicates missing joint-context binding in the source writes themselves. Externally routed joint exactness concatenates the independently predicted operation labels without autoregressive serialization."
+}

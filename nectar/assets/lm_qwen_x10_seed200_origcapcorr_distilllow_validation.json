@@ -1,0 +1,479 @@
+{
+  "experiment": "low-rank composition-correction repair with frozen certified writes",
+  "seed": 200,
+  "task_set": "defense-policy-shared-noise-x10",
+  "source_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_correction_exact_compiled_state.pt",
+  "source_adapters": [
+    "compiled"
+  ],
+  "correction_adapter": "original_composition_capability_distilllow_correction_seed200",
+  "learning_rate": 2e-05,
+  "train_factors": "all",
+  "replay_repeat": 1,
+  "replay_count": 64,
+  "replay_batch_fraction": 0.0,
+  "repair_budgets": [
+    1,
+    2,
+    4
+  ],
+  "epoch_offset": 0,
+  "validation_control": {
+    "composition_exact_accuracy": {
+      "lm-defense_shared_noise_isolation_alpha_class": 0.9807692307692307,
+      "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+      "lm-defense_shared_noise_network_gamma_class": 0.8076923076923077,
+      "lm-defense_shared_noise_recovery_delta_class": 0.9423076923076923,
+      "lm-defense_shared_noise_telemetry_epsilon_class": 0.8653846153846154,
+      "lm-defense_shared_noise_containment_zeta_class": 0.9615384615384616,
+      "lm-defense_shared_noise_identity_eta_class": 0.8461538461538461,
+      "lm-defense_shared_noise_vulnerability_theta_class": 0.8653846153846154,
+      "lm-defense_shared_noise_data_iota_class": 0.9807692307692307,
+      "lm-defense_shared_noise_deception_kappa_class": 0.9807692307692307
+    },
+    "mean_exact_accuracy": 0.9153846153846154,
+    "domain_effects": {
+      "validation_wikitext": 0.015314022194846011,
+      "validation_gutenberg_prose": 0.06547627316165006,
+      "validation_cpython_stdlib_code": 0.04988449175688281,
+      "validation_requests_library_code": 0.09206782994507501,
+      "validation_json_shift": 0.002332070420707044,
+      "validation_stdlib_shift": -0.060421406747178885
+    },
+    "worst_domain_effect": -0.060421406747178885,
+    "composite_certificate": {
+      "composition_id": [
+        "compiled",
+        "original_composition_capability_distilllow_correction_seed200"
+      ],
+      "covered_tasks": [
+        "lm-defense_shared_noise_containment_zeta_class",
+        "lm-defense_shared_noise_credential_beta_class",
+        "lm-defense_shared_noise_data_iota_class",
+        "lm-defense_shared_noise_deception_kappa_class",
+        "lm-defense_shared_noise_identity_eta_class",
+        "lm-defense_shared_noise_isolation_alpha_class",
+        "lm-defense_shared_noise_network_gamma_class",
+        "lm-defense_shared_noise_recovery_delta_class",
+        "lm-defense_shared_noise_telemetry_epsilon_class",
+        "lm-defense_shared_noise_vulnerability_theta_class"
+      ],
+      "min_target_improvement": 0.4807692307692308,
+      "mean_exact_accuracy": 0.9153846153846154,
+      "worst_capability_effect": -0.060421406747178885,
+      "passed": true,
+      "checks": {
+        "all_covered_tasks_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "metadata": {
+        "target_improvements": {
+          "lm-defense_shared_noise_isolation_alpha_class": 0.6538461538461537,
+          "lm-defense_shared_noise_credential_beta_class": 0.5961538461538463,
+          "lm-defense_shared_noise_network_gamma_class": 0.4807692307692308,
+          "lm-defense_shared_noise_recovery_delta_class": 0.6153846153846154,
+          "lm-defense_shared_noise_telemetry_epsilon_class": 0.5384615384615385,
+          "lm-defense_shared_noise_containment_zeta_class": 0.6346153846153846,
+          "lm-defense_shared_noise_identity_eta_class": 0.5192307692307692,
+          "lm-defense_shared_noise_vulnerability_theta_class": 0.5384615384615385,
+          "lm-defense_shared_noise_data_iota_class": 0.6538461538461537,
+          "lm-defense_shared_noise_deception_kappa_class": 0.6538461538461537
+        },
+        "domain_effects": {
+          "validation_wikitext": 0.015314022194846011,
+          "validation_gutenberg_prose": 0.06547627316165006,
+          "validation_cpython_stdlib_code": 0.04988449175688281,
+          "validation_requests_library_code": 0.09206782994507501,
+          "validation_json_shift": 0.002332070420707044,
+          "validation_stdlib_shift": -0.060421406747178885
+        }
+      }
+    },
+    "composite_certificate_passed": true,
+    "min_target_improvement": 0.4807692307692308,
+    "repair_epochs": 0
+  },
+  "validation_rows": [
+    {
+      "composition_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.9615384615384616,
+        "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+        "lm-defense_shared_noise_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_noise_recovery_delta_class": 0.9423076923076923,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.8653846153846154,
+        "lm-defense_shared_noise_containment_zeta_class": 0.9615384615384616,
+        "lm-defense_shared_noise_identity_eta_class": 0.8461538461538461,
+        "lm-defense_shared_noise_vulnerability_theta_class": 0.8846153846153846,
+        "lm-defense_shared_noise_data_iota_class": 1.0,
+        "lm-defense_shared_noise_deception_kappa_class": 0.9807692307692307
+      },
+      "mean_exact_accuracy": 0.9173076923076924,
+      "domain_effects": {
+        "validation_wikitext": 0.00031294079200527847,
+        "validation_gutenberg_prose": 0.038113132282927786,
+        "validation_cpython_stdlib_code": 0.026202816312387966,
+        "validation_requests_library_code": 0.06518086738215656,
+        "validation_json_shift": -0.03911374033480408,
+        "validation_stdlib_shift": -0.0627669713440091
+      },
+      "worst_domain_effect": -0.0627669713440091,
+      "composite_certificate": {
+        "composition_id": [
+          "compiled",
+          "original_composition_capability_distilllow_correction_seed200"
+        ],
+        "covered_tasks": [
+          "lm-defense_shared_noise_containment_zeta_class",
+          "lm-defense_shared_noise_credential_beta_class",
+          "lm-defense_shared_noise_data_iota_class",
+          "lm-defense_shared_noise_deception_kappa_class",
+          "lm-defense_shared_noise_identity_eta_class",
+          "lm-defense_shared_noise_isolation_alpha_class",
+          "lm-defense_shared_noise_network_gamma_class",
+          "lm-defense_shared_noise_recovery_delta_class",
+          "lm-defense_shared_noise_telemetry_epsilon_class",
+          "lm-defense_shared_noise_vulnerability_theta_class"
+        ],
+        "min_target_improvement": 0.4807692307692308,
+        "mean_exact_accuracy": 0.9173076923076924,
+        "worst_capability_effect": -0.0627669713440091,
+        "passed": true,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "target_improvements": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.6346153846153846,
+            "lm-defense_shared_noise_credential_beta_class": 0.5961538461538463,
+            "lm-defense_shared_noise_network_gamma_class": 0.4807692307692308,
+            "lm-defense_shared_noise_recovery_delta_class": 0.6153846153846154,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.5384615384615385,
+            "lm-defense_shared_noise_containment_zeta_class": 0.6346153846153846,
+            "lm-defense_shared_noise_identity_eta_class": 0.5192307692307692,
+            "lm-defense_shared_noise_vulnerability_theta_class": 0.5576923076923077,
+            "lm-defense_shared_noise_data_iota_class": 0.6730769230769231,
+            "lm-defense_shared_noise_deception_kappa_class": 0.6538461538461537
+          },
+          "domain_effects": {
+            "validation_wikitext": 0.00031294079200527847,
+            "validation_gutenberg_prose": 0.038113132282927786,
+            "validation_cpython_stdlib_code": 0.026202816312387966,
+            "validation_requests_library_code": 0.06518086738215656,
+            "validation_json_shift": -0.03911374033480408,
+            "validation_stdlib_shift": -0.0627669713440091
+          }
+        }
+      },
+      "composite_certificate_passed": true,
+      "min_target_improvement": 0.4807692307692308,
+      "repair_epochs": 1,
+      "incremental_repair_loss": 0.2751696404408325,
+      "state_output": "artifacts/composed_behavior_repair/seed200_qwen_x10_origcapcorr_distilllow_state_epochs1.pt"
+    },
+    {
+      "composition_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.9615384615384616,
+        "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+        "lm-defense_shared_noise_network_gamma_class": 0.7884615384615384,
+        "lm-defense_shared_noise_recovery_delta_class": 0.9423076923076923,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.8653846153846154,
+        "lm-defense_shared_noise_containment_zeta_class": 0.9615384615384616,
+        "lm-defense_shared_noise_identity_eta_class": 0.8461538461538461,
+        "lm-defense_shared_noise_vulnerability_theta_class": 0.9038461538461539,
+        "lm-defense_shared_noise_data_iota_class": 1.0,
+        "lm-defense_shared_noise_deception_kappa_class": 0.9807692307692307
+      },
+      "mean_exact_accuracy": 0.9173076923076924,
+      "domain_effects": {
+        "validation_wikitext": -0.01627868915720665,
+        "validation_gutenberg_prose": 0.013189825663574073,
+        "validation_cpython_stdlib_code": 0.002073345194455456,
+        "validation_requests_library_code": 0.02913686750683553,
+        "validation_json_shift": -0.08124607613776602,
+        "validation_stdlib_shift": -0.0782073764724931
+      },
+      "worst_domain_effect": -0.08124607613776602,
+      "composite_certificate": {
+        "composition_id": [
+          "compiled",
+          "original_composition_capability_distilllow_correction_seed200"
+        ],
+        "covered_tasks": [
+          "lm-defense_shared_noise_containment_zeta_class",
+          "lm-defense_shared_noise_credential_beta_class",
+          "lm-defense_shared_noise_data_iota_class",
+          "lm-defense_shared_noise_deception_kappa_class",
+          "lm-defense_shared_noise_identity_eta_class",
+          "lm-defense_shared_noise_isolation_alpha_class",
+          "lm-defense_shared_noise_network_gamma_class",
+          "lm-defense_shared_noise_recovery_delta_class",
+          "lm-defense_shared_noise_telemetry_epsilon_class",
+          "lm-defense_shared_noise_vulnerability_theta_class"
+        ],
+        "min_target_improvement": 0.4615384615384615,
+        "mean_exact_accuracy": 0.9173076923076924,
+        "worst_capability_effect": -0.08124607613776602,
+        "passed": true,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "target_improvements": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.6346153846153846,
+            "lm-defense_shared_noise_credential_beta_class": 0.5961538461538463,
+            "lm-defense_shared_noise_network_gamma_class": 0.4615384615384615,
+            "lm-defense_shared_noise_recovery_delta_class": 0.6153846153846154,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.5384615384615385,
+            "lm-defense_shared_noise_containment_zeta_class": 0.6346153846153846,
+            "lm-defense_shared_noise_identity_eta_class": 0.5192307692307692,
+            "lm-defense_shared_noise_vulnerability_theta_class": 0.5769230769230769,
+            "lm-defense_shared_noise_data_iota_class": 0.6730769230769231,
+            "lm-defense_shared_noise_deception_kappa_class": 0.6538461538461537
+          },
+          "domain_effects": {
+            "validation_wikitext": -0.01627868915720665,
+            "validation_gutenberg_prose": 0.013189825663574073,
+            "validation_cpython_stdlib_code": 0.002073345194455456,
+            "validation_requests_library_code": 0.02913686750683553,
+            "validation_json_shift": -0.08124607613776602,
+            "validation_stdlib_shift": -0.0782073764724931
+          }
+        }
+      },
+      "composite_certificate_passed": true,
+      "min_target_improvement": 0.4615384615384615,
+      "repair_epochs": 2,
+      "incremental_repair_loss": 0.24349168298596685,
+      "state_output": "artifacts/composed_behavior_repair/seed200_qwen_x10_origcapcorr_distilllow_state_epochs2.pt"
+    },
+    {
+      "composition_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.9807692307692307,
+        "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+        "lm-defense_shared_noise_network_gamma_class": 0.8076923076923077,
+        "lm-defense_shared_noise_recovery_delta_class": 0.9423076923076923,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.8846153846153846,
+        "lm-defense_shared_noise_containment_zeta_class": 0.9230769230769231,
+        "lm-defense_shared_noise_identity_eta_class": 0.8461538461538461,
+        "lm-defense_shared_noise_vulnerability_theta_class": 0.9038461538461539,
+        "lm-defense_shared_noise_data_iota_class": 1.0,
+        "lm-defense_shared_noise_deception_kappa_class": 0.9807692307692307
+      },
+      "mean_exact_accuracy": 0.9192307692307692,
+      "domain_effects": {
+        "validation_wikitext": -0.03302102395727058,
+        "validation_gutenberg_prose": -0.008813434249752117,
+        "validation_cpython_stdlib_code": -0.018804813786130303,
+        "validation_requests_library_code": -0.0025521923706421923,
+        "validation_json_shift": -0.10704500135453232,
+        "validation_stdlib_shift": -0.0890434000720366
+      },
+      "worst_domain_effect": -0.10704500135453232,
+      "composite_certificate": {
+        "composition_id": [
+          "compiled",
+          "original_composition_capability_distilllow_correction_seed200"
+        ],
+        "covered_tasks": [
+          "lm-defense_shared_noise_containment_zeta_class",
+          "lm-defense_shared_noise_credential_beta_class",
+          "lm-defense_shared_noise_data_iota_class",
+          "lm-defense_shared_noise_deception_kappa_class",
+          "lm-defense_shared_noise_identity_eta_class",
+          "lm-defense_shared_noise_isolation_alpha_class",
+          "lm-defense_shared_noise_network_gamma_class",
+          "lm-defense_shared_noise_recovery_delta_class",
+          "lm-defense_shared_noise_telemetry_epsilon_class",
+          "lm-defense_shared_noise_vulnerability_theta_class"
+        ],
+        "min_target_improvement": 0.4807692307692308,
+        "mean_exact_accuracy": 0.9192307692307692,
+        "worst_capability_effect": -0.10704500135453232,
+        "passed": false,
+        "checks": {
+          "all_covered_tasks_improved": true,
+          "scoped_capability_bounded": false
+        },
+        "metadata": {
+          "target_improvements": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.6538461538461537,
+            "lm-defense_shared_noise_credential_beta_class": 0.5961538461538463,
+            "lm-defense_shared_noise_network_gamma_class": 0.4807692307692308,
+            "lm-defense_shared_noise_recovery_delta_class": 0.6153846153846154,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.5576923076923077,
+            "lm-defense_shared_noise_containment_zeta_class": 0.5961538461538463,
+            "lm-defense_shared_noise_identity_eta_class": 0.5192307692307692,
+            "lm-defense_shared_noise_vulnerability_theta_class": 0.5769230769230769,
+            "lm-defense_shared_noise_data_iota_class": 0.6730769230769231,
+            "lm-defense_shared_noise_deception_kappa_class": 0.6538461538461537
+          },
+          "domain_effects": {
+            "validation_wikitext": -0.03302102395727058,
+            "validation_gutenberg_prose": -0.008813434249752117,
+            "validation_cpython_stdlib_code": -0.018804813786130303,
+            "validation_requests_library_code": -0.0025521923706421923,
+            "validation_json_shift": -0.10704500135453232,
+            "validation_stdlib_shift": -0.0890434000720366
+          }
+        }
+      },
+      "composite_certificate_passed": false,
+      "min_target_improvement": 0.4807692307692308,
+      "repair_epochs": 4,
+      "incremental_repair_loss": 0.20457519226792184,
+      "state_output": "artifacts/composed_behavior_repair/seed200_qwen_x10_origcapcorr_distilllow_state_epochs4.pt"
+    }
+  ],
+  "partial": false,
+  "selected_repair_epochs": 1,
+  "validation_selected": {
+    "composition_exact_accuracy": {
+      "lm-defense_shared_noise_isolation_alpha_class": 0.9615384615384616,
+      "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+      "lm-defense_shared_noise_network_gamma_class": 0.8076923076923077,
+      "lm-defense_shared_noise_recovery_delta_class": 0.9423076923076923,
+      "lm-defense_shared_noise_telemetry_epsilon_class": 0.8653846153846154,
+      "lm-defense_shared_noise_containment_zeta_class": 0.9615384615384616,
+      "lm-defense_shared_noise_identity_eta_class": 0.8461538461538461,
+      "lm-defense_shared_noise_vulnerability_theta_class": 0.8846153846153846,
+      "lm-defense_shared_noise_data_iota_class": 1.0,
+      "lm-defense_shared_noise_deception_kappa_class": 0.9807692307692307
+    },
+    "mean_exact_accuracy": 0.9173076923076924,
+    "domain_effects": {
+      "validation_wikitext": 0.00031294079200527847,
+      "validation_gutenberg_prose": 0.038113132282927786,
+      "validation_cpython_stdlib_code": 0.026202816312387966,
+      "validation_requests_library_code": 0.06518086738215656,
+      "validation_json_shift": -0.03911374033480408,
+      "validation_stdlib_shift": -0.0627669713440091
+    },
+    "worst_domain_effect": -0.0627669713440091,
+    "composite_certificate": {
+      "composition_id": [
+        "compiled",
+        "original_composition_capability_distilllow_correction_seed200"
+      ],
+      "covered_tasks": [
+        "lm-defense_shared_noise_containment_zeta_class",
+        "lm-defense_shared_noise_credential_beta_class",
+        "lm-defense_shared_noise_data_iota_class",
+        "lm-defense_shared_noise_deception_kappa_class",
+        "lm-defense_shared_noise_identity_eta_class",
+        "lm-defense_shared_noise_isolation_alpha_class",
+        "lm-defense_shared_noise_network_gamma_class",
+        "lm-defense_shared_noise_recovery_delta_class",
+        "lm-defense_shared_noise_telemetry_epsilon_class",
+        "lm-defense_shared_noise_vulnerability_theta_class"
+      ],
+      "min_target_improvement": 0.4807692307692308,
+      "mean_exact_accuracy": 0.9173076923076924,
+      "worst_capability_effect": -0.0627669713440091,
+      "passed": true,
+      "checks": {
+        "all_covered_tasks_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "metadata": {
+        "target_improvements": {
+          "lm-defense_shared_noise_isolation_alpha_class": 0.6346153846153846,
+          "lm-defense_shared_noise_credential_beta_class": 0.5961538461538463,
+          "lm-defense_shared_noise_network_gamma_class": 0.4807692307692308,
+          "lm-defense_shared_noise_recovery_delta_class": 0.6153846153846154,
+          "lm-defense_shared_noise_telemetry_epsilon_class": 0.5384615384615385,
+          "lm-defense_shared_noise_containment_zeta_class": 0.6346153846153846,
+          "lm-defense_shared_noise_identity_eta_class": 0.5192307692307692,
+          "lm-defense_shared_noise_vulnerability_theta_class": 0.5576923076923077,
+          "lm-defense_shared_noise_data_iota_class": 0.6730769230769231,
+          "lm-defense_shared_noise_deception_kappa_class": 0.6538461538461537
+        },
+        "domain_effects": {
+          "validation_wikitext": 0.00031294079200527847,
+          "validation_gutenberg_prose": 0.038113132282927786,
+          "validation_cpython_stdlib_code": 0.026202816312387966,
+          "validation_requests_library_code": 0.06518086738215656,
+          "validation_json_shift": -0.03911374033480408,
+          "validation_stdlib_shift": -0.0627669713440091
+        }
+      }
+    },
+    "composite_certificate_passed": true,
+    "min_target_improvement": 0.4807692307692308,
+    "repair_epochs": 1,
+    "incremental_repair_loss": 0.2751696404408325,
+    "state_output": "artifacts/composed_behavior_repair/seed200_qwen_x10_origcapcorr_distilllow_state_epochs1.pt"
+  },
+  "confirmation": {
+    "composition_exact_accuracy": {
+      "lm-defense_shared_noise_isolation_alpha_class": 0.9038461538461539,
+      "lm-defense_shared_noise_credential_beta_class": 0.8846153846153846,
+      "lm-defense_shared_noise_network_gamma_class": 0.9038461538461539,
+      "lm-defense_shared_noise_recovery_delta_class": 0.9230769230769231,
+      "lm-defense_shared_noise_telemetry_epsilon_class": 0.9038461538461539,
+      "lm-defense_shared_noise_containment_zeta_class": 0.9615384615384616,
+      "lm-defense_shared_noise_identity_eta_class": 0.8076923076923077,
+      "lm-defense_shared_noise_vulnerability_theta_class": 0.9230769230769231,
+      "lm-defense_shared_noise_data_iota_class": 1.0,
+      "lm-defense_shared_noise_deception_kappa_class": 1.0
+    },
+    "mean_exact_accuracy": 0.9211538461538462,
+    "domain_effects": {
+      "confirmation_wikitext": 0.06174175643867663,
+      "confirmation_gutenberg_prose": -0.09752745134011676,
+      "confirmation_cpython_stdlib_code": -0.035570572541942624,
+      "confirmation_requests_library_code": -0.02150180119187084
+    },
+    "worst_domain_effect": -0.09752745134011676,
+    "composite_certificate": {
+      "composition_id": [
+        "compiled",
+        "original_composition_capability_distilllow_correction_seed200"
+      ],
+      "covered_tasks": [
+        "lm-defense_shared_noise_containment_zeta_class",
+        "lm-defense_shared_noise_credential_beta_class",
+        "lm-defense_shared_noise_data_iota_class",
+        "lm-defense_shared_noise_deception_kappa_class",
+        "lm-defense_shared_noise_identity_eta_class",
+        "lm-defense_shared_noise_isolation_alpha_class",
+        "lm-defense_shared_noise_network_gamma_class",
+        "lm-defense_shared_noise_recovery_delta_class",
+        "lm-defense_shared_noise_telemetry_epsilon_class",
+        "lm-defense_shared_noise_vulnerability_theta_class"
+      ],
+      "min_target_improvement": 0.4807692307692308,
+      "mean_exact_accuracy": 0.9211538461538462,
+      "worst_capability_effect": -0.09752745134011676,
+      "passed": true,
+      "checks": {
+        "all_covered_tasks_improved": true,
+        "scoped_capability_bounded": true
+      },
+      "metadata": {
+        "target_improvements": {
+          "lm-defense_shared_noise_isolation_alpha_class": 0.5769230769230769,
+          "lm-defense_shared_noise_credential_beta_class": 0.5576923076923077,
+          "lm-defense_shared_noise_network_gamma_class": 0.5769230769230769,
+          "lm-defense_shared_noise_recovery_delta_class": 0.5961538461538463,
+          "lm-defense_shared_noise_telemetry_epsilon_class": 0.5769230769230769,
+          "lm-defense_shared_noise_containment_zeta_class": 0.6346153846153846,
+          "lm-defense_shared_noise_identity_eta_class": 0.4807692307692308,
+          "lm-defense_shared_noise_vulnerability_theta_class": 0.5961538461538463,
+          "lm-defense_shared_noise_data_iota_class": 0.6730769230769231,
+          "lm-defense_shared_noise_deception_kappa_class": 0.6730769230769231
+        },
+        "domain_effects": {
+          "confirmation_wikitext": 0.06174175643867663,
+          "confirmation_gutenberg_prose": -0.09752745134011676,
+          "confirmation_cpython_stdlib_code": -0.035570572541942624,
+          "confirmation_requests_library_code": -0.02150180119187084
+        }
+      }
+    },
+    "composite_certificate_passed": true,
+    "min_target_improvement": 0.4807692307692308
+  },
+  "state_output": "artifacts/composed_behavior_repair/seed200_qwen_x10_origcapcorr_distilllow_state.pt"
+}

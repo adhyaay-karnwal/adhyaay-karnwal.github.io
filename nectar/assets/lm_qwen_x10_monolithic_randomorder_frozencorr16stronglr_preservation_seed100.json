@@ -1,0 +1,13 @@
+{
+  "experiment": "frozen-write exact preservation audit for randomized printed-output-order correction",
+  "source_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_direct_replay64_state_seed100_epochs4.pt",
+  "corrected_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_randomorder_frozencorr16stronglr_sweep_state_seed100_interp0.9.pt",
+  "compiled_source_parameter_count": 240,
+  "compiled_source_parameters_missing": [],
+  "compiled_source_max_absolute_difference": 0.0,
+  "compiled_source_all_bitwise_equal": true,
+  "correction_parameter_count": 240,
+  "validation_parameter_interpolation_coefficient": 0.9,
+  "effective_bilinear_correction_scale": 0.81,
+  "interpretation": "The certified source-write adapter matrices are unchanged bitwise; randomized-order behavior is supplied by the separate correction adapter. This supports exact modular preservation of source writes, not semantic independence or input-section-order invariance."
+}

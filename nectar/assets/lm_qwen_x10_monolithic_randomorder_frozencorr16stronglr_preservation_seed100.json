@@ -1,13 +1,17 @@
 {
-  "experiment": "frozen-write exact preservation audit for randomized printed-output-order correction",
-  "source_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_direct_replay64_state_seed100_epochs4.pt",
+  "experiment": "frozen-operator provenance and preservation audit for randomized printed-output-order correction",
+  "original_exact_write_state": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "immediate_source_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_direct_replay64_state_seed100_epochs4.pt",
   "corrected_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_randomorder_frozencorr16stronglr_sweep_state_seed100_interp0.9.pt",
-  "compiled_source_parameter_count": 240,
-  "compiled_source_parameters_missing": [],
-  "compiled_source_max_absolute_difference": 0.0,
-  "compiled_source_all_bitwise_equal": true,
+  "immediate_source_parameter_count": 240,
+  "immediate_source_parameters_missing": [],
+  "immediate_source_max_absolute_difference": 0.0,
+  "immediate_source_all_bitwise_equal": true,
+  "original_exact_write_parameter_count": 240,
+  "original_exact_to_immediate_source_max_absolute_difference": 0.018462322652339935,
+  "original_exact_to_immediate_source_changed_parameter_count": 240,
   "correction_parameter_count": 240,
   "validation_parameter_interpolation_coefficient": 0.9,
   "effective_bilinear_correction_scale": 0.81,
-  "interpretation": "The certified source-write adapter matrices are unchanged bitwise; randomized-order behavior is supplied by the separate correction adapter. This supports exact modular preservation of source writes, not semantic independence or input-section-order invariance."
+  "interpretation": "The correction preserves its immediate fixed-order monolithic source artifact bitwise, but that immediate source was itself behaviorally repaired and differs from the original exact compiled ten-write library in every measured adapter matrix. These results therefore validate frozen-operator correction and ordering generalization, not exact modular preservation of the original certified write library."
 }

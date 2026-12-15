@@ -1,0 +1,213 @@
+{
+  "experiment": "additional heldout-randomization robustness evaluation of individual weight programs",
+  "state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_state.pt",
+  "seed": 200,
+  "scale_map": {
+    "patch_000": 1.0,
+    "patch_001": 1.0,
+    "patch_002": 1.0,
+    "patch_003": 1.0,
+    "patch_004": 1.0,
+    "patch_005": 1.0,
+    "patch_006": 1.0,
+    "patch_007": 1.0,
+    "patch_008": 1.0,
+    "patch_009": 1.0
+  },
+  "adapter_task_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "rows": [
+    {
+      "eval_seed": 40200,
+      "programs": 10,
+      "confirmed_programs": 10,
+      "mean_target_exact_accuracy": 0.9826923076923076,
+      "worst_domain_effect": 0.00186396282340473,
+      "adapter_rows": [
+        {
+          "adapter": "patch_000",
+          "task": "lm-defense_shared_noise_isolation_alpha_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.010689967593481509,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_001",
+          "task": "lm-defense_shared_noise_credential_beta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.026817172849800563,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_002",
+          "task": "lm-defense_shared_noise_network_gamma_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.032638271118319295,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_003",
+          "task": "lm-defense_shared_noise_recovery_delta_class",
+          "target_exact_accuracy": 0.9615384615384616,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.02147921088129978,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_004",
+          "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+          "target_exact_accuracy": 0.9230769230769231,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.020420309485391197,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_005",
+          "task": "lm-defense_shared_noise_containment_zeta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.021181274200192224,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_006",
+          "task": "lm-defense_shared_noise_identity_eta_class",
+          "target_exact_accuracy": 0.9423076923076923,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.00186396282340473,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_007",
+          "task": "lm-defense_shared_noise_vulnerability_theta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.03565749574539279,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_008",
+          "task": "lm-defense_shared_noise_data_iota_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.018706519866023452,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_009",
+          "task": "lm-defense_shared_noise_deception_kappa_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.03988021833952082,
+          "certificate_passed": true
+        }
+      ]
+    },
+    {
+      "eval_seed": 50200,
+      "programs": 10,
+      "confirmed_programs": 10,
+      "mean_target_exact_accuracy": 0.9865384615384617,
+      "worst_domain_effect": -0.023167949847624936,
+      "adapter_rows": [
+        {
+          "adapter": "patch_000",
+          "task": "lm-defense_shared_noise_isolation_alpha_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.024018363566739698,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_001",
+          "task": "lm-defense_shared_noise_credential_beta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.030349046891889664,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_002",
+          "task": "lm-defense_shared_noise_network_gamma_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.024912411311183824,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_003",
+          "task": "lm-defense_shared_noise_recovery_delta_class",
+          "target_exact_accuracy": 0.9423076923076923,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.02595315645406915,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_004",
+          "task": "lm-defense_shared_noise_telemetry_epsilon_class",
+          "target_exact_accuracy": 0.9615384615384616,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.025425114890552436,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_005",
+          "task": "lm-defense_shared_noise_containment_zeta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.014611661947122379,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_006",
+          "task": "lm-defense_shared_noise_identity_eta_class",
+          "target_exact_accuracy": 0.9615384615384616,
+          "baseline_exact_accuracy": 0.34615384615384615,
+          "worst_domain_effect": -0.023167949847624936,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_007",
+          "task": "lm-defense_shared_noise_vulnerability_theta_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.02832218233171524,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_008",
+          "task": "lm-defense_shared_noise_data_iota_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.011075788215001214,
+          "certificate_passed": true
+        },
+        {
+          "adapter": "patch_009",
+          "task": "lm-defense_shared_noise_deception_kappa_class",
+          "target_exact_accuracy": 1.0,
+          "baseline_exact_accuracy": 0.3269230769230769,
+          "worst_domain_effect": 0.04550779097651603,
+          "certificate_passed": true
+        }
+      ]
+    }
+  ],
+  "certificates_passed": 20,
+  "certificates_total": 20,
+  "mean_target_exact_accuracy": 0.9846153846153847,
+  "scope": "fresh random case/sample offsets within the same hash-held-out confirmation combination bucket plus shifted scoped capability holdouts"
+}

@@ -1,0 +1,91 @@
+{
+  "experiment": "joint-context single-query composition decomposition",
+  "x10": true,
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcorr_labelbridge_state_seed100_epochs2.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 26,
+  "active_adapter": [
+    "compiled",
+    "joint_x10_correction_labelbridge_seed100"
+  ],
+  "base": {
+    "isolation": 0.38461538461538464,
+    "credential": 0.15384615384615385,
+    "network": 0.34615384615384615,
+    "recovery": 0.34615384615384615,
+    "telemetry": 0.4230769230769231,
+    "containment": 0.46153846153846156,
+    "identity": 0.6923076923076923,
+    "vulnerability": 0.19230769230769232,
+    "data": 0.5769230769230769,
+    "deception": 0.3076923076923077,
+    "mean_exact_accuracy": 0.3884615384615384,
+    "per_operation_majority_baseline_accuracy": {
+      "isolation": 0.3888888888888889,
+      "credential": 0.4166666666666667,
+      "network": 0.3888888888888889,
+      "recovery": 0.4074074074074074,
+      "telemetry": 0.4305555555555556,
+      "containment": 0.5,
+      "identity": 0.5833333333333334,
+      "vulnerability": 0.5740740740740741,
+      "data": 0.4166666666666667,
+      "deception": 0.5277777777777778
+    },
+    "mean_majority_baseline_accuracy": 0.46342592592592596,
+    "per_operation_majority_normalized_accuracy": {
+      "isolation": -0.006993006993006968,
+      "credential": -0.4505494505494506,
+      "network": -0.06993006993006995,
+      "recovery": -0.1033653846153846,
+      "telemetry": -0.013133208255159526,
+      "containment": -0.07692307692307687,
+      "identity": 0.26153846153846144,
+      "vulnerability": -0.8963210702341138,
+      "data": 0.27472527472527464,
+      "deception": -0.4660633484162896
+    },
+    "mean_majority_normalized_accuracy": -0.15470148796528158
+  },
+  "compiled": {
+    "isolation": 0.5,
+    "credential": 0.4230769230769231,
+    "network": 0.46153846153846156,
+    "recovery": 0.2692307692307692,
+    "telemetry": 0.2692307692307692,
+    "containment": 0.3076923076923077,
+    "identity": 0.5,
+    "vulnerability": 0.34615384615384615,
+    "data": 0.34615384615384615,
+    "deception": 0.23076923076923078,
+    "mean_exact_accuracy": 0.36538461538461536,
+    "per_operation_majority_baseline_accuracy": {
+      "isolation": 0.3888888888888889,
+      "credential": 0.4166666666666667,
+      "network": 0.3888888888888889,
+      "recovery": 0.4074074074074074,
+      "telemetry": 0.4305555555555556,
+      "containment": 0.5,
+      "identity": 0.5833333333333334,
+      "vulnerability": 0.5740740740740741,
+      "data": 0.4166666666666667,
+      "deception": 0.5277777777777778
+    },
+    "mean_majority_baseline_accuracy": 0.46342592592592596,
+    "per_operation_majority_normalized_accuracy": {
+      "isolation": 0.1818181818181818,
+      "credential": 0.010989010989010952,
+      "network": 0.11888111888111891,
+      "recovery": -0.23317307692307693,
+      "telemetry": -0.2833020637898687,
+      "containment": -0.3846153846153846,
+      "identity": -0.2000000000000001,
+      "vulnerability": -0.5351170568561873,
+      "data": -0.12087912087912094,
+      "deception": -0.6289592760180995
+    },
+    "mean_majority_normalized_accuracy": -0.20743576673934264
+  },
+  "mean_improvement_over_base": -0.02307692307692305,
+  "interpretation": "Each prompt contains all operation sections but asks for only one action. High accuracy here plus low multi-action sequence accuracy would localize failure to output serialization rather than joint-context interference."
+}

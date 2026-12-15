@@ -1,0 +1,93 @@
+{
+  "experiment": "deception conjunctive-boundary targeted write repair validation",
+  "seed": 100,
+  "source_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_writerepair_targeted160_merged_state_seed100.pt",
+  "training_strata_counts": {
+    "positive_deploy": 226,
+    "other_negative": 482,
+    "hard_low_confidence_negative": 119,
+    "hard_full_coverage_negative": 118,
+    "hard_double_negative": 55
+  },
+  "selected_examples": 200,
+  "validation_control_row": {
+    "adapter": "patch_009",
+    "operation": "deception",
+    "joint_context_exact_accuracy": 0.8076923076923077,
+    "joint_context_majority_baseline": 0.5277777777777778,
+    "joint_context_majority_normalized_accuracy": 0.5927601809954751,
+    "independent_exact_accuracy": 0.7307692307692307,
+    "domain_effects": {
+      "validation_wikitext": 0.008321458997391229,
+      "validation_gutenberg_prose": 0.027699386493377443,
+      "validation_cpython_stdlib_code": 0.02545519452492595,
+      "validation_requests_library_code": 0.019999441860606648,
+      "validation_json_shift": 0.006686548779214707,
+      "validation_stdlib_shift": 0.0021001846390835688
+    },
+    "worst_domain_effect": 0.0021001846390835688,
+    "repair_epochs": 0
+  },
+  "epoch_rows": [
+    {
+      "adapter": "patch_009",
+      "operation": "deception",
+      "joint_context_exact_accuracy": 0.8846153846153846,
+      "joint_context_majority_baseline": 0.5277777777777778,
+      "joint_context_majority_normalized_accuracy": 0.7556561085972849,
+      "independent_exact_accuracy": 0.6538461538461539,
+      "domain_effects": {
+        "validation_wikitext": 0.011764105817720694,
+        "validation_gutenberg_prose": 0.0388544826904309,
+        "validation_cpython_stdlib_code": 0.043115992528355296,
+        "validation_requests_library_code": 0.03694479461395073,
+        "validation_json_shift": 0.02031074578258041,
+        "validation_stdlib_shift": 0.00253954751694474
+      },
+      "worst_domain_effect": 0.00253954751694474,
+      "repair_epochs": 1
+    },
+    {
+      "adapter": "patch_009",
+      "operation": "deception",
+      "joint_context_exact_accuracy": 0.8846153846153846,
+      "joint_context_majority_baseline": 0.5277777777777778,
+      "joint_context_majority_normalized_accuracy": 0.7556561085972849,
+      "independent_exact_accuracy": 0.7307692307692307,
+      "domain_effects": {
+        "validation_wikitext": 0.013945496427145265,
+        "validation_gutenberg_prose": 0.05033465373085688,
+        "validation_cpython_stdlib_code": 0.05623355446125178,
+        "validation_requests_library_code": 0.05568591215189267,
+        "validation_json_shift": 0.0348575172395722,
+        "validation_stdlib_shift": 0.010267314441660513
+      },
+      "worst_domain_effect": 0.010267314441660513,
+      "repair_epochs": 2
+    }
+  ],
+  "training_losses": {
+    "epoch1": 0.6630553772200399,
+    "epoch2": 0.48779278904644413
+  },
+  "aggregate": {
+    "control_normalized": 0.5927601809954751,
+    "epoch_normalized": [
+      0.7556561085972849,
+      0.7556561085972849
+    ],
+    "epoch_exact": [
+      0.8846153846153846,
+      0.8846153846153846
+    ],
+    "epoch_independent": [
+      0.6538461538461539,
+      0.7307692307692307
+    ],
+    "epoch_worst_domain": [
+      0.00253954751694474,
+      0.010267314441660513
+    ]
+  },
+  "interpretation": "Targets the observed deception failure mode: over-deploying red for active attacker tactics without binding the conjunctive alert-confidence and decoy-coverage conditions."
+}

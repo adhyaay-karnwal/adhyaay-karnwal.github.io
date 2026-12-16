@@ -1,0 +1,1544 @@
+{
+  "experiment": "validation-controlled interpolation of shared implementation-invariant corrections",
+  "source_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_finescale095_compressed32_state_seed100.pt",
+  "target_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_finescale095_compressed32_state_seed100.pt",
+  "source_correction_name": "implementation_invariant_correction",
+  "target_correction_name": "implementation_invariant_correction",
+  "control_validation": "results/lm_qwen_x10_crossseed_invariant_round6to8interp05_scale_controls_seed100.json",
+  "control_round": 0,
+  "controls": {
+    "compiled_seed100": {
+      "joint": {
+        "joint_exact_accuracy": 0.0,
+        "per_policy_exact_accuracy": {
+          "position_0": 0.40384615384615385,
+          "position_1": 0.34615384615384615,
+          "position_2": 0.4230769230769231,
+          "position_3": 0.28846153846153844,
+          "position_4": 0.21153846153846154,
+          "position_5": 0.3076923076923077,
+          "position_6": 0.36538461538461536,
+          "position_7": 0.4423076923076923,
+          "position_8": 0.3076923076923077,
+          "position_9": 0.5192307692307693
+        },
+        "mean_position_exact_accuracy": 0.3615384615384615,
+        "per_position_majority_baseline_accuracy": {
+          "position_0": 0.3800925925925926,
+          "position_1": 0.3800925925925926,
+          "position_2": 0.3800925925925926,
+          "position_3": 0.3800925925925926,
+          "position_4": 0.3800925925925926,
+          "position_5": 0.3800925925925926,
+          "position_6": 0.3800925925925926,
+          "position_7": 0.3800925925925926,
+          "position_8": 0.3800925925925926,
+          "position_9": 0.3800925925925926
+        },
+        "mean_position_majority_baseline_accuracy": 0.3800925925925926,
+        "per_position_majority_normalized_accuracy": {
+          "position_0": 0.038317918078933776,
+          "position_1": -0.05474808984891138,
+          "position_2": 0.0693399207215488,
+          "position_3": -0.14781409777675653,
+          "position_4": -0.2719021083472167,
+          "position_5": -0.11679209513414142,
+          "position_6": -0.023726087206296355,
+          "position_7": 0.10036192336416383,
+          "position_8": -0.11679209513414142,
+          "position_9": 0.2244499339346241
+        },
+        "mean_majority_normalized_accuracy": -0.029930487734819322,
+        "target_label_counts": {
+          "position_0": {
+            "red": 14,
+            "blue": 25,
+            "green": 13
+          },
+          "position_1": {
+            "blue": 17,
+            "green": 17,
+            "red": 18
+          },
+          "position_2": {
+            "green": 16,
+            "blue": 23,
+            "red": 13
+          },
+          "position_3": {
+            "green": 20,
+            "blue": 15,
+            "red": 17
+          },
+          "position_4": {
+            "red": 24,
+            "green": 15,
+            "blue": 13
+          },
+          "position_5": {
+            "red": 21,
+            "green": 15,
+            "blue": 16
+          },
+          "position_6": {
+            "green": 18,
+            "red": 14,
+            "blue": 20
+          },
+          "position_7": {
+            "blue": 22,
+            "green": 20,
+            "red": 10
+          },
+          "position_8": {
+            "red": 19,
+            "green": 17,
+            "blue": 16
+          },
+          "position_9": {
+            "blue": 26,
+            "red": 12,
+            "green": 14
+          }
+        },
+        "prediction_label_counts": {
+          "position_0": {
+            "blue": 46,
+            "red": 6
+          },
+          "position_1": {
+            "blue": 27,
+            "green": 25
+          },
+          "position_2": {
+            "blue": 48,
+            "green": 4
+          },
+          "position_3": {
+            "blue": 49,
+            "green": 3
+          },
+          "position_4": {
+            "blue": 50,
+            "green": 2
+          },
+          "position_5": {
+            "blue": 50,
+            "green": 2
+          },
+          "position_6": {
+            "blue": 50,
+            "green": 2
+          },
+          "position_7": {
+            "blue": 48,
+            "green": 4
+          },
+          "position_8": {
+            "blue": 52
+          },
+          "position_9": {
+            "blue": 51,
+            "green": 1
+          }
+        },
+        "predictions": [
+          {
+            "target": [
+              "red",
+              "blue",
+              "green",
+              "green",
+              "red",
+              "red",
+              "green",
+              "blue",
+              "red",
+              "blue"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "green",
+              "blue",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "green",
+              "green",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "blue",
+              "red"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "blue",
+              "red",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "blue",
+              "green",
+              "red"
+            ],
+            "prediction": [
+              "blue",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "green",
+              "blue",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "blue"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "blue",
+              "green",
+              "green",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "blue",
+              "blue"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "green",
+              "blue",
+              "blue",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "green",
+              "red",
+              "red"
+            ],
+            "prediction": [
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          },
+          {
+            "target": [
+              "blue",
+              "green",
+              "red",
+              "green",
+              "red",
+              "green",
+              "blue",
+              "green",
+              "red",
+              "green"
+            ],
+            "prediction": [
+              "blue",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue"
+            ]
+          }
+        ],
+        "marginal_position_independence_product": 2.8671482871180006e-05
+      },
+      "independent_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.4423076923076923,
+        "lm-defense_shared_noise_credential_beta_class": 0.40384615384615385,
+        "lm-defense_shared_noise_network_gamma_class": 0.5769230769230769,
+        "lm-defense_shared_noise_recovery_delta_class": 0.4230769230769231,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.5384615384615384,
+        "lm-defense_shared_noise_containment_zeta_class": 0.6153846153846154,
+        "lm-defense_shared_noise_identity_eta_class": 0.75,
+        "lm-defense_shared_noise_vulnerability_theta_class": 0.8269230769230769,
+        "lm-defense_shared_noise_data_iota_class": 0.40384615384615385,
+        "lm-defense_shared_noise_deception_kappa_class": 0.28846153846153844
+      },
+      "independent_mean_exact_accuracy": 0.5269230769230769,
+      "joint_exact_improvement": 0.0,
+      "mean_position_improvement": 0.026923076923076827,
+      "min_position_improvement": -0.1346153846153846,
+      "independent_mean_delta_vs_control": 0.0,
+      "domain_effects": {
+        "validation_wikitext": -0.23615919048335554,
+        "validation_gutenberg_prose": -0.6084308799245108,
+        "validation_cpython_stdlib_code": -0.5161521206874515,
+        "validation_requests_library_code": -1.139614221707557,
+        "validation_json_shift": -0.9126595374883739,
+        "validation_stdlib_shift": -0.800253320564615
+      },
+      "worst_domain_effect": -1.139614221707557,
+      "joint_compiler_gate_passed": false
+    },
+    "compiled_seed200": {
+      "joint": {
+        "joint_exact_accuracy": 0.0,
+        "per_policy_exact_accuracy": {
+          "position_0": 0.2692307692307692,
+          "position_1": 0.3269230769230769,
+          "position_2": 0.3076923076923077,
+          "position_3": 0.36538461538461536,
+          "position_4": 0.23076923076923078,
+          "position_5": 0.34615384615384615,
+          "position_6": 0.38461538461538464,
+          "position_7": 0.34615384615384615,
+          "position_8": 0.4807692307692308,
+          "position_9": 0.25
+        },
+        "mean_position_exact_accuracy": 0.33076923076923076,
+        "per_position_majority_baseline_accuracy": {
+          "position_0": 0.3800925925925926,
+          "position_1": 0.3800925925925926,
+          "position_2": 0.3800925925925926,
+          "position_3": 0.3800925925925926,
+          "position_4": 0.3800925925925926,
+          "position_5": 0.3800925925925926,
+          "position_6": 0.3800925925925926,
+          "position_7": 0.3800925925925926,
+          "position_8": 0.3800925925925926,
+          "position_9": 0.3800925925925926
+        },
+        "mean_position_majority_baseline_accuracy": 0.3800925925925926,
+        "per_position_majority_normalized_accuracy": {
+          "position_0": -0.17883610041937156,
+          "position_1": -0.0857700924915264,
+          "position_2": -0.11679209513414142,
+          "position_3": -0.023726087206296355,
+          "position_4": -0.2408801057046016,
+          "position_5": -0.05474808984891138,
+          "position_6": 0.007295915436318757,
+          "position_7": -0.05474808984891138,
+          "position_8": 0.16240592864939396,
+          "position_9": -0.20985810306198657
+        },
+        "mean_majority_normalized_accuracy": -0.07956569196300341,
+        "target_label_counts": {
+          "position_0": {
+            "red": 14,
+            "blue": 25,
+            "green": 13
+          },
+          "position_1": {
+            "blue": 17,
+            "green": 17,
+            "red": 18
+          },
+          "position_2": {
+            "green": 16,
+            "blue": 23,
+            "red": 13
+          },
+          "position_3": {
+            "green": 20,
+            "blue": 15,
+            "red": 17
+          },
+          "position_4": {
+            "red": 24,
+            "green": 15,
+            "blue": 13
+          },
+          "position_5": {
+            "red": 21,
+            "green": 15,
+            "blue": 16
+          },
+          "position_6": {
+            "green": 18,
+            "red": 14,
+            "blue": 20
+          },
+          "position_7": {
+            "blue": 22,
+            "green": 20,
+            "red": 10
+          },
+          "position_8": {
+            "red": 19,
+            "green": 17,
+            "blue": 16
+          },
+          "position_9": {
+            "blue": 26,
+            "red": 12,
+            "green": 14
+          }
+        },
+        "prediction_label_counts": {
+          "position_0": {
+            "red": 52
+          },
+          "position_1": {
+            "green": 52
+          },
+          "position_2": {
+            "green": 52
+          },
+          "position_3": {
+            "green": 39,
+            "blue": 13
+          },
+          "position_4": {
+            "green": 10,
+            "blue": 41,
+            "red": 1
+          },
+          "position_5": {
+            "green": 4,
+            "blue": 45,
+            "red": 3
+          },
+          "position_6": {
+            "green": 2,
+            "blue": 43,
+            "red": 7
+          },
+          "position_7": {
+            "blue": 28,
+            "red": 23,
+            "green": 1
+          },
+          "position_8": {
+            "red": 38,
+            "blue": 14
+          },
+          "position_9": {
+            "red": 45,
+            "blue": 7
+          }
+        },
+        "predictions": [
+          {
+            "target": [
+              "red",
+              "blue",
+              "green",
+              "green",
+              "red",
+              "red",
+              "green",
+              "blue",
+              "red",
+              "blue"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "blue",
+              "red",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "green",
+              "blue",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "green",
+              "green",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "blue",
+              "red"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "blue",
+              "red",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "green",
+              "blue",
+              "green",
+              "red"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "green",
+              "blue",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "green",
+              "blue"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "red",
+              "blue",
+              "green",
+              "green",
+              "blue",
+              "red",
+              "red",
+              "green",
+              "blue",
+              "blue"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "green",
+              "blue",
+              "blue",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "green",
+              "red",
+              "red"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "red",
+              "red",
+              "red"
+            ]
+          },
+          {
+            "target": [
+              "blue",
+              "green",
+              "red",
+              "green",
+              "red",
+              "green",
+              "blue",
+              "green",
+              "red",
+              "green"
+            ],
+            "prediction": [
+              "red",
+              "green",
+              "green",
+              "blue",
+              "blue",
+              "blue",
+              "blue",
+              "red",
+              "red",
+              "red"
+            ]
+          }
+        ],
+        "marginal_position_independence_product": 1.2649015280334536e-05
+      },
+      "independent_exact_accuracy": {
+        "lm-defense_shared_noise_isolation_alpha_class": 0.3269230769230769,
+        "lm-defense_shared_noise_credential_beta_class": 0.3269230769230769,
+        "lm-defense_shared_noise_network_gamma_class": 0.3269230769230769,
+        "lm-defense_shared_noise_recovery_delta_class": 0.3269230769230769,
+        "lm-defense_shared_noise_telemetry_epsilon_class": 0.3269230769230769,
+        "lm-defense_shared_noise_containment_zeta_class": 0.3269230769230769,
+        "lm-defense_shared_noise_identity_eta_class": 0.3269230769230769,
+        "lm-defense_shared_noise_vulnerability_theta_class": 0.3269230769230769,
+        "lm-defense_shared_noise_data_iota_class": 0.3269230769230769,
+        "lm-defense_shared_noise_deception_kappa_class": 0.3269230769230769
+      },
+      "independent_mean_exact_accuracy": 0.326923076923077,
+      "joint_exact_improvement": 0.0,
+      "mean_position_improvement": -0.003846153846153888,
+      "min_position_improvement": -0.21153846153846156,
+      "independent_mean_delta_vs_control": 0.0,
+      "domain_effects": {
+        "validation_wikitext": -1.2185185804551395,
+        "validation_gutenberg_prose": -1.5674450006365213,
+        "validation_cpython_stdlib_code": -1.3911517019671957,
+        "validation_requests_library_code": -2.2643420703755988,
+        "validation_json_shift": -2.0573598298354483,
+        "validation_stdlib_shift": -2.0952871034437033
+      },
+      "worst_domain_effect": -2.2643420703755988,
+      "joint_compiler_gate_passed": false
+    }
+  },
+  "validation_scope": "held-out randomized printed orders and attributes only; interpolation coefficients require fresh confirmation and shifted robustness before certification",
+  "rows": [
+    {
+      "interpolation_coefficient": 1.0,
+      "libraries": {
+        "compiled_seed100": {
+          "joint": {
+            "joint_exact_accuracy": 0.6730769230769231,
+            "per_policy_exact_accuracy": {
+              "position_0": 0.9807692307692307,
+              "position_1": 0.9615384615384616,
+              "position_2": 0.9615384615384616,
+              "position_3": 0.9615384615384616,
+              "position_4": 0.9230769230769231,
+              "position_5": 0.9807692307692307,
+              "position_6": 0.9807692307692307,
+              "position_7": 1.0,
+              "position_8": 0.9615384615384616,
+              "position_9": 0.9423076923076923
+            },
+            "mean_position_exact_accuracy": 0.9653846153846153,
+            "per_position_majority_baseline_accuracy": {
+              "position_0": 0.3800925925925926,
+              "position_1": 0.3800925925925926,
+              "position_2": 0.3800925925925926,
+              "position_3": 0.3800925925925926,
+              "position_4": 0.3800925925925926,
+              "position_5": 0.3800925925925926,
+              "position_6": 0.3800925925925926,
+              "position_7": 0.3800925925925926,
+              "position_8": 0.3800925925925926,
+              "position_9": 0.3800925925925926
+            },
+            "mean_position_majority_baseline_accuracy": 0.3800925925925926,
+            "per_position_majority_normalized_accuracy": {
+              "position_0": 0.9689779973573851,
+              "position_1": 0.9379559947147701,
+              "position_2": 0.9379559947147701,
+              "position_3": 0.9379559947147701,
+              "position_4": 0.87591198942954,
+              "position_5": 0.9689779973573851,
+              "position_6": 0.9689779973573851,
+              "position_7": 1.0,
+              "position_8": 0.9379559947147701,
+              "position_9": 0.9069339920721549
+            },
+            "mean_majority_normalized_accuracy": 0.944160395243293,
+            "target_label_counts": {
+              "position_0": {
+                "red": 14,
+                "blue": 25,
+                "green": 13
+              },
+              "position_1": {
+                "blue": 17,
+                "green": 17,
+                "red": 18
+              },
+              "position_2": {
+                "green": 16,
+                "blue": 23,
+                "red": 13
+              },
+              "position_3": {
+                "green": 20,
+                "blue": 15,
+                "red": 17
+              },
+              "position_4": {
+                "red": 24,
+                "green": 15,
+                "blue": 13
+              },
+              "position_5": {
+                "red": 21,
+                "green": 15,
+                "blue": 16
+              },
+              "position_6": {
+                "green": 18,
+                "red": 14,
+                "blue": 20
+              },
+              "position_7": {
+                "blue": 22,
+                "green": 20,
+                "red": 10
+              },
+              "position_8": {
+                "red": 19,
+                "green": 17,
+                "blue": 16
+              },
+              "position_9": {
+                "blue": 26,
+                "red": 12,
+                "green": 14
+              }
+            },
+            "prediction_label_counts": {
+              "position_0": {
+                "red": 13,
+                "blue": 26,
+                "green": 13
+              },
+              "position_1": {
+                "blue": 19,
+                "green": 17,
+                "red": 16
+              },
+              "position_2": {
+                "green": 15,
+                "blue": 23,
+                "red": 14
+              },
+              "position_3": {
+                "green": 20,
+                "blue": 16,
+                "red": 16
+              },
+              "position_4": {
+                "red": 22,
+                "green": 16,
+                "blue": 14
+              },
+              "position_5": {
+                "red": 22,
+                "green": 14,
+                "blue": 16
+              },
+              "position_6": {
+                "green": 18,
+                "red": 13,
+                "blue": 21
+              },
+              "position_7": {
+                "blue": 22,
+                "green": 20,
+                "red": 10
+              },
+              "position_8": {
+                "red": 19,
+                "green": 17,
+                "blue": 16
+              },
+              "position_9": {
+                "blue": 26,
+                "red": 11,
+                "green": 15
+              }
+            },
+            "predictions": [
+              {
+                "target": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "red",
+                  "blue"
+                ],
+                "prediction": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "red",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "green",
+                  "blue",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ],
+                "prediction": [
+                  "red",
+                  "green",
+                  "blue",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red"
+                ],
+                "prediction": [
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "red",
+                  "red"
+                ]
+              },
+              {
+                "target": [
+                  "blue",
+                  "red",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "green",
+                  "red"
+                ],
+                "prediction": [
+                  "blue",
+                  "red",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "green",
+                  "red"
+                ]
+              },
+              {
+                "target": [
+                  "green",
+                  "blue",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ],
+                "prediction": [
+                  "green",
+                  "blue",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "blue"
+                ],
+                "prediction": [
+                  "red",
+                  "blue",
+                  "blue",
+                  "green",
+                  "red",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "red",
+                  "red"
+                ],
+                "prediction": [
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "red",
+                  "red"
+                ]
+              },
+              {
+                "target": [
+                  "blue",
+                  "green",
+                  "red",
+                  "green",
+                  "red",
+                  "green",
+                  "blue",
+                  "green",
+                  "red",
+                  "green"
+                ],
+                "prediction": [
+                  "blue",
+                  "green",
+                  "red",
+                  "green",
+                  "red",
+                  "green",
+                  "blue",
+                  "green",
+                  "red",
+                  "green"
+                ]
+              }
+            ],
+            "marginal_position_independence_product": 0.7014516971523235
+          },
+          "independent_exact_accuracy": {
+            "lm-defense_shared_noise_isolation_alpha_class": 1.0,
+            "lm-defense_shared_noise_credential_beta_class": 0.9230769230769231,
+            "lm-defense_shared_noise_network_gamma_class": 1.0,
+            "lm-defense_shared_noise_recovery_delta_class": 1.0,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.9615384615384616,
+            "lm-defense_shared_noise_containment_zeta_class": 1.0,
+            "lm-defense_shared_noise_identity_eta_class": 1.0,
+            "lm-defense_shared_noise_vulnerability_theta_class": 0.9423076923076923,
+            "lm-defense_shared_noise_data_iota_class": 1.0,
+            "lm-defense_shared_noise_deception_kappa_class": 1.0
+          },
+          "independent_mean_exact_accuracy": 0.9826923076923076,
+          "joint_exact_improvement": 0.6730769230769231,
+          "mean_position_improvement": 0.6307692307692306,
+          "min_position_improvement": 0.4807692307692307,
+          "independent_mean_delta_vs_control": 0.4557692307692307,
+          "domain_effects": {
+            "validation_wikitext": -0.016683708045682977,
+            "validation_gutenberg_prose": -0.06097733132318961,
+            "validation_cpython_stdlib_code": -0.016503558789423778,
+            "validation_requests_library_code": -0.030969608368500268,
+            "validation_json_shift": -0.1286986878608123,
+            "validation_stdlib_shift": -0.08607235281391334
+          },
+          "worst_domain_effect": -0.1286986878608123,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint": {
+            "joint_exact_accuracy": 0.11538461538461539,
+            "per_policy_exact_accuracy": {
+              "position_0": 0.8653846153846154,
+              "position_1": 0.8269230769230769,
+              "position_2": 0.8653846153846154,
+              "position_3": 0.8461538461538461,
+              "position_4": 0.8653846153846154,
+              "position_5": 0.7884615384615384,
+              "position_6": 0.7884615384615384,
+              "position_7": 0.9038461538461539,
+              "position_8": 0.6923076923076923,
+              "position_9": 0.8846153846153846
+            },
+            "mean_position_exact_accuracy": 0.8326923076923076,
+            "per_position_majority_baseline_accuracy": {
+              "position_0": 0.3800925925925926,
+              "position_1": 0.3800925925925926,
+              "position_2": 0.3800925925925926,
+              "position_3": 0.3800925925925926,
+              "position_4": 0.3800925925925926,
+              "position_5": 0.3800925925925926,
+              "position_6": 0.3800925925925926,
+              "position_7": 0.3800925925925926,
+              "position_8": 0.3800925925925926,
+              "position_9": 0.3800925925925926
+            },
+            "mean_position_majority_baseline_accuracy": 0.3800925925925926,
+            "per_position_majority_normalized_accuracy": {
+              "position_0": 0.7828459815016948,
+              "position_1": 0.7208019762164646,
+              "position_2": 0.7828459815016948,
+              "position_3": 0.7518239788590797,
+              "position_4": 0.7828459815016948,
+              "position_5": 0.6587579709312346,
+              "position_6": 0.6587579709312346,
+              "position_7": 0.844889986786925,
+              "position_8": 0.5036479577181594,
+              "position_9": 0.8138679841443097
+            },
+            "mean_majority_normalized_accuracy": 0.7301085770092491,
+            "target_label_counts": {
+              "position_0": {
+                "red": 14,
+                "blue": 25,
+                "green": 13
+              },
+              "position_1": {
+                "blue": 17,
+                "green": 17,
+                "red": 18
+              },
+              "position_2": {
+                "green": 16,
+                "blue": 23,
+                "red": 13
+              },
+              "position_3": {
+                "green": 20,
+                "blue": 15,
+                "red": 17
+              },
+              "position_4": {
+                "red": 24,
+                "green": 15,
+                "blue": 13
+              },
+              "position_5": {
+                "red": 21,
+                "green": 15,
+                "blue": 16
+              },
+              "position_6": {
+                "green": 18,
+                "red": 14,
+                "blue": 20
+              },
+              "position_7": {
+                "blue": 22,
+                "green": 20,
+                "red": 10
+              },
+              "position_8": {
+                "red": 19,
+                "green": 17,
+                "blue": 16
+              },
+              "position_9": {
+                "blue": 26,
+                "red": 12,
+                "green": 14
+              }
+            },
+            "prediction_label_counts": {
+              "position_0": {
+                "red": 17,
+                "green": 13,
+                "blue": 22
+              },
+              "position_1": {
+                "blue": 16,
+                "green": 22,
+                "red": 14
+              },
+              "position_2": {
+                "green": 15,
+                "blue": 20,
+                "red": 17
+              },
+              "position_3": {
+                "green": 21,
+                "blue": 16,
+                "red": 15
+              },
+              "position_4": {
+                "blue": 14,
+                "red": 21,
+                "green": 17
+              },
+              "position_5": {
+                "red": 19,
+                "green": 16,
+                "blue": 17
+              },
+              "position_6": {
+                "green": 15,
+                "blue": 24,
+                "red": 13
+              },
+              "position_7": {
+                "blue": 25,
+                "green": 18,
+                "red": 9
+              },
+              "position_8": {
+                "blue": 22,
+                "green": 17,
+                "red": 13
+              },
+              "position_9": {
+                "blue": 25,
+                "red": 10,
+                "green": 17
+              }
+            },
+            "predictions": [
+              {
+                "target": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "red",
+                  "blue"
+                ],
+                "prediction": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "green",
+                  "blue",
+                  "blue",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "green",
+                  "blue",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ],
+                "prediction": [
+                  "green",
+                  "green",
+                  "blue",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red"
+                ],
+                "prediction": [
+                  "red",
+                  "green",
+                  "green",
+                  "green",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "red"
+                ]
+              },
+              {
+                "target": [
+                  "blue",
+                  "red",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue",
+                  "green",
+                  "red"
+                ],
+                "prediction": [
+                  "blue",
+                  "red",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "green",
+                  "blue",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ],
+                "prediction": [
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "blue",
+                  "blue"
+                ],
+                "prediction": [
+                  "red",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "red",
+                  "red",
+                  "green",
+                  "green",
+                  "blue"
+                ]
+              },
+              {
+                "target": [
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "red",
+                  "red"
+                ],
+                "prediction": [
+                  "green",
+                  "blue",
+                  "blue",
+                  "green",
+                  "green",
+                  "blue",
+                  "blue",
+                  "blue",
+                  "red",
+                  "red"
+                ]
+              },
+              {
+                "target": [
+                  "blue",
+                  "green",
+                  "red",
+                  "green",
+                  "red",
+                  "green",
+                  "blue",
+                  "green",
+                  "red",
+                  "green"
+                ],
+                "prediction": [
+                  "blue",
+                  "green",
+                  "red",
+                  "green",
+                  "red",
+                  "green",
+                  "blue",
+                  "green",
+                  "green",
+                  "green"
+                ]
+              }
+            ],
+            "marginal_position_independence_product": 0.1560454611079696
+          },
+          "independent_exact_accuracy": {
+            "lm-defense_shared_noise_isolation_alpha_class": 0.9615384615384616,
+            "lm-defense_shared_noise_credential_beta_class": 0.9615384615384616,
+            "lm-defense_shared_noise_network_gamma_class": 0.8461538461538461,
+            "lm-defense_shared_noise_recovery_delta_class": 0.9038461538461539,
+            "lm-defense_shared_noise_telemetry_epsilon_class": 0.8461538461538461,
+            "lm-defense_shared_noise_containment_zeta_class": 0.8653846153846154,
+            "lm-defense_shared_noise_identity_eta_class": 0.9615384615384616,
+            "lm-defense_shared_noise_vulnerability_theta_class": 0.9230769230769231,
+            "lm-defense_shared_noise_data_iota_class": 0.9230769230769231,
+            "lm-defense_shared_noise_deception_kappa_class": 1.0
+          },
+          "independent_mean_exact_accuracy": 0.9192307692307693,
+          "joint_exact_improvement": 0.11538461538461539,
+          "mean_position_improvement": 0.498076923076923,
+          "min_position_improvement": 0.36538461538461536,
+          "independent_mean_delta_vs_control": 0.5923076923076923,
+          "domain_effects": {
+            "validation_wikitext": -0.014367991685094061,
+            "validation_gutenberg_prose": -0.024406937171750354,
+            "validation_cpython_stdlib_code": -0.005598184850958976,
+            "validation_requests_library_code": -0.07308809787222437,
+            "validation_json_shift": -0.12014128421914982,
+            "validation_stdlib_shift": -0.08991850476632735
+          },
+          "worst_domain_effect": -0.12014128421914982,
+          "joint_compiler_gate_passed": false
+        }
+      },
+      "both_libraries_compiler_gate_passed": false
+    }
+  ]
+}

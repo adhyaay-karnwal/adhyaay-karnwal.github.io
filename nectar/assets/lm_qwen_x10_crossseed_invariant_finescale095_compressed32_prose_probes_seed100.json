@@ -1,0 +1,25 @@
+{
+  "experiment": "validation-only prose capability probes for invariant corrections",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_finescale095_compressed32_state_seed100.pt",
+  "scope": "prose offsets 240/280 only; disjoint from validation, confirmation, replay, and current robustness reserves",
+  "base_losses": {
+    "validation_prose_probe_240": 3.5013868122725635,
+    "validation_prose_probe_280": 3.50091046258899
+  },
+  "libraries": {
+    "compiled_seed100": {
+      "domain_effects": {
+        "validation_prose_probe_240": -0.024618622052453354,
+        "validation_prose_probe_280": -0.03286968090206166
+      },
+      "worst_probe_effect": -0.03286968090206166
+    },
+    "compiled_seed200": {
+      "domain_effects": {
+        "validation_prose_probe_240": -0.03694244727142726,
+        "validation_prose_probe_280": -0.028320793057858396
+      },
+      "worst_probe_effect": -0.03694244727142726
+    }
+  }
+}

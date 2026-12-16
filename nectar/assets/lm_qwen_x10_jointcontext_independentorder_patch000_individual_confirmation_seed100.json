@@ -1,0 +1,311 @@
+{
+  "experiment": "individual-write joint-context single-query decomposition",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_patch000_state_seed100_epochs2.pt",
+  "seed": 100,
+  "eval_examples_per_policy": 52,
+  "base": {
+    "isolation": 0.23076923076923078,
+    "credential": 0.2692307692307692,
+    "network": 0.17307692307692307,
+    "recovery": 0.2692307692307692,
+    "telemetry": 0.1346153846153846,
+    "containment": 0.5,
+    "identity": 0.6538461538461539,
+    "vulnerability": 0.21153846153846154,
+    "data": 0.38461538461538464,
+    "deception": 0.1346153846153846,
+    "mean_exact_accuracy": 0.29615384615384616,
+    "per_operation_majority_baseline_accuracy": {
+      "isolation": 0.3800925925925926,
+      "credential": 0.3800925925925926,
+      "network": 0.3800925925925926,
+      "recovery": 0.3800925925925926,
+      "telemetry": 0.3800925925925926,
+      "containment": 0.3800925925925926,
+      "identity": 0.3800925925925926,
+      "vulnerability": 0.3800925925925926,
+      "data": 0.3800925925925926,
+      "deception": 0.3800925925925926
+    },
+    "mean_majority_baseline_accuracy": 0.3800925925925926,
+    "per_operation_majority_normalized_accuracy": {
+      "isolation": -0.2408801057046016,
+      "credential": -0.17883610041937156,
+      "network": -0.33394611363244675,
+      "recovery": -0.17883610041937156,
+      "telemetry": -0.3959901189176768,
+      "containment": 0.19342793129200897,
+      "identity": 0.4416039524329293,
+      "vulnerability": -0.2719021083472167,
+      "data": 0.007295915436318757,
+      "deception": -0.3959901189176768
+    },
+    "mean_majority_normalized_accuracy": -0.1354052967197105
+  },
+  "individual_write_exact_accuracy": {
+    "patch_000": 0.9423076923076923,
+    "patch_001": 0.9423076923076923,
+    "patch_002": 0.8846153846153846,
+    "patch_003": 0.9807692307692307,
+    "patch_004": 0.8653846153846154,
+    "patch_005": 0.9038461538461539,
+    "patch_006": 0.9230769230769231,
+    "patch_007": 0.9230769230769231,
+    "patch_008": 0.8846153846153846,
+    "patch_009": 0.9230769230769231
+  },
+  "individual_write_majority_normalized_accuracy": {
+    "patch_000": 0.9069339920721549,
+    "patch_001": 0.9069339920721549,
+    "patch_002": 0.8138679841443097,
+    "patch_003": 0.9689779973573851,
+    "patch_004": 0.7828459815016948,
+    "patch_005": 0.844889986786925,
+    "patch_006": 0.87591198942954,
+    "patch_007": 0.87591198942954,
+    "patch_008": 0.8138679841443097,
+    "patch_009": 0.87591198942954
+  },
+  "individual_write_mean_exact_accuracy": 0.9173076923076924,
+  "individual_write_mean_majority_normalized_accuracy": 0.8666053886367553,
+  "externally_routed_joint_exact_accuracy": 0.4423076923076923,
+  "incorrect_prediction_rows": {
+    "patch_000": [
+      {
+        "index": 12,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 30,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 51,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_001": [
+      {
+        "index": 10,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 13,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 18,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ],
+    "patch_002": [
+      {
+        "index": 9,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 11,
+        "target": "red",
+        "prediction": "green"
+      },
+      {
+        "index": 16,
+        "target": "green",
+        "prediction": "red"
+      },
+      {
+        "index": 19,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 20,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 38,
+        "target": "red",
+        "prediction": "green"
+      }
+    ],
+    "patch_003": [
+      {
+        "index": 37,
+        "target": "blue",
+        "prediction": "green"
+      }
+    ],
+    "patch_004": [
+      {
+        "index": 2,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 19,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 20,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 21,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 26,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 39,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 44,
+        "target": "blue",
+        "prediction": "green"
+      }
+    ],
+    "patch_005": [
+      {
+        "index": 8,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 16,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 24,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 40,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 44,
+        "target": "green",
+        "prediction": "blue"
+      }
+    ],
+    "patch_006": [
+      {
+        "index": 14,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 15,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 26,
+        "target": "green",
+        "prediction": "blue"
+      },
+      {
+        "index": 51,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ],
+    "patch_007": [
+      {
+        "index": 9,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 11,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 13,
+        "target": "blue",
+        "prediction": "red"
+      },
+      {
+        "index": 24,
+        "target": "blue",
+        "prediction": "red"
+      }
+    ],
+    "patch_008": [
+      {
+        "index": 4,
+        "target": "blue",
+        "prediction": "green"
+      },
+      {
+        "index": 5,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 27,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 32,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 44,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 46,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ],
+    "patch_009": [
+      {
+        "index": 2,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 6,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 14,
+        "target": "red",
+        "prediction": "blue"
+      },
+      {
+        "index": 16,
+        "target": "red",
+        "prediction": "blue"
+      }
+    ]
+  },
+  "base_mean_exact_accuracy": 0.29615384615384616,
+  "interpretation": "Each row activates exactly one certified source write and evaluates only its matching operation inside the full ten-section joint context. High individual accuracy plus low co-active accuracy implicates superposition interference; low individual accuracy implicates missing joint-context binding in the source writes themselves. Externally routed joint exactness concatenates the independently predicted operation labels without autoregressive serialization."
+}

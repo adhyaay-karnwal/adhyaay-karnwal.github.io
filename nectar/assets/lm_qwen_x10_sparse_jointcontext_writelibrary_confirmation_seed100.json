@@ -1,0 +1,191 @@
+{
+  "experiment": "fresh sparse context-invariant write-interface certification",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_writelibrary_state_seed100_epochs1.pt",
+  "seed": 100,
+  "split": "confirmation",
+  "certificate_thresholds": {
+    "externally_routed_joint_exact_accuracy_min": 0.4,
+    "mean_joint_context_exact_accuracy_min": 0.9,
+    "min_joint_context_majority_normalized_accuracy_min": 0.5,
+    "mean_independent_exact_accuracy_min": "control_independent_mean - 0.05",
+    "min_independent_exact_accuracy_min": "control_independent_min - 0.05",
+    "worst_domain_effect_min": -0.1
+  },
+  "operation_scale": "x10",
+  "operation_count": 10,
+  "control_independent_mean": 0.951923076923077,
+  "control_independent_min": 0.7307692307692307,
+  "rows": [
+    {
+      "eval_seed": 30100,
+      "write_rows": [
+        {
+          "adapter": "patch_000",
+          "operation": "isolation",
+          "joint_context_exact_accuracy": 0.9423076923076923,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9069339920721549,
+          "independent_exact_accuracy": 0.9807692307692307,
+          "domain_effects": {
+            "confirmation_wikitext": 0.022870593017122687,
+            "confirmation_gutenberg_prose": 0.038958743015066855,
+            "confirmation_cpython_stdlib_code": 0.04156473460817223,
+            "confirmation_requests_library_code": 0.08114077582288148
+          },
+          "worst_domain_effect": 0.022870593017122687
+        },
+        {
+          "adapter": "patch_001",
+          "operation": "credential",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "confirmation_wikitext": 0.05375134803613468,
+            "confirmation_gutenberg_prose": 0.06366144658164918,
+            "confirmation_cpython_stdlib_code": 0.044054621410622996,
+            "confirmation_requests_library_code": 0.0826569295285351
+          },
+          "worst_domain_effect": 0.044054621410622996
+        },
+        {
+          "adapter": "patch_002",
+          "operation": "network",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9615384615384616,
+          "domain_effects": {
+            "confirmation_wikitext": 0.029313429348506226,
+            "confirmation_gutenberg_prose": 0.03985010480777751,
+            "confirmation_cpython_stdlib_code": 0.03442106196355432,
+            "confirmation_requests_library_code": 0.04671781411811482
+          },
+          "worst_domain_effect": 0.029313429348506226
+        },
+        {
+          "adapter": "patch_003",
+          "operation": "recovery",
+          "joint_context_exact_accuracy": 0.9423076923076923,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9069339920721549,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "confirmation_wikitext": -0.014421788240772226,
+            "confirmation_gutenberg_prose": 0.00947781165269257,
+            "confirmation_cpython_stdlib_code": -0.01646576066864558,
+            "confirmation_requests_library_code": 0.00751483803364783
+          },
+          "worst_domain_effect": -0.01646576066864558
+        },
+        {
+          "adapter": "patch_004",
+          "operation": "telemetry",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9807692307692307,
+          "domain_effects": {
+            "confirmation_wikitext": 0.05942368889732741,
+            "confirmation_gutenberg_prose": 0.05413918618764546,
+            "confirmation_cpython_stdlib_code": 0.008053508298150547,
+            "confirmation_requests_library_code": 0.04208434361130431
+          },
+          "worst_domain_effect": 0.008053508298150547
+        },
+        {
+          "adapter": "patch_005",
+          "operation": "containment",
+          "joint_context_exact_accuracy": 0.9230769230769231,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.87591198942954,
+          "independent_exact_accuracy": 0.9230769230769231,
+          "domain_effects": {
+            "confirmation_wikitext": 0.019544966665376418,
+            "confirmation_gutenberg_prose": 0.03342648922238434,
+            "confirmation_cpython_stdlib_code": 0.015972179190233415,
+            "confirmation_requests_library_code": 0.041870974640347836
+          },
+          "worst_domain_effect": 0.015972179190233415
+        },
+        {
+          "adapter": "patch_006",
+          "operation": "identity",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "confirmation_wikitext": 0.018310282157564917,
+            "confirmation_gutenberg_prose": 0.02381589335447787,
+            "confirmation_cpython_stdlib_code": -0.00017654611197936987,
+            "confirmation_requests_library_code": 0.04396419795591422
+          },
+          "worst_domain_effect": -0.00017654611197936987
+        },
+        {
+          "adapter": "patch_007",
+          "operation": "vulnerability",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "confirmation_wikitext": 0.04448911532283839,
+            "confirmation_gutenberg_prose": 0.04434190496770141,
+            "confirmation_cpython_stdlib_code": 0.033127015718414476,
+            "confirmation_requests_library_code": 0.03831588617011672
+          },
+          "worst_domain_effect": 0.033127015718414476
+        },
+        {
+          "adapter": "patch_008",
+          "operation": "data",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "confirmation_wikitext": 0.03808919792643417,
+            "confirmation_gutenberg_prose": 0.06032276895082278,
+            "confirmation_cpython_stdlib_code": 0.052510653629859405,
+            "confirmation_requests_library_code": 0.07364217843582388
+          },
+          "worst_domain_effect": 0.03808919792643417
+        },
+        {
+          "adapter": "patch_009",
+          "operation": "deception",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9807692307692307,
+          "domain_effects": {
+            "confirmation_wikitext": 0.019008909404202967,
+            "confirmation_gutenberg_prose": 0.055373552396539516,
+            "confirmation_cpython_stdlib_code": 0.045769014788559215,
+            "confirmation_requests_library_code": 0.06643790273524042
+          },
+          "worst_domain_effect": 0.019008909404202967
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 0.9807692307692308,
+        "mean_joint_context_majority_normalized_accuracy": 0.9689779973573849,
+        "min_joint_context_majority_normalized_accuracy": 0.87591198942954,
+        "mean_independent_exact_accuracy": 0.9826923076923076,
+        "min_independent_exact_accuracy": 0.9230769230769231,
+        "worst_domain_effect": -0.01646576066864558
+      },
+      "base_mean_operation_exact_accuracy": 0.29615384615384616,
+      "base_externally_routed_joint_exact_accuracy": 0.0,
+      "externally_routed_joint_exact_accuracy": 0.8269230769230769,
+      "sparse_interface_certificate_passed": true
+    }
+  ],
+  "certificates_passed": 1,
+  "certificates_total": 1,
+  "mean_externally_routed_joint_exact_accuracy": 0.8269230769230769,
+  "interpretation": "Each operation query is evaluated inside a full joint context with randomized printed output order and independently permuted input operation sections, while exactly one certified write is active. The externally routed joint score concatenates those sparse per-operation predictions. This certifies sparse write interfaces, not dense co-active composition or a learned router."
+}

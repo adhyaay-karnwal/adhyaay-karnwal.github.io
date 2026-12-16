@@ -1,0 +1,221 @@
+{
+  "experiment": "sparse cross-seed write hot-swap matrix on full joint contexts",
+  "seed100_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_patch000_state_seed100_epochs2.pt",
+  "seed200_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_writelibrary_state_seed200_epochs1.pt",
+  "eval_examples_per_operation": 52,
+  "randomize_order": true,
+  "independent_section_order": true,
+  "evaluations": {
+    "100": {
+      "per_operation_exact": {
+        "seed100": {
+          "patch_000": 0.9423076923076923,
+          "patch_001": 0.9615384615384616,
+          "patch_002": 0.8846153846153846,
+          "patch_003": 0.9807692307692307,
+          "patch_004": 0.8653846153846154,
+          "patch_005": 0.9038461538461539,
+          "patch_006": 0.9230769230769231,
+          "patch_007": 0.9230769230769231,
+          "patch_008": 0.8846153846153846,
+          "patch_009": 0.9230769230769231
+        },
+        "seed200": {
+          "patch_000": 0.9423076923076923,
+          "patch_001": 0.9615384615384616,
+          "patch_002": 0.9423076923076923,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 0.9230769230769231,
+          "patch_005": 1.0,
+          "patch_006": 0.8076923076923077,
+          "patch_007": 0.8846153846153846,
+          "patch_008": 0.9807692307692307,
+          "patch_009": 1.0
+        }
+      },
+      "per_operation_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9069339920721549,
+          "patch_001": 0.9379559947147701,
+          "patch_002": 0.8138679841443097,
+          "patch_003": 0.9689779973573851,
+          "patch_004": 0.7828459815016948,
+          "patch_005": 0.844889986786925,
+          "patch_006": 0.87591198942954,
+          "patch_007": 0.87591198942954,
+          "patch_008": 0.8138679841443097,
+          "patch_009": 0.87591198942954
+        },
+        "seed200": {
+          "patch_000": 0.9069339920721549,
+          "patch_001": 0.9379559947147701,
+          "patch_002": 0.9069339920721549,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 0.87591198942954,
+          "patch_005": 1.0,
+          "patch_006": 0.6897799735738497,
+          "patch_007": 0.8138679841443097,
+          "patch_008": 0.9689779973573851,
+          "patch_009": 1.0
+        }
+      },
+      "base_per_operation_exact": {
+        "patch_000": 0.23076923076923078,
+        "patch_001": 0.2692307692307692,
+        "patch_002": 0.17307692307692307,
+        "patch_003": 0.2692307692307692,
+        "patch_004": 0.1346153846153846,
+        "patch_005": 0.5,
+        "patch_006": 0.6538461538461539,
+        "patch_007": 0.21153846153846154,
+        "patch_008": 0.38461538461538464,
+        "patch_009": 0.1346153846153846
+      },
+      "mean_operation_exact": {
+        "base": 0.29615384615384616,
+        "seed100": 0.9192307692307693,
+        "seed200": 0.9384615384615383
+      },
+      "mean_operation_majority_normalized": {
+        "seed100": 0.8697075889010168,
+        "seed200": 0.900729591543632
+      },
+      "base_combined_joint_exact": 0.0,
+      "all_seed100_joint_exact": 0.46153846153846156,
+      "all_seed200_joint_exact": 0.4807692307692308,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.46153846153846156,
+        "patch_001": 0.46153846153846156,
+        "patch_002": 0.4807692307692308,
+        "patch_003": 0.4423076923076923,
+        "patch_004": 0.46153846153846156,
+        "patch_005": 0.5,
+        "patch_006": 0.38461538461538464,
+        "patch_007": 0.4230769230769231,
+        "patch_008": 0.5384615384615384,
+        "patch_009": 0.4807692307692308
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.4807692307692308,
+        "patch_001": 0.5,
+        "patch_002": 0.4423076923076923,
+        "patch_003": 0.5,
+        "patch_004": 0.4423076923076923,
+        "patch_005": 0.4230769230769231,
+        "patch_006": 0.5961538461538461,
+        "patch_007": 0.5576923076923077,
+        "patch_008": 0.4230769230769231,
+        "patch_009": 0.4423076923076923
+      },
+      "random_mixed_joint_exact_mean": 0.4740384615384615,
+      "random_mixed_joint_exact_min": 0.34615384615384615,
+      "random_mixed_joint_exact_max": 0.6346153846153846
+    },
+    "200": {
+      "per_operation_exact": {
+        "seed100": {
+          "patch_000": 0.9807692307692307,
+          "patch_001": 0.9230769230769231,
+          "patch_002": 0.7884615384615384,
+          "patch_003": 0.9807692307692307,
+          "patch_004": 0.9038461538461539,
+          "patch_005": 1.0,
+          "patch_006": 0.9615384615384616,
+          "patch_007": 0.9230769230769231,
+          "patch_008": 0.8461538461538461,
+          "patch_009": 0.9038461538461539
+        },
+        "seed200": {
+          "patch_000": 0.9615384615384616,
+          "patch_001": 1.0,
+          "patch_002": 0.7692307692307693,
+          "patch_003": 0.9807692307692307,
+          "patch_004": 0.9423076923076923,
+          "patch_005": 0.9807692307692307,
+          "patch_006": 0.8653846153846154,
+          "patch_007": 0.9038461538461539,
+          "patch_008": 0.9615384615384616,
+          "patch_009": 1.0
+        }
+      },
+      "per_operation_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9689779973573851,
+          "patch_001": 0.87591198942954,
+          "patch_002": 0.6587579709312346,
+          "patch_003": 0.9689779973573851,
+          "patch_004": 0.844889986786925,
+          "patch_005": 1.0,
+          "patch_006": 0.9379559947147701,
+          "patch_007": 0.87591198942954,
+          "patch_008": 0.7518239788590797,
+          "patch_009": 0.844889986786925
+        },
+        "seed200": {
+          "patch_000": 0.9379559947147701,
+          "patch_001": 1.0,
+          "patch_002": 0.6277359682886197,
+          "patch_003": 0.9689779973573851,
+          "patch_004": 0.9069339920721549,
+          "patch_005": 0.9689779973573851,
+          "patch_006": 0.7828459815016948,
+          "patch_007": 0.844889986786925,
+          "patch_008": 0.9379559947147701,
+          "patch_009": 1.0
+        }
+      },
+      "base_per_operation_exact": {
+        "patch_000": 0.25,
+        "patch_001": 0.19230769230769232,
+        "patch_002": 0.34615384615384615,
+        "patch_003": 0.21153846153846154,
+        "patch_004": 0.17307692307692307,
+        "patch_005": 0.5192307692307693,
+        "patch_006": 0.5576923076923077,
+        "patch_007": 0.15384615384615385,
+        "patch_008": 0.46153846153846156,
+        "patch_009": 0.15384615384615385
+      },
+      "mean_operation_exact": {
+        "base": 0.3019230769230769,
+        "seed100": 0.9211538461538462,
+        "seed200": 0.9365384615384615
+      },
+      "mean_operation_majority_normalized": {
+        "seed100": 0.8728097891652785,
+        "seed200": 0.8976273912793704
+      },
+      "base_combined_joint_exact": 0.0,
+      "all_seed100_joint_exact": 0.4230769230769231,
+      "all_seed200_joint_exact": 0.40384615384615385,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.4230769230769231,
+        "patch_001": 0.46153846153846156,
+        "patch_002": 0.5,
+        "patch_003": 0.4230769230769231,
+        "patch_004": 0.4807692307692308,
+        "patch_005": 0.40384615384615385,
+        "patch_006": 0.38461538461538464,
+        "patch_007": 0.46153846153846156,
+        "patch_008": 0.4807692307692308,
+        "patch_009": 0.4807692307692308
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.4230769230769231,
+        "patch_001": 0.40384615384615385,
+        "patch_002": 0.5,
+        "patch_003": 0.40384615384615385,
+        "patch_004": 0.40384615384615385,
+        "patch_005": 0.4230769230769231,
+        "patch_006": 0.5192307692307693,
+        "patch_007": 0.46153846153846156,
+        "patch_008": 0.4230769230769231,
+        "patch_009": 0.40384615384615385
+      },
+      "random_mixed_joint_exact_mean": 0.4828846153846154,
+      "random_mixed_joint_exact_min": 0.36538461538461536,
+      "random_mixed_joint_exact_max": 0.5961538461538461
+    }
+  },
+  "interpretation": "Each query retains every operation section but asks for only one operation, and exactly one certified write is active for that query. This tests sparse modular execution in full interacting-context presentation, without dense co-active write interference. The operation scheduler is external; this does not yet validate a learned router or one-pass token-level routing."
+}

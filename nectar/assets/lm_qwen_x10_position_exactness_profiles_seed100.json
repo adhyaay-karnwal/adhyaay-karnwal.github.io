@@ -1,0 +1,130 @@
+{
+  "experiment": "per-output-position exactness profiles",
+  "interpretation": "Direct randomized-order learning is especially weak in middle output positions, while certified artifacts are comparatively balanced. This supports balanced marginal-position quality as the immediate joint-execution bottleneck.",
+  "rows": [
+    {
+      "label": "robust monolithic confirmation",
+      "kind": "certified",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.9423076923076923,
+        0.9807692307692307,
+        1.0,
+        0.8846153846153846,
+        0.9423076923076923,
+        1.0,
+        0.9230769230769231,
+        0.9038461538461539,
+        0.9038461538461539,
+        0.9615384615384616
+      ],
+      "mean_position_exact": 0.9442307692307692,
+      "joint_exact": 0.5769230769230769,
+      "source": "results/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json"
+    },
+    {
+      "label": "rank-28 frozen-source confirmation",
+      "kind": "certified",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.7884615384615384,
+        0.8653846153846154,
+        0.9423076923076923,
+        0.7884615384615384,
+        0.7884615384615384,
+        0.8653846153846154,
+        0.8076923076923077,
+        0.8269230769230769,
+        0.9230769230769231,
+        0.9423076923076923
+      ],
+      "mean_position_exact": 0.8538461538461538,
+      "joint_exact": 0.23076923076923078,
+      "source": "results/lm_qwen_x10_truefrozen_rank28_component_r1.0s0.8_confirmation_seed100.json"
+    },
+    {
+      "label": "direct rank-32 control",
+      "kind": "direct control",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.5961538461538461,
+        0.5384615384615384,
+        0.3269230769230769,
+        0.40384615384615385,
+        0.40384615384615385,
+        0.5,
+        0.5192307692307693,
+        0.5384615384615384,
+        0.4807692307692308,
+        0.4807692307692308
+      ],
+      "mean_position_exact": 0.4788461538461538,
+      "joint_exact": 0.0,
+      "source": "results/lm_qwen_x10_truefrozen32_randomorder_validation_seed100.json"
+    },
+    {
+      "label": "fixed-to-random curriculum",
+      "kind": "direct control",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.9230769230769231,
+        0.8846153846153846,
+        0.34615384615384615,
+        0.2692307692307692,
+        0.15384615384615385,
+        0.34615384615384615,
+        0.2692307692307692,
+        0.46153846153846156,
+        0.38461538461538464,
+        0.9615384615384616
+      ],
+      "mean_position_exact": 0.5000000000000001,
+      "joint_exact": 0.0,
+      "source": "results/lm_qwen_x10_truefrozen32curr_randomorder_validation_seed100.json"
+    }
+  ]
+}

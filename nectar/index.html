@@ -478,6 +478,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_position_exactness_profiles_seed100.png" alt="Per-output-position exactness profiles for direct and certified composition" />
+          <figcaption>
+            <strong>Direct learning fails hardest in middle output positions.</strong> The fixed-to-random curriculum preserves boundary positions but collapses through the middle of the serialized action sequence, while certified artifacts are much more balanced. This makes middle-position binding—not an abstract all-or-nothing coordination failure—the immediate optimization target. <a href="assets/lm_qwen_x10_position_exactness_profiles_seed100.json">machine-readable profiles</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_joint_independence_product_seed100.png" alt="Observed joint exactness versus marginal position-independence product" />
           <figcaption>
             <strong>Joint execution is largely marginal-position limited.</strong> Across certified frozen-source and monolithic artifacts, observed ten-action joint exactness closely tracks the product of marginal per-position accuracies. This does not relax the certificate—joint execution is still required—but it separates marginal-position insufficiency from exotic error correlation when interpreting direct-learning failures. <a href="assets/lm_qwen_x10_joint_independence_product_seed100.json">machine-readable diagnostic</a>

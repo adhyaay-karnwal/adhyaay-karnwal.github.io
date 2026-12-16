@@ -502,6 +502,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_crossseed_invariant_paired_frontier_seed100.png" alt="Paired implementation-invariant training across frozen write realizations" />
+          <figcaption>
+            <strong>Simultaneous training begins to transfer the correction interface, but does not close it.</strong> Seed-200 behavior emerges from <strong>0% to 1.9% joint exact / 51.0% mean-position</strong> while seed-100 retains <strong>40.4% joint / 92.3% mean-position</strong>. Both realizations still miss strict validation gates, especially capability (<strong>-0.113/-0.107 nats</strong>), so hot-swappable corrections remain an open frontier rather than a certificate. <a href="assets/lm_qwen_x10_crossseed_invariant_validation_seed100.json">machine-readable validation</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_joint_independence_product_seed100.png" alt="Observed joint exactness versus marginal position-independence product" />
           <figcaption>
             <strong>Joint execution is largely marginal-position limited.</strong> Across certified frozen-source and monolithic artifacts, observed ten-action joint exactness closely tracks the product of marginal per-position accuracies. This does not relax the certificate—joint execution is still required—but it separates marginal-position insufficiency from exotic error correlation when interpreting direct-learning failures. <a href="assets/lm_qwen_x10_joint_independence_product_seed100.json">machine-readable diagnostic</a>

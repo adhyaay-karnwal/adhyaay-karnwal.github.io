@@ -1,0 +1,83 @@
+{
+  "experiment": "cross-seed adaptation behavior versus operator movement",
+  "arms": [
+    {
+      "label": "rank-64 high-rate",
+      "source": "results/lm_qwen_x10_crossseed_adapted_rank64corr_dynamics_seed100.json",
+      "rows": [
+        {
+          "repair_epochs": 1,
+          "relative_delta_norm": 0.3625444923746681,
+          "adapted_initial_cosine": 0.9411438736359459,
+          "joint_exact": 0.0,
+          "mean_position_exact": 0.4269230769230769,
+          "mean_position_improvement": 0.09230769230769226,
+          "independent_mean_exact": 0.7365384615384615,
+          "worst_domain_effect": -0.11697540719291055,
+          "gate": false
+        },
+        {
+          "repair_epochs": 2,
+          "relative_delta_norm": 0.6140681279111031,
+          "adapted_initial_cosine": 0.8551282377421603,
+          "joint_exact": 0.0,
+          "mean_position_exact": 0.4923076923076922,
+          "mean_position_improvement": 0.15769230769230758,
+          "independent_mean_exact": 0.6865384615384617,
+          "worst_domain_effect": -0.13768639771834668,
+          "gate": false
+        },
+        {
+          "repair_epochs": 4,
+          "relative_delta_norm": 0.9880414464654909,
+          "adapted_initial_cosine": 0.716583317500774,
+          "joint_exact": 0.0,
+          "mean_position_exact": 0.4057692307692308,
+          "mean_position_improvement": 0.07115384615384618,
+          "independent_mean_exact": 0.8269230769230769,
+          "worst_domain_effect": -0.13560021779638642,
+          "gate": false
+        }
+      ]
+    },
+    {
+      "label": "rank-64 low-rate",
+      "source": "results/lm_qwen_x10_crossseed_adapted_lowrate_rank64corr_dynamics_seed100.json",
+      "rows": [
+        {
+          "repair_epochs": 1,
+          "relative_delta_norm": 0.11819480712590434,
+          "adapted_initial_cosine": 0.9931576926816527,
+          "joint_exact": 0.0,
+          "mean_position_exact": 0.3942307692307693,
+          "mean_position_improvement": 0.059615384615384626,
+          "independent_mean_exact": 0.726923076923077,
+          "worst_domain_effect": -0.20075168673959976,
+          "gate": false
+        },
+        {
+          "repair_epochs": 2,
+          "relative_delta_norm": 0.19777740036586058,
+          "adapted_initial_cosine": 0.9813742818129704,
+          "joint_exact": 0.019230769230769232,
+          "mean_position_exact": 0.5250000000000001,
+          "mean_position_improvement": 0.19038461538461549,
+          "independent_mean_exact": 0.8096153846153846,
+          "worst_domain_effect": -0.14571564487074085,
+          "gate": false
+        },
+        {
+          "repair_epochs": 4,
+          "relative_delta_norm": 0.31986760221998467,
+          "adapted_initial_cosine": 0.9541492224020941,
+          "joint_exact": 0.07692307692307693,
+          "mean_position_exact": 0.7942307692307693,
+          "mean_position_improvement": 0.45961538461538465,
+          "independent_mean_exact": 0.8961538461538463,
+          "worst_domain_effect": -0.4024323552087328,
+          "gate": false
+        }
+      ]
+    }
+  ]
+}

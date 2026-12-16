@@ -218,6 +218,37 @@
       "mean_position_exact": 0.6692307692307693,
       "joint_exact": 0.038461538461538464,
       "source": "results/lm_qwen_x10_crossseed_adapted_lowrate_rank28corr_validation_seed100.json"
+    },
+    {
+      "label": "position-weighted curriculum",
+      "kind": "direct control",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.4230769230769231,
+        0.34615384615384615,
+        0.46153846153846156,
+        0.2692307692307692,
+        0.2692307692307692,
+        0.46153846153846156,
+        0.46153846153846156,
+        0.5,
+        0.5384615384615384,
+        0.46153846153846156
+      ],
+      "mean_position_exact": 0.41923076923076924,
+      "joint_exact": 0.0,
+      "source": "results/lm_qwen_x10_truefrozen32posweight_randomorder_validation_seed100.json"
     }
   ]
 }

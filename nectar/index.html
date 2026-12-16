@@ -480,7 +480,7 @@
         <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_position_exactness_profiles_seed100.png" alt="Per-output-position exactness profiles for direct and certified composition" />
           <figcaption>
-            <strong>Direct learning and adaptation both fail hardest in middle output positions.</strong> Direct curricula and low-rate cross-seed adaptation preserve boundary positions but collapse through the middle of the serialized action sequence, while certified artifacts are much more balanced. This makes middle-position binding—not an abstract all-or-nothing coordination failure—the shared optimization target. <a href="assets/lm_qwen_x10_position_exactness_profiles_seed100.json">machine-readable profiles</a>
+            <strong>Position weighting redistributes rather than solves middle-position binding.</strong> Upweighting the collapsed positions improves them (<strong>15/35/27/46% → 27/46/46/50%</strong>) but collapses the boundaries, lowers mean exactness (<strong>50.0% → 41.9%</strong>), and remains at <strong>0% joint exactness</strong>. The missing ingredient is therefore input-binding signal, not merely loss allocation. <a href="assets/lm_qwen_x10_position_exactness_profiles_seed100.json">machine-readable profiles</a>
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>

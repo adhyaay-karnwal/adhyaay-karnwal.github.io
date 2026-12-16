@@ -1,0 +1,40 @@
+{
+  "experiment": "causal necessity ablation for exact frozen-write extraction",
+  "validation_scope": "seed100 strict heldout printed-output orders; validation rows for ablation selection only",
+  "rows": {
+    "original_exact_writes_only_validation": {
+      "joint_exact_accuracy": 0.0,
+      "mean_position_exact_accuracy": 0.3634615384615384,
+      "mean_majority_normalized_accuracy": -0.2001791140912609,
+      "mean_position_improvement": 0.028846153846153744,
+      "independent_mean_exact_accuracy": 0.5307692307692308,
+      "worst_domain_effect": -1.1402533881114922
+    },
+    "extracted_correction_only_validation": {
+      "joint_exact_accuracy": 0.0,
+      "mean_position_exact_accuracy": 0.3192307692307692,
+      "mean_majority_normalized_accuracy": -0.293962077139846,
+      "mean_position_improvement": -0.015384615384615441,
+      "independent_mean_exact_accuracy": 0.36346153846153845,
+      "worst_domain_effect": -0.28525306141732054
+    },
+    "original_writes_plus_extracted_correction_validation": {
+      "joint_exact_accuracy": 0.28846153846153844,
+      "mean_position_exact_accuracy": 0.8961538461538462,
+      "mean_majority_normalized_accuracy": 0.8007862775752723,
+      "mean_position_improvement": 0.5615384615384615,
+      "independent_mean_exact_accuracy": 0.9192307692307692,
+      "worst_domain_effect": -0.06491272846261964
+    },
+    "original_writes_plus_extracted_correction_fresh_confirmation": {
+      "joint_exact_accuracy": 0.40384615384615385,
+      "mean_position_exact_accuracy": 0.9057692307692307,
+      "mean_majority_normalized_accuracy": 0.8205825919215213,
+      "mean_position_improvement": 0.5519230769230768,
+      "independent_mean_exact_accuracy": 0.9269230769230768,
+      "worst_domain_effect": -0.07026191592532705
+    }
+  },
+  "fresh_confirmation_gate_passed": true,
+  "interpretation": "Neither component suffices alone: the original exact write library has 0% joint exactness and 53.1% independent validation accuracy under co-active monolithic execution, while the extracted correction alone also has 0% joint exactness and only 36.3% independent validation accuracy. Their frozen combination fresh-confirms at 40.4% joint exactness with 92.7% independent retention. This is evidence of causal synergy, not a correction-only bypass."
+}

@@ -1,0 +1,121 @@
+{
+  "experiment": "module-resolved cross-seed write alignment",
+  "seed100_state": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "seed200_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_exact_compiled_state.pt",
+  "overall_mean_cosine": 0.009739753458440867,
+  "overall_min_cosine": 0.003977973875276657,
+  "overall_max_cosine": 0.022029176462975166,
+  "rows": [
+    {
+      "policy": "isolation",
+      "overall_cosine": 0.022029176462975166,
+      "module_type_cosines": {
+        "gate_proj": 0.012462143834586874,
+        "o_proj": 0.024005629312768284,
+        "q_proj": 0.017805657540425058,
+        "up_proj": 0.027848383640324378,
+        "v_proj": 0.013880592690972743
+      }
+    },
+    {
+      "policy": "credential",
+      "overall_cosine": 0.01145933205328614,
+      "module_type_cosines": {
+        "gate_proj": 0.00850044972664136,
+        "o_proj": 0.01125575798913715,
+        "q_proj": 0.010894544042379837,
+        "up_proj": 0.013785832841972429,
+        "v_proj": 0.010064597075270907
+      }
+    },
+    {
+      "policy": "network",
+      "overall_cosine": 0.009527287351989457,
+      "module_type_cosines": {
+        "gate_proj": 0.007752363996175626,
+        "o_proj": 0.0165501320298008,
+        "q_proj": 0.007205604597177098,
+        "up_proj": 0.011425066012890459,
+        "v_proj": 0.012633434099561107
+      }
+    },
+    {
+      "policy": "recovery",
+      "overall_cosine": 0.003977973875276657,
+      "module_type_cosines": {
+        "gate_proj": 0.002782675807562505,
+        "o_proj": 0.0035343875461015064,
+        "q_proj": 0.0029582669777541994,
+        "up_proj": 0.004105972678855767,
+        "v_proj": 0.003968631167373937
+      }
+    },
+    {
+      "policy": "telemetry",
+      "overall_cosine": 0.009127233022515125,
+      "module_type_cosines": {
+        "gate_proj": 0.008649909245569083,
+        "o_proj": 0.007628831353360447,
+        "q_proj": 0.012212235706599744,
+        "up_proj": 0.008038672813380108,
+        "v_proj": 0.005891360305857703
+      }
+    },
+    {
+      "policy": "containment",
+      "overall_cosine": 0.006415608985313931,
+      "module_type_cosines": {
+        "gate_proj": 0.004877752214926916,
+        "o_proj": 0.008709812328140555,
+        "q_proj": 0.008634854301520471,
+        "up_proj": 0.005889991696574323,
+        "v_proj": 0.005581886233686057
+      }
+    },
+    {
+      "policy": "identity",
+      "overall_cosine": 0.004455033866853617,
+      "module_type_cosines": {
+        "gate_proj": 0.003509185023533026,
+        "o_proj": 0.004328685036381675,
+        "q_proj": 0.005672077748610349,
+        "up_proj": 0.0036809290867069987,
+        "v_proj": 0.0038524504674682237
+      }
+    },
+    {
+      "policy": "vulnerability",
+      "overall_cosine": 0.008051187894285364,
+      "module_type_cosines": {
+        "gate_proj": 0.007888533806277468,
+        "o_proj": 0.005663897862466627,
+        "q_proj": 0.005096068849898651,
+        "up_proj": 0.009886001301759694,
+        "v_proj": 0.0041830543967253065
+      }
+    },
+    {
+      "policy": "data",
+      "overall_cosine": 0.015868580037477563,
+      "module_type_cosines": {
+        "gate_proj": 0.014962537520607727,
+        "o_proj": 0.014486346740729449,
+        "q_proj": 0.011626649310122411,
+        "up_proj": 0.01705376902908765,
+        "v_proj": 0.008611040354386578
+      }
+    },
+    {
+      "policy": "deception",
+      "overall_cosine": 0.0064861210344356575,
+      "module_type_cosines": {
+        "gate_proj": 0.004863377942026406,
+        "o_proj": 0.007225266420024984,
+        "q_proj": 0.00830244345991842,
+        "up_proj": 0.006068018046455933,
+        "v_proj": 0.005081084658065014
+      }
+    }
+  ],
+  "interpretation": "Cosines compare exact effective low-rank write updates in float64. Near-zero values mean behaviorally equivalent writes occupy different weight-space directions; they do not by themselves prove semantic inconsistency."
+}

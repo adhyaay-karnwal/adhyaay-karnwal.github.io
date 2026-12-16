@@ -484,6 +484,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_crossseed_write_alignment.png" alt="Module-resolved alignment between behaviorally equivalent cross-seed writes" />
+          <figcaption>
+            <strong>Equivalent writes have no shared weight direction.</strong> Behaviorally matched seed-100/seed-200 writes are nearly orthogonal in every measured module family: mean flattened effective-update cosine is only <strong>0.0097</strong>, ranging from <strong>0.004</strong> for recovery/identity to <strong>0.022</strong> for isolation. Implementation-invariant corrections or explicit canonical interfaces are therefore necessary for hot-swappable modularity. <a href="assets/lm_qwen_x10_crossseed_write_alignment.json">machine-readable alignment</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_joint_independence_product_seed100.png" alt="Observed joint exactness versus marginal position-independence product" />
           <figcaption>
             <strong>Joint execution is largely marginal-position limited.</strong> Across certified frozen-source and monolithic artifacts, observed ten-action joint exactness closely tracks the product of marginal per-position accuracies. This does not relax the certificate—joint execution is still required—but it separates marginal-position insufficiency from exotic error correlation when interpreting direct-learning failures. <a href="assets/lm_qwen_x10_joint_independence_product_seed100.json">machine-readable diagnostic</a>

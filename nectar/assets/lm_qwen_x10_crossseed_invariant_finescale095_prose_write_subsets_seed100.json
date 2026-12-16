@@ -1,0 +1,115 @@
+{
+  "state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round6to8interp05_finescale_state_interp0.95.pt",
+  "compile_metadata_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_exact_compiled_state.pt",
+  "library": "compiled_seed200",
+  "correction_name": "implementation_invariant_correction",
+  "offset": 40,
+  "index": 7,
+  "base_loss": 3.3733015060424805,
+  "positive_effect_means_capability_improvement_negative_means_collateral": true,
+  "rows": {
+    "full": {
+      "kept_adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_003",
+        "patch_004",
+        "patch_005",
+        "patch_006",
+        "patch_007",
+        "patch_008",
+        "patch_009"
+      ],
+      "library_alone_effect": -5.690576553344727,
+      "library_plus_correction_effect": -1.499826431274414,
+      "library_loss": 9.063878059387207,
+      "combined_loss": 4.8731279373168945
+    },
+    "none": {
+      "kept_adapters": [],
+      "library_alone_effect": 0.0,
+      "library_plus_correction_effect": -0.1963481903076172,
+      "library_loss": 3.3733015060424805,
+      "combined_loss": 3.5696496963500977
+    },
+    "patch_003_only": {
+      "kept_adapters": [
+        "patch_003"
+      ],
+      "library_alone_effect": 0.05209231376647949,
+      "library_plus_correction_effect": -0.13716578483581543,
+      "library_loss": 3.321209192276001,
+      "combined_loss": 3.510467290878296
+    },
+    "patch_006_only": {
+      "kept_adapters": [
+        "patch_006"
+      ],
+      "library_alone_effect": 0.007058382034301758,
+      "library_plus_correction_effect": -0.18654918670654297,
+      "library_loss": 3.3662431240081787,
+      "combined_loss": 3.5598506927490234
+    },
+    "patch_003_plus_patch_006": {
+      "kept_adapters": [
+        "patch_003",
+        "patch_006"
+      ],
+      "library_alone_effect": -0.003910064697265625,
+      "library_plus_correction_effect": -0.14980196952819824,
+      "library_loss": 3.377211570739746,
+      "combined_loss": 3.5231034755706787
+    },
+    "all_except_patch_003": {
+      "kept_adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_004",
+        "patch_005",
+        "patch_006",
+        "patch_007",
+        "patch_008",
+        "patch_009"
+      ],
+      "library_alone_effect": -7.823990821838379,
+      "library_plus_correction_effect": -0.03812527656555176,
+      "library_loss": 11.19729232788086,
+      "combined_loss": 3.4114267826080322
+    },
+    "all_except_patch_006": {
+      "kept_adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_003",
+        "patch_004",
+        "patch_005",
+        "patch_007",
+        "patch_008",
+        "patch_009"
+      ],
+      "library_alone_effect": -4.075499057769775,
+      "library_plus_correction_effect": -0.05669736862182617,
+      "library_loss": 7.448800563812256,
+      "combined_loss": 3.4299988746643066
+    },
+    "all_except_patch_003_and_patch_006": {
+      "kept_adapters": [
+        "patch_000",
+        "patch_001",
+        "patch_002",
+        "patch_004",
+        "patch_005",
+        "patch_007",
+        "patch_008",
+        "patch_009"
+      ],
+      "library_alone_effect": -1.2349119186401367,
+      "library_plus_correction_effect": -0.024687767028808594,
+      "library_loss": 4.608213424682617,
+      "combined_loss": 3.397989273071289
+    }
+  }
+}

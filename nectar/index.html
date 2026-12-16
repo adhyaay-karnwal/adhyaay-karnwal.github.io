@@ -490,6 +490,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_crossseed_activation_alignment_summary.png" alt="Activation-weighted alignment of matched and mismatched cross-seed writes" />
+          <figcaption>
+            <strong>Behaviorally relevant alignment exists, but it is weak.</strong> Weighting write directions by input activations raises matched cross-seed alignment to <strong>0.074 mean cosine</strong>, above the tightly clustered <strong>0.049</strong> mismatched-write control. The excess is consistent across writes but small, so raw weight orthogonality hides some semantic correspondence without making the implementation interface hot-swappable. <a href="assets/lm_qwen_x10_crossseed_activation_alignment.json">machine-readable activation geometry</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_joint_independence_product_seed100.png" alt="Observed joint exactness versus marginal position-independence product" />
           <figcaption>
             <strong>Joint execution is largely marginal-position limited.</strong> Across certified frozen-source and monolithic artifacts, observed ten-action joint exactness closely tracks the product of marginal per-position accuracies. This does not relax the certificate—joint execution is still required—but it separates marginal-position insufficiency from exotic error correlation when interpreting direct-learning failures. <a href="assets/lm_qwen_x10_joint_independence_product_seed100.json">machine-readable diagnostic</a>

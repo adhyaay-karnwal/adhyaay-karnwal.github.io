@@ -1,0 +1,194 @@
+{
+  "experiment": "sparse cross-seed write hot-swap matrix under external decomposition",
+  "seed100_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_repairfinal_state_seed100.pt",
+  "seed200_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_state.pt",
+  "eval_examples_per_position": 52,
+  "randomize_order": true,
+  "shuffle_sections": false,
+  "independent_section_order": true,
+  "evaluations": {
+    "100": {
+      "per_position_exact": {
+        "seed100": {
+          "patch_000": 0.9423076923076923,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9230769230769231,
+          "patch_004": 0.9230769230769231,
+          "patch_005": 0.9230769230769231,
+          "patch_006": 0.9807692307692307,
+          "patch_007": 0.9423076923076923,
+          "patch_008": 1.0,
+          "patch_009": 0.9230769230769231
+        },
+        "seed200": {
+          "patch_000": 1.0,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 0.9423076923076923,
+          "patch_005": 1.0,
+          "patch_006": 1.0,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        }
+      },
+      "per_position_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9069339920721549,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.87591198942954,
+          "patch_004": 0.87591198942954,
+          "patch_005": 0.87591198942954,
+          "patch_006": 0.9689779973573851,
+          "patch_007": 0.9069339920721549,
+          "patch_008": 1.0,
+          "patch_009": 0.87591198942954
+        },
+        "seed200": {
+          "patch_000": 1.0,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 0.9069339920721549,
+          "patch_005": 1.0,
+          "patch_006": 1.0,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        }
+      },
+      "mean_position_exact": {
+        "seed100": 0.9557692307692308,
+        "seed200": 0.9884615384615385
+      },
+      "mean_position_majority_normalized": {
+        "seed100": 0.9286493939219854,
+        "seed200": 0.9813867984144309
+      },
+      "all_seed100_joint_exact": 0.5961538461538461,
+      "all_seed200_joint_exact": 0.9038461538461539,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.6346153846153846,
+        "patch_001": 0.5961538461538461,
+        "patch_002": 0.5961538461538461,
+        "patch_003": 0.6346153846153846,
+        "patch_004": 0.5961538461538461,
+        "patch_005": 0.6730769230769231,
+        "patch_006": 0.6153846153846154,
+        "patch_007": 0.6538461538461539,
+        "patch_008": 0.5961538461538461,
+        "patch_009": 0.6538461538461539
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.8461538461538461,
+        "patch_001": 0.9038461538461539,
+        "patch_002": 0.9038461538461539,
+        "patch_003": 0.8653846153846154,
+        "patch_004": 0.8846153846153846,
+        "patch_005": 0.8461538461538461,
+        "patch_006": 0.8846153846153846,
+        "patch_007": 0.8461538461538461,
+        "patch_008": 0.9038461538461539,
+        "patch_009": 0.8269230769230769
+      },
+      "random_mixed_joint_exact_mean": 0.7409615384615384,
+      "random_mixed_joint_exact_min": 0.5961538461538461,
+      "random_mixed_joint_exact_max": 0.8846153846153846
+    },
+    "200": {
+      "per_position_exact": {
+        "seed100": {
+          "patch_000": 0.9807692307692307,
+          "patch_001": 1.0,
+          "patch_002": 0.9807692307692307,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 0.9230769230769231,
+          "patch_005": 0.9423076923076923,
+          "patch_006": 1.0,
+          "patch_007": 0.9230769230769231,
+          "patch_008": 1.0,
+          "patch_009": 0.9038461538461539
+        },
+        "seed200": {
+          "patch_000": 1.0,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 0.9423076923076923,
+          "patch_005": 1.0,
+          "patch_006": 0.9807692307692307,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        }
+      },
+      "per_position_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9689779973573851,
+          "patch_001": 1.0,
+          "patch_002": 0.9689779973573851,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 0.87591198942954,
+          "patch_005": 0.9069339920721549,
+          "patch_006": 1.0,
+          "patch_007": 0.87591198942954,
+          "patch_008": 1.0,
+          "patch_009": 0.844889986786925
+        },
+        "seed200": {
+          "patch_000": 1.0,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 0.9069339920721549,
+          "patch_005": 1.0,
+          "patch_006": 0.9689779973573851,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        }
+      },
+      "mean_position_exact": {
+        "seed100": 0.9596153846153845,
+        "seed200": 0.9865384615384617
+      },
+      "mean_position_majority_normalized": {
+        "seed100": 0.9348537944505084,
+        "seed200": 0.9782845981501694
+      },
+      "all_seed100_joint_exact": 0.7307692307692307,
+      "all_seed200_joint_exact": 0.8653846153846154,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.7307692307692307,
+        "patch_001": 0.7307692307692307,
+        "patch_002": 0.75,
+        "patch_003": 0.7115384615384616,
+        "patch_004": 0.7307692307692307,
+        "patch_005": 0.7692307692307693,
+        "patch_006": 0.7307692307692307,
+        "patch_007": 0.7307692307692307,
+        "patch_008": 0.7307692307692307,
+        "patch_009": 0.7692307692307693
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.8461538461538461,
+        "patch_001": 0.8653846153846154,
+        "patch_002": 0.8461538461538461,
+        "patch_003": 0.8846153846153846,
+        "patch_004": 0.8461538461538461,
+        "patch_005": 0.8076923076923077,
+        "patch_006": 0.8846153846153846,
+        "patch_007": 0.8076923076923077,
+        "patch_008": 0.8653846153846154,
+        "patch_009": 0.7884615384615384
+      },
+      "random_mixed_joint_exact_mean": 0.7803846153846153,
+      "random_mixed_joint_exact_min": 0.6923076923076923,
+      "random_mixed_joint_exact_max": 0.8653846153846154
+    }
+  },
+  "interpretation": "External decomposition evaluates each operation section independently, so arbitrary implementation mixtures can be composed from cached per-position correctness without combinatorial inference. This tests hot-swappability under sparse modular execution, not dense simultaneous superposition."
+}

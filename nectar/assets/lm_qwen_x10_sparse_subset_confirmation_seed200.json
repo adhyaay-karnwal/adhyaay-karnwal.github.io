@@ -1,0 +1,576 @@
+{
+  "experiment": "sparse write subset-composition generalization",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_writelibrary_state_seed200_epochs1.pt",
+  "seed": 200,
+  "eval_examples_per_subset": 26,
+  "subsets_per_size": 3,
+  "split": "confirmation",
+  "subset_size_rows": {
+    "1": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0
+          ],
+          "operations": [
+            "isolation"
+          ],
+          "per_operation_exact": {
+            "isolation": 1.0
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.2692307692307692
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.2692307692307692,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            1
+          ],
+          "operations": [
+            "credential"
+          ],
+          "per_operation_exact": {
+            "credential": 1.0
+          },
+          "base_per_operation_exact": {
+            "credential": 0.34615384615384615
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.34615384615384615,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            2
+          ],
+          "operations": [
+            "network"
+          ],
+          "per_operation_exact": {
+            "network": 1.0
+          },
+          "base_per_operation_exact": {
+            "network": 0.3076923076923077
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.3076923076923077,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            3
+          ],
+          "operations": [
+            "recovery"
+          ],
+          "per_operation_exact": {
+            "recovery": 1.0
+          },
+          "base_per_operation_exact": {
+            "recovery": 0.3076923076923077
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.3076923076923077,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            4
+          ],
+          "operations": [
+            "telemetry"
+          ],
+          "per_operation_exact": {
+            "telemetry": 1.0
+          },
+          "base_per_operation_exact": {
+            "telemetry": 0.19230769230769232
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.19230769230769232,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            5
+          ],
+          "operations": [
+            "containment"
+          ],
+          "per_operation_exact": {
+            "containment": 1.0
+          },
+          "base_per_operation_exact": {
+            "containment": 0.4230769230769231
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.4230769230769231,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            6
+          ],
+          "operations": [
+            "identity"
+          ],
+          "per_operation_exact": {
+            "identity": 0.8461538461538461
+          },
+          "base_per_operation_exact": {
+            "identity": 0.5
+          },
+          "mean_operation_exact": 0.8461538461538461,
+          "base_mean_operation_exact": 0.5,
+          "externally_routed_joint_exact": 0.8461538461538461
+        },
+        {
+          "subset_indices": [
+            7
+          ],
+          "operations": [
+            "vulnerability"
+          ],
+          "per_operation_exact": {
+            "vulnerability": 1.0
+          },
+          "base_per_operation_exact": {
+            "vulnerability": 0.11538461538461539
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.11538461538461539,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            8
+          ],
+          "operations": [
+            "data"
+          ],
+          "per_operation_exact": {
+            "data": 1.0
+          },
+          "base_per_operation_exact": {
+            "data": 0.19230769230769232
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.19230769230769232,
+          "externally_routed_joint_exact": 1.0
+        },
+        {
+          "subset_indices": [
+            9
+          ],
+          "operations": [
+            "deception"
+          ],
+          "per_operation_exact": {
+            "deception": 1.0
+          },
+          "base_per_operation_exact": {
+            "deception": 0.15384615384615385
+          },
+          "mean_operation_exact": 1.0,
+          "base_mean_operation_exact": 0.15384615384615385,
+          "externally_routed_joint_exact": 1.0
+        }
+      ],
+      "mean_operation_exact": 0.9846153846153847,
+      "min_operation_exact": 0.8461538461538461,
+      "mean_externally_routed_joint_exact": 0.9846153846153847,
+      "min_externally_routed_joint_exact": 0.8461538461538461,
+      "base_mean_operation_exact": 0.28076923076923077
+    },
+    "2": {
+      "subsets": [
+        {
+          "subset_indices": [
+            7,
+            9
+          ],
+          "operations": [
+            "vulnerability",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "vulnerability": 1.0,
+            "deception": 0.9615384615384616
+          },
+          "base_per_operation_exact": {
+            "vulnerability": 0.15384615384615385,
+            "deception": 0.11538461538461539
+          },
+          "mean_operation_exact": 0.9807692307692308,
+          "base_mean_operation_exact": 0.13461538461538464,
+          "externally_routed_joint_exact": 0.9615384615384616
+        },
+        {
+          "subset_indices": [
+            0,
+            2
+          ],
+          "operations": [
+            "isolation",
+            "network"
+          ],
+          "per_operation_exact": {
+            "isolation": 0.9615384615384616,
+            "network": 1.0
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.34615384615384615,
+            "network": 0.34615384615384615
+          },
+          "mean_operation_exact": 0.9807692307692308,
+          "base_mean_operation_exact": 0.34615384615384615,
+          "externally_routed_joint_exact": 0.9615384615384616
+        },
+        {
+          "subset_indices": [
+            6,
+            7
+          ],
+          "operations": [
+            "identity",
+            "vulnerability"
+          ],
+          "per_operation_exact": {
+            "identity": 0.8461538461538461,
+            "vulnerability": 0.9615384615384616
+          },
+          "base_per_operation_exact": {
+            "identity": 0.46153846153846156,
+            "vulnerability": 0.19230769230769232
+          },
+          "mean_operation_exact": 0.9038461538461539,
+          "base_mean_operation_exact": 0.3269230769230769,
+          "externally_routed_joint_exact": 0.8076923076923077
+        }
+      ],
+      "mean_operation_exact": 0.9551282051282052,
+      "min_operation_exact": 0.8461538461538461,
+      "mean_externally_routed_joint_exact": 0.9102564102564102,
+      "min_externally_routed_joint_exact": 0.8076923076923077,
+      "base_mean_operation_exact": 0.2692307692307692
+    },
+    "5": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            2,
+            6,
+            7,
+            9
+          ],
+          "operations": [
+            "isolation",
+            "network",
+            "identity",
+            "vulnerability",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "isolation": 1.0,
+            "network": 0.8076923076923077,
+            "identity": 0.7307692307692307,
+            "vulnerability": 0.8846153846153846,
+            "deception": 0.8846153846153846
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.38461538461538464,
+            "network": 0.2692307692307692,
+            "identity": 0.38461538461538464,
+            "vulnerability": 0.15384615384615385,
+            "deception": 0.23076923076923078
+          },
+          "mean_operation_exact": 0.8615384615384615,
+          "base_mean_operation_exact": 0.28461538461538466,
+          "externally_routed_joint_exact": 0.4230769230769231
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            6,
+            7
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "identity",
+            "vulnerability"
+          ],
+          "per_operation_exact": {
+            "isolation": 0.9230769230769231,
+            "credential": 1.0,
+            "network": 0.9230769230769231,
+            "identity": 0.6923076923076923,
+            "vulnerability": 0.9230769230769231
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.34615384615384615,
+            "credential": 0.2692307692307692,
+            "network": 0.23076923076923078,
+            "identity": 0.5769230769230769,
+            "vulnerability": 0.2692307692307692
+          },
+          "mean_operation_exact": 0.8923076923076924,
+          "base_mean_operation_exact": 0.3384615384615385,
+          "externally_routed_joint_exact": 0.46153846153846156
+        },
+        {
+          "subset_indices": [
+            1,
+            4,
+            7,
+            8,
+            9
+          ],
+          "operations": [
+            "credential",
+            "telemetry",
+            "vulnerability",
+            "data",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "credential": 0.9230769230769231,
+            "telemetry": 0.9615384615384616,
+            "vulnerability": 0.9230769230769231,
+            "data": 0.9615384615384616,
+            "deception": 1.0
+          },
+          "base_per_operation_exact": {
+            "credential": 0.3076923076923077,
+            "telemetry": 0.38461538461538464,
+            "vulnerability": 0.23076923076923078,
+            "data": 0.46153846153846156,
+            "deception": 0.3076923076923077
+          },
+          "mean_operation_exact": 0.9538461538461538,
+          "base_mean_operation_exact": 0.3384615384615385,
+          "externally_routed_joint_exact": 0.7692307692307693
+        }
+      ],
+      "mean_operation_exact": 0.9025641025641026,
+      "min_operation_exact": 0.6923076923076923,
+      "mean_externally_routed_joint_exact": 0.5512820512820512,
+      "min_externally_routed_joint_exact": 0.4230769230769231,
+      "base_mean_operation_exact": 0.32051282051282054
+    },
+    "8": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            8,
+            9
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "vulnerability",
+            "data",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "isolation": 0.9615384615384616,
+            "credential": 0.9615384615384616,
+            "network": 0.8076923076923077,
+            "recovery": 1.0,
+            "telemetry": 0.9615384615384616,
+            "vulnerability": 0.8461538461538461,
+            "data": 0.9230769230769231,
+            "deception": 1.0
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.34615384615384615,
+            "credential": 0.3076923076923077,
+            "network": 0.3076923076923077,
+            "recovery": 0.23076923076923078,
+            "telemetry": 0.2692307692307692,
+            "vulnerability": 0.34615384615384615,
+            "data": 0.34615384615384615,
+            "deception": 0.2692307692307692
+          },
+          "mean_operation_exact": 0.9326923076923077,
+          "base_mean_operation_exact": 0.3028846153846154,
+          "externally_routed_joint_exact": 0.6153846153846154
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            8,
+            9
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "identity",
+            "data",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "isolation": 0.9615384615384616,
+            "credential": 1.0,
+            "network": 0.7692307692307693,
+            "recovery": 0.9615384615384616,
+            "telemetry": 0.9615384615384616,
+            "identity": 0.8076923076923077,
+            "data": 0.9615384615384616,
+            "deception": 1.0
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.23076923076923078,
+            "credential": 0.23076923076923078,
+            "network": 0.38461538461538464,
+            "recovery": 0.19230769230769232,
+            "telemetry": 0.2692307692307692,
+            "identity": 0.5384615384615384,
+            "data": 0.46153846153846156,
+            "deception": 0.11538461538461539
+          },
+          "mean_operation_exact": 0.9278846153846154,
+          "base_mean_operation_exact": 0.3028846153846154,
+          "externally_routed_joint_exact": 0.46153846153846156
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "telemetry",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "isolation": 1.0,
+            "credential": 0.9230769230769231,
+            "network": 0.9615384615384616,
+            "telemetry": 1.0,
+            "identity": 0.8846153846153846,
+            "vulnerability": 0.8461538461538461,
+            "data": 0.9615384615384616,
+            "deception": 0.9615384615384616
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.15384615384615385,
+            "credential": 0.23076923076923078,
+            "network": 0.19230769230769232,
+            "telemetry": 0.2692307692307692,
+            "identity": 0.7692307692307693,
+            "vulnerability": 0.2692307692307692,
+            "data": 0.3076923076923077,
+            "deception": 0.23076923076923078
+          },
+          "mean_operation_exact": 0.9423076923076924,
+          "base_mean_operation_exact": 0.3028846153846154,
+          "externally_routed_joint_exact": 0.6538461538461539
+        }
+      ],
+      "mean_operation_exact": 0.9342948717948718,
+      "min_operation_exact": 0.7692307692307693,
+      "mean_externally_routed_joint_exact": 0.576923076923077,
+      "min_externally_routed_joint_exact": 0.46153846153846156,
+      "base_mean_operation_exact": 0.3028846153846154
+    },
+    "10": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "containment",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception"
+          ],
+          "per_operation_exact": {
+            "isolation": 1.0,
+            "credential": 1.0,
+            "network": 0.8846153846153846,
+            "recovery": 0.9230769230769231,
+            "telemetry": 0.9615384615384616,
+            "containment": 1.0,
+            "identity": 0.9230769230769231,
+            "vulnerability": 0.8846153846153846,
+            "data": 0.8846153846153846,
+            "deception": 1.0
+          },
+          "base_per_operation_exact": {
+            "isolation": 0.34615384615384615,
+            "credential": 0.15384615384615385,
+            "network": 0.3076923076923077,
+            "recovery": 0.23076923076923078,
+            "telemetry": 0.23076923076923078,
+            "containment": 0.5384615384615384,
+            "identity": 0.6538461538461539,
+            "vulnerability": 0.11538461538461539,
+            "data": 0.46153846153846156,
+            "deception": 0.34615384615384615
+          },
+          "mean_operation_exact": 0.9461538461538461,
+          "base_mean_operation_exact": 0.3384615384615385,
+          "externally_routed_joint_exact": 0.6538461538461539
+        }
+      ],
+      "mean_operation_exact": 0.9461538461538461,
+      "min_operation_exact": 0.8846153846153846,
+      "mean_externally_routed_joint_exact": 0.6538461538461539,
+      "min_externally_routed_joint_exact": 0.6538461538461539,
+      "base_mean_operation_exact": 0.3384615384615385
+    }
+  },
+  "interpretation": "Each subset prompt contains only the selected operation sections, with randomized printed order and independent section order. Exactly one write is active per operation query; externally routed joint exactness concatenates those sparse predictions. This tests variable-cardinality modular composition rather than fixed ten-operation context recognition."
+}

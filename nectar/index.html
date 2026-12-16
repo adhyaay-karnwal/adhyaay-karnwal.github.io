@@ -520,9 +520,9 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
-          <img src="assets/lm_qwen_x10_sparse_subset_validation_scaling.png" alt="Sparse write interfaces generalize across variable operation cardinality" />
+          <img src="assets/lm_qwen_x10_sparse_subset_scaling.png" alt="Sparse write interfaces generalize across variable operation cardinality" />
           <figcaption>
-            <strong>Variable-cardinality composition emerges without subset-specific training.</strong> Across subset sizes <strong>1/2/5/8/10</strong>, seed-100 validation joint exactness is <strong>96.2% / 89.7% / 71.8% / 42.3% / 26.9%</strong> and seed-200 is <strong>96.9% / 89.7% / 62.8% / 59.0% / 61.5%</strong>, while base operation exactness remains only <strong>29–37%</strong>. Joint exactness closely tracks marginal multiplication through size 8, so degradation is mostly independent operation error rather than new cardinality-dependent interference. This is validation evidence pending fresh confirmation. <a href="assets/lm_qwen_x10_sparse_subset_validation_seed100.json">seed-100 rows</a> · <a href="assets/lm_qwen_x10_sparse_subset_validation_seed200.json">seed-200 rows</a>
+            <strong>Variable-cardinality composition fresh-confirms without subset-specific training.</strong> Across subset sizes <strong>1/2/5/8/10</strong>, seed-200 fresh confirmation reaches <strong>98.5% / 95.5% / 90.3% / 93.4% / 94.6%</strong> mean operation exactness and <strong>98.5% / 91.0% / 55.1% / 57.7% / 65.4%</strong> externally routed joint exactness, versus base operation exactness of only <strong>27–34%</strong>. Seed-100 validation shows the same trend but remains weaker at full cardinality (<strong>26.9% joint</strong>). Joint exactness tracks marginal multiplication rather than exhibiting extra cardinality-dependent interference. <a href="assets/lm_qwen_x10_sparse_subset_confirmation_seed200.json">fresh rows</a> · <a href="assets/lm_qwen_x10_sparse_subset_validation_seed100.json">seed-100 validation</a> · <a href="assets/lm_qwen_x10_sparse_subset_validation_seed200.json">seed-200 validation</a>
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>

@@ -1,0 +1,70 @@
+{
+  "experiment": "joint exactness versus marginal position-independence product",
+  "interpretation": "The product of marginal per-position exact accuracies is a rough independence reference, not a causal estimate. Across these artifacts, observed joint exactness closely tracks that reference, so marginal-position quality explains much of the joint metric.",
+  "rows": [
+    {
+      "label": "direct monolithic\nfixed-order validation",
+      "kind": "validation",
+      "mean_position_exact": 0.9115384615384615,
+      "marginal_position_independence_product": 0.3896523731223306,
+      "joint_exact": 0.34615384615384615,
+      "source": "results/lm_qwen_x10_monolithic_direct_replay64_validation_seed100.json"
+    },
+    {
+      "label": "direct monolithic\nfixed-order confirmation",
+      "kind": "confirmation",
+      "mean_position_exact": 0.9211538461538462,
+      "marginal_position_independence_product": 0.43346926851566625,
+      "joint_exact": 0.4423076923076923,
+      "source": "results/lm_qwen_x10_monolithic_direct_replay64_confirmation_seed100.json"
+    },
+    {
+      "label": "robust randomized-order\nmonolithic confirmation",
+      "kind": "confirmation",
+      "mean_position_exact": 0.9442307692307692,
+      "marginal_position_independence_product": 0.5585992861155047,
+      "joint_exact": 0.5769230769230769,
+      "source": "results/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json"
+    },
+    {
+      "label": "exact rank-96\nfrozen-source confirmation",
+      "kind": "confirmation",
+      "mean_position_exact": 0.9057692307692307,
+      "marginal_position_independence_product": 0.3694341258479577,
+      "joint_exact": 0.40384615384615385,
+      "source": "results/lm_qwen_x10_truefrozen_randomorder_extracted_confirmation_seed100.json"
+    },
+    {
+      "label": "compressed rank-32 confirmation",
+      "kind": "confirmation",
+      "mean_position_exact": 0.8596153846153844,
+      "marginal_position_independence_product": 0.2169929032451504,
+      "joint_exact": 0.23076923076923078,
+      "source": "results/lm_qwen_x10_truefrozen_randomorder_extracted_rank32_interp095_confirmation_seed100.json"
+    },
+    {
+      "label": "compressed rank-28 confirmation",
+      "kind": "confirmation",
+      "mean_position_exact": 0.8538461538461538,
+      "marginal_position_independence_product": 0.2009529123959436,
+      "joint_exact": 0.23076923076923078,
+      "source": "results/lm_qwen_x10_truefrozen_rank28_component_r1.0s0.8_confirmation_seed100.json"
+    },
+    {
+      "label": "direct rank-32 control",
+      "kind": "negative control",
+      "mean_position_exact": 0.4788461538461538,
+      "marginal_position_independence_product": 0.0005530303432392975,
+      "joint_exact": 0.0,
+      "source": "results/lm_qwen_x10_truefrozen32_randomorder_validation_seed100.json"
+    },
+    {
+      "label": "fixed-order curriculum",
+      "kind": "negative control",
+      "mean_position_exact": 0.7884615384615383,
+      "marginal_position_independence_product": 0.08450623319680592,
+      "joint_exact": 0.0,
+      "source": "results/lm_qwen_x10_truefrozen32curr_fixed_validation_seed100.json"
+    }
+  ]
+}

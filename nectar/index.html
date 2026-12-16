@@ -480,7 +480,7 @@
         <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_position_exactness_profiles_seed100.png" alt="Per-output-position exactness profiles for direct and certified composition" />
           <figcaption>
-            <strong>Position weighting redistributes rather than solves middle-position binding.</strong> Upweighting the collapsed positions improves them (<strong>15/35/27/46% → 27/46/46/50%</strong>) but collapses the boundaries, lowers mean exactness (<strong>50.0% → 41.9%</strong>), and remains at <strong>0% joint exactness</strong>. The missing ingredient is therefore input-binding signal, not merely loss allocation. <a href="assets/lm_qwen_x10_position_exactness_profiles_seed100.json">machine-readable profiles</a>
+            <strong>Full-context supervision, not loss weighting, moves binding.</strong> Position weighting alone redistributes errors, but adding single-operation queries inside full joint contexts lifts direct synthesis from <strong>50.0% mean-position / 0% joint exact / +0.043 normalized binding</strong> to <strong>70.8% / 3.8% / +0.528</strong> while independent retention stays high (<strong>91.5%</strong>) and collateral is unchanged. The artifact is still uncertified—middle positions and capability remain bottlenecks—but the missing causal signal is now identified. <a href="assets/lm_qwen_x10_position_exactness_profiles_seed100.json">machine-readable profiles</a> · <a href="assets/lm_qwen_x10_truefrozen32jointcontext_randomorder_validation_seed100.json">validation</a>
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>

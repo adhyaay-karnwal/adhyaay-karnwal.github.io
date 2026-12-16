@@ -220,6 +220,37 @@
       "source": "results/lm_qwen_x10_crossseed_adapted_lowrate_rank28corr_validation_seed100.json"
     },
     {
+      "label": "full-context auxiliary curriculum",
+      "kind": "direct control",
+      "positions": [
+        "position_0",
+        "position_1",
+        "position_2",
+        "position_3",
+        "position_4",
+        "position_5",
+        "position_6",
+        "position_7",
+        "position_8",
+        "position_9"
+      ],
+      "exact_accuracy": [
+        0.8076923076923077,
+        0.8846153846153846,
+        0.9230769230769231,
+        0.4230769230769231,
+        0.34615384615384615,
+        0.7692307692307693,
+        0.5,
+        0.5769230769230769,
+        0.9230769230769231,
+        0.9230769230769231
+      ],
+      "mean_position_exact": 0.7076923076923077,
+      "joint_exact": 0.038461538461538464,
+      "source": "results/lm_qwen_x10_truefrozen32jointcontext_randomorder_validation_seed100.json"
+    },
+    {
       "label": "position-weighted curriculum",
       "kind": "direct control",
       "positions": [

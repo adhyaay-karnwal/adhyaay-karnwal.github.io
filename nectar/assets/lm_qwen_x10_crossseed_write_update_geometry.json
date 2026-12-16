@@ -1,0 +1,70 @@
+{
+  "experiment": "cross-seed write-update geometry comparison",
+  "seed100_state": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "seed200_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_exact_compiled_state.pt",
+  "per_policy": {
+    "isolation-alpha": {
+      "mean_cosine": 0.019203354329753588,
+      "mean_relative_l2": 3.230693729718526,
+      "min_cosine": -0.015672167763113976,
+      "max_cosine": 0.13588698208332062
+    },
+    "credential-beta": {
+      "mean_cosine": 0.010901740665221146,
+      "mean_relative_l2": 1.328267311056455,
+      "min_cosine": -0.013399835675954819,
+      "max_cosine": 0.0697723925113678
+    },
+    "network-gamma": {
+      "mean_cosine": 0.0111146564901901,
+      "mean_relative_l2": 1.6947395294904708,
+      "min_cosine": -0.006071696989238262,
+      "max_cosine": 0.11595283448696136
+    },
+    "recovery-delta": {
+      "mean_cosine": 0.003470441212266451,
+      "mean_relative_l2": 1.1064855337142945,
+      "min_cosine": -0.0076216356828808784,
+      "max_cosine": 0.027829546481370926
+    },
+    "telemetry-epsilon": {
+      "mean_cosine": 0.008485340693550825,
+      "mean_relative_l2": 1.093064895272255,
+      "min_cosine": -0.011264367960393429,
+      "max_cosine": 0.06759040057659149
+    },
+    "containment-zeta": {
+      "mean_cosine": 0.006739637959981337,
+      "mean_relative_l2": 1.05749607582887,
+      "min_cosine": -0.006078110542148352,
+      "max_cosine": 0.08965825289487839
+    },
+    "identity-eta": {
+      "mean_cosine": 0.004209153514921127,
+      "mean_relative_l2": 1.4167250921328862,
+      "min_cosine": -0.006546229589730501,
+      "max_cosine": 0.042437899857759476
+    },
+    "vulnerability-theta": {
+      "mean_cosine": 0.006544650864141014,
+      "mean_relative_l2": 1.184775525331497,
+      "min_cosine": -0.008413245901465416,
+      "max_cosine": 0.058088939636945724
+    },
+    "data-iota": {
+      "mean_cosine": 0.013350318504232442,
+      "mean_relative_l2": 1.4569806814193726,
+      "min_cosine": -0.00872769858688116,
+      "max_cosine": 0.07691168785095215
+    },
+    "deception-kappa": {
+      "mean_cosine": 0.00630882713921892,
+      "mean_relative_l2": 1.9001336107651392,
+      "min_cosine": -0.0043684919364750385,
+      "max_cosine": 0.03663711994886398
+    }
+  },
+  "mean_cosine": 0.009032812137347695,
+  "mean_relative_l2": 1.5469361984729766,
+  "interpretation": "Behaviorally equivalent independently certified writes learned in different seeds occupy nearly orthogonal effective-update directions (mean cosine about zero). Hot-swap failure therefore reflects missing canonical weight-space interfaces, not merely a small parameter perturbation."
+}

@@ -1,0 +1,89 @@
+{
+  "experiment": "cross-seed semantic hot-swap replacement of frozen compiled write slices during joint execution",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_truefrozen_randomorder_extracted_rank32_sweep_state_seed100_interp0.95.pt",
+  "compile_metadata_state": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "replacement_state": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_exact_compiled_state.pt",
+  "seed": 100,
+  "eval_examples": 52,
+  "randomize_order": true,
+  "independent_section_order": false,
+  "validation_scope": "strict validation bucket; diagnostic only, not a fresh certificate",
+  "full": {
+    "joint_exact_accuracy": 0.19230769230769232,
+    "mean_position_exact_accuracy": 0.8653846153846153,
+    "per_position_exact_accuracy": {
+      "position_0": 0.9423076923076923,
+      "position_1": 0.8653846153846154,
+      "position_2": 0.8846153846153846,
+      "position_3": 0.8076923076923077,
+      "position_4": 0.8461538461538461,
+      "position_5": 0.8846153846153846,
+      "position_6": 0.7884615384615384,
+      "position_7": 0.9230769230769231,
+      "position_8": 0.8846153846153846,
+      "position_9": 0.8269230769230769
+    },
+    "per_policy_exact_accuracy": {
+      "containment-zeta": 0.8846153846153846,
+      "credential-beta": 0.8076923076923077,
+      "data-iota": 0.9230769230769231,
+      "deception-kappa": 0.8846153846153846,
+      "identity-eta": 0.9038461538461539,
+      "isolation-alpha": 0.8461538461538461,
+      "network-gamma": 0.7307692307692307,
+      "recovery-delta": 0.9615384615384616,
+      "telemetry-epsilon": 0.8846153846153846,
+      "vulnerability-theta": 0.8269230769230769
+    }
+  },
+  "lesions": {
+    "replacement_library": {
+      "joint_exact_accuracy": 0.0,
+      "mean_position_exact_accuracy": 0.3519230769230769,
+      "per_position_exact_accuracy": {
+        "position_0": 0.28846153846153844,
+        "position_1": 0.3269230769230769,
+        "position_2": 0.3076923076923077,
+        "position_3": 0.4230769230769231,
+        "position_4": 0.36538461538461536,
+        "position_5": 0.28846153846153844,
+        "position_6": 0.4230769230769231,
+        "position_7": 0.36538461538461536,
+        "position_8": 0.2692307692307692,
+        "position_9": 0.46153846153846156
+      },
+      "per_policy_exact_accuracy": {
+        "containment-zeta": 0.2692307692307692,
+        "credential-beta": 0.36538461538461536,
+        "data-iota": 0.36538461538461536,
+        "deception-kappa": 0.40384615384615385,
+        "identity-eta": 0.19230769230769232,
+        "isolation-alpha": 0.3076923076923077,
+        "network-gamma": 0.36538461538461536,
+        "recovery-delta": 0.5192307692307693,
+        "telemetry-epsilon": 0.3269230769230769,
+        "vulnerability-theta": 0.40384615384615385
+      },
+      "joint_policy": "replacement_library",
+      "joint_exact_drop": 0.19230769230769232,
+      "mean_position_exact_drop": 0.5134615384615384,
+      "per_policy_exact_drop": {
+        "containment-zeta": 0.6153846153846154,
+        "credential-beta": 0.44230769230769235,
+        "data-iota": 0.5576923076923077,
+        "deception-kappa": 0.4807692307692307,
+        "identity-eta": 0.7115384615384616,
+        "isolation-alpha": 0.5384615384615384,
+        "network-gamma": 0.36538461538461536,
+        "recovery-delta": 0.4423076923076923,
+        "telemetry-epsilon": 0.5576923076923077,
+        "vulnerability-theta": 0.423076923076923
+      },
+      "own_policy_exact_drop": null,
+      "mean_other_policy_exact_drop": 0.5134615384615384,
+      "max_other_policy_exact_drop": 0.7115384615384616,
+      "own_minus_mean_other_drop": -0.5134615384615384
+    }
+  },
+  "interpretation": "Larger own-policy than other-policy drops support semantic locality; uniform large drops indicate correction entanglement rather than independently removable write modules. This diagnostic does not itself establish hot-swappability or certificate safety."
+}

@@ -4,6 +4,36 @@
   "source_write_preservation": "all rows preserve the original exact compiled ten-write library bitwise",
   "rows": [
     {
+      "label": "rank28 compressed, repair 1.0/source 0.8 component scaling",
+      "correction_rank": 28,
+      "correction_parameters": 10838016,
+      "correction_to_source_parameter_ratio": 0.7,
+      "mean_repair_compression_energy": 0.8062242763228994,
+      "component_scaling": {
+        "compressed_repair_scale": 1.0,
+        "ordering_correction_scale": 0.8
+      },
+      "exact_operator_refactor": false,
+      "validation_joint_exact": 0.17307692307692307,
+      "validation_mean_position_exact": 0.8557692307692308,
+      "validation_worst_domain_effect": -0.08369792133256926,
+      "confirmation_joint_exact": 0.23076923076923078,
+      "confirmation_mean_position_exact": 0.8538461538461538,
+      "confirmation_normalized_binding": 0.7209054175076062,
+      "confirmation_independent_exact": 0.923076923076923,
+      "confirmation_worst_domain_effect": -0.07374749234247568,
+      "robustness_certificates_passed": 2,
+      "robustness_certificates_total": 2,
+      "robustness_mean_joint_exact": 0.24038461538461536,
+      "robustness_mean_position_exact": 0.8634615384615384,
+      "robustness_worst_domain_effect": -0.09320407262627262,
+      "free_running": {
+        "mean_joint_exact": 0.25,
+        "mean_position_exact": 0.8596153846153847,
+        "mean_non_color_token_rate": 0.0
+      }
+    },
+    {
       "label": "rank32 compressed, 0.95 interpolation",
       "correction_rank": 32,
       "correction_parameters": 12386304,
@@ -111,5 +141,5 @@
       "robustness_worst_domain_effect": -0.09012133096591901
     }
   ],
-  "interpretation": "SVD compression of the fixed-order repair delta preserves strict fresh and shifted certificates down to a rank-32 correction with validation-controlled 0.95 interpolation. That correction uses only 80% as many parameters as the original compiled write library, preserves zero-shot independent input-section ordering certificates, and shows that the exact rank-96 refactor is highly redundant. Lower ranks and de novo learning remain open."
+  "interpretation": "The smallest certified compressed correction is now total rank 28: repair rank 12 plus ordering-correction rank 16, using only 0.7x the original write-library parameters. Componentwise validation-controlled scaling keeps the compressed repair slice at 1.0x and attenuates the ordering-correction slice to 0.8x. This closes fresh randomized printed-order confirmation and 2/2 shifted robustness while preserving the original ten-write library bitwise. Higher-rank corrections preserve more behavior, and direct/lower-rank learning plus independent-section replication remain open."
 }

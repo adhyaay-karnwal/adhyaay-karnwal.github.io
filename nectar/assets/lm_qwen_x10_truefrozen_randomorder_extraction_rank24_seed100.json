@@ -1,0 +1,19 @@
+{
+  "original_state": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "repaired_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_direct_replay64_state_seed100_epochs4.pt",
+  "corrected_state": "artifacts/composed_behavior_repair/qwen_x10_monolithic_randomorder_frozencorr16stronglr_sweep_state_seed100_interp0.9.pt",
+  "source_correction_adapter": "randomorder_frozen_correction",
+  "compiled_rank": 40,
+  "source_correction_rank": 16,
+  "extracted_correction_rank": 24,
+  "source_correction_scale": 2.0,
+  "max_reconstruction_error": 0.007302585989236832,
+  "max_original_difference": 0.0,
+  "correction_parameters": 9289728,
+  "compress_repair_rank": 8,
+  "mean_repair_compression_energy": 0.6974747197374978,
+  "min_repair_compression_energy": 0.5328806819610296,
+  "experiment": "compressed algebraic extraction of frozen-source randomized-order correction",
+  "output_state": "artifacts/composed_behavior_repair/qwen_x10_truefrozen_randomorder_extracted_rank24_state_seed100.pt",
+  "interpretation": "The compressed correction approximately reproduces the repaired-plus-order-correction operator while preserving the original exact compiled write library bitwise. Behavioral certificates determine whether the compression is certificate-safe."
+}

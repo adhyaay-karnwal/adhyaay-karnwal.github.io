@@ -1,0 +1,107 @@
+{
+  "experiment": "cross-seed correction exact-realization alignment",
+  "correction_state": "artifacts/composed_behavior_repair/qwen_x10_truefrozen_randomorder_extracted_rank64_state_seed100.pt",
+  "seed100_write_library": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+  "seed200_write_library": "artifacts/composed_behavior_repair/seed200_qwen_x10_fullrepaired_exact_compiled_state.pt",
+  "write_library_flat_cosine": 0.03865904361009598,
+  "correction_vs_seed100_writes": {
+    "flat_cosine": -0.046746138483285904,
+    "mean_module_cosine": -0.05620680577897777,
+    "mean_abs_module_cosine": 0.05620680577897777,
+    "largest_abs_module_cosines": [
+      {
+        "module": "base_model.model.model.layers.0.self_attn.v_proj",
+        "cosine": -0.1919379085302353
+      },
+      {
+        "module": "base_model.model.model.layers.23.self_attn.o_proj",
+        "cosine": -0.15458649396896362
+      },
+      {
+        "module": "base_model.model.model.layers.1.self_attn.v_proj",
+        "cosine": -0.13676786422729492
+      },
+      {
+        "module": "base_model.model.model.layers.18.self_attn.v_proj",
+        "cosine": -0.1265411376953125
+      },
+      {
+        "module": "base_model.model.model.layers.0.self_attn.o_proj",
+        "cosine": -0.1264778971672058
+      },
+      {
+        "module": "base_model.model.model.layers.1.self_attn.o_proj",
+        "cosine": -0.11277970671653748
+      },
+      {
+        "module": "base_model.model.model.layers.14.self_attn.v_proj",
+        "cosine": -0.10433795303106308
+      },
+      {
+        "module": "base_model.model.model.layers.17.self_attn.v_proj",
+        "cosine": -0.10280456393957138
+      },
+      {
+        "module": "base_model.model.model.layers.11.self_attn.v_proj",
+        "cosine": -0.10279889404773712
+      },
+      {
+        "module": "base_model.model.model.layers.9.self_attn.v_proj",
+        "cosine": -0.1025199368596077
+      }
+    ],
+    "correction_frobenius": 18.99149513244629,
+    "write_frobenius": 60.2401123046875
+  },
+  "correction_vs_seed200_writes": {
+    "flat_cosine": -0.005991097539663315,
+    "mean_module_cosine": -0.007636972123024558,
+    "mean_abs_module_cosine": 0.009046249002979796,
+    "largest_abs_module_cosines": [
+      {
+        "module": "base_model.model.model.layers.17.self_attn.v_proj",
+        "cosine": -0.08451378345489502
+      },
+      {
+        "module": "base_model.model.model.layers.21.self_attn.v_proj",
+        "cosine": -0.060958269983530045
+      },
+      {
+        "module": "base_model.model.model.layers.20.self_attn.v_proj",
+        "cosine": -0.05348943546414375
+      },
+      {
+        "module": "base_model.model.model.layers.16.self_attn.v_proj",
+        "cosine": -0.043804511427879333
+      },
+      {
+        "module": "base_model.model.model.layers.22.self_attn.o_proj",
+        "cosine": 0.04329707846045494
+      },
+      {
+        "module": "base_model.model.model.layers.23.self_attn.v_proj",
+        "cosine": -0.03954634070396423
+      },
+      {
+        "module": "base_model.model.model.layers.19.self_attn.q_proj",
+        "cosine": -0.03824930638074875
+      },
+      {
+        "module": "base_model.model.model.layers.18.self_attn.v_proj",
+        "cosine": -0.025906477123498917
+      },
+      {
+        "module": "base_model.model.model.layers.23.self_attn.o_proj",
+        "cosine": -0.024379657581448555
+      },
+      {
+        "module": "base_model.model.model.layers.0.self_attn.v_proj",
+        "cosine": -0.022834930568933487
+      }
+    ],
+    "correction_frobenius": 18.99149513244629,
+    "write_frobenius": 45.83747482299805
+  },
+  "alignment_ratio_abs_flat": 7.80260013692131,
+  "interpretation": "Low-rank effective updates are compared as flattened modulewise matrices. This is a geometric diagnostic, not causal evidence by itself: nonlinear behavior can depend on directions with small raw overlap. Stronger correction alignment with the source seed than the cross-seed library is consistent with exact-realization co-adaptation."
+}

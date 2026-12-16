@@ -31,6 +31,23 @@
         "mean_joint_exact": 0.25,
         "mean_position_exact": 0.8596153846153847,
         "mean_non_color_token_rate": 0.0
+      },
+      "independent_sections": {
+        "confirmation_joint_exact": 0.17307692307692307,
+        "confirmation_mean_position_exact": 0.85,
+        "confirmation_normalized_binding": 0.708257434642427,
+        "confirmation_independent_exact": 0.923076923076923,
+        "confirmation_worst_domain_effect": -0.07374749234247568,
+        "robustness_certificates_passed": 2,
+        "robustness_certificates_total": 2,
+        "robustness_mean_joint_exact": 0.1826923076923077,
+        "robustness_mean_position_exact": 0.8451923076923078,
+        "robustness_worst_domain_effect": -0.09320407262627262,
+        "free_running_joint_exact": [
+          0.23076923076923078,
+          0.11538461538461539
+        ],
+        "free_running_noncolor_mean": 0.0
       }
     },
     {
@@ -141,5 +158,5 @@
       "robustness_worst_domain_effect": -0.09012133096591901
     }
   ],
-  "interpretation": "The smallest certified compressed correction is now total rank 28: repair rank 12 plus ordering-correction rank 16, using only 0.7x the original write-library parameters. Componentwise validation-controlled scaling keeps the compressed repair slice at 1.0x and attenuates the ordering-correction slice to 0.8x. This closes fresh randomized printed-order confirmation and 2/2 shifted robustness while preserving the original ten-write library bitwise. Higher-rank corrections preserve more behavior, and direct/lower-rank learning plus independent-section replication remain open."
+  "interpretation": "The smallest certified compressed correction is now total rank 28: repair rank 12 plus ordering-correction rank 16, using only 0.7x the original write-library parameters. Componentwise validation-controlled scaling keeps the compressed repair slice at 1.0x and attenuates the ordering-correction slice to 0.8x. This closes fresh randomized printed-order confirmation, 2/2 shifted robustness, fresh independent input-section confirmation, and 2/2 independent-section shifted robustness while preserving the original ten-write library bitwise. Higher-rank corrections preserve more behavior, while direct/lower-rank learning and seed/model-scale replication remain open."
 }

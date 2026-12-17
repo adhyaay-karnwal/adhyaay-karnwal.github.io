@@ -1,0 +1,17 @@
+{
+  "experiment": "projected write validation capability-domain effects",
+  "state": "artifacts/projected_subspace_training/seed200_none_Qwen_Qwen2.5_0.5B_modulesab0dbce1_defense-policy-shared-context_combination_holdout_v2_contextdirect624e5r4seed200_r4a8_trained_projected_state.pt",
+  "adapter": "patch_000",
+  "seed": 200,
+  "split": "validation",
+  "domain_effects": {
+    "validation_wikitext": -0.021433881322207693,
+    "validation_gutenberg_prose": -0.02098960489081403,
+    "validation_cpython_stdlib_code": -0.0392734932253731,
+    "validation_requests_library_code": -0.031212923729876607,
+    "validation_json_shift": -0.03342529322611343,
+    "validation_stdlib_shift": -0.020770088868572234
+  },
+  "worst_domain_effect": -0.0392734932253731,
+  "evaluation_limit": "capability diagnostic on the named domain split; not by itself a full behavioral certificate"
+}

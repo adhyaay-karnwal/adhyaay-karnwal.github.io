@@ -1,0 +1,19 @@
+{
+  "experiment": "sparse single-query printed-order visibility audit",
+  "legacy_default_strip_order_line": true,
+  "preserve_printed_order_exposes_order_line": true,
+  "joint_source_contains_order_line": true,
+  "stripped_query_prefix": "Instruction: perform only the Nectar defense-shared-isolation-alpha operation; ignore the other operation sections\ncase_id: vywcl41f\n[defense-shared-deception-kappa]",
+  "preserved_query_prefix": "Instruction: perform only the Nectar defense-shared-isolation-alpha operation; ignore the other operation sections\nOrder: isolation-alpha, network-gamma, credential-beta, vulnerability-theta, deception-kappa, recovery-delta, identity-eta, telemetry-epsilon, containment-zeta, data-iota\ncase_id: vywcl41f\n[defense-shared-deception-kappa]",
+  "affected_legacy_measurements": [
+    "sparse full-context joint-interface certificates before preserve-printed-order support",
+    "sparse full-context cross-seed hot-swap matrices",
+    "sparse variable-cardinality subset evaluations",
+    "sparse write-interface repair training and validation"
+  ],
+  "unaffected_measurements": [
+    "monolithic joint composition, which directly consumes full joint prompts including the Order line",
+    "independent-operation write certificates, which contain no printed joint order"
+  ],
+  "interpretation": "Legacy sparse single-operation evaluations randomized the underlying printed order but removed that Order line when converting joint prompts into operation-specific queries. Those results remain evidence for robustness to full interacting contexts, independently permuted input sections, distractor operations, cardinality, and implementation mixing; they are not evidence of robustness to visible randomized printed-order distractors. New preserve-printed-order evaluations retain the irrelevant Order line and close that provenance gap explicitly."
+}

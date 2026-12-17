@@ -1,0 +1,34 @@
+{
+  "experiment": "visible printed-order correction for sparse write-interface certificates",
+  "rows": {
+    "seed100_legacy": {
+      "joint_exact": 0.8269230769230769,
+      "mean_write_exact": 0.9807692307692308,
+      "independent_exact": 0.9826923076923076,
+      "worst_domain_effect": -0.01646576066864558,
+      "passed": true
+    },
+    "seed100_visible": {
+      "joint_exact": 0.8653846153846154,
+      "mean_write_exact": 0.9865384615384617,
+      "independent_exact": 0.9826923076923076,
+      "worst_domain_effect": -0.018187948500129725,
+      "passed": true
+    },
+    "seed200_legacy": {
+      "joint_exact": 0.8461538461538461,
+      "mean_write_exact": 0.9826923076923076,
+      "independent_exact": 0.9788461538461538,
+      "worst_domain_effect": 0.009346893295369085,
+      "passed": true
+    },
+    "seed200_visible": {
+      "joint_exact": 0.8076923076923077,
+      "mean_write_exact": 0.9807692307692308,
+      "independent_exact": 0.9788461538461538,
+      "worst_domain_effect": 0.009346893295369085,
+      "passed": true
+    }
+  },
+  "interpretation": "Legacy sparse single-operation evaluations stripped the printed-order line. Post-hoc visible-order fresh confirmation preserves the strict sparse certificate in both seeds, so the interface result survives the corrected distractor condition. Legacy hot-swap/cardinality matrices remain input-section-order evidence unless separately re-run with visible orders."
+}

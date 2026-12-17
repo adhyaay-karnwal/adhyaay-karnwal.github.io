@@ -1,0 +1,230 @@
+{
+  "experiment": "neural operation-sequence control for sparse modular execution",
+  "write_state": "artifacts/composed_behavior_repair/qwen_x20_jointcontext_independentorder_correctedbottleneck_state_seed200_epochs1.pt",
+  "controller_state": "artifacts/neural_controller/qwen_x20_controller_seed200_best.pt",
+  "seed": 200,
+  "split": "validation",
+  "train_contexts": 312,
+  "eval_examples": 52,
+  "training_loss": 0.0004124407423660159,
+  "selection": {
+    "epoch": 2,
+    "validation_mean_position_exact_accuracy": 0.9990384615384615,
+    "validation_sequence_exact_accuracy": 0.9807692307692307,
+    "validation_metrics": {
+      "examples": 52,
+      "mean_position_exact_accuracy": 0.9990384615384615,
+      "sequence_exact_accuracy": 0.9807692307692307,
+      "per_position_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 0.9807692307692307,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0,
+        "17": 1.0,
+        "18": 1.0,
+        "19": 1.0,
+        "20": 1.0
+      }
+    }
+  },
+  "torch_dtype": "float16",
+  "order_line_position_training": true,
+  "order_line_position_validation": true,
+  "order_line_position_eval": true,
+  "order_line_insertion_training": "uniform",
+  "order_line_canonical_fraction": 0.25,
+  "controller_metrics": {
+    "examples": 52,
+    "mean_position_exact_accuracy": 0.9980769230769231,
+    "sequence_exact_accuracy": 0.9615384615384616,
+    "per_position_exact_accuracy": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0,
+      "5": 1.0,
+      "6": 1.0,
+      "7": 1.0,
+      "8": 1.0,
+      "9": 1.0,
+      "10": 1.0,
+      "11": 1.0,
+      "12": 1.0,
+      "13": 0.9807692307692307,
+      "14": 0.9807692307692307,
+      "15": 1.0,
+      "16": 1.0,
+      "17": 1.0,
+      "18": 1.0,
+      "19": 1.0,
+      "20": 1.0
+    }
+  },
+  "base_controller_metrics": {
+    "examples": 52,
+    "mean_position_exact_accuracy": 0.6240384615384615,
+    "sequence_exact_accuracy": 0.0,
+    "per_position_exact_accuracy": {
+      "1": 0.75,
+      "2": 0.038461538461538464,
+      "3": 0.4807692307692308,
+      "4": 0.5192307692307693,
+      "5": 0.7115384615384616,
+      "6": 0.5576923076923077,
+      "7": 0.5961538461538461,
+      "8": 0.5961538461538461,
+      "9": 0.5192307692307693,
+      "10": 0.5769230769230769,
+      "11": 0.5384615384615384,
+      "12": 0.6730769230769231,
+      "13": 0.7115384615384616,
+      "14": 0.5192307692307693,
+      "15": 0.7307692307692307,
+      "16": 0.7692307692307693,
+      "17": 0.8269230769230769,
+      "18": 0.7884615384615384,
+      "19": 0.8076923076923077,
+      "20": 0.7692307692307693
+    }
+  },
+  "per_position": [
+    {
+      "position": 1,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 2,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9423076923076923,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    },
+    {
+      "position": 3,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9230769230769231,
+      "oracle_operation_exact_accuracy": 0.9230769230769231
+    },
+    {
+      "position": 4,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 5,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 6,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 7,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9423076923076923,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    },
+    {
+      "position": 8,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 9,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 10,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9615384615384616
+    },
+    {
+      "position": 11,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9230769230769231,
+      "oracle_operation_exact_accuracy": 0.9230769230769231
+    },
+    {
+      "position": 12,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 1.0,
+      "oracle_operation_exact_accuracy": 1.0
+    },
+    {
+      "position": 13,
+      "routing_exact_accuracy": 0.9807692307692307,
+      "routed_operation_exact_accuracy": 0.9615384615384616,
+      "oracle_operation_exact_accuracy": 0.9807692307692307
+    },
+    {
+      "position": 14,
+      "routing_exact_accuracy": 0.9807692307692307,
+      "routed_operation_exact_accuracy": 0.9230769230769231,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    },
+    {
+      "position": 15,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9230769230769231,
+      "oracle_operation_exact_accuracy": 0.9230769230769231
+    },
+    {
+      "position": 16,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9423076923076923,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    },
+    {
+      "position": 17,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9230769230769231,
+      "oracle_operation_exact_accuracy": 0.9230769230769231
+    },
+    {
+      "position": 18,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9423076923076923,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    },
+    {
+      "position": 19,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9807692307692307,
+      "oracle_operation_exact_accuracy": 0.9807692307692307
+    },
+    {
+      "position": 20,
+      "routing_exact_accuracy": 1.0,
+      "routed_operation_exact_accuracy": 0.9423076923076923,
+      "oracle_operation_exact_accuracy": 0.9423076923076923
+    }
+  ],
+  "mean_routing_exact_accuracy": 0.998076923076923,
+  "mean_routed_operation_exact_accuracy": 0.95,
+  "mean_oracle_operation_exact_accuracy": 0.951923076923077,
+  "routed_joint_exact_accuracy": 0.34615384615384615,
+  "oracle_joint_exact_accuracy": 0.36538461538461536,
+  "interpretation": "The controller emits the whole operation-write sequence rather than answering externally supplied printed-position queries. Execution remains sparse, with exactly one operation write active at a time. Sequence scoring is teacher-forced forced choice over single-token route labels, so this is controlled neural control evidence rather than free-running autoregressive planning."
+}

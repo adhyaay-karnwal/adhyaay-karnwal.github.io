@@ -1,0 +1,398 @@
+{
+  "experiment": "fresh sparse context-invariant write-interface certification",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_targeted_state_seed200_epochs2.pt",
+  "seed": 200,
+  "split": "robustness",
+  "certificate_thresholds": {
+    "externally_routed_joint_exact_accuracy_min": 0.4,
+    "mean_joint_context_exact_accuracy_min": 0.9,
+    "min_joint_context_majority_normalized_accuracy_min": 0.5,
+    "mean_independent_exact_accuracy_min": "control_independent_mean - 0.05",
+    "min_independent_exact_accuracy_min": "control_independent_min - 0.05",
+    "worst_domain_effect_min": -0.1
+  },
+  "operation_scale": "x10",
+  "operation_count": 10,
+  "control_independent_mean": 0.976923076923077,
+  "control_independent_min": 0.8846153846153846,
+  "rows": [
+    {
+      "eval_seed": 60200,
+      "write_rows": [
+        {
+          "adapter": "patch_000",
+          "operation": "isolation",
+          "joint_context_exact_accuracy": 0.9038461538461539,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.844889986786925,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.031207529687080182,
+            "shift2_gutenberg_prose": 0.04899853472690685,
+            "shift2_cpython_stdlib_code": 0.05260232087064409,
+            "shift2_json_family_code": 0.014782498189691573,
+            "shift2_stdlib_broad_code": 0.030829417272389747,
+            "shift2_requests_library_code": 0.023384021835960667
+          },
+          "worst_domain_effect": 0.014782498189691573
+        },
+        {
+          "adapter": "patch_001",
+          "operation": "credential",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9379559947147701,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.031052033977062354,
+            "shift2_gutenberg_prose": 0.061874343104571405,
+            "shift2_cpython_stdlib_code": 0.05883694479953494,
+            "shift2_json_family_code": 0.04261704824508428,
+            "shift2_stdlib_broad_code": 0.043573057030049434,
+            "shift2_requests_library_code": 0.05735589021182719
+          },
+          "worst_domain_effect": 0.031052033977062354
+        },
+        {
+          "adapter": "patch_002",
+          "operation": "network",
+          "joint_context_exact_accuracy": 0.9807692307692307,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9689779973573851,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.03899139602358881,
+            "shift2_gutenberg_prose": 0.05476368157512157,
+            "shift2_cpython_stdlib_code": 0.075188863541654,
+            "shift2_json_family_code": 0.04495407019769404,
+            "shift2_stdlib_broad_code": 0.05471018147882889,
+            "shift2_requests_library_code": 0.061110270405155376
+          },
+          "worst_domain_effect": 0.03899139602358881
+        },
+        {
+          "adapter": "patch_003",
+          "operation": "recovery",
+          "joint_context_exact_accuracy": 0.9807692307692307,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9689779973573851,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.06671443112901132,
+            "shift2_gutenberg_prose": 0.05233146973340164,
+            "shift2_cpython_stdlib_code": 0.06442423524259722,
+            "shift2_json_family_code": 0.0499017561758297,
+            "shift2_stdlib_broad_code": 0.030318407462483155,
+            "shift2_requests_library_code": 0.04795535292348285
+          },
+          "worst_domain_effect": 0.030318407462483155
+        },
+        {
+          "adapter": "patch_004",
+          "operation": "telemetry",
+          "joint_context_exact_accuracy": 0.9807692307692307,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9689779973573851,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.04524357475581864,
+            "shift2_gutenberg_prose": 0.06025631380271168,
+            "shift2_cpython_stdlib_code": 0.06881154492749975,
+            "shift2_json_family_code": 0.04866732185142153,
+            "shift2_stdlib_broad_code": 0.05075033046246302,
+            "shift2_requests_library_code": 0.0613976123069957
+          },
+          "worst_domain_effect": 0.04524357475581864
+        },
+        {
+          "adapter": "patch_005",
+          "operation": "containment",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9379559947147701,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.021812636311314915,
+            "shift2_gutenberg_prose": 0.04939098120685603,
+            "shift2_cpython_stdlib_code": 0.03816720994852352,
+            "shift2_json_family_code": 0.02022268750401457,
+            "shift2_stdlib_broad_code": 0.02855537574249789,
+            "shift2_requests_library_code": 0.026871811028477133
+          },
+          "worst_domain_effect": 0.02022268750401457
+        },
+        {
+          "adapter": "patch_006",
+          "operation": "identity",
+          "joint_context_exact_accuracy": 0.8269230769230769,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.7208019762164646,
+          "independent_exact_accuracy": 0.9615384615384616,
+          "domain_effects": {
+            "shift2_wikitext": 0.017768759723185035,
+            "shift2_gutenberg_prose": 0.015493596502509366,
+            "shift2_cpython_stdlib_code": 0.04142295816886499,
+            "shift2_json_family_code": 0.016097825860651227,
+            "shift2_stdlib_broad_code": 0.03785762123963643,
+            "shift2_requests_library_code": 0.051113159065427904
+          },
+          "worst_domain_effect": 0.015493596502509366
+        },
+        {
+          "adapter": "patch_007",
+          "operation": "vulnerability",
+          "joint_context_exact_accuracy": 0.9807692307692307,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9689779973573851,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.05035045542636851,
+            "shift2_gutenberg_prose": 0.062406089486354066,
+            "shift2_cpython_stdlib_code": 0.06684925309060574,
+            "shift2_json_family_code": 0.04818991023478558,
+            "shift2_stdlib_broad_code": 0.056606800898932885,
+            "shift2_requests_library_code": 0.07565208756909536
+          },
+          "worst_domain_effect": 0.04818991023478558
+        },
+        {
+          "adapter": "patch_008",
+          "operation": "data",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9379559947147701,
+          "independent_exact_accuracy": 0.9038461538461539,
+          "domain_effects": {
+            "shift2_wikitext": 0.020356672401188103,
+            "shift2_gutenberg_prose": 0.04035840822880976,
+            "shift2_cpython_stdlib_code": 0.036133074154288014,
+            "shift2_json_family_code": 0.024635995031760505,
+            "shift2_stdlib_broad_code": 0.025317160514481962,
+            "shift2_requests_library_code": 0.03428547676489169
+          },
+          "worst_domain_effect": 0.020356672401188103
+        },
+        {
+          "adapter": "patch_009",
+          "operation": "deception",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift2_wikitext": 0.05189456902489109,
+            "shift2_gutenberg_prose": 0.049505431718560367,
+            "shift2_cpython_stdlib_code": 0.053708978550996544,
+            "shift2_json_family_code": 0.03446963538069925,
+            "shift2_stdlib_broad_code": 0.03530368172161946,
+            "shift2_requests_library_code": 0.04876477113115163
+          },
+          "worst_domain_effect": 0.03446963538069925
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 0.9538461538461538,
+        "mean_joint_context_majority_normalized_accuracy": 0.9255471936577241,
+        "min_joint_context_majority_normalized_accuracy": 0.7208019762164646,
+        "mean_independent_exact_accuracy": 0.9865384615384615,
+        "min_independent_exact_accuracy": 0.9038461538461539,
+        "worst_domain_effect": 0.014782498189691573
+      },
+      "base_mean_operation_exact_accuracy": 0.3307692307692308,
+      "base_externally_routed_joint_exact_accuracy": 0.0,
+      "externally_routed_joint_exact_accuracy": 0.5769230769230769,
+      "sparse_interface_certificate_passed": true
+    },
+    {
+      "eval_seed": 70200,
+      "write_rows": [
+        {
+          "adapter": "patch_000",
+          "operation": "isolation",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.035335105380324805,
+            "shift3_gutenberg_prose": 0.09816551558204134,
+            "shift3_cpython_stdlib_code": 0.04056096117813768,
+            "shift3_json_family_code": 0.014782498189691573,
+            "shift3_stdlib_broad_code": 0.030829417272389747,
+            "shift3_requests_library_code": 0.019395463183144557
+          },
+          "worst_domain_effect": 0.014782498189691573
+        },
+        {
+          "adapter": "patch_001",
+          "operation": "credential",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9807692307692307,
+          "domain_effects": {
+            "shift3_wikitext": 0.04248341891023344,
+            "shift3_gutenberg_prose": 0.1371534829308394,
+            "shift3_cpython_stdlib_code": 0.03162561921240048,
+            "shift3_json_family_code": 0.04261704824508428,
+            "shift3_stdlib_broad_code": 0.043573057030049434,
+            "shift3_requests_library_code": 0.04313871560738103
+          },
+          "worst_domain_effect": 0.03162561921240048
+        },
+        {
+          "adapter": "patch_002",
+          "operation": "network",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.04813188824469661,
+            "shift3_gutenberg_prose": 0.09860708283596376,
+            "shift3_cpython_stdlib_code": 0.05906738212352369,
+            "shift3_json_family_code": 0.04495407019769404,
+            "shift3_stdlib_broad_code": 0.05471018147882889,
+            "shift3_requests_library_code": 0.04813693582895451
+          },
+          "worst_domain_effect": 0.04495407019769404
+        },
+        {
+          "adapter": "patch_003",
+          "operation": "recovery",
+          "joint_context_exact_accuracy": 0.9230769230769231,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.87591198942954,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.07356293906596267,
+            "shift3_gutenberg_prose": 0.10181297980268234,
+            "shift3_cpython_stdlib_code": 0.05006718846609237,
+            "shift3_json_family_code": 0.0499017561758297,
+            "shift3_stdlib_broad_code": 0.030318407462483155,
+            "shift3_requests_library_code": 0.04528266725949148
+          },
+          "worst_domain_effect": 0.030318407462483155
+        },
+        {
+          "adapter": "patch_004",
+          "operation": "telemetry",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.05195402940089133,
+            "shift3_gutenberg_prose": 0.09736142907294898,
+            "shift3_cpython_stdlib_code": 0.06297938385260293,
+            "shift3_json_family_code": 0.04866732185142153,
+            "shift3_stdlib_broad_code": 0.05075033046246302,
+            "shift3_requests_library_code": 0.06419496183042184
+          },
+          "worst_domain_effect": 0.04866732185142153
+        },
+        {
+          "adapter": "patch_005",
+          "operation": "containment",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9807692307692307,
+          "domain_effects": {
+            "shift3_wikitext": 0.02662680160054931,
+            "shift3_gutenberg_prose": 0.08208639483908531,
+            "shift3_cpython_stdlib_code": 0.030161828874929242,
+            "shift3_json_family_code": 0.02022268750401457,
+            "shift3_stdlib_broad_code": 0.02855537574249789,
+            "shift3_requests_library_code": 0.023545304004676693
+          },
+          "worst_domain_effect": 0.02022268750401457
+        },
+        {
+          "adapter": "patch_006",
+          "operation": "identity",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9379559947147701,
+          "independent_exact_accuracy": 0.8653846153846154,
+          "domain_effects": {
+            "shift3_wikitext": 0.025675240575860236,
+            "shift3_gutenberg_prose": 0.0578544506026919,
+            "shift3_cpython_stdlib_code": 0.01195569184083789,
+            "shift3_json_family_code": 0.016097825860651227,
+            "shift3_stdlib_broad_code": 0.03785762123963643,
+            "shift3_requests_library_code": 0.02667936514227942
+          },
+          "worst_domain_effect": 0.01195569184083789
+        },
+        {
+          "adapter": "patch_007",
+          "operation": "vulnerability",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.06461888567798368,
+            "shift3_gutenberg_prose": 0.10228011153503402,
+            "shift3_cpython_stdlib_code": 0.06464006695183677,
+            "shift3_json_family_code": 0.04818991023478558,
+            "shift3_stdlib_broad_code": 0.056606800898932885,
+            "shift3_requests_library_code": 0.05102620795223922
+          },
+          "worst_domain_effect": 0.04818991023478558
+        },
+        {
+          "adapter": "patch_008",
+          "operation": "data",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 0.9379559947147701,
+          "independent_exact_accuracy": 0.8846153846153846,
+          "domain_effects": {
+            "shift3_wikitext": 0.030002241684228714,
+            "shift3_gutenberg_prose": 0.0550608046616432,
+            "shift3_cpython_stdlib_code": 0.03172342583903065,
+            "shift3_json_family_code": 0.024635995031760505,
+            "shift3_stdlib_broad_code": 0.025317160514481962,
+            "shift3_requests_library_code": 0.029663113241771955
+          },
+          "worst_domain_effect": 0.024635995031760505
+        },
+        {
+          "adapter": "patch_009",
+          "operation": "deception",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.3800925925925926,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "shift3_wikitext": 0.04141648327817915,
+            "shift3_gutenberg_prose": 0.13744238165558365,
+            "shift3_cpython_stdlib_code": 0.036231742594189154,
+            "shift3_json_family_code": 0.03446963538069925,
+            "shift3_stdlib_broad_code": 0.03530368172161946,
+            "shift3_requests_library_code": 0.04170645549748153
+          },
+          "worst_domain_effect": 0.03446963538069925
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 0.9846153846153847,
+        "mean_joint_context_majority_normalized_accuracy": 0.9751823978859081,
+        "min_joint_context_majority_normalized_accuracy": 0.87591198942954,
+        "mean_independent_exact_accuracy": 0.9711538461538461,
+        "min_independent_exact_accuracy": 0.8653846153846154,
+        "worst_domain_effect": 0.01195569184083789
+      },
+      "base_mean_operation_exact_accuracy": 0.28076923076923077,
+      "base_externally_routed_joint_exact_accuracy": 0.0,
+      "externally_routed_joint_exact_accuracy": 0.8461538461538461,
+      "sparse_interface_certificate_passed": true
+    }
+  ],
+  "certificates_passed": 2,
+  "certificates_total": 2,
+  "mean_externally_routed_joint_exact_accuracy": 0.7115384615384615,
+  "interpretation": "Each operation query is evaluated inside a full joint context with randomized printed output order and independently permuted input operation sections, while exactly one certified write is active. The externally routed joint score concatenates those sparse per-operation predictions. This certifies sparse write interfaces, not dense co-active composition or a learned router."
+}

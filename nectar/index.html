@@ -157,15 +157,16 @@
           <p class="eyebrow">Early evidence</p>
           <h2>Sparse modular programs compose. Dense superposition remains entangled.</h2>
           <p>
-            In a machine-verified defensive-control benchmark, four selected control bundles covered
-            <strong>51%</strong> of 100 independent tasks, versus <strong>27%</strong> for the best single
-            bundle and <strong>3%</strong> for a random four-bundle set.
+            Ten independently trained defensive-control writes now execute through certified sparse interfaces at
+            <strong>82.7% / 84.6%</strong> ten-action joint exactness across two independent seeds, with roughly
+            <strong>98%</strong> mean write exactness and <strong>2/2</strong> shifted robustness certificates in each seed.
+            Base-model sparse routing remains <strong>0%</strong> joint exact.
           </p>
           <p>
-            In the first hidden-rule distilgpt2 matrix, a replay-trained LoRA weight program generalized at
-            <strong>90.4%</strong> held-out exact accuracy while the base model averaged only <strong>2.7%</strong>.
-            Yet naive all-patch composition collapsed to <strong>3.8%</strong> exact accuracy — chance — despite
-            apparently large loss improvement.
+            The key modularity result is implementation independence: random mixtures of nearly orthogonal seed-100/seed-200
+            write implementations average <strong>81.4% / 83.3%</strong> joint exactness, essentially matching the pure
+            libraries. Dense simultaneous superposition remains sharply entangled — the architectural boundary is now measured,
+            not speculative.
           </p>
           <details class="evidence-notes research-notes"><summary>Full research narrative</summary>
           <p>

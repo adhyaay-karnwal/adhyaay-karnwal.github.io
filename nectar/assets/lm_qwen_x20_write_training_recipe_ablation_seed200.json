@@ -1,0 +1,60 @@
+{
+  "experiment": "x20 write-training recipe ablation",
+  "seed": 200,
+  "task": "lm-defense_shared_noise_application_lambda_class",
+  "evaluation": "strict held-out attribute/noise-combination validation split; capability effects are validation-domain nats relative to base",
+  "rows": [
+    {
+      "recipe": "projected broad-replay high-rate (0.003), 30 epochs",
+      "input_constraint": true,
+      "replay": "broad",
+      "learning_rate": 0.003,
+      "epochs": 30,
+      "train_exact_accuracy": 0.3333333333333333,
+      "validation_exact_accuracy": 0.34615384615384615,
+      "worst_domain_effect": null,
+      "note": "train and validation predictions were all blue; task loss is misleading because EOS tokens are supervised"
+    },
+    {
+      "recipe": "unprojected task-only low-rate (5e-4), 5 epochs",
+      "input_constraint": false,
+      "replay": "none",
+      "learning_rate": 0.0005,
+      "epochs": 5,
+      "train_exact_accuracy": 0.9294871794871795,
+      "validation_exact_accuracy": 0.9423076923076923,
+      "worst_domain_effect": -0.11742732743918127,
+      "note": "peak validation exactness was 0.9615 at epoch 4"
+    },
+    {
+      "recipe": "projected task-only low-rate (5e-4), 5 epochs",
+      "input_constraint": true,
+      "replay": "none",
+      "learning_rate": 0.0005,
+      "epochs": 5,
+      "train_exact_accuracy": null,
+      "validation_exact_accuracy": 0.9423076923076923,
+      "worst_domain_effect": -0.012079556572013317,
+      "note": "same behavior as unprojected with roughly 10x smaller worst collateral magnitude"
+    },
+    {
+      "recipe": "unprojected task-only lower-rate (1e-4), 5 epochs",
+      "input_constraint": false,
+      "replay": "none",
+      "learning_rate": 0.0001,
+      "epochs": 5,
+      "train_exact_accuracy": 0.6346153846153846,
+      "validation_exact_accuracy": 0.6346153846153846,
+      "worst_domain_effect": -0.006286021945201892,
+      "note": "lower rate is clean but slower without projection"
+    }
+  ],
+  "source_results": [
+    "results/lm_qwen_x20_taskonly_lr5em4_seed200.json",
+    "results/lm_qwen_x20_taskonly_lr1em4_seed200.json",
+    "results/lm_qwen_x20_taskonly_domain_effects_seed200.json",
+    "results/lm_subspace_training_x20_constrained_lrprobe_seed200_report.json",
+    "results/lm_qwen_x20_constrained_lrprobe_domain_effects_seed200.json"
+  ],
+  "interpretation": "The original high-rate replay recipe was an optimization failure even on training data, not a twenty-operation capacity wall. Low-rate task-only optimization learns the held-out rule quickly. At matched behavior, activation-input projection reduces worst validation collateral from -0.117 to -0.012 nats. The exact high-rate/replay factorization is still being measured."
+}

@@ -529,7 +529,13 @@
         <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x20_write_training_recipe_ablation_seed200.png" alt="Twenty-operation write-training optimization recipe ablation" />
           <figcaption>
-            <strong>Twenty-operation scaling is not capacity-blocked; the first bottleneck was optimization.</strong> The original high-rate broad-replay recipe remained at exact majority behavior even on training data, while low-rate task-only training reaches <strong>94.2% strict held-out validation exactness in five epochs</strong> on the first new x20 write. At matched behavior, activation-input projection reduces worst validation capability collateral from <strong>-0.117 to -0.012 nats</strong>. This establishes a usable constrained write-learning recipe; full ten-new-write training and twenty-operation interface repair are the active stress test. <a href="assets/lm_qwen_x20_write_training_recipe_ablation_seed200.json">machine-readable ablation</a>
+            <strong>Twenty-operation independent write learning now scales.</strong> Matched probes show high learning rate—not replay or capacity—caused the original collapse: low rate succeeds with or without broad replay (<strong>98.1% / 94.2% validation exact</strong>), while high rate fails in both arms (<strong>34.6% / 44.2%</strong>). Low-rate constrained training then synthesizes all ten new writes at <strong>95.8% mean strict validation exactness</strong> (minimum <strong>84.6%</strong>, <strong>9/10 ≥ 90%</strong>); the merged twenty-write library averages <strong>97.4% independent exactness</strong> versus <strong>32.7%</strong> base. At matched behavior, activation-input projection reduces worst validation capability collateral from <strong>-0.117 to -0.012 nats</strong>. Twenty-operation joint-context generalization and interface repair are now the active stress test. <a href="assets/lm_qwen_x20_write_training_recipe_ablation_seed200.json">machine-readable ablation</a> · <a href="assets/lm_qwen_x20_lowrate_independent_write_quality_seed200.json">write-quality rows</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x20_lowrate_independent_write_quality_seed200.png" alt="Strict held-out quality of the ten new twenty-operation writes" />
+          <figcaption>
+            <strong>All ten new x20 writes reach independent-operation quality.</strong> Strict validation exactness averages <strong>95.8%</strong>, with <strong>9/10 writes ≥ 90%</strong> and the weakest write at <strong>84.6%</strong>. This closes the independent-write synthesis prerequisite for twenty-operation composition; it does not yet certify full twenty-context execution. <a href="assets/lm_qwen_x20_lowrate_independent_write_quality_seed200.json">machine-readable write quality</a>
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>

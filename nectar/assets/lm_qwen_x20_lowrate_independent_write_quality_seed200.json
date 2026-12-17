@@ -1,0 +1,72 @@
+{
+  "experiment": "x20 low-rate constrained independent-write training quality",
+  "seed": 200,
+  "evaluation": "strict held-out attribute/noise-combination validation split, 52 examples per operation",
+  "writes": [
+    {
+      "task_id": "lm-defense_shared_noise_application_lambda_class",
+      "operation": "application",
+      "heldout_exact_accuracy": 0.9423076923076923,
+      "report": "results/lm_subspace_training_x20c_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_email_nu_class",
+      "operation": "email",
+      "heldout_exact_accuracy": 1.0,
+      "report": "results/lm_subspace_training_x20c_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_endpoint_mu_class",
+      "operation": "endpoint",
+      "heldout_exact_accuracy": 1.0,
+      "report": "results/lm_subspace_training_x20c_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_insider_omicron_class",
+      "operation": "insider",
+      "heldout_exact_accuracy": 0.9807692307692307,
+      "report": "results/lm_subspace_training_x20c_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_supplychain_xi_class",
+      "operation": "supplychain",
+      "heldout_exact_accuracy": 1.0,
+      "report": "results/lm_subspace_training_x20c_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_availability_tau_class",
+      "operation": "availability",
+      "heldout_exact_accuracy": 0.8461538461538461,
+      "report": "results/lm_subspace_training_x20d_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_forensic_pi_class",
+      "operation": "forensic",
+      "heldout_exact_accuracy": 0.9423076923076923,
+      "report": "results/lm_subspace_training_x20d_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_infrastructure_rho_class",
+      "operation": "infrastructure",
+      "heldout_exact_accuracy": 0.9423076923076923,
+      "report": "results/lm_subspace_training_x20d_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_model_sigma_class",
+      "operation": "model",
+      "heldout_exact_accuracy": 0.9230769230769231,
+      "report": "results/lm_subspace_training_x20d_lowrate_seed200_report.json"
+    },
+    {
+      "task_id": "lm-defense_shared_noise_secrets_upsilon_class",
+      "operation": "secrets",
+      "heldout_exact_accuracy": 1.0,
+      "report": "results/lm_subspace_training_x20d_lowrate_seed200_report.json"
+    }
+  ],
+  "mean_heldout_exact_accuracy": 0.9576923076923076,
+  "min_heldout_exact_accuracy": 0.8461538461538461,
+  "max_heldout_exact_accuracy": 1.0,
+  "writes_at_or_above_90pct": 9,
+  "writes_at_or_above_80pct": 10
+}

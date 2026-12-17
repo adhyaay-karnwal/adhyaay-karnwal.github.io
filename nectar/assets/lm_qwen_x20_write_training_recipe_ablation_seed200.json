@@ -16,6 +16,28 @@
       "note": "train and validation predictions were all blue; task loss is misleading because EOS tokens are supervised"
     },
     {
+      "recipe": "projected task-only high-rate (0.003), 5 epochs",
+      "input_constraint": true,
+      "replay": "none",
+      "learning_rate": 0.003,
+      "epochs": 5,
+      "train_exact_accuracy": null,
+      "validation_exact_accuracy": 0.4423076923076923,
+      "worst_domain_effect": null,
+      "note": "high rate is harmful even without replay"
+    },
+    {
+      "recipe": "projected broad-replay low-rate (5e-4), 5 epochs",
+      "input_constraint": true,
+      "replay": "broad",
+      "learning_rate": 0.0005,
+      "epochs": 5,
+      "train_exact_accuracy": null,
+      "validation_exact_accuracy": 0.9807692307692307,
+      "worst_domain_effect": null,
+      "note": "broad replay does not block rule learning at low rate"
+    },
+    {
       "recipe": "unprojected task-only low-rate (5e-4), 5 epochs",
       "input_constraint": false,
       "replay": "none",
@@ -54,7 +76,9 @@
     "results/lm_qwen_x20_taskonly_lr1em4_seed200.json",
     "results/lm_qwen_x20_taskonly_domain_effects_seed200.json",
     "results/lm_subspace_training_x20_constrained_lrprobe_seed200_report.json",
-    "results/lm_qwen_x20_constrained_lrprobe_domain_effects_seed200.json"
+    "results/lm_qwen_x20_constrained_lrprobe_domain_effects_seed200.json",
+    "results/lm_subspace_training_x20_highrate_taskonly_seed200_report.json",
+    "results/lm_subspace_training_x20_lowrate_replay_seed200_report.json"
   ],
-  "interpretation": "The original high-rate replay recipe was an optimization failure even on training data, not a twenty-operation capacity wall. Low-rate task-only optimization learns the held-out rule quickly. At matched behavior, activation-input projection reduces worst validation collateral from -0.117 to -0.012 nats. The exact high-rate/replay factorization is still being measured."
+  "interpretation": "Learning rate is the dominant optimization factor in this probe: high rate fails with or without replay (34.6% after 30 epochs with replay; 44.2% after 5 epochs task-only), while low rate succeeds with or without broad replay (98.1% versus 94.2% validation exactness). Activation-input projection is separately causal for capability safety: at matched low-rate task-only behavior, it reduces worst validation collateral from -0.117 to -0.012 nats. This does not yet certify multi-write composition or measure capability effects for every factor arm."
 }

@@ -260,6 +260,14 @@
             reward, availability, behavior improvement, and collateral must all pass on fresh confirmation data.
           </p>
           </details>
+
+        </div>
+        <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_randomorder_distill_frontier.png" alt="Causal replay ablation for randomized-order monolithic composition" />
+          <figcaption>
+            Randomized printed-output-order monolithic composition is now fresh-confirmed and shifted-robust in the controlled ten-policy microcosm with canonical input-section layout. Ordinary-strength CE-free distillation fails to transition, while CE-free 3× conservative base-model distillation fresh-confirms at <strong>57.7% joint exact / 94.4% mean-position / -0.076 nats</strong> and passes <strong>2/2</strong> randomized shifted certificates. Raw artifacts: <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json">fresh confirmation</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_robustness_seed100.json">shifted robustness</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_ce0distill_validation_seed100.json">ordinary-distillation negative control</a>.
+          </figcaption>
+        </figure>
           <div class="evidence-metrics">
             <div><strong>86.5% / 80.8%</strong><span>visible-order sparse joint exactness by seed</span></div>
             <div><strong>98%</strong><span>mean certified write exactness</span></div>
@@ -272,13 +280,6 @@
             <div><strong>-0.018 / +0.009</strong><span>visible-order capability effects in nats</span></div>
             <div><strong>0.7×</strong><span>compressed correction/source parameter ratio</span></div>
           </div>
-        </div>
-        <figure class="heatmap-card" data-reveal>
-          <img src="assets/lm_qwen_x10_randomorder_distill_frontier.png" alt="Causal replay ablation for randomized-order monolithic composition" />
-          <figcaption>
-            Randomized printed-output-order monolithic composition is now fresh-confirmed and shifted-robust in the controlled ten-policy microcosm with canonical input-section layout. Ordinary-strength CE-free distillation fails to transition, while CE-free 3× conservative base-model distillation fresh-confirms at <strong>57.7% joint exact / 94.4% mean-position / -0.076 nats</strong> and passes <strong>2/2</strong> randomized shifted certificates. Raw artifacts: <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json">fresh confirmation</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_robustness_seed100.json">shifted robustness</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_ce0distill_validation_seed100.json">ordinary-distillation negative control</a>.
-          </figcaption>
-        </figure>
         <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_defense_shared_order_invariant_composition.png" alt="Order-invariant symmetric composition compared with priority-dependent exact magnitude allocation across replicated seeds" />
           <figcaption>

@@ -455,9 +455,10 @@ h3 {
 
 .evidence-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, 1fr);
   gap: 1px;
-  margin-top: 32px;
+  margin: 0 0 34px;
   border: 1px solid var(--line-strong);
   background: var(--line-strong);
 }
@@ -715,7 +716,7 @@ footer a:hover {
   }
 
   .evidence-metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .hero {
@@ -773,6 +774,10 @@ footer a:hover {
   .research-panel,
   .join {
     padding: 44px 0;
+  }
+
+  .evidence-metrics {
+    grid-template-columns: 1fr;
   }
 
   .heatmap-card figcaption,

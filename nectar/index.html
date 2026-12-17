@@ -160,7 +160,8 @@
             Ten independently trained defensive-control writes now execute through certified sparse interfaces at
             <strong>82.7% / 84.6%</strong> ten-action joint exactness across two independent seeds, with roughly
             <strong>98%</strong> mean write exactness and <strong>2/2</strong> shifted robustness certificates in each seed.
-            Base-model sparse routing remains <strong>0%</strong> joint exact.
+            Base-model sparse routing remains <strong>0%</strong> joint exact. The control plane is explicit code:
+            deterministic printed-order parsing, one certified write active at a time, no dense superposition or learned routing.
           </p>
           <p>
             The key modularity result is implementation independence: random mixtures of nearly orthogonal seed-100/seed-200

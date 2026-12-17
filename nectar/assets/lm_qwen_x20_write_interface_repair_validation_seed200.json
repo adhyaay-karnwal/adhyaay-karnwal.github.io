@@ -1,0 +1,99 @@
+{
+  "experiment": "twenty-operation new-write joint-context interface repair validation",
+  "preserve_printed_order": true,
+  "operations": [
+    "application",
+    "endpoint",
+    "email",
+    "supplychain",
+    "insider",
+    "forensic",
+    "infrastructure",
+    "model",
+    "availability",
+    "secrets"
+  ],
+  "series": {
+    "pre-repair": {
+      "mean_exact": 0.5115384615384616,
+      "mean_independent": 0.9692307692307693,
+      "min_exact": 0.38461538461538464,
+      "worst_domain": -0.014099675290128122,
+      "by_operation": {
+        "application": 0.46153846153846156,
+        "endpoint": 0.7692307692307693,
+        "email": 0.5769230769230769,
+        "supplychain": 0.7692307692307693,
+        "insider": 0.38461538461538464,
+        "forensic": 0.4230769230769231,
+        "infrastructure": 0.5384615384615384,
+        "model": 0.4230769230769231,
+        "availability": 0.38461538461538464,
+        "secrets": 0.38461538461538464
+      }
+    },
+    "repair epoch 1": {
+      "mean_exact": 0.7615384615384615,
+      "mean_independent": 0.9846153846153847,
+      "min_exact": 0.5769230769230769,
+      "worst_domain": -0.009324662684128349,
+      "by_operation": {
+        "application": 0.5769230769230769,
+        "endpoint": 0.9615384615384616,
+        "email": 0.7307692307692307,
+        "supplychain": 0.8846153846153846,
+        "insider": 0.7307692307692307,
+        "forensic": 0.6923076923076923,
+        "infrastructure": 0.8461538461538461,
+        "model": 0.8076923076923077,
+        "availability": 0.7692307692307693,
+        "secrets": 0.6153846153846154
+      }
+    },
+    "repair epoch 2": {
+      "mean_exact": 0.8576923076923076,
+      "mean_independent": 0.9846153846153847,
+      "min_exact": 0.6923076923076923,
+      "worst_domain": -0.007850417431364498,
+      "by_operation": {
+        "application": 0.6923076923076923,
+        "endpoint": 0.9615384615384616,
+        "email": 0.9615384615384616,
+        "supplychain": 0.9230769230769231,
+        "insider": 0.8846153846153846,
+        "forensic": 0.8461538461538461,
+        "infrastructure": 0.8076923076923077,
+        "model": 0.8846153846153846,
+        "availability": 0.8846153846153846,
+        "secrets": 0.7307692307692307
+      }
+    }
+  },
+  "control_aggregate": {
+    "mean_joint_context_exact_accuracy": 0.5115384615384617,
+    "mean_joint_context_majority_normalized_accuracy": 0.17582846784773623,
+    "min_joint_context_majority_normalized_accuracy": -0.03832633971938741,
+    "mean_independent_exact_accuracy": 0.9692307692307691,
+    "min_independent_exact_accuracy": 0.9230769230769231,
+    "worst_domain_effect": -0.014099675290128122
+  },
+  "epoch_aggregates": {
+    "1": {
+      "mean_joint_context_exact_accuracy": 0.7615384615384615,
+      "mean_joint_context_majority_normalized_accuracy": 0.5976485433587373,
+      "min_joint_context_majority_normalized_accuracy": 0.286150641442921,
+      "mean_independent_exact_accuracy": 0.9846153846153847,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.009324662684128349
+    },
+    "2": {
+      "mean_joint_context_exact_accuracy": 0.8576923076923076,
+      "mean_joint_context_majority_normalized_accuracy": 0.7598870339398917,
+      "min_joint_context_majority_normalized_accuracy": 0.48083683014030626,
+      "mean_independent_exact_accuracy": 0.9846153846153847,
+      "min_independent_exact_accuracy": 0.9230769230769231,
+      "worst_domain_effect": -0.007850417431364498
+    }
+  },
+  "interpretation": "Joint-context interface repair causally improves full-context exactness for the ten newly synthesized x20 writes while preserving independent exactness and validation capability. This validation trend is evidence for interface repair, not yet a fresh twenty-operation certificate."
+}

@@ -1,0 +1,108 @@
+{
+  "experiment": "sparse modular write chaining under interacting shared context",
+  "base_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_targeted_state_seed200_epochs2.pt",
+  "shift_state": "artifacts/probe_context_shift_lowrate156e5_seed200.pt",
+  "seed": 200,
+  "split": "confirmation",
+  "eval_examples": 52,
+  "operation_rows": [
+    {
+      "operation": "isolation",
+      "base_write_exact_accuracy": 0.9423076923076923,
+      "oracle_shifted_exact_accuracy": 1.0,
+      "chained_exact_accuracy": 0.9423076923076923,
+      "unshifted_exact_against_contextual_target": 0.23076923076923078,
+      "deterministic_alignment_accuracy": 1.0
+    },
+    {
+      "operation": "credential",
+      "base_write_exact_accuracy": 0.9615384615384616,
+      "oracle_shifted_exact_accuracy": 1.0,
+      "chained_exact_accuracy": 0.9615384615384616,
+      "unshifted_exact_against_contextual_target": 0.17307692307692307,
+      "deterministic_alignment_accuracy": 1.0
+    },
+    {
+      "operation": "network",
+      "base_write_exact_accuracy": 1.0,
+      "oracle_shifted_exact_accuracy": 1.0,
+      "chained_exact_accuracy": 1.0,
+      "unshifted_exact_against_contextual_target": 0.21153846153846154,
+      "deterministic_alignment_accuracy": 1.0
+    },
+    {
+      "operation": "recovery",
+      "base_write_exact_accuracy": 1.0,
+      "oracle_shifted_exact_accuracy": 1.0,
+      "chained_exact_accuracy": 1.0,
+      "unshifted_exact_against_contextual_target": 0.21153846153846154,
+      "deterministic_alignment_accuracy": 1.0
+    },
+    {
+      "operation": "telemetry",
+      "base_write_exact_accuracy": 1.0,
+      "oracle_shifted_exact_accuracy": 1.0,
+      "chained_exact_accuracy": 1.0,
+      "unshifted_exact_against_contextual_target": 0.21153846153846154,
+      "deterministic_alignment_accuracy": 1.0
+    }
+  ],
+  "aggregate": {
+    "mean_base_write_exact_accuracy": 0.9807692307692306,
+    "mean_oracle_shifted_exact_accuracy": 1.0,
+    "mean_chained_exact_accuracy": 0.9807692307692306,
+    "mean_unshifted_exact_against_contextual_target": 0.2076923076923077,
+    "base_write_joint_exact_accuracy": 0.9038461538461539,
+    "oracle_chained_joint_exact_accuracy": 1.0,
+    "chained_joint_exact_accuracy": 0.9038461538461539,
+    "unshifted_joint_exact_against_contextual_target": 0.17307692307692307,
+    "deterministic_alignment_accuracy": 1.0,
+    "shift_write_holdout_case_count": 21,
+    "shift_write_holdout_chained_exact_accuracy": 1.0,
+    "shift_write_holdout_oracle_exact_accuracy": 1.0
+  },
+  "shift_write_combination_buckets": {
+    "0": {
+      "count": 36,
+      "chained_exact_accuracy": 1.0,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "1": {
+      "count": 24,
+      "chained_exact_accuracy": 1.0,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "2": {
+      "count": 43,
+      "chained_exact_accuracy": 0.9767441860465116,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "3": {
+      "count": 26,
+      "chained_exact_accuracy": 0.9615384615384616,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "4": {
+      "count": 21,
+      "chained_exact_accuracy": 1.0,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "5": {
+      "count": 49,
+      "chained_exact_accuracy": 0.9591836734693877,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "6": {
+      "count": 18,
+      "chained_exact_accuracy": 1.0,
+      "oracle_chained_exact_accuracy": 1.0
+    },
+    "7": {
+      "count": 43,
+      "chained_exact_accuracy": 0.9767441860465116,
+      "oracle_chained_exact_accuracy": 1.0
+    }
+  },
+  "shift_write_split_note": "Buckets hash only the shift-write input combination. Bucket 1 is the validation attribute holdout and bucket 4 is the confirmation attribute holdout; other buckets were eligible for shift-write training. These stratified rows control for the fact that joint-composition split membership does not itself guarantee shift-write combination holdout.",
+  "interpretation": "Each base defensive write first executes sparsely inside a full joint context with randomized printed order and independently permuted sections. A separate context-shift write then receives that write's predicted base action plus the shared operational context and predicts the final contextual action. Oracle-shifted rows replace the first prediction with the ground-truth base action, isolating the shift write. This tests sparse program chaining through explicit interfaces, not dense superposition or learned routing."
+}

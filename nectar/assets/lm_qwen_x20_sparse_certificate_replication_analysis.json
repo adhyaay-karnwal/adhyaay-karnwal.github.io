@@ -1,0 +1,53 @@
+{
+  "experiment": "sparse-interface certificate statistical replication",
+  "sources": [
+    "results/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_confirmation_seed300.json",
+    "results/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_replication_seed400.json"
+  ],
+  "seed_rows": [
+    {
+      "source": "results/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_confirmation_seed300.json",
+      "seed": 300,
+      "eval_seed": 30300,
+      "examples": 52,
+      "joint_correct": 23,
+      "joint_exactness": 0.4423076923076923,
+      "certificate_passed": true,
+      "mean_write_exactness": 0.9644230769230768,
+      "min_write_normalized_accuracy": 0.7079707169539222,
+      "mean_independent_exactness": 0.9932692307692308,
+      "min_independent_exactness": 0.9423076923076923,
+      "worst_domain_effect": -0.03959427981860708,
+      "base_joint_exactness": 0.0
+    },
+    {
+      "source": "results/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_replication_seed400.json",
+      "seed": 400,
+      "eval_seed": 30400,
+      "examples": 52,
+      "joint_correct": 29,
+      "joint_exactness": 0.5576923076923077,
+      "certificate_passed": true,
+      "mean_write_exactness": 0.9721153846153847,
+      "min_write_normalized_accuracy": 0.7404184150701532,
+      "mean_independent_exactness": 0.9932692307692308,
+      "min_independent_exactness": 0.9423076923076923,
+      "worst_domain_effect": -0.039875775434028427,
+      "base_joint_exactness": 0.0
+    }
+  ],
+  "certificates_passed": 2,
+  "certificates_total": 2,
+  "pooled_examples": 104,
+  "pooled_joint_correct": 52,
+  "pooled_joint_exactness": 0.5,
+  "pooled_joint_wilson95": [
+    0.40563189843430686,
+    0.5943681015656932
+  ],
+  "pooled_mean_write_exactness": 0.9682692307692309,
+  "pooled_min_write_exactness": 0.8365384615384616,
+  "pooled_product_of_marginals": 0.5163035312163785,
+  "pooled_homogeneous_independent_joint_baseline": 0.5247139676749079,
+  "interpretation": "Each seed contributes a canonical disjoint confirmation split. The pooled Wilson interval quantifies finite-sample uncertainty in strict all-operation exactness; certificate pass counts remain the predetermined binary gate and are noisier than the underlying joint-exactness rate."
+}

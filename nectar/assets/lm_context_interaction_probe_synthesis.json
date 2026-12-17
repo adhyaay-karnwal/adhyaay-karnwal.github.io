@@ -1,0 +1,134 @@
+{
+  "experiment": "interacting-context write-training probe synthesis",
+  "rows": [
+    {
+      "report": "results/lm_context_shift_lowrate156e5_probe_seed200.json",
+      "task": "lm-defense_context_shift_class",
+      "task_set": "defense-context-shift",
+      "seed": 200,
+      "learning_rate": 0.0005,
+      "train_examples": 156,
+      "epochs": 5,
+      "rank": 4,
+      "best_validation": {
+        "epoch": 2,
+        "train_exact_accuracy": 0.9038461538461539,
+        "validation_exact_accuracy": 1.0
+      },
+      "final": {
+        "epoch": 5,
+        "train_exact_accuracy": 1.0,
+        "validation_exact_accuracy": 1.0
+      },
+      "final_train_validation_gap": 0.0,
+      "best_train_validation_gap": -0.09615384615384615,
+      "final_loss": 0.0002612529484068569,
+      "worst_domain_effect": -0.07430021945146992,
+      "domain_effects": {
+        "validation_wikitext": -0.011302586117674096,
+        "validation_gutenberg_prose": 0.007709851818892943,
+        "validation_cpython_stdlib_code": -0.07000485013535318,
+        "validation_requests_library_code": -0.025968285681112313,
+        "validation_json_shift": -0.07430021945146992,
+        "validation_stdlib_shift": -0.029898172680367985
+      }
+    },
+    {
+      "report": "results/lm_context_isolation_lowrate156_probe_seed200.json",
+      "task": "lm-defense_shared_context_isolation_alpha_class",
+      "task_set": "defense-policy-shared-context",
+      "seed": 200,
+      "learning_rate": 0.0005,
+      "train_examples": 156,
+      "epochs": 5,
+      "rank": 4,
+      "best_validation": {
+        "epoch": 1,
+        "train_exact_accuracy": 0.36538461538461536,
+        "validation_exact_accuracy": 0.3269230769230769
+      },
+      "final": {
+        "epoch": 5,
+        "train_exact_accuracy": 0.4423076923076923,
+        "validation_exact_accuracy": 0.2692307692307692
+      },
+      "final_train_validation_gap": 0.17307692307692307,
+      "best_train_validation_gap": 0.038461538461538436,
+      "final_loss": 0.5368196414067194,
+      "worst_domain_effect": -0.12237155312362313,
+      "domain_effects": {
+        "validation_wikitext": -0.0782497126175623,
+        "validation_gutenberg_prose": -0.0225766458354153,
+        "validation_cpython_stdlib_code": -0.11526757026060519,
+        "validation_requests_library_code": -0.09850600067038373,
+        "validation_json_shift": -0.12237155312362313,
+        "validation_stdlib_shift": -0.09152742895357147
+      }
+    },
+    {
+      "report": "results/lm_context_isolation_lowrate156e15_probe_seed200.json",
+      "task": "lm-defense_shared_context_isolation_alpha_class",
+      "task_set": "defense-policy-shared-context",
+      "seed": 200,
+      "learning_rate": 0.0005,
+      "train_examples": 156,
+      "epochs": 15,
+      "rank": 4,
+      "best_validation": {
+        "epoch": 7,
+        "train_exact_accuracy": 0.9230769230769231,
+        "validation_exact_accuracy": 0.40384615384615385
+      },
+      "final": {
+        "epoch": 15,
+        "train_exact_accuracy": 1.0,
+        "validation_exact_accuracy": 0.21153846153846154
+      },
+      "final_train_validation_gap": 0.7884615384615384,
+      "best_train_validation_gap": 0.5192307692307693,
+      "final_loss": 0.0002345703406041512,
+      "worst_domain_effect": -0.220964236556632,
+      "domain_effects": {
+        "validation_wikitext": -0.16247227965416933,
+        "validation_gutenberg_prose": -0.07743241582972304,
+        "validation_cpython_stdlib_code": -0.20078195591145098,
+        "validation_requests_library_code": -0.220964236556632,
+        "validation_json_shift": -0.16604551847191962,
+        "validation_stdlib_shift": -0.18025708182695066
+      }
+    },
+    {
+      "report": "results/lm_context_isolation_lowrate624e5_probe_seed200.json",
+      "task": "lm-defense_shared_context_isolation_alpha_class",
+      "task_set": "defense-policy-shared-context",
+      "seed": 200,
+      "learning_rate": 0.0005,
+      "train_examples": 624,
+      "epochs": 5,
+      "rank": 4,
+      "best_validation": {
+        "epoch": 5,
+        "train_exact_accuracy": 0.9807692307692307,
+        "validation_exact_accuracy": 0.9807692307692307
+      },
+      "final": {
+        "epoch": 5,
+        "train_exact_accuracy": 0.9807692307692307,
+        "validation_exact_accuracy": 0.9807692307692307
+      },
+      "final_train_validation_gap": 0.0,
+      "best_train_validation_gap": 0.0,
+      "final_loss": 0.13681287168527398,
+      "worst_domain_effect": -1.3058953675084144,
+      "domain_effects": {
+        "validation_wikitext": -0.5669399040777376,
+        "validation_gutenberg_prose": -0.42039436270341035,
+        "validation_cpython_stdlib_code": -1.0219998504022807,
+        "validation_requests_library_code": -1.3058953675084144,
+        "validation_json_shift": -1.15048017959366,
+        "validation_stdlib_shift": -1.0011662348629313
+      }
+    }
+  ],
+  "interpretation": "Validation exactness is held out by attribute/noise combinations. The best-validation row is a diagnostic selection measurement, not a fresh certificate. Train-validation gaps distinguish optimization failure from memorization without compositional generalization; domain effects are final-epoch capability diagnostics."
+}

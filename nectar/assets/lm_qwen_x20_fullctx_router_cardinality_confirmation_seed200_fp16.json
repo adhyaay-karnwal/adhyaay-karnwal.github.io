@@ -1,0 +1,625 @@
+{
+  "experiment": "variable-cardinality neural full-context routing generalization",
+  "router_state": "artifacts/neural_router/qwen_x20_fullctx_endpoint_router_seed200_best.pt",
+  "seed": 200,
+  "split": "confirmation",
+  "torch_dtype": "float16",
+  "eval_examples_per_subset": 26,
+  "subsets_per_size": 2,
+  "subset_size_rows": {
+    "1": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0
+          ],
+          "operations": [
+            "isolation"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            1
+          ],
+          "operations": [
+            "credential"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            2
+          ],
+          "operations": [
+            "network"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            3
+          ],
+          "operations": [
+            "recovery"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            4
+          ],
+          "operations": [
+            "telemetry"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            5
+          ],
+          "operations": [
+            "containment"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            6
+          ],
+          "operations": [
+            "identity"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            7
+          ],
+          "operations": [
+            "vulnerability"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            8
+          ],
+          "operations": [
+            "data"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            9
+          ],
+          "operations": [
+            "deception"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            10
+          ],
+          "operations": [
+            "application"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            11
+          ],
+          "operations": [
+            "endpoint"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            12
+          ],
+          "operations": [
+            "email"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            13
+          ],
+          "operations": [
+            "supplychain"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            14
+          ],
+          "operations": [
+            "insider"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            15
+          ],
+          "operations": [
+            "forensic"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            16
+          ],
+          "operations": [
+            "infrastructure"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            17
+          ],
+          "operations": [
+            "model"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            18
+          ],
+          "operations": [
+            "availability"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        },
+        {
+          "subset_indices": [
+            19
+          ],
+          "operations": [
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 26
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0
+      },
+      "queries": 520
+    },
+    "2": {
+      "subsets": [
+        {
+          "subset_indices": [
+            14,
+            15
+          ],
+          "operations": [
+            "insider",
+            "forensic"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 52
+        },
+        {
+          "subset_indices": [
+            1,
+            4
+          ],
+          "operations": [
+            "credential",
+            "telemetry"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 52
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0
+      },
+      "queries": 104
+    },
+    "5": {
+      "subsets": [
+        {
+          "subset_indices": [
+            1,
+            8,
+            12,
+            14,
+            15
+          ],
+          "operations": [
+            "credential",
+            "data",
+            "email",
+            "insider",
+            "forensic"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 130
+        },
+        {
+          "subset_indices": [
+            1,
+            3,
+            4,
+            5,
+            12
+          ],
+          "operations": [
+            "credential",
+            "recovery",
+            "telemetry",
+            "containment",
+            "email"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 130
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0
+      },
+      "queries": 260
+    },
+    "8": {
+      "subsets": [
+        {
+          "subset_indices": [
+            1,
+            3,
+            4,
+            6,
+            8,
+            16,
+            18,
+            19
+          ],
+          "operations": [
+            "credential",
+            "recovery",
+            "telemetry",
+            "identity",
+            "data",
+            "infrastructure",
+            "availability",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 208
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            5,
+            7,
+            15,
+            16,
+            19
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "containment",
+            "vulnerability",
+            "forensic",
+            "infrastructure",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 208
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0
+      },
+      "queries": 416
+    },
+    "10": {
+      "subsets": [
+        {
+          "subset_indices": [
+            2,
+            5,
+            6,
+            11,
+            13,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "operations": [
+            "network",
+            "containment",
+            "identity",
+            "endpoint",
+            "supplychain",
+            "forensic",
+            "infrastructure",
+            "model",
+            "availability",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 260
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            4,
+            9,
+            10,
+            11,
+            13,
+            17,
+            18,
+            19
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "telemetry",
+            "deception",
+            "application",
+            "endpoint",
+            "supplychain",
+            "model",
+            "availability",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 260
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0
+      },
+      "queries": 520
+    },
+    "15": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13,
+            14,
+            15,
+            16,
+            17,
+            19
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "telemetry",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception",
+            "application",
+            "supplychain",
+            "insider",
+            "forensic",
+            "infrastructure",
+            "model",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 390
+        },
+        {
+          "subset_indices": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            17
+          ],
+          "operations": [
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception",
+            "application",
+            "endpoint",
+            "email",
+            "supplychain",
+            "insider",
+            "infrastructure",
+            "model"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 390
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0
+      },
+      "queries": 780
+    },
+    "20": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "containment",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception",
+            "application",
+            "endpoint",
+            "email",
+            "supplychain",
+            "insider",
+            "forensic",
+            "infrastructure",
+            "model",
+            "availability",
+            "secrets"
+          ],
+          "routing_exact_accuracy": 1.0,
+          "queries": 520
+        }
+      ],
+      "mean_routing_exact_accuracy": 1.0,
+      "min_subset_routing_exact_accuracy": 1.0,
+      "per_position_routing_exact_accuracy": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0,
+        "10": 1.0,
+        "11": 1.0,
+        "12": 1.0,
+        "13": 1.0,
+        "14": 1.0,
+        "15": 1.0,
+        "16": 1.0,
+        "17": 1.0,
+        "18": 1.0,
+        "19": 1.0,
+        "20": 1.0
+      },
+      "queries": 520
+    }
+  },
+  "mean_routing_exact_accuracy": 1.0,
+  "interpretation": "The full-context x20 router is evaluated without retraining on prompts containing only variable-size operation subsets. Each query asks for one printed position inside the full noisy subset context. This isolates routing generalization; it does not execute the selected operation writes."
+}

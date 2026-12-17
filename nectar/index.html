@@ -276,7 +276,7 @@
             <div><strong>0%</strong><span>base-model sparse joint exactness</span></div>
             <div><strong>95.8%</strong><span>x20 independent write scaling</span></div>
             <div><strong>88.1% vs 54.2%</strong><span>repaired vs unrepaired x20 context generalization</span></div>
-            <div><strong>38.5%</strong><span>fresh x20 joint exactness; one example below gate</span></div>
+            <div><strong>44.2%</strong><span>fresh seed-300 x20 joint exactness; certificate passed</span></div>
             <div><strong>34.6%</strong><span>mean shifted x20 joint exactness; 0/2 robustness certificates</span></div>
             <div><strong>2/2</strong><span>shifted robustness certificates in both seeds</span></div>
             <div><strong>-0.018 / +0.009</strong><span>visible-order capability effects in nats</span></div>
@@ -559,6 +559,12 @@
           <img src="assets/lm_qwen_x20_sparse_error_independence_allwrites_confirmation_seed200.png" alt="Twenty-operation sparse execution error independence analysis" />
           <figcaption>
             <strong>The x20 near miss is compositional, not interference collapse.</strong> Fresh confirmation produces <strong>20/52 exactly correct twenty-action contexts</strong> (<strong>38.5%</strong>) versus an independent-marginal prediction of <strong>35.0%</strong>; most remaining examples still get <strong>18–19 of 20 operations correct</strong>. Mean pairwise correctness correlation is only <strong>0.019</strong>. The strict certificate remains failed because independent marginal errors multiply across twenty operations, so the next few-for-many objective is higher per-write exactness—not another dense interaction correction. Position controls also fail to explain the residual errors: the small input-position effect reverses between validation and confirmation. <a href="assets/lm_qwen_x20_sparse_error_independence_allwrites_confirmation_seed200.json">machine-readable error analysis</a> · <a href="assets/lm_qwen_x20_sparse_position_effects_confirmation_seed200.json">confirmation position control</a> · <a href="assets/lm_qwen_x20_sparse_position_effects_validation_seed200.json">validation position control</a> · <a href="assets/lm_qwen_x20_sparse_jointcontext_allwrites_confirmation_seed200.json">fresh confirmation rows</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x20_sparse_error_independence_correctedbottleneck_confirmation_seed300.png" alt="Corrected twenty-operation sparse execution fresh confirmation error independence" />
+          <figcaption>
+            <strong>Twenty-operation sparse modular writes now fresh-certify.</strong> After tightening the validation printed-order holdout and repairing the true bottleneck writes, strict validation rises from <strong>26.9% → 46.2% joint exactness</strong>. Fresh seed-300 confirmation then passes the predetermined certificate gate at <strong>44.2% twenty-action joint exactness</strong> versus <strong>0%</strong> base routing, with <strong>96.4% mean write exactness</strong>, <strong>99.3% independent retention</strong>, and worst capability effect <strong>-0.040 nats</strong>. Errors remain near-independent rather than interference-dominated (<strong>44.2% observed vs 47.4% product of marginals</strong>, mean pairwise correctness correlation <strong>-0.018</strong>); most residual cases still solve <strong>19/20 operations</strong>. Scope boundary: externally decomposed sparse execution with exactly one write active per operation in the controlled defensive microcosm—not dense composition, learned routing, or real-world cyber efficacy. <a href="assets/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_confirmation_seed300.json">fresh confirmation rows</a> · <a href="assets/lm_qwen_x20_sparse_error_independence_correctedbottleneck_confirmation_seed300.json">machine-readable error analysis</a> · <a href="assets/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_validation_certification_epoch1_seed200.json">strict validation certificate</a>
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>

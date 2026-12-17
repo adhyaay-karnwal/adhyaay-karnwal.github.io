@@ -178,5 +178,37 @@
     "postrepair_mean_independent_exact_accuracy": 0.9846153846153847,
     "postrepair_worst_domain_effect": -0.007850417431364498
   },
-  "interpretation": "Validation-side scaling analysis. Independent exactness is operation-local; pre-repair rows measure zero-shot generalization of writes inside full x20 joint contexts; post-repair rows cover only writes selected for x20 joint-context repair."
+  "strict_joint_scaling_budget": {
+    "prerepair_allwrite_independence_product": 0.00038791555178598655,
+    "postrepair_selected_independence_product": 0.05388369753920247,
+    "postrepair_selected_mean_exact_accuracy": 0.8692307692307691,
+    "uniform_perwrite_exactness_needed_for_40pct_joint": 0.955219103952324,
+    "lowest_best_available_writes": [
+      {
+        "operation": "containment",
+        "best_available_joint_context_exact_accuracy": 0.6923076923076923
+      },
+      {
+        "operation": "application",
+        "best_available_joint_context_exact_accuracy": 0.6923076923076923
+      },
+      {
+        "operation": "secrets",
+        "best_available_joint_context_exact_accuracy": 0.7307692307692307
+      },
+      {
+        "operation": "data",
+        "best_available_joint_context_exact_accuracy": 0.7692307692307693
+      },
+      {
+        "operation": "identity",
+        "best_available_joint_context_exact_accuracy": 0.8076923076923077
+      },
+      {
+        "operation": "infrastructure",
+        "best_available_joint_context_exact_accuracy": 0.8076923076923077
+      }
+    ]
+  },
+  "interpretation": "Validation-side scaling analysis. Independent exactness is operation-local; pre-repair rows measure zero-shot generalization of writes inside full x20 joint contexts; post-repair rows cover only writes selected for x20 joint-context repair. Independence products are arithmetic ceilings under independent marginal errors, not predictions when correctness correlations are positive."
 }

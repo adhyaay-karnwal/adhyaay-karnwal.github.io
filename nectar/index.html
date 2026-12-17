@@ -545,6 +545,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x20_sparse_scaling_analysis_seed200.png" alt="Twenty-operation sparse-interface scaling analysis" />
+          <figcaption>
+            <strong>The x20 bottleneck is visible operation by operation.</strong> Brown bars show high independent validation quality; gray bars show pre-repair full-context collapse for the new writes; green bars show validation recovery after interface repair. Existing x10 writes already generalize strongly, while repair lifts every new x20 write. This is the central scaling evidence: modular interfaces can be trained, but independent competence does not automatically create them. <a href="assets/lm_qwen_x20_sparse_scaling_analysis_seed200.json">machine-readable scaling analysis</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x20_write_interface_repair_validation_seed200.png" alt="Twenty-operation write-interface repair validation" />
           <figcaption>
             <strong>x20 interface repair is causal, not merely hopeful.</strong> Two validation epochs lift all ten new writes from <strong>51.2% → 85.8% mean full-context exactness</strong>; endpoint reaches <strong>96.2%</strong>, email/supply-chain exceed <strong>92%</strong>, independent behavior remains <strong>98.5%</strong>, and capability collateral stays inside <strong>0.008 nats</strong>. The remaining challenge is strict joint multiplication: application and secrets are still the bottleneck writes. <a href="assets/lm_qwen_x20_write_interface_repair_validation_seed200.json">machine-readable summary</a>

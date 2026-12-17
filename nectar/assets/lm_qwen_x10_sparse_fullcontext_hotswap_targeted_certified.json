@@ -1,0 +1,221 @@
+{
+  "experiment": "sparse cross-seed write hot-swap matrix on full joint contexts",
+  "seed100_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_writelibrary_state_seed100_epochs1.pt",
+  "seed200_state": "artifacts/composed_behavior_repair/qwen_x10_jointcontext_independentorder_targeted_state_seed200_epochs2.pt",
+  "eval_examples_per_operation": 52,
+  "randomize_order": true,
+  "independent_section_order": true,
+  "evaluations": {
+    "100": {
+      "per_operation_exact": {
+        "seed100": {
+          "patch_000": 0.9423076923076923,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 1.0,
+          "patch_005": 0.9230769230769231,
+          "patch_006": 1.0,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        },
+        "seed200": {
+          "patch_000": 0.9423076923076923,
+          "patch_001": 0.9615384615384616,
+          "patch_002": 1.0,
+          "patch_003": 0.9423076923076923,
+          "patch_004": 1.0,
+          "patch_005": 1.0,
+          "patch_006": 0.9615384615384616,
+          "patch_007": 1.0,
+          "patch_008": 0.9807692307692307,
+          "patch_009": 1.0
+        }
+      },
+      "per_operation_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9069339920721549,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 1.0,
+          "patch_005": 0.87591198942954,
+          "patch_006": 1.0,
+          "patch_007": 1.0,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        },
+        "seed200": {
+          "patch_000": 0.9069339920721549,
+          "patch_001": 0.9379559947147701,
+          "patch_002": 1.0,
+          "patch_003": 0.9069339920721549,
+          "patch_004": 1.0,
+          "patch_005": 1.0,
+          "patch_006": 0.9379559947147701,
+          "patch_007": 1.0,
+          "patch_008": 0.9689779973573851,
+          "patch_009": 1.0
+        }
+      },
+      "base_per_operation_exact": {
+        "patch_000": 0.23076923076923078,
+        "patch_001": 0.2692307692307692,
+        "patch_002": 0.17307692307692307,
+        "patch_003": 0.2692307692307692,
+        "patch_004": 0.1346153846153846,
+        "patch_005": 0.5,
+        "patch_006": 0.6538461538461539,
+        "patch_007": 0.21153846153846154,
+        "patch_008": 0.38461538461538464,
+        "patch_009": 0.1346153846153846
+      },
+      "mean_operation_exact": {
+        "base": 0.29615384615384616,
+        "seed100": 0.9807692307692308,
+        "seed200": 0.9788461538461538
+      },
+      "mean_operation_majority_normalized": {
+        "seed100": 0.9689779973573849,
+        "seed200": 0.9658757970931235
+      },
+      "base_combined_joint_exact": 0.0,
+      "all_seed100_joint_exact": 0.8269230769230769,
+      "all_seed200_joint_exact": 0.7884615384615384,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.8269230769230769,
+        "patch_001": 0.7884615384615384,
+        "patch_002": 0.8269230769230769,
+        "patch_003": 0.8076923076923077,
+        "patch_004": 0.8269230769230769,
+        "patch_005": 0.8846153846153846,
+        "patch_006": 0.7884615384615384,
+        "patch_007": 0.8269230769230769,
+        "patch_008": 0.8076923076923077,
+        "patch_009": 0.8269230769230769
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.7884615384615384,
+        "patch_001": 0.8269230769230769,
+        "patch_002": 0.7884615384615384,
+        "patch_003": 0.7884615384615384,
+        "patch_004": 0.7884615384615384,
+        "patch_005": 0.7115384615384616,
+        "patch_006": 0.8269230769230769,
+        "patch_007": 0.7884615384615384,
+        "patch_008": 0.8076923076923077,
+        "patch_009": 0.7884615384615384
+      },
+      "random_mixed_joint_exact_mean": 0.8140384615384615,
+      "random_mixed_joint_exact_min": 0.7115384615384616,
+      "random_mixed_joint_exact_max": 0.8846153846153846
+    },
+    "200": {
+      "per_operation_exact": {
+        "seed100": {
+          "patch_000": 0.9807692307692307,
+          "patch_001": 1.0,
+          "patch_002": 0.9807692307692307,
+          "patch_003": 0.9230769230769231,
+          "patch_004": 1.0,
+          "patch_005": 0.9423076923076923,
+          "patch_006": 1.0,
+          "patch_007": 0.9807692307692307,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        },
+        "seed200": {
+          "patch_000": 0.9615384615384616,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9807692307692307,
+          "patch_004": 1.0,
+          "patch_005": 0.9807692307692307,
+          "patch_006": 0.9423076923076923,
+          "patch_007": 1.0,
+          "patch_008": 0.9615384615384616,
+          "patch_009": 1.0
+        }
+      },
+      "per_operation_majority_normalized": {
+        "seed100": {
+          "patch_000": 0.9689779973573851,
+          "patch_001": 1.0,
+          "patch_002": 0.9689779973573851,
+          "patch_003": 0.87591198942954,
+          "patch_004": 1.0,
+          "patch_005": 0.9069339920721549,
+          "patch_006": 1.0,
+          "patch_007": 0.9689779973573851,
+          "patch_008": 1.0,
+          "patch_009": 1.0
+        },
+        "seed200": {
+          "patch_000": 0.9379559947147701,
+          "patch_001": 1.0,
+          "patch_002": 1.0,
+          "patch_003": 0.9689779973573851,
+          "patch_004": 1.0,
+          "patch_005": 0.9689779973573851,
+          "patch_006": 0.9069339920721549,
+          "patch_007": 1.0,
+          "patch_008": 0.9379559947147701,
+          "patch_009": 1.0
+        }
+      },
+      "base_per_operation_exact": {
+        "patch_000": 0.25,
+        "patch_001": 0.19230769230769232,
+        "patch_002": 0.34615384615384615,
+        "patch_003": 0.21153846153846154,
+        "patch_004": 0.17307692307692307,
+        "patch_005": 0.5192307692307693,
+        "patch_006": 0.5576923076923077,
+        "patch_007": 0.15384615384615385,
+        "patch_008": 0.46153846153846156,
+        "patch_009": 0.15384615384615385
+      },
+      "mean_operation_exact": {
+        "base": 0.3019230769230769,
+        "seed100": 0.9807692307692308,
+        "seed200": 0.9826923076923076
+      },
+      "mean_operation_majority_normalized": {
+        "seed100": 0.9689779973573851,
+        "seed200": 0.9720801976216465
+      },
+      "base_combined_joint_exact": 0.0,
+      "all_seed100_joint_exact": 0.8269230769230769,
+      "all_seed200_joint_exact": 0.8461538461538461,
+      "leave_one_out_seed100_with_seed200": {
+        "patch_000": 0.8076923076923077,
+        "patch_001": 0.8269230769230769,
+        "patch_002": 0.8461538461538461,
+        "patch_003": 0.8846153846153846,
+        "patch_004": 0.8269230769230769,
+        "patch_005": 0.8461538461538461,
+        "patch_006": 0.7692307692307693,
+        "patch_007": 0.8269230769230769,
+        "patch_008": 0.8076923076923077,
+        "patch_009": 0.8269230769230769
+      },
+      "leave_one_out_seed200_with_seed100": {
+        "patch_000": 0.8653846153846154,
+        "patch_001": 0.8461538461538461,
+        "patch_002": 0.8269230769230769,
+        "patch_003": 0.8076923076923077,
+        "patch_004": 0.8461538461538461,
+        "patch_005": 0.8076923076923077,
+        "patch_006": 0.8846153846153846,
+        "patch_007": 0.8269230769230769,
+        "patch_008": 0.8653846153846154,
+        "patch_009": 0.8461538461538461
+      },
+      "random_mixed_joint_exact_mean": 0.8325000000000001,
+      "random_mixed_joint_exact_min": 0.75,
+      "random_mixed_joint_exact_max": 0.9423076923076923
+    }
+  },
+  "interpretation": "Each query retains every operation section but asks for only one operation, and exactly one certified write is active for that query. This tests sparse modular execution in full interacting-context presentation, without dense co-active write interference. The operation scheduler is external; this does not yet validate a learned router or one-pass token-level routing."
+}

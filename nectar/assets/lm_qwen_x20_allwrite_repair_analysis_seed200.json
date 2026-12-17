@@ -1,0 +1,312 @@
+{
+  "experiment": "x20 all-write joint-context interface repair analysis",
+  "seed": 200,
+  "selected_new_write_repair_epochs": 4,
+  "selected_x10_repair_epochs": 2,
+  "epoch_comparison": [
+    {
+      "stage": "x10_repair_control",
+      "x10_repair_epochs": 0,
+      "new_write_repair_epochs": 4,
+      "mean_joint_context_exact_accuracy": 0.9057692307692309,
+      "min_joint_context_exact_accuracy": 0.6923076923076923,
+      "independence_product_joint_ceiling": 0.12691828855413737,
+      "per_operation_joint_context_exact_accuracy": {
+        "isolation": 0.9230769230769231,
+        "credential": 0.9615384615384616,
+        "network": 1.0,
+        "recovery": 0.8461538461538461,
+        "telemetry": 0.9230769230769231,
+        "containment": 0.6923076923076923,
+        "identity": 0.8076923076923077,
+        "vulnerability": 0.8846153846153846,
+        "data": 0.7692307692307693,
+        "deception": 1.0,
+        "application": 0.8076923076923077,
+        "endpoint": 0.9615384615384616,
+        "email": 0.9615384615384616,
+        "supplychain": 0.9230769230769231,
+        "insider": 0.9230769230769231,
+        "forensic": 0.8846153846153846,
+        "infrastructure": 0.9615384615384616,
+        "model": 0.9615384615384616,
+        "availability": 0.9615384615384616,
+        "secrets": 0.9615384615384616
+      }
+    },
+    {
+      "stage": "x10_repair_epoch",
+      "x10_repair_epochs": 1,
+      "new_write_repair_epochs": 4,
+      "mean_joint_context_exact_accuracy": 0.9480769230769232,
+      "min_joint_context_exact_accuracy": 0.8076923076923077,
+      "independence_product_joint_ceiling": 0.33355539354908825,
+      "per_operation_joint_context_exact_accuracy": {
+        "isolation": 1.0,
+        "credential": 0.9615384615384616,
+        "network": 1.0,
+        "recovery": 0.9230769230769231,
+        "telemetry": 1.0,
+        "containment": 0.8461538461538461,
+        "identity": 0.9230769230769231,
+        "vulnerability": 1.0,
+        "data": 1.0,
+        "deception": 1.0,
+        "application": 0.8076923076923077,
+        "endpoint": 0.9615384615384616,
+        "email": 0.9615384615384616,
+        "supplychain": 0.9230769230769231,
+        "insider": 0.9230769230769231,
+        "forensic": 0.8846153846153846,
+        "infrastructure": 0.9615384615384616,
+        "model": 0.9615384615384616,
+        "availability": 0.9615384615384616,
+        "secrets": 0.9615384615384616
+      }
+    },
+    {
+      "stage": "x10_repair_epoch",
+      "x10_repair_epochs": 2,
+      "new_write_repair_epochs": 4,
+      "mean_joint_context_exact_accuracy": 0.951923076923077,
+      "min_joint_context_exact_accuracy": 0.8076923076923077,
+      "independence_product_joint_ceiling": 0.36387861114445996,
+      "per_operation_joint_context_exact_accuracy": {
+        "isolation": 1.0,
+        "credential": 0.9615384615384616,
+        "network": 1.0,
+        "recovery": 0.9230769230769231,
+        "telemetry": 1.0,
+        "containment": 0.9230769230769231,
+        "identity": 0.9230769230769231,
+        "vulnerability": 1.0,
+        "data": 1.0,
+        "deception": 1.0,
+        "application": 0.8076923076923077,
+        "endpoint": 0.9615384615384616,
+        "email": 0.9615384615384616,
+        "supplychain": 0.9230769230769231,
+        "insider": 0.9230769230769231,
+        "forensic": 0.8846153846153846,
+        "infrastructure": 0.9615384615384616,
+        "model": 0.9615384615384616,
+        "availability": 0.9615384615384616,
+        "secrets": 0.9615384615384616
+      }
+    }
+  ],
+  "best_combined": {
+    "stage": "x10_repair_epoch",
+    "x10_repair_epochs": 2,
+    "new_write_repair_epochs": 4,
+    "mean_joint_context_exact_accuracy": 0.951923076923077,
+    "min_joint_context_exact_accuracy": 0.8076923076923077,
+    "independence_product_joint_ceiling": 0.36387861114445996,
+    "per_operation_joint_context_exact_accuracy": {
+      "isolation": 1.0,
+      "credential": 0.9615384615384616,
+      "network": 1.0,
+      "recovery": 0.9230769230769231,
+      "telemetry": 1.0,
+      "containment": 0.9230769230769231,
+      "identity": 0.9230769230769231,
+      "vulnerability": 1.0,
+      "data": 1.0,
+      "deception": 1.0,
+      "application": 0.8076923076923077,
+      "endpoint": 0.9615384615384616,
+      "email": 0.9615384615384616,
+      "supplychain": 0.9230769230769231,
+      "insider": 0.9230769230769231,
+      "forensic": 0.8846153846153846,
+      "infrastructure": 0.9615384615384616,
+      "model": 0.9615384615384616,
+      "availability": 0.9615384615384616,
+      "secrets": 0.9615384615384616
+    }
+  },
+  "uniform_perwrite_exactness_needed_for_40pct_joint": 0.955219103952324,
+  "rows": [
+    {
+      "operation": "isolation",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": -0.025055696989627396
+    },
+    {
+      "operation": "credential",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": false,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": null
+    },
+    {
+      "operation": "network",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": false,
+      "control_joint_context_exact_accuracy": 1.0,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": null
+    },
+    {
+      "operation": "recovery",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.8461538461538461,
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_independent_exact_accuracy": 0.9615384615384616,
+      "postrepair_worst_domain_effect": 0.020307055179109135
+    },
+    {
+      "operation": "telemetry",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.04812386378328837
+    },
+    {
+      "operation": "containment",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.6923076923076923,
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.02669599631801045
+    },
+    {
+      "operation": "identity",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.8076923076923077,
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.0004065750719428607
+    },
+    {
+      "operation": "vulnerability",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.8846153846153846,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.038044967962022724
+    },
+    {
+      "operation": "data",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.7692307692307693,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.03493102497242884
+    },
+    {
+      "operation": "deception",
+      "write_group": "existing_x10",
+      "targeted_in_continuation": false,
+      "control_joint_context_exact_accuracy": 1.0,
+      "postrepair_joint_context_exact_accuracy": 1.0,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": null
+    },
+    {
+      "operation": "application",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.8076923076923077,
+      "postrepair_joint_context_exact_accuracy": 0.8076923076923077,
+      "postrepair_independent_exact_accuracy": 0.9615384615384616,
+      "postrepair_worst_domain_effect": 0.015269143709120137
+    },
+    {
+      "operation": "endpoint",
+      "write_group": "new_x20",
+      "targeted_in_continuation": false,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": null
+    },
+    {
+      "operation": "email",
+      "write_group": "new_x20",
+      "targeted_in_continuation": false,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": null
+    },
+    {
+      "operation": "supplychain",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.015736443072631
+    },
+    {
+      "operation": "insider",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.021447789979856413
+    },
+    {
+      "operation": "forensic",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.8846153846153846,
+      "postrepair_joint_context_exact_accuracy": 0.8846153846153846,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.004637022601797103
+    },
+    {
+      "operation": "infrastructure",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 0.9615384615384616,
+      "postrepair_worst_domain_effect": 0.01476835508664509
+    },
+    {
+      "operation": "model",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 0.9230769230769231,
+      "postrepair_worst_domain_effect": 0.015825833246268406
+    },
+    {
+      "operation": "availability",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.003177080749460437
+    },
+    {
+      "operation": "secrets",
+      "write_group": "new_x20",
+      "targeted_in_continuation": true,
+      "control_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616,
+      "postrepair_independent_exact_accuracy": 1.0,
+      "postrepair_worst_domain_effect": 0.00922494692968856
+    }
+  ],
+  "interpretation": "Validation-side combined analysis. Existing-x10 rows come from the x10 repair report; new-write rows come from the selected fullmix continuation epoch. Independence products are ceilings under independent marginal errors, not predictions under correlated correctness."
+}

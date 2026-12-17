@@ -561,6 +561,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x20_sparse_subset_allwrites_confirmation_seed200.png" alt="Twenty-operation sparse write execution across cardinality" />
+          <figcaption>
+            <strong>Variable-cardinality x20 execution is strongly positive on fresh examples.</strong> Joint exactness is <strong>98.3% / 100% / 90.4% / 78.8% / 48.1% / 53.8% / 42.3%</strong> at sizes <strong>1/2/5/8/10/15/20</strong>, while mean operation exactness stays <strong>93.7–100%</strong> versus <strong>22.1–32.6%</strong> base. Degradation tracks marginal multiplication rather than new interference. Scope boundary: these sizes were represented in repair training, so this certifies fresh examples and fresh random operation subsets at trained sizes—not yet novel-size generalization. <a href="assets/lm_qwen_x20_sparse_subset_allwrites_confirmation_seed200.json">machine-readable cardinality rows</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_crossseed_adaptation_frontier_seed100.png" alt="Behavior, weight movement, and capability damage across cross-seed adaptation rates" />
           <figcaption>
             <strong>Low-rate adaptation calibrates geometrically but remains unsafe; compression improves the tradeoff.</strong> Rank-64 adaptation moves the correction only <strong>0.320×</strong> and preserves <strong>0.954 cosine</strong>, while recovering <strong>79.4% mean-position exactness</strong>, but validation capability damage reaches <strong>0.402 nats</strong>. The compressed rank-28 arm adapts less behavior (<strong>66.9%</strong>) with much lower damage (<strong>0.173 nats</strong>), and backswapping it onto the original writes preserves <strong>82.5% mean-position / 17.3% joint exactness</strong>—still outside the <strong>0.1-nat</strong> safety gate, but now a clear transferable-correction frontier rather than pure rewriting. <a href="assets/lm_qwen_x10_crossseed_adaptation_frontier_seed100.json">machine-readable frontier</a>

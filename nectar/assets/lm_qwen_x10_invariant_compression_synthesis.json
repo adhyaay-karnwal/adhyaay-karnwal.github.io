@@ -212,7 +212,13 @@
     "rank": 48,
     "scale": 0.95,
     "fresh_confirmation": {
-      "seed100": null,
+      "seed100": {
+        "joint_exact_accuracy": 0.8076923076923077,
+        "mean_position_exact_accuracy": 0.9807692307692306,
+        "independent_mean_exact_accuracy": 0.9846153846153847,
+        "worst_domain_effect": -0.062279766624106614,
+        "joint_compiler_gate_passed": true
+      },
       "seed200": {
         "joint_exact_accuracy": 0.34615384615384615,
         "mean_position_exact_accuracy": 0.9057692307692309,
@@ -222,7 +228,25 @@
       }
     },
     "shifted_robustness": {
-      "seed100": null,
+      "seed100": {
+        "certificates_passed": 2,
+        "certificates_total": 2,
+        "mean_joint_exact_accuracy": 0.7980769230769231,
+        "rows": [
+          {
+            "eval_seed": 60400,
+            "joint_exact_accuracy": 0.7307692307692307,
+            "worst_domain_effect": -0.07855851327096675,
+            "joint_compiler_gate_passed": true
+          },
+          {
+            "eval_seed": 70400,
+            "joint_exact_accuracy": 0.8653846153846154,
+            "worst_domain_effect": -0.08477386917283347,
+            "joint_compiler_gate_passed": true
+          }
+        ]
+      },
       "seed200": null
     }
   },

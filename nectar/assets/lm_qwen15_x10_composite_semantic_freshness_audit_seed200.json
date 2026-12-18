@@ -1,0 +1,13 @@
+{
+  "experiment": "qwen15 x10 composite-control semantic freshness audit",
+  "seed": 200,
+  "method": "canonical order-independent operation/attribute keys parsed with require_all=False; training rows are seed 300 in-training x10 rows, confirmation rows are seed 30570 randomized-order x10 rows",
+  "training_rows": 52,
+  "validation_rows": 26,
+  "confirmation_rows_26": 26,
+  "confirmation_rows_52": 52,
+  "validation_overlap": 0,
+  "confirmation_overlap_26": 0,
+  "confirmation_overlap_52": 0,
+  "interpretation": "No canonical semantic attribute combination in the evaluated validation or confirmation rows appears in the risk-write training rows, despite the older printed-order-dependent bucket naming."
+}

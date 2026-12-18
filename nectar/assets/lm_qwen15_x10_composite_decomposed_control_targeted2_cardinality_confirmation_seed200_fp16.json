@@ -1,0 +1,183 @@
+{
+  "experiment": "x10 decomposed composite-risk control cardinality evaluation",
+  "seed": 200,
+  "split": "confirmation",
+  "torch_dtype": "float16",
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "operation_scale": "x10",
+  "subset_sizes": [
+    5,
+    10
+  ],
+  "subsets_per_size": 2,
+  "eval_examples_per_subset": 26,
+  "size_rows": {
+    "5": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            2,
+            6,
+            7,
+            9
+          ],
+          "examples": 26,
+          "operations": [
+            "isolation",
+            "network",
+            "identity",
+            "vulnerability",
+            "deception"
+          ],
+          "mean_write_exact_accuracy": 0.9615384615384615,
+          "minimum_write_exact_accuracy": 0.8076923076923077,
+          "per_operation_write_exact_accuracy": {
+            "isolation": 1.0,
+            "network": 0.8076923076923077,
+            "identity": 1.0,
+            "vulnerability": 1.0,
+            "deception": 1.0
+          },
+          "risk_field_exact_accuracy": 0.9865384615384616,
+          "mean_position_exact_accuracy": 0.9153846153846154,
+          "sequence_exact_accuracy": 0.8461538461538461,
+          "tie_tolerant_sequence_accuracy": 0.8846153846153846,
+          "mean_pairwise_order_accuracy": 0.9846153846153847,
+          "routed_joint_exact_accuracy": 0.6923076923076923,
+          "strict_routed_joint_exact_accuracy": 0.6923076923076923,
+          "oracle_joint_exact_accuracy": 0.8076923076923077,
+          "mean_routed_operation_exact_accuracy": 0.9,
+          "mean_strict_routed_operation_exact_accuracy": 0.8846153846153846,
+          "mean_oracle_operation_exact_accuracy": 0.9615384615384616,
+          "static_canonical_order_sequence_exact_accuracy": 0.038461538461538464,
+          "static_canonical_order_mean_position_exact_accuracy": 0.24615384615384617,
+          "static_canonical_order_mean_pairwise_order_accuracy": 0.5807692307692307,
+          "static_canonical_order_tie_tolerant_sequence_accuracy": 0.038461538461538464
+        },
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            6,
+            7
+          ],
+          "examples": 26,
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "identity",
+            "vulnerability"
+          ],
+          "mean_write_exact_accuracy": 0.976923076923077,
+          "minimum_write_exact_accuracy": 0.8846153846153846,
+          "per_operation_write_exact_accuracy": {
+            "isolation": 1.0,
+            "credential": 1.0,
+            "network": 0.8846153846153846,
+            "identity": 1.0,
+            "vulnerability": 1.0
+          },
+          "risk_field_exact_accuracy": 0.9980769230769231,
+          "mean_position_exact_accuracy": 1.0,
+          "sequence_exact_accuracy": 1.0,
+          "tie_tolerant_sequence_accuracy": 1.0,
+          "mean_pairwise_order_accuracy": 1.0,
+          "routed_joint_exact_accuracy": 0.8846153846153846,
+          "strict_routed_joint_exact_accuracy": 0.8846153846153846,
+          "oracle_joint_exact_accuracy": 0.8846153846153846,
+          "mean_routed_operation_exact_accuracy": 0.9769230769230769,
+          "mean_strict_routed_operation_exact_accuracy": 0.9769230769230769,
+          "mean_oracle_operation_exact_accuracy": 0.9769230769230769,
+          "static_canonical_order_sequence_exact_accuracy": 0.11538461538461539,
+          "static_canonical_order_mean_position_exact_accuracy": 0.2923076923076923,
+          "static_canonical_order_mean_pairwise_order_accuracy": 0.6192307692307693,
+          "static_canonical_order_tie_tolerant_sequence_accuracy": 0.11538461538461539
+        }
+      ],
+      "examples": 52,
+      "mean_write_exact_accuracy": 0.9692307692307692,
+      "risk_field_exact_accuracy": 0.9923076923076923,
+      "mean_position_exact_accuracy": 0.9576923076923076,
+      "sequence_exact_accuracy": 0.9230769230769231,
+      "tie_tolerant_sequence_accuracy": 0.9423076923076923,
+      "mean_pairwise_order_accuracy": 0.9923076923076923,
+      "routed_joint_exact_accuracy": 0.7884615384615384,
+      "strict_routed_joint_exact_accuracy": 0.7884615384615384,
+      "oracle_joint_exact_accuracy": 0.8461538461538461
+    },
+    "10": {
+      "subsets": [
+        {
+          "subset_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "examples": 26,
+          "operations": [
+            "isolation",
+            "credential",
+            "network",
+            "recovery",
+            "telemetry",
+            "containment",
+            "identity",
+            "vulnerability",
+            "data",
+            "deception"
+          ],
+          "mean_write_exact_accuracy": 0.9846153846153847,
+          "minimum_write_exact_accuracy": 0.9230769230769231,
+          "per_operation_write_exact_accuracy": {
+            "isolation": 1.0,
+            "credential": 0.9615384615384616,
+            "network": 0.9615384615384616,
+            "recovery": 0.9230769230769231,
+            "telemetry": 1.0,
+            "containment": 1.0,
+            "identity": 1.0,
+            "vulnerability": 1.0,
+            "data": 1.0,
+            "deception": 1.0
+          },
+          "risk_field_exact_accuracy": 0.9971153846153846,
+          "mean_position_exact_accuracy": 0.95,
+          "sequence_exact_accuracy": 0.8846153846153846,
+          "tie_tolerant_sequence_accuracy": 0.8846153846153846,
+          "mean_pairwise_order_accuracy": 0.9931623931623932,
+          "routed_joint_exact_accuracy": 0.7692307692307693,
+          "strict_routed_joint_exact_accuracy": 0.7692307692307693,
+          "oracle_joint_exact_accuracy": 0.8461538461538461,
+          "mean_routed_operation_exact_accuracy": 0.9538461538461539,
+          "mean_strict_routed_operation_exact_accuracy": 0.9346153846153846,
+          "mean_oracle_operation_exact_accuracy": 0.9846153846153847,
+          "static_canonical_order_sequence_exact_accuracy": 0.0,
+          "static_canonical_order_mean_position_exact_accuracy": 0.1076923076923077,
+          "static_canonical_order_mean_pairwise_order_accuracy": 0.582905982905983,
+          "static_canonical_order_tie_tolerant_sequence_accuracy": 0.0
+        }
+      ],
+      "examples": 26,
+      "mean_write_exact_accuracy": 0.9846153846153847,
+      "risk_field_exact_accuracy": 0.9971153846153846,
+      "mean_position_exact_accuracy": 0.95,
+      "sequence_exact_accuracy": 0.8846153846153846,
+      "tie_tolerant_sequence_accuracy": 0.8846153846153846,
+      "mean_pairwise_order_accuracy": 0.9931623931623932,
+      "routed_joint_exact_accuracy": 0.7692307692307693,
+      "strict_routed_joint_exact_accuracy": 0.7692307692307693,
+      "oracle_joint_exact_accuracy": 0.8461538461538461
+    }
+  },
+  "interpretation": "The same certified operation writes and shared field-risk write are evaluated on random operation subsets without retraining. Smaller-cardinality rows use the established subset-composition freshness controls, but semantic attribute freshness is defined most strictly for the full twenty-operation evaluation; treat these as generalization/replication probes rather than a replacement for that certificate."
+}

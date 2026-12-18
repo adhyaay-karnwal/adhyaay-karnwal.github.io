@@ -1,0 +1,39 @@
+{
+  "experiment": "post-selection capability audit for canonicalized invariant dense correction",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_split_compiled_seed200.pt",
+  "design": "Fresh broader slices unused by replay, validation, confirmation, shifted robustness, attenuation screening, and the first post-selection audit: WikiText 520-559, prose 320-339, CPython 1220-1239, urllib3 20-39, transformers 300-319.",
+  "fresh_slices": true,
+  "base_losses": {
+    "postselection_fresh_wikitext": 3.2159873106596986,
+    "postselection_fresh_gutenberg_prose": 3.4972030102460243,
+    "postselection_fresh_cpython_stdlib_code": 2.580141494195906,
+    "postselection_fresh_urllib3_dependency_code": 2.5348714640665433,
+    "postselection_fresh_transformers_code": 1.8753812403558257
+  },
+  "library_adapter": "compiled_seed200",
+  "effects": {
+    "library_alone": {
+      "postselection_fresh_wikitext": -0.6201873718563964,
+      "postselection_fresh_gutenberg_prose": -1.261772821435775,
+      "postselection_fresh_cpython_stdlib_code": -0.9745211989857805,
+      "postselection_fresh_urllib3_dependency_code": -1.651400284520511,
+      "postselection_fresh_transformers_code": -0.6396953538423953
+    },
+    "correction_alone": {
+      "postselection_fresh_wikitext": -0.16531714872774916,
+      "postselection_fresh_gutenberg_prose": -0.2836049260948128,
+      "postselection_fresh_cpython_stdlib_code": -0.22325866321134846,
+      "postselection_fresh_urllib3_dependency_code": -0.23267334083030988,
+      "postselection_fresh_transformers_code": -0.32435014186517086
+    },
+    "combined": {
+      "postselection_fresh_wikitext": 0.00268535410281201,
+      "postselection_fresh_gutenberg_prose": -0.04221787744856487,
+      "postselection_fresh_cpython_stdlib_code": -0.031013975995019205,
+      "postselection_fresh_urllib3_dependency_code": -0.02781525878754465,
+      "postselection_fresh_transformers_code": 0.019124291972800744
+    }
+  },
+  "combined_worst_domain_effect": -0.04221787744856487,
+  "postselection_capability_gate_passed": true
+}

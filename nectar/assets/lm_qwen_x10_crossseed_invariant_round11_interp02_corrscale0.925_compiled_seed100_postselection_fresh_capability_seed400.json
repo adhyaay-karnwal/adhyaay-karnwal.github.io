@@ -1,0 +1,39 @@
+{
+  "experiment": "post-selection capability audit for canonicalized invariant dense correction",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_split_compiled_seed100.pt",
+  "design": "Fresh broader slices unused by replay, validation, confirmation, shifted robustness, attenuation screening, and the first post-selection audit: WikiText 520-559, prose 320-339, CPython 1220-1239, urllib3 20-39, transformers 300-319.",
+  "fresh_slices": true,
+  "base_losses": {
+    "postselection_fresh_wikitext": 3.2159873106596986,
+    "postselection_fresh_gutenberg_prose": 3.4972030102460243,
+    "postselection_fresh_cpython_stdlib_code": 2.580141494195906,
+    "postselection_fresh_urllib3_dependency_code": 2.5348714640665433,
+    "postselection_fresh_transformers_code": 1.8753812403558257
+  },
+  "library_adapter": "compiled_seed100",
+  "effects": {
+    "library_alone": {
+      "postselection_fresh_wikitext": -0.2096108341294407,
+      "postselection_fresh_gutenberg_prose": -0.6217521157162347,
+      "postselection_fresh_cpython_stdlib_code": -0.7593750808750706,
+      "postselection_fresh_urllib3_dependency_code": -1.1027566469632664,
+      "postselection_fresh_transformers_code": -0.5897574265480465
+    },
+    "correction_alone": {
+      "postselection_fresh_wikitext": -0.16531714872774916,
+      "postselection_fresh_gutenberg_prose": -0.2836049260948128,
+      "postselection_fresh_cpython_stdlib_code": -0.22325866321134846,
+      "postselection_fresh_urllib3_dependency_code": -0.23267334083030988,
+      "postselection_fresh_transformers_code": -0.32435014186517086
+    },
+    "combined": {
+      "postselection_fresh_wikitext": -0.02119616362260679,
+      "postselection_fresh_gutenberg_prose": -0.029650480781343802,
+      "postselection_fresh_cpython_stdlib_code": -0.037396007227987305,
+      "postselection_fresh_urllib3_dependency_code": 0.019823669280550238,
+      "postselection_fresh_transformers_code": 0.08909984376765978
+    }
+  },
+  "combined_worst_domain_effect": -0.037396007227987305,
+  "postselection_capability_gate_passed": true
+}

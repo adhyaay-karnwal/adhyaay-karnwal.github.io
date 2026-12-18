@@ -1,0 +1,50 @@
+{
+  "experiment": "compiled dense-write direction comparison",
+  "before_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.81.pt",
+  "after_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2.pt",
+  "library_name": "compiled_seed400_writecertcanon",
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "update_cosine_before_after": 0.9887329132997799
+    },
+    {
+      "adapter": "patch_001",
+      "update_cosine_before_after": 0.9935576750149155
+    },
+    {
+      "adapter": "patch_002",
+      "update_cosine_before_after": 0.9937795225163981
+    },
+    {
+      "adapter": "patch_003",
+      "update_cosine_before_after": 0.9928461013572364
+    },
+    {
+      "adapter": "patch_004",
+      "update_cosine_before_after": 0.9917204964408922
+    },
+    {
+      "adapter": "patch_005",
+      "update_cosine_before_after": 0.9896148512638021
+    },
+    {
+      "adapter": "patch_006",
+      "update_cosine_before_after": 0.9950366398816416
+    },
+    {
+      "adapter": "patch_007",
+      "update_cosine_before_after": 0.9937208907489464
+    },
+    {
+      "adapter": "patch_008",
+      "update_cosine_before_after": 0.9908780521432798
+    },
+    {
+      "adapter": "patch_009",
+      "update_cosine_before_after": 0.992133907246327
+    }
+  ],
+  "mean_cosine": 0.9922021049913219,
+  "interpretation": "Cosine compares each per-write dense B@A update before versus after training, summing Frobenius inner products across modules without concatenating unlike matrix shapes. Values below one indicate directional shaping rather than only scalar magnitude change."
+}

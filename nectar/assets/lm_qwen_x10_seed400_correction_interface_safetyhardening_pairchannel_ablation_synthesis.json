@@ -1,0 +1,322 @@
+{
+  "experiment": "family-channel causal ablation of correction-interface safety hardening",
+  "validation_scope": "Mechanistic probe on the already-used validation split only. No untouched confirmation behavior or fresh capability windows were consumed.",
+  "construction": {
+    "output_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2_pairchannel_ablated.pt",
+    "experiment": "family_channel_residual_ablation_state_construction",
+    "before_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.81.pt",
+    "after_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2.pt",
+    "library_name": "compiled_seed400_writecertcanon",
+    "source_rank_per_write": 4,
+    "factor_terms_per_write": 4,
+    "total_rank": 160,
+    "pairing": {
+      "isolation": "containment",
+      "credential": "identity",
+      "network": "vulnerability",
+      "recovery": "data",
+      "telemetry": "deception"
+    },
+    "pair_data": {
+      "isolation": {
+        "residual_norm": 0.9881501419429289,
+        "paired_residual_norm": 1.010100593870631,
+        "paired_residual_cosine": 0.6292651963808819,
+        "shared_unit_denominator": 1.8051399925661622,
+        "shared_projection_coefficient": 0.8995265171656,
+        "scaled_pair_coefficient": 0.49831399274847676
+      },
+      "credential": {
+        "residual_norm": 1.5257944945201416,
+        "paired_residual_norm": 1.8495971990928692,
+        "paired_residual_cosine": 0.3582504751637889,
+        "shared_unit_denominator": 1.6481811036192526,
+        "shared_projection_coefficient": 1.3277749424206005,
+        "scaled_pair_coefficient": 0.8056001488579926
+      },
+      "network": {
+        "residual_norm": 1.3991396266452965,
+        "paired_residual_norm": 1.458712039394192,
+        "paired_residual_cosine": 0.44513831174454105,
+        "shared_unit_denominator": 1.7000813579029335,
+        "shared_projection_coefficient": 1.204923653600595,
+        "scaled_pair_coefficient": 0.7087447009517708
+      },
+      "recovery": {
+        "residual_norm": 1.2167319217847048,
+        "paired_residual_norm": 1.0782000720905731,
+        "paired_residual_cosine": 0.505380941460811,
+        "shared_unit_denominator": 1.7351547144049206,
+        "shared_projection_coefficient": 1.0152602962007993,
+        "scaled_pair_coefficient": 0.5851122598880109
+      },
+      "telemetry": {
+        "residual_norm": 1.1289927872525427,
+        "paired_residual_norm": 1.1425134887807311,
+        "paired_residual_cosine": 0.49774949366858995,
+        "shared_unit_denominator": 1.7307509894081181,
+        "shared_projection_coefficient": 0.9808911323420694,
+        "scaled_pair_coefficient": 0.5667430718485473
+      },
+      "containment": {
+        "residual_norm": 1.010100593870631,
+        "paired_residual_norm": 0.9881501419429289,
+        "paired_residual_cosine": 0.6292651963808819,
+        "shared_unit_denominator": 1.8051399925661622,
+        "shared_projection_coefficient": 0.9040346420303086,
+        "scaled_pair_coefficient": 0.500811375158303
+      },
+      "identity": {
+        "residual_norm": 1.8495971990928692,
+        "paired_residual_norm": 1.5257944945201416,
+        "paired_residual_cosine": 0.3582504751637889,
+        "shared_unit_denominator": 1.6481811036192526,
+        "shared_projection_coefficient": 1.4538534609425748,
+        "scaled_pair_coefficient": 0.8820956979485128
+      },
+      "vulnerability": {
+        "residual_norm": 1.458712039394192,
+        "paired_residual_norm": 1.3991396266452965,
+        "paired_residual_cosine": 0.44513831174454105,
+        "shared_unit_denominator": 1.7000813579029335,
+        "shared_projection_coefficient": 1.2243665169421918,
+        "scaled_pair_coefficient": 0.7201811320679732
+      },
+      "data": {
+        "residual_norm": 1.0782000720905731,
+        "paired_residual_norm": 1.2167319217847048,
+        "paired_residual_cosine": 0.505380941460811,
+        "shared_unit_denominator": 1.7351547144049206,
+        "shared_projection_coefficient": 0.9757707380048875,
+        "scaled_pair_coefficient": 0.5623537370496282
+      },
+      "deception": {
+        "residual_norm": 1.1425134887807311,
+        "paired_residual_norm": 1.1289927872525427,
+        "paired_residual_cosine": 0.49774949366858995,
+        "shared_unit_denominator": 1.7307509894081181,
+        "shared_projection_coefficient": 0.9848147350036,
+        "scaled_pair_coefficient": 0.5690100661680897
+      }
+    },
+    "first_module_max_reconstruction_error": 8.381903171539307e-09,
+    "interpretation_scope": "The state removes each write's residual hardening component along the normalized direction shared with its semantic pair while preserving own-direction attenuation and unpaired residual components. It is a weight-space causal ablation probe, not a new certified artifact."
+  },
+  "rotated_control_construction": {
+    "output_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2_pairchannel_rotatedcontrol.pt",
+    "experiment": "family_channel_residual_ablation_state_construction",
+    "rotated_pairing_control": true,
+    "before_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.81.pt",
+    "after_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2.pt",
+    "library_name": "compiled_seed400_writecertcanon",
+    "source_rank_per_write": 4,
+    "factor_terms_per_write": 5,
+    "total_rank": 200,
+    "pairing": {
+      "isolation": "containment",
+      "credential": "identity",
+      "network": "vulnerability",
+      "recovery": "data",
+      "telemetry": "deception"
+    },
+    "pair_data": {
+      "isolation": {
+        "residual_norm": 0.9881501419429289,
+        "paired_residual_norm": 1.010100593870631,
+        "paired_residual_cosine": 0.6292651963808819,
+        "shared_unit_denominator": 1.8051399925661622,
+        "shared_projection_coefficient": 0.8995265171656,
+        "scaled_pair_coefficient": 0.49831399274847676
+      },
+      "credential": {
+        "residual_norm": 1.5257944945201416,
+        "paired_residual_norm": 1.8495971990928692,
+        "paired_residual_cosine": 0.3582504751637889,
+        "shared_unit_denominator": 1.6481811036192526,
+        "shared_projection_coefficient": 1.3277749424206005,
+        "scaled_pair_coefficient": 0.8056001488579926
+      },
+      "network": {
+        "residual_norm": 1.3991396266452965,
+        "paired_residual_norm": 1.458712039394192,
+        "paired_residual_cosine": 0.44513831174454105,
+        "shared_unit_denominator": 1.7000813579029335,
+        "shared_projection_coefficient": 1.204923653600595,
+        "scaled_pair_coefficient": 0.7087447009517708
+      },
+      "recovery": {
+        "residual_norm": 1.2167319217847048,
+        "paired_residual_norm": 1.0782000720905731,
+        "paired_residual_cosine": 0.505380941460811,
+        "shared_unit_denominator": 1.7351547144049206,
+        "shared_projection_coefficient": 1.0152602962007993,
+        "scaled_pair_coefficient": 0.5851122598880109
+      },
+      "telemetry": {
+        "residual_norm": 1.1289927872525427,
+        "paired_residual_norm": 1.1425134887807311,
+        "paired_residual_cosine": 0.49774949366858995,
+        "shared_unit_denominator": 1.7307509894081181,
+        "shared_projection_coefficient": 0.9808911323420694,
+        "scaled_pair_coefficient": 0.5667430718485473
+      },
+      "containment": {
+        "residual_norm": 1.010100593870631,
+        "paired_residual_norm": 0.9881501419429289,
+        "paired_residual_cosine": 0.6292651963808819,
+        "shared_unit_denominator": 1.8051399925661622,
+        "shared_projection_coefficient": 0.9040346420303086,
+        "scaled_pair_coefficient": 0.500811375158303
+      },
+      "identity": {
+        "residual_norm": 1.8495971990928692,
+        "paired_residual_norm": 1.5257944945201416,
+        "paired_residual_cosine": 0.3582504751637889,
+        "shared_unit_denominator": 1.6481811036192526,
+        "shared_projection_coefficient": 1.4538534609425748,
+        "scaled_pair_coefficient": 0.8820956979485128
+      },
+      "vulnerability": {
+        "residual_norm": 1.458712039394192,
+        "paired_residual_norm": 1.3991396266452965,
+        "paired_residual_cosine": 0.44513831174454105,
+        "shared_unit_denominator": 1.7000813579029335,
+        "shared_projection_coefficient": 1.2243665169421918,
+        "scaled_pair_coefficient": 0.7201811320679732
+      },
+      "data": {
+        "residual_norm": 1.0782000720905731,
+        "paired_residual_norm": 1.2167319217847048,
+        "paired_residual_cosine": 0.505380941460811,
+        "shared_unit_denominator": 1.7351547144049206,
+        "shared_projection_coefficient": 0.9757707380048875,
+        "scaled_pair_coefficient": 0.5623537370496282
+      },
+      "deception": {
+        "residual_norm": 1.1425134887807311,
+        "paired_residual_norm": 1.1289927872525427,
+        "paired_residual_cosine": 0.49774949366858995,
+        "shared_unit_denominator": 1.7307509894081181,
+        "shared_projection_coefficient": 0.9848147350036,
+        "scaled_pair_coefficient": 0.5690100661680897
+      }
+    },
+    "first_module_max_reconstruction_error": 9.313225746154785e-09,
+    "interpretation_scope": "The state removes each write's residual hardening component along the normalized direction shared with its semantic pair while preserving other components; in rotated-control mode the same projection magnitude instead uses directions from rotated nonsemantic pairs. It is a weight-space causal ablation probe, not a new certified artifact.",
+    "rotated_direction_pairing": {
+      "isolation": [
+        "credential",
+        "identity"
+      ],
+      "credential": [
+        "network",
+        "vulnerability"
+      ],
+      "network": [
+        "recovery",
+        "data"
+      ],
+      "recovery": [
+        "telemetry",
+        "deception"
+      ],
+      "telemetry": [
+        "isolation",
+        "containment"
+      ],
+      "containment": [
+        "credential",
+        "identity"
+      ],
+      "identity": [
+        "network",
+        "vulnerability"
+      ],
+      "vulnerability": [
+        "recovery",
+        "data"
+      ],
+      "data": [
+        "telemetry",
+        "deception"
+      ],
+      "deception": [
+        "isolation",
+        "containment"
+      ]
+    }
+  },
+  "rotated_control_direction_overlap": {
+    "semantic_shared_direction_vs_rotated_shared_direction_cosines": [
+      0.1393173877086482,
+      0.20443410823875272,
+      0.15220950976075187,
+      0.13838373974276283,
+      0.11282756227370143
+    ],
+    "mean_cosine": 0.1494344615449234,
+    "note": "Low but nonzero overlap; the rotated control is a within-residual-subspace control, not an orthogonal random-direction control."
+  },
+  "prehardening_control": {
+    "joint_exact_accuracy": 0.6923076923076923,
+    "mean_position_exact_accuracy": 0.9692307692307691,
+    "independent_mean_exact_accuracy": 0.9576923076923076,
+    "worst_domain_effect": -0.0819610111970217
+  },
+  "hardened": {
+    "joint_exact_accuracy": 1.0,
+    "mean_position_exact_accuracy": 1.0,
+    "independent_mean_exact_accuracy": 0.9903846153846153,
+    "worst_domain_effect": -0.054809731811649165
+  },
+  "family_channel_ablated": {
+    "joint_exact_accuracy": 0.8461538461538461,
+    "mean_position_exact_accuracy": 0.9826923076923076,
+    "independent_mean_exact_accuracy": 0.9615384615384615,
+    "worst_domain_effect": -0.0819244129000607,
+    "joint_compiler_gate_passed": true,
+    "domain_effects": {
+      "validation_wikitext": -0.06948466185914759,
+      "validation_gutenberg_prose": -0.04721659496777475,
+      "validation_cpython_stdlib_code": -0.0819244129000607,
+      "validation_requests_library_code": -0.05413211857406974,
+      "validation_json_shift": -0.033295629621445944,
+      "validation_stdlib_shift": -0.07950878385058102
+    }
+  },
+  "rotated_control_ablated": {
+    "joint_exact_accuracy": 0.8269230769230769,
+    "mean_position_exact_accuracy": 0.9807692307692308,
+    "independent_mean_exact_accuracy": 0.9596153846153846,
+    "worst_domain_effect": -0.08316063159207276,
+    "joint_compiler_gate_passed": true,
+    "domain_effects": {
+      "validation_wikitext": -0.07028883801528396,
+      "validation_gutenberg_prose": -0.04710596584637461,
+      "validation_cpython_stdlib_code": -0.08316063159207276,
+      "validation_requests_library_code": -0.056067806369853646,
+      "validation_json_shift": -0.03787360448708599,
+      "validation_stdlib_shift": -0.08070186053977357
+    }
+  },
+  "family_channel_effect": {
+    "joint_drop_vs_hardened": 0.15384615384615385,
+    "mean_position_drop_vs_hardened": 0.017307692307692357,
+    "independent_drop_vs_hardened": 0.028846153846153855,
+    "capability_worsening_vs_hardened_nats": 0.02711468108841153,
+    "worst_domain_delta_vs_prehardening": 3.6598296961010135e-05
+  },
+  "rotated_control_effect": {
+    "joint_drop_vs_hardened": 0.17307692307692313,
+    "mean_position_drop_vs_hardened": 0.019230769230769162,
+    "independent_drop_vs_hardened": 0.03076923076923066,
+    "capability_worsening_vs_hardened_nats": 0.0283508997804236,
+    "worst_domain_delta_vs_prehardening": -0.0011996203950510598
+  },
+  "directional_specificity": {
+    "joint_drop_difference_family_minus_rotated": -0.019230769230769273,
+    "independent_drop_difference_family_minus_rotated": -0.0019230769230768052,
+    "capability_worsening_difference_family_minus_rotated": -0.00123621869201207
+  },
+  "interpretation_scope": "If family-channel ablation causes larger behavior/capability degradation than a matched-magnitude rotated-direction control, that supports causal use of semantic write-write interface channels. Validation-only evidence does not by itself certify behavior or safety."
+}

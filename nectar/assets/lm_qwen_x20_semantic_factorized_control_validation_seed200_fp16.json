@@ -1,0 +1,43 @@
+{
+  "experiment": "x20 factorized semantic action-severity control evaluation",
+  "seed": 200,
+  "split": "validation",
+  "torch_dtype": "float16",
+  "eval_examples": 52,
+  "metrics": {
+    "examples": 52,
+    "mean_write_exact_accuracy": 0.9557692307692308,
+    "minimum_write_exact_accuracy": 0.8846153846153846,
+    "mean_position_exact_accuracy": 0.723076923076923,
+    "sequence_exact_accuracy": 0.40384615384615385,
+    "per_position_exact_accuracy": {
+      "1": 0.9615384615384616,
+      "2": 0.9423076923076923,
+      "3": 0.8461538461538461,
+      "4": 0.8461538461538461,
+      "5": 0.7884615384615384,
+      "6": 0.7307692307692307,
+      "7": 0.6346153846153846,
+      "8": 0.6153846153846154,
+      "9": 0.6153846153846154,
+      "10": 0.6153846153846154,
+      "11": 0.5769230769230769,
+      "12": 0.5,
+      "13": 0.5576923076923077,
+      "14": 0.6153846153846154,
+      "15": 0.6538461538461539,
+      "16": 0.6730769230769231,
+      "17": 0.7307692307692307,
+      "18": 0.75,
+      "19": 0.8653846153846154,
+      "20": 0.9423076923076923
+    },
+    "routed_joint_exact_accuracy": 0.46153846153846156,
+    "oracle_joint_exact_accuracy": 0.40384615384615385,
+    "mean_routed_operation_exact_accuracy": 0.9615384615384616,
+    "mean_oracle_operation_exact_accuracy": 0.9557692307692308
+  },
+  "interpretation": "Sparse operation writes first infer per-operation action severity; a deterministic control plane then sorts red interventions before blue caution actions before green routine actions, using canonical operation order within ties. This is neuro-symbolic semantic sequence control: ordering emerges from certified write outputs plus exact deterministic control rather than a monolithic neural sorting write.",
+  "joint_source": "semantic-canonical-order",
+  "provenance_note": "Validation rows use the semantic canonical-order scaffold split; fresh certification uses certified randomized-order confirmation rows in the companion artifact."
+}

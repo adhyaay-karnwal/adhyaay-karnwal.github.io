@@ -1,0 +1,44 @@
+{
+  "experiment": "rank64 three-realization correction drift versus the certified two-realization correction",
+  "initial_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925.pt",
+  "correction_name": "implementation_invariant_correction",
+  "rows": [
+    {
+      "round": 1,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round1.pt",
+      "update_cosine": 0.9523548713167231,
+      "orthogonal_component_fraction": 0.3049921295366615,
+      "after_before_norm_ratio": 1.0942955544985595,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 22.50734952922523,
+      "mean_module_cosine": 0.9488027244960076,
+      "min_module_cosine": 0.9037804798305203,
+      "max_module_cosine": 0.967078610813194
+    },
+    {
+      "round": 2,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round2.pt",
+      "update_cosine": 0.9141081145000942,
+      "orthogonal_component_fraction": 0.4054705353106223,
+      "after_before_norm_ratio": 1.1793947570860372,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 24.257660484451932,
+      "mean_module_cosine": 0.9086276327158933,
+      "min_module_cosine": 0.8433625128252222,
+      "max_module_cosine": 0.9357899243408861
+    },
+    {
+      "round": 4,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round4.pt",
+      "update_cosine": 0.8454338193222182,
+      "orthogonal_component_fraction": 0.5340801972983523,
+      "after_before_norm_ratio": 1.317481479543128,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 27.0978128682483,
+      "mean_module_cosine": 0.838097657132334,
+      "min_module_cosine": 0.7584073786165342,
+      "max_module_cosine": 0.8756005193599381
+    }
+  ],
+  "interpretation": "Dense correction updates are compared as B@A module by module using summed Frobenius inner products. A falling cosine/rising orthogonal fraction means the shared correction is being directionally reshaped, while after/before norm ratio measures magnitude inflation."
+}

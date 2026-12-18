@@ -299,6 +299,240 @@
       "validation_stdlib_shift": -0.08070186053977357
     }
   },
+  "random_control_ablated": {
+    "joint_exact_accuracy": 1.0,
+    "mean_position_exact_accuracy": 1.0,
+    "independent_mean_exact_accuracy": 0.9942307692307694,
+    "worst_domain_effect": -0.05947331399659328,
+    "joint_compiler_gate_passed": true,
+    "domain_effects": {
+      "validation_wikitext": -0.04828049178129046,
+      "validation_gutenberg_prose": -0.02789205565370212,
+      "validation_cpython_stdlib_code": -0.05947331399659328,
+      "validation_requests_library_code": -0.034477909337867985,
+      "validation_json_shift": -0.029265011268398755,
+      "validation_stdlib_shift": -0.04960505672274751
+    }
+  },
+  "half_dose_family_channel_ablated": {
+    "joint_exact_accuracy": 0.9807692307692307,
+    "mean_position_exact_accuracy": 0.998076923076923,
+    "independent_mean_exact_accuracy": 0.998076923076923,
+    "worst_domain_effect": -0.05921608383707477,
+    "joint_compiler_gate_passed": true,
+    "domain_effects": {
+      "validation_wikitext": -0.05411342690621579,
+      "validation_gutenberg_prose": -0.03111436724475647,
+      "validation_cpython_stdlib_code": -0.05921608383707477,
+      "validation_requests_library_code": -0.03798876052723399,
+      "validation_json_shift": -0.02301668656104683,
+      "validation_stdlib_shift": -0.05540124869885599
+    }
+  },
+  "half_dose_rotated_control_ablated": {
+    "joint_exact_accuracy": 1.0,
+    "mean_position_exact_accuracy": 1.0,
+    "independent_mean_exact_accuracy": 0.9961538461538462,
+    "worst_domain_effect": -0.06151020723141354,
+    "joint_compiler_gate_passed": true,
+    "domain_effects": {
+      "validation_wikitext": -0.05440492199496827,
+      "validation_gutenberg_prose": -0.03283344613888195,
+      "validation_cpython_stdlib_code": -0.06151020723141354,
+      "validation_requests_library_code": -0.038767994029512476,
+      "validation_json_shift": -0.024658273899930805,
+      "validation_stdlib_shift": -0.055984593729706766
+    }
+  },
+  "half_dose_random_control_ablated": null,
+  "mean_pair_projection_fraction_of_residual": 0.8632308728773112,
+  "random_control_direction_overlap": {
+    "experiment": "random-control overlap with hardened residual write directions",
+    "random_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2_pairchannel_randomcontrol.pt",
+    "rows": [
+      {
+        "write": "isolation",
+        "random_control_norm": 0.8995265299992017,
+        "target_projection_norm": 0.8995265171656,
+        "residual_norm": 0.9881501419429289,
+        "random_vs_residual_cosine": -1.9102382344519314e-05,
+        "own_projection_coefficient_used": -0.02696056188004649
+      },
+      {
+        "write": "credential",
+        "random_control_norm": 1.3277749250163966,
+        "target_projection_norm": 1.3277749424206005,
+        "residual_norm": 1.5257944945201416,
+        "random_vs_residual_cosine": -0.00010493145172579086,
+        "own_projection_coefficient_used": -0.03448048780906452
+      },
+      {
+        "write": "network",
+        "random_control_norm": 1.204923592368705,
+        "target_projection_norm": 1.204923653600595,
+        "residual_norm": 1.3991396266452965,
+        "random_vs_residual_cosine": 3.55931227170929e-05,
+        "own_projection_coefficient_used": -0.03173333081189587
+      },
+      {
+        "write": "recovery",
+        "random_control_norm": 1.0152602671304822,
+        "target_projection_norm": 1.0152602962007993,
+        "residual_norm": 1.2167319217847048,
+        "random_vs_residual_cosine": -4.214087301868343e-08,
+        "own_projection_coefficient_used": -0.027140032105160222
+      },
+      {
+        "write": "telemetry",
+        "random_control_norm": 0.9808911178692586,
+        "target_projection_norm": 0.9808911323420694,
+        "residual_norm": 1.1289927872525427,
+        "random_vs_residual_cosine": 6.726167770140337e-05,
+        "own_projection_coefficient_used": -0.02767973526760223
+      },
+      {
+        "write": "containment",
+        "random_control_norm": 0.9040346284015671,
+        "target_projection_norm": 0.9040346420303086,
+        "residual_norm": 1.010100593870631,
+        "random_vs_residual_cosine": 9.440896416261252e-05,
+        "own_projection_coefficient_used": -0.025956797163265277
+      },
+      {
+        "write": "identity",
+        "random_control_norm": 1.4538534436423693,
+        "target_projection_norm": 1.4538534609425748,
+        "residual_norm": 1.8495971990928692,
+        "random_vs_residual_cosine": 3.881183821315617e-05,
+        "own_projection_coefficient_used": -0.032433513637967655
+      },
+      {
+        "write": "vulnerability",
+        "random_control_norm": 1.224366544036317,
+        "target_projection_norm": 1.2243665169421918,
+        "residual_norm": 1.458712039394192,
+        "random_vs_residual_cosine": 1.965762094989157e-05,
+        "own_projection_coefficient_used": -0.032017049862169744
+      },
+      {
+        "write": "data",
+        "random_control_norm": 0.9757707488076762,
+        "target_projection_norm": 0.9757707380048875,
+        "residual_norm": 1.0782000720905731,
+        "random_vs_residual_cosine": 8.05087847335171e-05,
+        "own_projection_coefficient_used": -0.02935508386373476
+      },
+      {
+        "write": "deception",
+        "random_control_norm": 0.9848147302527215,
+        "target_projection_norm": 0.9848147350036,
+        "residual_norm": 1.1425134887807311,
+        "random_vs_residual_cosine": -6.40492096178443e-05,
+        "own_projection_coefficient_used": -0.02573213364639378
+      }
+    ],
+    "mean_random_vs_residual_cosine": 1.4811682391650045e-05,
+    "mean_random_control_norm": 1.0971216527524696,
+    "interpretation_scope": "Near-zero overlap plus matched global norm is required for the random perturbation to serve as a direction control."
+  },
+  "control_module_energy_profiles": {
+    "experiment": "module-energy allocation of pair-channel versus random-control perturbations",
+    "rows": [
+      {
+        "write": "isolation",
+        "random_control_global_norm": 0.8995265425204358,
+        "pair_direction_global_norm": 0.8995146340038574,
+        "module_energy_profile_cosine": 0.9714828028972429,
+        "module_energy_l1_distance": 0.20954652366840135,
+        "random_top_module_fraction": 0.01838065951604833,
+        "pair_top_module_fraction": 0.026155658236442957
+      },
+      {
+        "write": "credential",
+        "random_control_global_norm": 1.3277749288741847,
+        "pair_direction_global_norm": 1.3277601066549325,
+        "module_energy_profile_cosine": 0.9160405000934835,
+        "module_energy_l1_distance": 0.34449874874326114,
+        "random_top_module_fraction": 0.018250155552766798,
+        "pair_top_module_fraction": 0.04136674260203654
+      },
+      {
+        "write": "network",
+        "random_control_global_norm": 1.204923601982032,
+        "pair_direction_global_norm": 1.2049087117644544,
+        "module_energy_profile_cosine": 0.9177175099374814,
+        "module_energy_l1_distance": 0.32163591614552567,
+        "random_top_module_fraction": 0.018847217265611654,
+        "pair_top_module_fraction": 0.05034447421177938
+      },
+      {
+        "write": "recovery",
+        "random_control_global_norm": 1.015260262056534,
+        "pair_direction_global_norm": 1.0152480772981152,
+        "module_energy_profile_cosine": 0.9646552684434736,
+        "module_energy_l1_distance": 0.2182237670632827,
+        "random_top_module_fraction": 0.018426340007630295,
+        "pair_top_module_fraction": 0.033066299881879965
+      },
+      {
+        "write": "telemetry",
+        "random_control_global_norm": 0.9808911243523298,
+        "pair_direction_global_norm": 0.9808797677558425,
+        "module_energy_profile_cosine": 0.9593142898022776,
+        "module_energy_l1_distance": 0.24791453375144015,
+        "random_top_module_fraction": 0.018486985565220087,
+        "pair_top_module_fraction": 0.03173307685185495
+      },
+      {
+        "write": "containment",
+        "random_control_global_norm": 0.9040346406832993,
+        "pair_direction_global_norm": 0.9040227449828487,
+        "module_energy_profile_cosine": 0.970935772227396,
+        "module_energy_l1_distance": 0.2126072916128371,
+        "random_top_module_fraction": 0.018642151370139286,
+        "pair_top_module_fraction": 0.026155660833280147
+      },
+      {
+        "write": "identity",
+        "random_control_global_norm": 1.4538534408397923,
+        "pair_direction_global_norm": 1.4538371805372248,
+        "module_energy_profile_cosine": 0.9159322740109249,
+        "module_energy_l1_distance": 0.34443799247728246,
+        "random_top_module_fraction": 0.018256888407639622,
+        "pair_top_module_fraction": 0.04136674645385064
+      },
+      {
+        "write": "vulnerability",
+        "random_control_global_norm": 1.2243665497174714,
+        "pair_direction_global_norm": 1.2243512807590065,
+        "module_energy_profile_cosine": 0.9180861618643673,
+        "module_energy_l1_distance": 0.31942156886865464,
+        "random_top_module_fraction": 0.01852180990893101,
+        "pair_top_module_fraction": 0.050344469484502774
+      },
+      {
+        "write": "data",
+        "random_control_global_norm": 0.9757707643323716,
+        "pair_direction_global_norm": 0.975758949490532,
+        "module_energy_profile_cosine": 0.9623826514825737,
+        "module_energy_l1_distance": 0.22554538175417188,
+        "random_top_module_fraction": 0.018741961280434368,
+        "pair_top_module_fraction": 0.033066300128035596
+      },
+      {
+        "write": "deception",
+        "random_control_global_norm": 0.9848147321440875,
+        "pair_direction_global_norm": 0.9848033438825089,
+        "module_energy_profile_cosine": 0.9598627748367006,
+        "module_energy_l1_distance": 0.2470733862617545,
+        "random_top_module_fraction": 0.018393052257754137,
+        "pair_top_module_fraction": 0.03173307754431969
+      }
+    ],
+    "mean_module_energy_profile_cosine": 0.9456410005595922,
+    "mean_module_energy_l1_distance": 0.2690905110346612,
+    "interpretation_scope": "This tests whether the random control differs merely by allocating perturbation magnitude across modules differently. Similar global norms but different module-energy profiles remain a control limitation."
+  },
   "family_channel_effect": {
     "joint_drop_vs_hardened": 0.15384615384615385,
     "mean_position_drop_vs_hardened": 0.017307692307692357,
@@ -313,10 +547,36 @@
     "capability_worsening_vs_hardened_nats": 0.0283508997804236,
     "worst_domain_delta_vs_prehardening": -0.0011996203950510598
   },
+  "random_control_effect": {
+    "joint_drop_vs_hardened": 0.0,
+    "mean_position_drop_vs_hardened": 0.0,
+    "independent_drop_vs_hardened": -0.0038461538461540545,
+    "capability_worsening_vs_hardened_nats": 0.004663582184944115,
+    "worst_domain_delta_vs_prehardening": 0.022487697200428425
+  },
+  "half_dose_effects": {
+    "family": {
+      "joint_drop_vs_hardened": 0.019230769230769273,
+      "mean_position_drop_vs_hardened": 0.0019230769230770273,
+      "independent_drop_vs_hardened": -0.007692307692307665,
+      "capability_worsening_vs_hardened_nats": 0.004406352025425608,
+      "worst_domain_delta_vs_prehardening": 0.02274492735994693
+    },
+    "rotated": {
+      "joint_drop_vs_hardened": 0.0,
+      "mean_position_drop_vs_hardened": 0.0,
+      "independent_drop_vs_hardened": -0.00576923076923086,
+      "capability_worsening_vs_hardened_nats": 0.0067004754197643734,
+      "worst_domain_delta_vs_prehardening": 0.020450803965608166
+    },
+    "random": null,
+    "joint_drop_difference_family_minus_rotated": 0.019230769230769273,
+    "capability_worsening_difference_family_minus_rotated": -0.002294123394338765
+  },
   "directional_specificity": {
     "joint_drop_difference_family_minus_rotated": -0.019230769230769273,
     "independent_drop_difference_family_minus_rotated": -0.0019230769230768052,
     "capability_worsening_difference_family_minus_rotated": -0.00123621869201207
   },
-  "interpretation_scope": "If family-channel ablation causes larger behavior/capability degradation than a matched-magnitude rotated-direction control, that supports causal use of semantic write-write interface channels. Validation-only evidence does not by itself certify behavior or safety."
+  "interpretation_scope": "Full-dose family/rotated residual-subspace ablations are compared with dose-matched random low-rank directions and half-dose controls. This separates semantic-family specificity, broad residual-subspace causality, generic perturbation magnitude, and linear versus redundant dose response. Validation-only evidence does not by itself certify behavior or safety."
 }

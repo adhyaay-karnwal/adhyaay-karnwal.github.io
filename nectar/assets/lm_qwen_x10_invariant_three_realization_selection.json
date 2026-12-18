@@ -1,0 +1,96 @@
+{
+  "three_realization_validation_closed": false,
+  "reason": "no round passed strict validation simultaneously for seed100/seed200/seed300 write realizations",
+  "rows": [
+    {
+      "round": 1,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.25,
+          "mean_position_exact_accuracy": 0.898076923076923,
+          "independent_mean_exact_accuracy": 0.9692307692307691,
+          "worst_domain_effect": -0.0913961351900805,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.0,
+          "mean_position_exact_accuracy": 0.5480769230769231,
+          "independent_mean_exact_accuracy": 0.9307692307692308,
+          "worst_domain_effect": -0.04399675126881064,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed300": {
+          "joint_exact_accuracy": 0.17307692307692307,
+          "mean_position_exact_accuracy": 0.8499999999999999,
+          "independent_mean_exact_accuracy": 0.9173076923076922,
+          "worst_domain_effect": -0.14752837754410164,
+          "joint_compiler_gate_passed": false
+        }
+      },
+      "all_libraries_gate_passed": false,
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round1.pt"
+    },
+    {
+      "round": 2,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.5961538461538461,
+          "mean_position_exact_accuracy": 0.95,
+          "independent_mean_exact_accuracy": 0.975,
+          "worst_domain_effect": -0.144848981539885,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.25,
+          "mean_position_exact_accuracy": 0.8807692307692309,
+          "independent_mean_exact_accuracy": 0.9557692307692307,
+          "worst_domain_effect": -0.10958983908886344,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed300": {
+          "joint_exact_accuracy": 0.34615384615384615,
+          "mean_position_exact_accuracy": 0.9115384615384615,
+          "independent_mean_exact_accuracy": 0.9038461538461539,
+          "worst_domain_effect": -0.25979022009855157,
+          "joint_compiler_gate_passed": false
+        }
+      },
+      "all_libraries_gate_passed": false,
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round2.pt"
+    },
+    {
+      "round": 4,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.75,
+          "mean_position_exact_accuracy": 0.975,
+          "independent_mean_exact_accuracy": 0.9788461538461538,
+          "worst_domain_effect": -0.153728589125123,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.46153846153846156,
+          "mean_position_exact_accuracy": 0.925,
+          "independent_mean_exact_accuracy": 0.9826923076923076,
+          "worst_domain_effect": -0.116792919396282,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed300": {
+          "joint_exact_accuracy": 0.3076923076923077,
+          "mean_position_exact_accuracy": 0.8807692307692306,
+          "independent_mean_exact_accuracy": 0.921153846153846,
+          "worst_domain_effect": -0.20032422604614064,
+          "joint_compiler_gate_passed": false
+        }
+      },
+      "all_libraries_gate_passed": false,
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round4.pt"
+    }
+  ],
+  "rank96_capacity_control": {
+    "status": "launched_after_rank64_validation_negative",
+    "pipeline_log": "artifacts/logs/qwen_x10_invariant_three_realization_rank96_pipeline.log",
+    "validation_output": "results/lm_qwen_x10_invariant_three_realization_rank96_validation_seed100.json",
+    "purpose": "test whether the rank64 negative is a capacity artifact before drawing realization-distribution conclusions"
+  }
+}

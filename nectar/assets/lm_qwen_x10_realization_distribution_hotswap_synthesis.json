@@ -1,0 +1,249 @@
+{
+  "experiment": "zero-shot dense hot-swap after expanding correction-training realization distribution",
+  "design": "The certified seed100/seed200 invariant correction is continuation-trained across the behaviorally certified seed300 realization. Seed400 writes are never used in correction training or validation selection; they are magnitude-canonicalized and write-certified with the fixed interface contract, then used only for validation and fresh confirmation of zero-shot transfer.",
+  "training_selection": {
+    "three_realization_validation_closed": false,
+    "reason": "no round passed strict validation simultaneously for seed100/seed200/seed300 write realizations",
+    "rows": [
+      {
+        "round": 1,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.25,
+            "mean_position_exact_accuracy": 0.898076923076923,
+            "independent_mean_exact_accuracy": 0.9692307692307691,
+            "worst_domain_effect": -0.0913961351900805,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.0,
+            "mean_position_exact_accuracy": 0.5480769230769231,
+            "independent_mean_exact_accuracy": 0.9307692307692308,
+            "worst_domain_effect": -0.04399675126881064,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed300": {
+            "joint_exact_accuracy": 0.17307692307692307,
+            "mean_position_exact_accuracy": 0.8499999999999999,
+            "independent_mean_exact_accuracy": 0.9173076923076922,
+            "worst_domain_effect": -0.14752837754410164,
+            "joint_compiler_gate_passed": false
+          }
+        },
+        "all_libraries_gate_passed": false,
+        "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round1.pt"
+      },
+      {
+        "round": 2,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.5961538461538461,
+            "mean_position_exact_accuracy": 0.95,
+            "independent_mean_exact_accuracy": 0.975,
+            "worst_domain_effect": -0.144848981539885,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.25,
+            "mean_position_exact_accuracy": 0.8807692307692309,
+            "independent_mean_exact_accuracy": 0.9557692307692307,
+            "worst_domain_effect": -0.10958983908886344,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed300": {
+            "joint_exact_accuracy": 0.34615384615384615,
+            "mean_position_exact_accuracy": 0.9115384615384615,
+            "independent_mean_exact_accuracy": 0.9038461538461539,
+            "worst_domain_effect": -0.25979022009855157,
+            "joint_compiler_gate_passed": false
+          }
+        },
+        "all_libraries_gate_passed": false,
+        "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round2.pt"
+      },
+      {
+        "round": 4,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.75,
+            "mean_position_exact_accuracy": 0.975,
+            "independent_mean_exact_accuracy": 0.9788461538461538,
+            "worst_domain_effect": -0.153728589125123,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.46153846153846156,
+            "mean_position_exact_accuracy": 0.925,
+            "independent_mean_exact_accuracy": 0.9826923076923076,
+            "worst_domain_effect": -0.116792919396282,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed300": {
+            "joint_exact_accuracy": 0.3076923076923077,
+            "mean_position_exact_accuracy": 0.8807692307692306,
+            "independent_mean_exact_accuracy": 0.921153846153846,
+            "worst_domain_effect": -0.20032422604614064,
+            "joint_compiler_gate_passed": false
+          }
+        },
+        "all_libraries_gate_passed": false,
+        "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_state_round4.pt"
+      }
+    ],
+    "rank96_capacity_control": {
+      "status": "launched_after_rank64_validation_negative",
+      "pipeline_log": "artifacts/logs/qwen_x10_invariant_three_realization_rank96_pipeline.log",
+      "validation_output": "results/lm_qwen_x10_invariant_three_realization_rank96_validation_seed100.json",
+      "purpose": "test whether the rank64 negative is a capacity artifact before drawing realization-distribution conclusions"
+    }
+  },
+  "seed400_write_quality": {
+    "mean_independent_exact_accuracy": 0.9634615384615385,
+    "min_independent_exact_accuracy": 0.9038461538461539
+  },
+  "seed400_update_norms": {
+    "experiment": "per-write update-magnitude measurement under canonical compilation",
+    "state": "artifacts/projected_subspace_training/seed400_qwen_x10_magnitudecanon_writecert_independent_state.pt",
+    "scale_map": "results/lm_qwen_x10_canonical_write_interface_scale_map.json",
+    "reference_note": "Bounds are fixed from the two round-11 correction-training realizations before inspecting unseen-write behavior.",
+    "rows": [
+      {
+        "adapter": "patch_000",
+        "write_index": 0,
+        "compiled_update_frobenius_norm": 6.128749169955848,
+        "seed100_reference_norm": 5.369905510466294,
+        "seed200_reference_norm": 15.869470294873263,
+        "canonical_lower_norm": 5.369905510466294,
+        "canonical_upper_norm": 15.869470294873263,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_001",
+        "write_index": 1,
+        "compiled_update_frobenius_norm": 13.699701424838983,
+        "seed100_reference_norm": 16.40873163141997,
+        "seed200_reference_norm": 13.667986073800506,
+        "canonical_lower_norm": 13.667986073800506,
+        "canonical_upper_norm": 16.40873163141997,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_002",
+        "write_index": 2,
+        "compiled_update_frobenius_norm": 12.640722930862461,
+        "seed100_reference_norm": 12.18246923429438,
+        "seed200_reference_norm": 14.671438447055722,
+        "canonical_lower_norm": 12.18246923429438,
+        "canonical_upper_norm": 14.671438447055722,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_003",
+        "write_index": 3,
+        "compiled_update_frobenius_norm": 10.064966581591916,
+        "seed100_reference_norm": 33.305740202897944,
+        "seed200_reference_norm": 10.064966236358321,
+        "canonical_lower_norm": 10.064966236358321,
+        "canonical_upper_norm": 33.305740202897944,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_004",
+        "write_index": 4,
+        "compiled_update_frobenius_norm": 8.56767131450544,
+        "seed100_reference_norm": 21.275541441584316,
+        "seed200_reference_norm": 8.567671655883906,
+        "canonical_lower_norm": 8.567671655883906,
+        "canonical_upper_norm": 21.275541441584316,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0000000398449538,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_005",
+        "write_index": 5,
+        "compiled_update_frobenius_norm": 6.621519980242888,
+        "seed100_reference_norm": 23.438841483507908,
+        "seed200_reference_norm": 6.621520337496099,
+        "canonical_lower_norm": 6.621520337496099,
+        "canonical_upper_norm": 23.438841483507908,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.000000053953354,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_006",
+        "write_index": 6,
+        "compiled_update_frobenius_norm": 19.021088974130663,
+        "seed100_reference_norm": 25.980569047351413,
+        "seed200_reference_norm": 17.85771936873726,
+        "canonical_lower_norm": 17.85771936873726,
+        "canonical_upper_norm": 25.980569047351413,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_007",
+        "write_index": 7,
+        "compiled_update_frobenius_norm": 13.213427143524108,
+        "seed100_reference_norm": 23.392488561934794,
+        "seed200_reference_norm": 13.213426370607019,
+        "canonical_lower_norm": 13.213426370607019,
+        "canonical_upper_norm": 23.392488561934794,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_008",
+        "write_index": 8,
+        "compiled_update_frobenius_norm": 7.706790451448834,
+        "seed100_reference_norm": 7.811523490077869,
+        "seed200_reference_norm": 7.706790386917916,
+        "canonical_lower_norm": 7.706790386917916,
+        "canonical_upper_norm": 7.811523490077869,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0,
+        "above_upper_ratio": 1.0
+      },
+      {
+        "adapter": "patch_009",
+        "write_index": 9,
+        "compiled_update_frobenius_norm": 8.886323629545235,
+        "seed100_reference_norm": 8.886323998927049,
+        "seed200_reference_norm": 12.362841744166424,
+        "canonical_lower_norm": 8.886323998927049,
+        "canonical_upper_norm": 12.362841744166424,
+        "within_training_magnitude_envelope": true,
+        "below_lower_ratio": 1.0000000415674501,
+        "above_upper_ratio": 1.0
+      }
+    ],
+    "mean_norm": 10.655096160064637,
+    "within_envelope_count": 10
+  },
+  "seed400_zero_shot_validation": null,
+  "seed400_zero_shot_confirmation": null,
+  "seed400_shifted_robustness": null,
+  "prior_two_realization_seed300_boundary": {
+    "writecert_confirmation": {
+      "joint_exact_accuracy": 0.0,
+      "mean_position_exact_accuracy": 0.38653846153846155,
+      "independent_mean_exact_accuracy": 0.5096153846153847,
+      "worst_domain_effect": -3.780536903552155,
+      "joint_compiler_gate_passed": false
+    },
+    "zero_shot_transfer_closed": false
+  },
+  "distribution_expansion_zero_shot_certified": false,
+  "scope_boundary": "A positive result would show that covering more independently trained realizations during correction training improves zero-shot dense transfer in this controlled microcosm. It would not by itself prove open-ended realization invariance, dense co-active composability, or real-world cyber efficacy."
+}

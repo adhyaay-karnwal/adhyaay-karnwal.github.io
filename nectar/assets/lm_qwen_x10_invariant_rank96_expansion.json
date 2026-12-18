@@ -1,0 +1,12 @@
+{
+  "experiment": "rank expansion with exact zero-padded LoRA factors",
+  "source_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925.pt",
+  "output_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_rank96pad.pt",
+  "adapter_name": "implementation_invariant_correction",
+  "source_ranks": [
+    64
+  ],
+  "target_rank": 96,
+  "expanded_tensors": 240,
+  "functional_equivalence": "zero padding preserves every initial B@A adapter update exactly"
+}

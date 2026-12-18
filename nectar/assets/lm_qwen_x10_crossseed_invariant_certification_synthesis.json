@@ -1,0 +1,189 @@
+{
+  "experiment": "implementation-invariant dense-correction certification synthesis",
+  "scope": "One canonical round-11 interpolation-0.2 correction evaluated across shared magnitudes. 0.9/0.95 confirmations use behavioral seed 100; 0.925 was selected later on validation and therefore uses fresh behavioral seed 400. Capability-domain slices are finite fixed batteries; fresh broader post-selection audits are reported separately.",
+  "rows": [
+    {
+      "correction_scale": 0.9,
+      "confirmation_seed": 100,
+      "libraries": {
+        "compiled_seed100": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.7884615384615384,
+            "mean_position_exact_accuracy": 0.975,
+            "independent_mean_exact_accuracy": 0.9923076923076923,
+            "worst_domain_effect": -0.06862400874535046,
+            "joint_compiler_gate_passed": true
+          },
+          "robustness": {
+            "certificates_passed": 2,
+            "certificates_total": 2,
+            "mean_joint_exact_accuracy": 0.8461538461538461,
+            "mean_position_exact_accuracy": 0.9846153846153844,
+            "rows": [
+              {
+                "eval_seed": 60100,
+                "joint_exact_accuracy": 0.8846153846153846,
+                "independent_mean_exact_accuracy": 0.9903846153846153,
+                "worst_domain_effect": -0.0803532776229745,
+                "joint_compiler_gate_passed": true
+              },
+              {
+                "eval_seed": 70100,
+                "joint_exact_accuracy": 0.8076923076923077,
+                "independent_mean_exact_accuracy": 0.9826923076923076,
+                "worst_domain_effect": -0.09037318118210669,
+                "joint_compiler_gate_passed": true
+              }
+            ]
+          }
+        },
+        "compiled_seed200": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.4807692307692308,
+            "mean_position_exact_accuracy": 0.9346153846153846,
+            "independent_mean_exact_accuracy": 0.9615384615384615,
+            "worst_domain_effect": -0.16365623906673177,
+            "joint_compiler_gate_passed": false
+          },
+          "robustness": null
+        }
+      }
+    },
+    {
+      "correction_scale": 0.925,
+      "confirmation_seed": 400,
+      "libraries": {
+        "compiled_seed100": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.8269230769230769,
+            "mean_position_exact_accuracy": 0.9826923076923076,
+            "independent_mean_exact_accuracy": 0.9846153846153847,
+            "worst_domain_effect": -0.06999723879664899,
+            "joint_compiler_gate_passed": true
+          },
+          "robustness": {
+            "certificates_passed": 2,
+            "certificates_total": 2,
+            "mean_joint_exact_accuracy": 0.8173076923076923,
+            "mean_position_exact_accuracy": 0.9788461538461537,
+            "rows": [
+              {
+                "eval_seed": 60400,
+                "joint_exact_accuracy": 0.7692307692307693,
+                "independent_mean_exact_accuracy": 0.9903846153846153,
+                "worst_domain_effect": -0.08505036564785717,
+                "joint_compiler_gate_passed": true
+              },
+              {
+                "eval_seed": 70400,
+                "joint_exact_accuracy": 0.8653846153846154,
+                "independent_mean_exact_accuracy": 0.9884615384615385,
+                "worst_domain_effect": -0.09549589430699612,
+                "joint_compiler_gate_passed": true
+              }
+            ]
+          }
+        },
+        "compiled_seed200": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.6538461538461539,
+            "mean_position_exact_accuracy": 0.95,
+            "independent_mean_exact_accuracy": 0.9442307692307692,
+            "worst_domain_effect": -0.08275515204114514,
+            "joint_compiler_gate_passed": true
+          },
+          "robustness": {
+            "certificates_passed": 2,
+            "certificates_total": 2,
+            "mean_joint_exact_accuracy": 0.5288461538461539,
+            "mean_position_exact_accuracy": 0.9423076923076923,
+            "rows": [
+              {
+                "eval_seed": 60400,
+                "joint_exact_accuracy": 0.5576923076923077,
+                "independent_mean_exact_accuracy": 0.9307692307692307,
+                "worst_domain_effect": -0.06598726094804874,
+                "joint_compiler_gate_passed": true
+              },
+              {
+                "eval_seed": 70400,
+                "joint_exact_accuracy": 0.5,
+                "independent_mean_exact_accuracy": 0.9307692307692308,
+                "worst_domain_effect": -0.08973869230795017,
+                "joint_compiler_gate_passed": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "correction_scale": 0.95,
+      "confirmation_seed": 100,
+      "libraries": {
+        "compiled_seed100": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.7884615384615384,
+            "mean_position_exact_accuracy": 0.975,
+            "independent_mean_exact_accuracy": 0.9942307692307694,
+            "worst_domain_effect": -0.07428702410083243,
+            "joint_compiler_gate_passed": true
+          },
+          "robustness": {
+            "certificates_passed": 1,
+            "certificates_total": 2,
+            "mean_joint_exact_accuracy": 0.8461538461538461,
+            "mean_position_exact_accuracy": 0.9846153846153844,
+            "rows": [
+              {
+                "eval_seed": 60100,
+                "joint_exact_accuracy": 0.8846153846153846,
+                "independent_mean_exact_accuracy": 0.9923076923076923,
+                "worst_domain_effect": -0.08916073311162709,
+                "joint_compiler_gate_passed": true
+              },
+              {
+                "eval_seed": 70100,
+                "joint_exact_accuracy": 0.8076923076923077,
+                "independent_mean_exact_accuracy": 0.9826923076923076,
+                "worst_domain_effect": -0.10301446353509514,
+                "joint_compiler_gate_passed": false
+              }
+            ]
+          }
+        },
+        "compiled_seed200": {
+          "confirmation": {
+            "joint_exact_accuracy": 0.5961538461538461,
+            "mean_position_exact_accuracy": 0.95,
+            "independent_mean_exact_accuracy": 0.971153846153846,
+            "worst_domain_effect": -0.06008673610234139,
+            "joint_compiler_gate_passed": true
+          },
+          "robustness": {
+            "certificates_passed": 2,
+            "certificates_total": 2,
+            "mean_joint_exact_accuracy": 0.6826923076923077,
+            "mean_position_exact_accuracy": 0.9615384615384615,
+            "rows": [
+              {
+                "eval_seed": 60100,
+                "joint_exact_accuracy": 0.6538461538461539,
+                "independent_mean_exact_accuracy": 0.9557692307692307,
+                "worst_domain_effect": -0.07068761445899696,
+                "joint_compiler_gate_passed": true
+              },
+              {
+                "eval_seed": 70100,
+                "joint_exact_accuracy": 0.7115384615384616,
+                "independent_mean_exact_accuracy": 0.9403846153846154,
+                "worst_domain_effect": -0.09412298589022017,
+                "joint_compiler_gate_passed": true
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

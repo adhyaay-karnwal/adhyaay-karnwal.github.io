@@ -1,5 +1,8 @@
 {
-  "source": "results/lm_qwen_x10_crossseed_invariant_round11_interp02_magnitude_validation_seed100.json",
+  "sources": [
+    "results/lm_qwen_x10_crossseed_invariant_round11_interp02_magnitude_validation_seed100.json",
+    "results/lm_qwen_x10_crossseed_invariant_round11_interp02_magnitude_fine_validation_seed100.json"
+  ],
   "rows": [
     {
       "correction_scale": 0.8,
@@ -42,6 +45,26 @@
       }
     },
     {
+      "correction_scale": 0.925,
+      "both_libraries_compiler_gate_passed": true,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.6346153846153846,
+          "mean_position_exact_accuracy": 0.9596153846153846,
+          "independent_mean_exact_accuracy": 0.9826923076923076,
+          "worst_domain_effect": -0.09066721345709894,
+          "joint_compiler_gate_passed": true
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.5769230769230769,
+          "mean_position_exact_accuracy": 0.9423076923076923,
+          "independent_mean_exact_accuracy": 0.9576923076923076,
+          "worst_domain_effect": -0.06272702202804092,
+          "joint_compiler_gate_passed": true
+        }
+      }
+    },
+    {
       "correction_scale": 0.95,
       "both_libraries_compiler_gate_passed": true,
       "libraries": {
@@ -57,6 +80,26 @@
           "mean_position_exact_accuracy": 0.9403846153846154,
           "independent_mean_exact_accuracy": 0.9596153846153845,
           "worst_domain_effect": -0.06973509452510962,
+          "joint_compiler_gate_passed": true
+        }
+      }
+    },
+    {
+      "correction_scale": 0.975,
+      "both_libraries_compiler_gate_passed": true,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.6153846153846154,
+          "mean_position_exact_accuracy": 0.9596153846153845,
+          "independent_mean_exact_accuracy": 0.9826923076923076,
+          "worst_domain_effect": -0.09792702809266585,
+          "joint_compiler_gate_passed": true
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.5769230769230769,
+          "mean_position_exact_accuracy": 0.9442307692307692,
+          "independent_mean_exact_accuracy": 0.9615384615384615,
+          "worst_domain_effect": -0.07064616948232105,
           "joint_compiler_gate_passed": true
         }
       }

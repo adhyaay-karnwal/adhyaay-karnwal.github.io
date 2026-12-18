@@ -1,0 +1,37 @@
+{
+  "source": "results/lm_qwen_x10_seed400_correction_interface_linearscale081_shift89_capability_decomposition.json",
+  "domain_index": 8,
+  "domains": [
+    "CPython stdlib",
+    "JSON family",
+    "broad stdlib",
+    "prose",
+    "WikiText"
+  ],
+  "effects": {
+    "library_alone": {
+      "shift8_wikitext": 0.02700567099503237,
+      "shift8_gutenberg_prose": -0.03411018444941627,
+      "shift8_cpython_stdlib_code": -0.16577136986839358,
+      "shift8_json_family_code": -0.11135119274428362,
+      "shift8_stdlib_broad_code": -0.12709456592630275,
+      "shift8_urllib3_dependency_code": -0.1676190883947548
+    },
+    "correction_alone": {
+      "shift8_wikitext": -0.1802111818176848,
+      "shift8_gutenberg_prose": -0.24357573117965314,
+      "shift8_cpython_stdlib_code": -0.22461294553096245,
+      "shift8_json_family_code": -0.13884014318907179,
+      "shift8_stdlib_broad_code": -0.16248729166270914,
+      "shift8_urllib3_dependency_code": -0.20580105645227453
+    },
+    "combined": {
+      "shift8_wikitext": -0.09590490349851155,
+      "shift8_gutenberg_prose": -0.05300708147195676,
+      "shift8_cpython_stdlib_code": -0.14052804029950794,
+      "shift8_json_family_code": -0.11190318660746978,
+      "shift8_stdlib_broad_code": -0.08729473799560372,
+      "shift8_urllib3_dependency_code": -0.06279028128152397
+    }
+  }
+}

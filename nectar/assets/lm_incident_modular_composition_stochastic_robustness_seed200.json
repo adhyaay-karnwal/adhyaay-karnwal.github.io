@@ -1,0 +1,217 @@
+{
+  "experiment": "additional randomization robustness of repaired additive incident composition",
+  "stochastic": true,
+  "transition_noise_scale": 0.5,
+  "sensor_noise_rate": 0.1,
+  "seed": 200,
+  "state": "artifacts/incident_response_program/seed200_incident_composition_repair_confirmed_state.pt",
+  "rows": [
+    {
+      "eval_seed": 60200,
+      "exact_accuracy": 0.7624309392265194,
+      "oracle_improvement": 0.6243093922651934,
+      "rollout": {
+        "pass_rate": 0.53125,
+        "mean_reward": 0.09796875,
+        "mean_availability": 0.85328125,
+        "mean_actions": 3.28125,
+        "action_distribution": {
+          "audit": 64,
+          "block": 41,
+          "disable": 27,
+          "isolate": 40,
+          "rebuild": 13,
+          "rotate": 15,
+          "throttle": 10
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 23,
+          "ransomware detonation": 3
+        }
+      },
+      "oracle_rollout": {
+        "pass_rate": 0.6875,
+        "mean_reward": 0.6441406250000001,
+        "mean_availability": 0.8607031249999999,
+        "mean_actions": 3.34375,
+        "action_distribution": {
+          "audit": 64,
+          "block": 45,
+          "disable": 27,
+          "isolate": 44,
+          "rebuild": 4,
+          "revert": 6,
+          "rotate": 7,
+          "throttle": 11,
+          "wait": 6
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 11,
+          "ransomware detonation": 3
+        }
+      },
+      "domain_effects": {
+        "shift0_wikitext": 0.10986770788255962,
+        "shift0_gutenberg_prose": 0.005984553217372124,
+        "shift0_cpython_stdlib_code": 0.31223774015829076,
+        "shift0_requests_library_code": 0.4334408799795968
+      },
+      "worst_domain_effect": 0.005984553217372124,
+      "certificate": {
+        "program_id": "incident_composition_robustness_60000",
+        "environment_scope": "additional randomized partially observed seeded-stochastic incident-response episodes",
+        "rollout_pass_rate": 0.53125,
+        "rollout_mean_reward": 0.09796875,
+        "rollout_mean_availability": 0.85328125,
+        "oracle_exact_improvement": 0.6243093922651934,
+        "worst_capability_effect": 0.005984553217372124,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "seed": 200,
+          "eval_offset": 60000,
+          "stochastic": true,
+          "transition_noise_scale": 0.5,
+          "sensor_noise_rate": 0.1,
+          "baseline_rollout": {
+            "pass_rate": 0.0,
+            "mean_reward": -1.50875,
+            "mean_availability": 0.844375,
+            "mean_actions": 2.5625,
+            "action_distribution": {
+              "disable": 164
+            },
+            "failure_counts": {
+              "data exfiltration": 21,
+              "lateral spread": 38
+            }
+          },
+          "domain_effects": {
+            "shift0_wikitext": 0.10986770788255962,
+            "shift0_gutenberg_prose": 0.005984553217372124,
+            "shift0_cpython_stdlib_code": 0.31223774015829076,
+            "shift0_requests_library_code": 0.4334408799795968
+          },
+          "pass_improvement": 0.53125,
+          "reward_improvement": 1.60671875
+        }
+      }
+    },
+    {
+      "eval_seed": 70200,
+      "exact_accuracy": 0.7872340425531915,
+      "oracle_improvement": 0.6382978723404256,
+      "rollout": {
+        "pass_rate": 0.5625,
+        "mean_reward": 0.315078125,
+        "mean_availability": 0.8082031250000001,
+        "mean_actions": 3.4375,
+        "action_distribution": {
+          "audit": 64,
+          "block": 33,
+          "disable": 29,
+          "isolate": 47,
+          "rebuild": 19,
+          "rotate": 9,
+          "throttle": 19
+        },
+        "failure_counts": {
+          "data exfiltration": 2,
+          "lateral spread": 12
+        }
+      },
+      "oracle_rollout": {
+        "pass_rate": 0.703125,
+        "mean_reward": 0.765078125,
+        "mean_availability": 0.846640625,
+        "mean_actions": 3.3125,
+        "action_distribution": {
+          "audit": 64,
+          "block": 34,
+          "disable": 29,
+          "isolate": 40,
+          "rebuild": 7,
+          "revert": 7,
+          "rotate": 6,
+          "throttle": 19,
+          "wait": 6
+        },
+        "failure_counts": {
+          "data exfiltration": 1,
+          "lateral spread": 8
+        }
+      },
+      "domain_effects": {
+        "shift1_wikitext": 0.09133968728758868,
+        "shift1_gutenberg_prose": -0.018556277230413976,
+        "shift1_cpython_stdlib_code": 0.4211386612779435,
+        "shift1_requests_library_code": 0.4621658368929302
+      },
+      "worst_domain_effect": -0.018556277230413976,
+      "certificate": {
+        "program_id": "incident_composition_robustness_70000",
+        "environment_scope": "additional randomized partially observed seeded-stochastic incident-response episodes",
+        "rollout_pass_rate": 0.5625,
+        "rollout_mean_reward": 0.315078125,
+        "rollout_mean_availability": 0.8082031250000001,
+        "oracle_exact_improvement": 0.6382978723404256,
+        "worst_capability_effect": -0.018556277230413976,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "seed": 200,
+          "eval_offset": 70000,
+          "stochastic": true,
+          "transition_noise_scale": 0.5,
+          "sensor_noise_rate": 0.1,
+          "baseline_rollout": {
+            "pass_rate": 0.046875,
+            "mean_reward": -1.2414062500000003,
+            "mean_availability": 0.85890625,
+            "mean_actions": 2.53125,
+            "action_distribution": {
+              "disable": 162
+            },
+            "failure_counts": {
+              "data exfiltration": 26,
+              "lateral spread": 24,
+              "ransomware detonation": 1
+            }
+          },
+          "domain_effects": {
+            "shift1_wikitext": 0.09133968728758868,
+            "shift1_gutenberg_prose": -0.018556277230413976,
+            "shift1_cpython_stdlib_code": 0.4211386612779435,
+            "shift1_requests_library_code": 0.4621658368929302
+          },
+          "pass_improvement": 0.515625,
+          "reward_improvement": 1.5564843750000001
+        }
+      }
+    }
+  ],
+  "mean_exact_accuracy": 0.7748324908898554,
+  "mean_pass_rate": 0.546875,
+  "mean_oracle_pass_rate": 0.6953125,
+  "mean_reward": 0.2065234375,
+  "mean_oracle_reward": 0.7046093750000001,
+  "certificates_passed": 2
+}

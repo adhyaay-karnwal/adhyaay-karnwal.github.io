@@ -1,0 +1,105 @@
+{
+  "experiment": "deterministic versus seeded-stochastic modular temporal robustness synthesis",
+  "stochastic_environment": {
+    "transition_noise_scale": 0.5,
+    "sensor_noise_rate": 0.1
+  },
+  "oracle_control": {
+    "mean_deterministic_pass_rate": 0.828125,
+    "mean_stochastic_pass_rate": 0.71875,
+    "mean_pass_rate_delta": -0.109375
+  },
+  "deterministic": {
+    "100": {
+      "path": "results/lm_incident_modular_composition_robustness_seed100.json",
+      "mean_exact_accuracy": 0.6975974103112379,
+      "mean_pass_rate": 0.609375,
+      "mean_oracle_pass_rate": null,
+      "mean_reward": 0.283515625,
+      "mean_oracle_reward": null,
+      "certificates_passed": 2,
+      "rows": 2,
+      "worst_domain_effect": -0.033214135491699714,
+      "pass_rates": [
+        0.609375,
+        0.609375
+      ],
+      "oracle_pass_rates": [
+        null,
+        null
+      ]
+    },
+    "200": {
+      "path": "results/lm_incident_modular_composition_robustness_seed200.json",
+      "mean_exact_accuracy": 0.82999765917603,
+      "mean_pass_rate": 0.578125,
+      "mean_oracle_pass_rate": null,
+      "mean_reward": 0.3934765625,
+      "mean_oracle_reward": null,
+      "certificates_passed": 2,
+      "rows": 2,
+      "worst_domain_effect": -0.018551999835123567,
+      "pass_rates": [
+        0.609375,
+        0.546875
+      ],
+      "oracle_pass_rates": [
+        null,
+        null
+      ]
+    }
+  },
+  "stochastic": {
+    "100": {
+      "path": "results/lm_incident_modular_composition_stochastic_robustness_seed100.json",
+      "mean_exact_accuracy": 0.7002923976608186,
+      "mean_pass_rate": 0.625,
+      "mean_oracle_pass_rate": 0.7421875,
+      "mean_reward": 0.341328125,
+      "mean_oracle_reward": 0.8808203125,
+      "certificates_passed": 2,
+      "rows": 2,
+      "worst_domain_effect": -0.03321646045706128,
+      "pass_rates": [
+        0.625,
+        0.625
+      ],
+      "oracle_pass_rates": [
+        0.75,
+        0.734375
+      ]
+    },
+    "200": {
+      "path": "results/lm_incident_modular_composition_stochastic_robustness_seed200.json",
+      "mean_exact_accuracy": 0.7748324908898554,
+      "mean_pass_rate": 0.546875,
+      "mean_oracle_pass_rate": 0.6953125,
+      "mean_reward": 0.2065234375,
+      "mean_oracle_reward": 0.7046093750000001,
+      "certificates_passed": 2,
+      "rows": 2,
+      "worst_domain_effect": -0.018556277230413976,
+      "pass_rates": [
+        0.53125,
+        0.5625
+      ],
+      "oracle_pass_rates": [
+        0.6875,
+        0.703125
+      ]
+    }
+  },
+  "stochastic_minus_deterministic": {
+    "100": {
+      "pass_rate": 0.015625,
+      "reward": 0.05781249999999999,
+      "certificates_passed": 0
+    },
+    "200": {
+      "pass_rate": -0.03125,
+      "reward": -0.18695312500000003,
+      "certificates_passed": 0
+    }
+  },
+  "conclusion": "modular temporal programs preserve shifted robustness under seeded stochastic incidents"
+}

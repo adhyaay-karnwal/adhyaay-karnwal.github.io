@@ -1,0 +1,30 @@
+{
+  "experiment": "post-selection capability audit summary for shared implementation-invariant correction",
+  "provenance": "audit slices were fixed after candidate selection and were not used in replay, validation, confirmation, shifted robustness, or attenuation screening; both libraries were evaluated without further selection",
+  "libraries": {
+    "compiled_seed100_original_writes": {
+      "state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_hardreplaylowinterp_selected_split_compiled_seed100.pt",
+      "combined_effects": {
+        "postselection_wikitext": -0.0567556288348241,
+        "postselection_gutenberg_prose": -0.06388726326781269,
+        "postselection_cpython_stdlib_code": -0.057283888201741906,
+        "postselection_requests_tail": -0.08914991249476723
+      },
+      "worst_domain_effect": -0.08914991249476723,
+      "gate_passed": true
+    },
+    "compiled_seed200_magnitude_canonicalized_writes": {
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_seed200_all095hubs075_state.pt",
+      "combined_effects": {
+        "postselection_wikitext": -0.03870648846906777,
+        "postselection_gutenberg_prose": -0.03712389166926,
+        "postselection_cpython_stdlib_code": -0.04303143320704361,
+        "postselection_requests_tail": -0.09744442157054367
+      },
+      "worst_domain_effect": -0.09744442157054367,
+      "gate_passed": true
+    }
+  },
+  "both_passed": true,
+  "scope": "post-selection capability evidence only; shifted robustness remains separately incomplete at 1/2 for transferred seed200"
+}

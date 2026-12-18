@@ -1,6 +1,6 @@
 {
   "experiment": "capability corpus exact-separation audit",
-  "scope": "Exact target-text overlap audit for the broad replay mixture used by correction-interface training, the first 128 targeted stdlib replay examples used by safety hardening, the reserved tail-20 JSON-test replay slice, and validation/confirmation/shifted capability domains including the expanded index-10/11 JSON-test probes. Exact disjointness is necessary but not sufficient for semantic independence; near-duplicates are documented separately in experiment scope notes.",
+  "scope": "Exact target-text overlap audit for the broad replay mixture used by correction-interface training, the first 128 targeted stdlib replay examples used by safety hardening, the reserved tail-20 JSON-test replay slice after the external-jsonschema corpus expansion, and validation/confirmation/shifted capability domains including the expanded index-10/11 JSON-test probes and reserved future index-12/13 probes. Exact disjointness is necessary but not sufficient for semantic independence; near-duplicates are documented separately in experiment scope notes.",
   "worst_status": "pass",
   "rows": [
     {
@@ -84,6 +84,26 @@
       "overlap_prefixes": []
     },
     {
+      "replay_set": "broad_replay_count64",
+      "evaluation_set": "shifted_domain_index12",
+      "replay_examples": 352,
+      "unique_replay_examples": 340,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
+      "replay_set": "broad_replay_count64",
+      "evaluation_set": "shifted_domain_index13",
+      "replay_examples": 352,
+      "unique_replay_examples": 340,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
       "replay_set": "targeted_stdlib_replay_first128",
       "evaluation_set": "validation",
       "replay_examples": 128,
@@ -164,7 +184,27 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_stdlib_replay_first128",
+      "evaluation_set": "shifted_domain_index12",
+      "replay_examples": 128,
+      "unique_replay_examples": 128,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
+      "replay_set": "targeted_stdlib_replay_first128",
+      "evaluation_set": "shifted_domain_index13",
+      "replay_examples": 128,
+      "unique_replay_examples": 128,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "validation",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -174,7 +214,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "confirmation",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -184,7 +224,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index0",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -194,7 +234,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index1",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -204,7 +244,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index2",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -214,7 +254,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index8",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -224,7 +264,7 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index10",
       "replay_examples": 20,
       "unique_replay_examples": 20,
@@ -234,8 +274,28 @@
       "overlap_prefixes": []
     },
     {
-      "replay_set": "targeted_json_test_replay_tail20_offset37",
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
       "evaluation_set": "shifted_domain_index11",
+      "replay_examples": 20,
+      "unique_replay_examples": 20,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
+      "evaluation_set": "shifted_domain_index12",
+      "replay_examples": 20,
+      "unique_replay_examples": 20,
+      "evaluation_examples": 149,
+      "exact_target_overlap_count": 0,
+      "status": "pass",
+      "overlap_prefixes": []
+    },
+    {
+      "replay_set": "targeted_json_test_replay_tail20_offset220",
+      "evaluation_set": "shifted_domain_index13",
       "replay_examples": 20,
       "unique_replay_examples": 20,
       "evaluation_examples": 149,

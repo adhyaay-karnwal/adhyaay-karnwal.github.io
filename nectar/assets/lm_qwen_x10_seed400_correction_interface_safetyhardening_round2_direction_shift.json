@@ -6,45 +6,56 @@
   "rows": [
     {
       "adapter": "patch_000",
-      "update_cosine_before_after": 0.9887329132997799
+      "update_cosine_before_after": 0.9887329132997799,
+      "orthogonal_component_fraction": 0.1496904344229452
     },
     {
       "adapter": "patch_001",
-      "update_cosine_before_after": 0.9935576750149155
+      "update_cosine_before_after": 0.9935576750149155,
+      "orthogonal_component_fraction": 0.11332760660560803
     },
     {
       "adapter": "patch_002",
-      "update_cosine_before_after": 0.9937795225163981
+      "update_cosine_before_after": 0.9937795225163981,
+      "orthogonal_component_fraction": 0.11136543730924653
     },
     {
       "adapter": "patch_003",
-      "update_cosine_before_after": 0.9928461013572364
+      "update_cosine_before_after": 0.9928461013572364,
+      "orthogonal_component_fraction": 0.1194010846673358
     },
     {
       "adapter": "patch_004",
-      "update_cosine_before_after": 0.9917204964408922
+      "update_cosine_before_after": 0.9917204964408922,
+      "orthogonal_component_fraction": 0.12841517409959885
     },
     {
       "adapter": "patch_005",
-      "update_cosine_before_after": 0.9896148512638021
+      "update_cosine_before_after": 0.9896148512638021,
+      "orthogonal_component_fraction": 0.14374437783135327
     },
     {
       "adapter": "patch_006",
-      "update_cosine_before_after": 0.9950366398816416
+      "update_cosine_before_after": 0.9950366398816416,
+      "orthogonal_component_fraction": 0.09950922215077482
     },
     {
       "adapter": "patch_007",
-      "update_cosine_before_after": 0.9937208907489464
+      "update_cosine_before_after": 0.9937208907489464,
+      "orthogonal_component_fraction": 0.11188740451507703
     },
     {
       "adapter": "patch_008",
-      "update_cosine_before_after": 0.9908780521432798
+      "update_cosine_before_after": 0.9908780521432798,
+      "orthogonal_component_fraction": 0.13476158866954482
     },
     {
       "adapter": "patch_009",
-      "update_cosine_before_after": 0.992133907246327
+      "update_cosine_before_after": 0.992133907246327,
+      "orthogonal_component_fraction": 0.12518110916642575
     }
   ],
   "mean_cosine": 0.9922021049913219,
-  "interpretation": "Cosine compares each per-write dense B@A update before versus after training, summing Frobenius inner products across modules without concatenating unlike matrix shapes. Values below one indicate directional shaping rather than only scalar magnitude change."
+  "mean_orthogonal_component_fraction": 0.12372834394379102,
+  "interpretation": "Cosine compares each per-write dense B@A update before versus after training, summing Frobenius inner products across modules without concatenating unlike matrix shapes. Values below one indicate directional shaping rather than only scalar magnitude change; the orthogonal-component fraction is sqrt(1 - cosine^2)."
 }

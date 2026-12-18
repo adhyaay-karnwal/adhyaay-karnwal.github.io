@@ -1,0 +1,16 @@
+{
+  "experiment": "projected write capability-domain effects",
+  "state": "artifacts/risk_field_scorer/qwen_x20_risk_field_scorer_natural_targeted3_seed200_best.pt",
+  "adapter": "patch_025",
+  "seed": 200,
+  "split": "confirmation",
+  "torch_dtype": "float16",
+  "domain_effects": {
+    "confirmation_wikitext": -0.0021277417566065715,
+    "confirmation_gutenberg_prose": 0.00010941940043984744,
+    "confirmation_cpython_stdlib_code": -0.00891228152206791,
+    "confirmation_requests_library_code": 0.008897982924731984
+  },
+  "worst_domain_effect": -0.00891228152206791,
+  "evaluation_limit": "capability diagnostic on the named domain split; not by itself a full behavioral certificate"
+}

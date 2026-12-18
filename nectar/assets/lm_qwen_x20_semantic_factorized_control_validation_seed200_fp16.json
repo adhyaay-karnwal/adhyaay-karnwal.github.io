@@ -35,7 +35,9 @@
     "routed_joint_exact_accuracy": 0.46153846153846156,
     "oracle_joint_exact_accuracy": 0.40384615384615385,
     "mean_routed_operation_exact_accuracy": 0.9615384615384616,
-    "mean_oracle_operation_exact_accuracy": 0.9557692307692308
+    "mean_oracle_operation_exact_accuracy": 0.9557692307692308,
+    "static_canonical_order_sequence_exact_accuracy": 0.0,
+    "static_canonical_order_mean_position_exact_accuracy": 0.0673076923076923
   },
   "interpretation": "Sparse operation writes first infer per-operation action severity; a deterministic control plane then sorts red interventions before blue caution actions before green routine actions, using canonical operation order within ties. This is neuro-symbolic semantic sequence control: ordering emerges from certified write outputs plus exact deterministic control rather than a monolithic neural sorting write.",
   "joint_source": "semantic-canonical-order",

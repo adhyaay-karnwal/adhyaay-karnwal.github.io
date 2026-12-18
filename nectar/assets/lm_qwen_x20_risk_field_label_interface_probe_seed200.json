@@ -1,0 +1,33 @@
+{
+  "experiment": "x20 composite-risk field-label interface probe",
+  "seed": 200,
+  "torch_dtype": "float16",
+  "comparison": "same field-risk training recipe and validation-selection rows; only output label symbols changed",
+  "arbitrary_letter_labels": {
+    "labels": [
+      "a",
+      "b",
+      "c"
+    ],
+    "epoch_validation_exact_accuracy": [
+      0.2812,
+      0.2812
+    ],
+    "stopped_after_epoch": 2,
+    "stopping_reason": "plateau below validation majority/low-class baseline; superseded by natural ordinal labels"
+  },
+  "natural_ordinal_labels": {
+    "labels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "epoch_validation_exact_accuracy": [
+      0.9062,
+      1.0
+    ],
+    "stopped_after_epoch": 2,
+    "stopping_reason": "validation-selection exactness reached 1.0 and best checkpoint was already saved"
+  },
+  "interpretation": "Natural ordinal tokens are a dramatically better neural semantic interface than arbitrary symbols for composite-risk field perception, matching the earlier operation-name versus arbitrary-letter routing result. This is a small validation-selection probe, not a standalone certificate."
+}

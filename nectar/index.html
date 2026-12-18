@@ -306,6 +306,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/network_incident_benchmark_host_scaling.png" alt="Heuristic oracle pass rate and reward scaling across three to six hosts per network incident" />
+          <figcaption>
+            Host-count scaling is nontrivial but graceful in a deterministic 320-incident-per-count control: oracle pass rate moves <strong>83.4% / 73.4% / 71.6% / 70.6%</strong> across 3/4/5/6 hosts, while mean reward drops <strong>1.14 → 0.70</strong>. This is the scaling surface neural modular defenders will be asked to close.
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_randomorder_distill_frontier.png" alt="Causal replay ablation for randomized-order monolithic composition" />
           <figcaption>
             Randomized printed-output-order monolithic composition is now fresh-confirmed and shifted-robust in the controlled ten-policy microcosm with canonical input-section layout. Ordinary-strength CE-free distillation fails to transition, while CE-free 3× conservative base-model distillation fresh-confirms at <strong>57.7% joint exact / 94.4% mean-position / -0.076 nats</strong> and passes <strong>2/2</strong> randomized shifted certificates. Raw artifacts: <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json">fresh confirmation</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_robustness_seed100.json">shifted robustness</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_ce0distill_validation_seed100.json">ordinary-distillation negative control</a>.

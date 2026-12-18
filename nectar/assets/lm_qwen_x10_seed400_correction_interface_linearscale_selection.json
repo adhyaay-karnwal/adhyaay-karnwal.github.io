@@ -1,0 +1,17 @@
+{
+  "correction_interface_validation_closed": true,
+  "selection_rule": "maximum validation joint exactness among strict-validation-passing rounds and correction multipliers; confirmation/robustness never used",
+  "selected_round": 4,
+  "correction_multiplier": 0.9,
+  "scaling_rule": "linear dense-update magnitude; only correction LoRA-B factors were scaled",
+  "selected_validation": {
+    "joint": 0.7307692307692307,
+    "mean_position": 0.973076923076923,
+    "independent": 0.9653846153846153,
+    "worst_domain_effect": -0.09981991208998764
+  },
+  "source_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.9.pt",
+  "selected_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_linearscale_selected.pt",
+  "confirmation_seed": 600,
+  "confirmation_seed_provenance": "seed600 was pre-registered for this seed400-trained interface artifact before validation selection; it was never used to select the round or correction multiplier"
+}

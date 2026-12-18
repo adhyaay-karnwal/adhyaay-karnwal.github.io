@@ -1,0 +1,126 @@
+{
+  "scaling_rule": "corrected linear scaling: only correction LoRA-B factors are scaled, so dense-update magnitude is linear in the multiplier",
+  "selection_rule": "maximum validation joint exactness among strict-validation-passing rounds and correction multipliers; confirmation/robustness never used",
+  "rows": [
+    {
+      "round": 1,
+      "correction_multiplier": 1.0,
+      "joint_exact_accuracy": 0.3076923076923077,
+      "mean_position_exact_accuracy": 0.8980769230769232,
+      "independent_mean_exact_accuracy": 0.9173076923076924,
+      "worst_domain_effect": -0.20923615977033583,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round1.pt"
+    },
+    {
+      "round": 2,
+      "correction_multiplier": 0.85,
+      "joint_exact_accuracy": 0.6730769230769231,
+      "mean_position_exact_accuracy": 0.9519230769230769,
+      "independent_mean_exact_accuracy": 0.9192307692307693,
+      "worst_domain_effect": -0.12069794508730958,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round2_corrlinearscale0.85.pt"
+    },
+    {
+      "round": 2,
+      "correction_multiplier": 0.9,
+      "joint_exact_accuracy": 0.7692307692307693,
+      "mean_position_exact_accuracy": 0.9692307692307693,
+      "independent_mean_exact_accuracy": 0.925,
+      "worst_domain_effect": -0.13024455761567655,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round2_corrlinearscale0.9.pt"
+    },
+    {
+      "round": 2,
+      "correction_multiplier": 0.925,
+      "joint_exact_accuracy": 0.7884615384615384,
+      "mean_position_exact_accuracy": 0.9711538461538461,
+      "independent_mean_exact_accuracy": 0.9288461538461539,
+      "worst_domain_effect": -0.13470104471268485,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round2_corrlinearscale0.925.pt"
+    },
+    {
+      "round": 2,
+      "correction_multiplier": 0.95,
+      "joint_exact_accuracy": 0.7692307692307693,
+      "mean_position_exact_accuracy": 0.9692307692307693,
+      "independent_mean_exact_accuracy": 0.9307692307692307,
+      "worst_domain_effect": -0.14153598985707472,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round2_corrlinearscale0.95.pt"
+    },
+    {
+      "round": 2,
+      "correction_multiplier": 1.0,
+      "joint_exact_accuracy": 0.7692307692307693,
+      "mean_position_exact_accuracy": 0.971153846153846,
+      "independent_mean_exact_accuracy": 0.9326923076923077,
+      "worst_domain_effect": -0.1535387824205916,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round2.pt"
+    },
+    {
+      "round": 4,
+      "correction_multiplier": 0.85,
+      "joint_exact_accuracy": 0.7115384615384616,
+      "mean_position_exact_accuracy": 0.9711538461538461,
+      "independent_mean_exact_accuracy": 0.9653846153846153,
+      "worst_domain_effect": -0.09011748972815292,
+      "joint_compiler_gate_passed": true,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.85.pt"
+    },
+    {
+      "round": 4,
+      "correction_multiplier": 0.9,
+      "joint_exact_accuracy": 0.7307692307692307,
+      "mean_position_exact_accuracy": 0.973076923076923,
+      "independent_mean_exact_accuracy": 0.9653846153846153,
+      "worst_domain_effect": -0.09981991208998764,
+      "joint_compiler_gate_passed": true,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.9.pt"
+    },
+    {
+      "round": 4,
+      "correction_multiplier": 0.925,
+      "joint_exact_accuracy": 0.7307692307692307,
+      "mean_position_exact_accuracy": 0.973076923076923,
+      "independent_mean_exact_accuracy": 0.9634615384615385,
+      "worst_domain_effect": -0.10555906676891569,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.925.pt"
+    },
+    {
+      "round": 4,
+      "correction_multiplier": 0.95,
+      "joint_exact_accuracy": 0.75,
+      "mean_position_exact_accuracy": 0.975,
+      "independent_mean_exact_accuracy": 0.9653846153846153,
+      "worst_domain_effect": -0.111704552926982,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.95.pt"
+    },
+    {
+      "round": 4,
+      "correction_multiplier": 1.0,
+      "joint_exact_accuracy": 0.8076923076923077,
+      "mean_position_exact_accuracy": 0.9807692307692306,
+      "independent_mean_exact_accuracy": 0.9653846153846153,
+      "worst_domain_effect": -0.12338129067383008,
+      "joint_compiler_gate_passed": false,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4.pt"
+    }
+  ],
+  "selected": {
+    "round": 4,
+    "correction_multiplier": 0.9,
+    "joint_exact_accuracy": 0.7307692307692307,
+    "mean_position_exact_accuracy": 0.973076923076923,
+    "independent_mean_exact_accuracy": 0.9653846153846153,
+    "worst_domain_effect": -0.09981991208998764,
+    "joint_compiler_gate_passed": true,
+    "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.9.pt"
+  }
+}

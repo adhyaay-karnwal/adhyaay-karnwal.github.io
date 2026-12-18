@@ -300,6 +300,12 @@
 
         </div>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/network_incident_episode_storyboard.png" alt="Storyboard of a verified network incident response episode ending in edge containment and restoration" />
+          <figcaption>
+            One exact replay-verified incident: the defender scans, clears hosts one at a time, finds hidden ransomware at h0, blocks its only network edge, and restores it at progression <strong>3.5/4.0</strong>—one step before detonation. This is the kind of causal episode a weight program must learn to control under partial observability.
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/network_incident_benchmark.png" alt="Machine-verifiable multi-host network incident benchmark comparing pass rate, reward, availability, and oracle control mix" />
           <figcaption>
             The cyber proving ground now has a multi-host abstract network incident environment with explicit topology, lateral movement, exfiltration, credential abuse, ransomware, edge controls, availability cost, partial observability, edge-blocking containment, and seeded stochastic noise. Across 64 generated incidents per suite, the hand-coded heuristic oracle passes <strong>75.0% deterministic / 51.6% stochastic</strong>, versus <strong>4.7% / 7.8%</strong> seeded-random and <strong>0%</strong> waiting. A defender-only training interface with topology-stable action codes and DAgger-style correction is prepared; no neural network certificate is claimed yet. This is an environment baseline for training verifiable modular defenders, not a real-world cyber-capability claim. Raw evidence: <a href="assets/network_incident_benchmark.json">benchmark JSON</a>.

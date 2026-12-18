@@ -1,0 +1,31 @@
+{
+  "experiment": "x20 base-model composite-risk field ordering ablation",
+  "seed": 200,
+  "split": "confirmation",
+  "torch_dtype": "float16",
+  "metrics": {
+    "examples": 52,
+    "risk_field_exact_accuracy": 0.42735042735042733,
+    "risk_field_mean_correct_choice_margin": 0.31425577799479165,
+    "risk_field_mean_incorrect_choice_margin": 0.27314143394356344,
+    "hard_argmax_ordering": {
+      "mean_position_exact_accuracy": 0.07788461538461539,
+      "sequence_exact_accuracy": 0.0,
+      "tie_tolerant_sequence_accuracy": 0.0,
+      "mean_pairwise_order_accuracy": 0.6560728744939271
+    },
+    "rounded_probability_ordering": {
+      "mean_position_exact_accuracy": 0.07403846153846154,
+      "sequence_exact_accuracy": 0.0,
+      "tie_tolerant_sequence_accuracy": 0.0,
+      "mean_pairwise_order_accuracy": 0.644331983805668
+    },
+    "static_canonical_ordering": {
+      "mean_position_exact_accuracy": 0.0673076923076923,
+      "sequence_exact_accuracy": 0.0,
+      "tie_tolerant_sequence_accuracy": 0.0,
+      "mean_pairwise_order_accuracy": 0.5807692307692307
+    }
+  },
+  "interpretation": "Base-model control without the trained field-risk write; comparison isolates what the sparse neural write adds beyond pretrained semantic priors and exact symbolic control."
+}

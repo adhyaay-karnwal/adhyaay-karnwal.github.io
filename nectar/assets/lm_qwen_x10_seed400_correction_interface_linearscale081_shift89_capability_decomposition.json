@@ -1,0 +1,75 @@
+{
+  "experiment": "library/correction decomposition of shifted capability effects",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.81.pt",
+  "domain_indexes": [
+    8,
+    9
+  ],
+  "library_name": "compiled_seed400_writecertcanon",
+  "correction_name": "implementation_invariant_correction",
+  "rows": {
+    "8": {
+      "effects": {
+        "library_alone": {
+          "shift8_wikitext": 0.02700567099503237,
+          "shift8_gutenberg_prose": -0.03411018444941627,
+          "shift8_cpython_stdlib_code": -0.16577136986839358,
+          "shift8_json_family_code": -0.11135119274428362,
+          "shift8_stdlib_broad_code": -0.12709456592630275,
+          "shift8_urllib3_dependency_code": -0.1676190883947548
+        },
+        "correction_alone": {
+          "shift8_wikitext": -0.1802111818176848,
+          "shift8_gutenberg_prose": -0.24357573117965314,
+          "shift8_cpython_stdlib_code": -0.22461294553096245,
+          "shift8_json_family_code": -0.13884014318907179,
+          "shift8_stdlib_broad_code": -0.16248729166270914,
+          "shift8_urllib3_dependency_code": -0.20580105645227453
+        },
+        "combined": {
+          "shift8_wikitext": -0.09590490349851155,
+          "shift8_gutenberg_prose": -0.05300708147195676,
+          "shift8_cpython_stdlib_code": -0.14052804029950794,
+          "shift8_json_family_code": -0.11190318660746978,
+          "shift8_stdlib_broad_code": -0.08729473799560372,
+          "shift8_urllib3_dependency_code": -0.06279028128152397
+        }
+      },
+      "combined_worst_domain_effect": -0.14052804029950794,
+      "library_worst_domain_effect": -0.1676190883947548,
+      "correction_worst_domain_effect": -0.24357573117965314
+    },
+    "9": {
+      "effects": {
+        "library_alone": {
+          "shift9_wikitext": -0.07822229575602346,
+          "shift9_gutenberg_prose": -0.025889701984099567,
+          "shift9_cpython_stdlib_code": -0.06160630546720691,
+          "shift9_json_family_code": -0.11135119274428362,
+          "shift9_stdlib_broad_code": -0.08791866242536539,
+          "shift9_urllib3_dependency_code": -0.09267739920123264
+        },
+        "correction_alone": {
+          "shift9_wikitext": -0.11808849091791007,
+          "shift9_gutenberg_prose": -0.19743539995282022,
+          "shift9_cpython_stdlib_code": -0.20040055549582525,
+          "shift9_json_family_code": -0.13884014318907179,
+          "shift9_stdlib_broad_code": -0.14530674909420194,
+          "shift9_urllib3_dependency_code": -0.1871243281612256
+        },
+        "combined": {
+          "shift9_wikitext": -0.10323321978212618,
+          "shift9_gutenberg_prose": -0.042883962619153504,
+          "shift9_cpython_stdlib_code": -0.08682072916104966,
+          "shift9_json_family_code": -0.11190318660746978,
+          "shift9_stdlib_broad_code": -0.08577335944390896,
+          "shift9_urllib3_dependency_code": -0.08431898825921591
+        }
+      },
+      "combined_worst_domain_effect": -0.11190318660746978,
+      "library_worst_domain_effect": -0.11135119274428362,
+      "correction_worst_domain_effect": -0.20040055549582525
+    }
+  },
+  "interpretation": "Negative values are loss increases relative to base. Combined worse than either adapter alone indicates interaction collateral; library-alone damage repaired toward zero in combined indicates correctional behavior."
+}

@@ -1,0 +1,33 @@
+{
+  "experiment": "post-selection capability audit for canonicalized invariant dense correction",
+  "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_seed200_all095hubs075_state.pt",
+  "design": "These slices were not used in replay, validation, confirmation, shifted robustness, or the attenuation screen: WikiText 480-519, Gutenberg prose 300-319, CPython 1200-1219, transformers code is omitted here because it was not part of the original certificate, and requests tail 153-170. The audit is capability-only because candidate attenuation was partly diagnostic on the original confirmation capability battery.",
+  "base_losses": {
+    "postselection_wikitext": 2.9387750099687016,
+    "postselection_gutenberg_prose": 3.4035828032963713,
+    "postselection_cpython_stdlib_code": 2.5877278618558623,
+    "postselection_requests_tail": 1.9577667041223736
+  },
+  "effects": {
+    "library_alone": {
+      "postselection_wikitext": -0.3676599538913008,
+      "postselection_gutenberg_prose": -1.1339082027824827,
+      "postselection_cpython_stdlib_code": -1.2612794314615825,
+      "postselection_requests_tail": -2.324227283911687
+    },
+    "correction_alone": {
+      "postselection_wikitext": -0.15603272171438398,
+      "postselection_gutenberg_prose": -0.2702240493935597,
+      "postselection_cpython_stdlib_code": -0.24300933603704333,
+      "postselection_requests_tail": -0.21261509270126933
+    },
+    "combined": {
+      "postselection_wikitext": -0.03870648846906777,
+      "postselection_gutenberg_prose": -0.03712389166926,
+      "postselection_cpython_stdlib_code": -0.04303143320704361,
+      "postselection_requests_tail": -0.09744442157054367
+    }
+  },
+  "combined_worst_domain_effect": -0.09744442157054367,
+  "postselection_capability_gate_passed": true
+}

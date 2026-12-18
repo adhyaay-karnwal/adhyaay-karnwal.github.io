@@ -1,0 +1,176 @@
+{
+  "experiment": "unseen write-realization weight-space direction alignment",
+  "unseen": "artifacts/projected_subspace_training/seed300_qwen_x10_lowrate_independent_state.pt",
+  "references": {
+    "seed100": "artifacts/composed_behavior_repair/qwen_x10_repairfinal_exact_compiled_state.pt",
+    "seed200": "artifacts/composed_behavior_repair/seed200_qwen_x10_canonical095hubs075_exact_compiled_state.pt"
+  },
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "operation": "isolation",
+      "seed100": {
+        "matched_flat_cosine": 0.023437764863694425,
+        "mean_abs_module_cosine": 0.02188343190404756,
+        "module_energy_profile_cosine": 0.9207611083984375,
+        "next_write_flat_cosine": 0.007286938026138235
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.015822187803500164,
+        "mean_abs_module_cosine": 0.014031734696512322,
+        "module_energy_profile_cosine": 0.8516594767570496,
+        "next_write_flat_cosine": 0.009361591330781426
+      }
+    },
+    {
+      "adapter": "patch_001",
+      "operation": "credential",
+      "seed100": {
+        "matched_flat_cosine": 0.0134853180891001,
+        "mean_abs_module_cosine": 0.013121841293773587,
+        "module_energy_profile_cosine": 0.9466530680656433,
+        "next_write_flat_cosine": 0.007340493626914723
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.015014979611124617,
+        "mean_abs_module_cosine": 0.01444161360539905,
+        "module_energy_profile_cosine": 0.9299988150596619,
+        "next_write_flat_cosine": 0.011649352158218506
+      }
+    },
+    {
+      "adapter": "patch_002",
+      "operation": "network",
+      "seed100": {
+        "matched_flat_cosine": 0.012010069012628,
+        "mean_abs_module_cosine": 0.014280859007255462,
+        "module_energy_profile_cosine": 0.7468464970588684,
+        "next_write_flat_cosine": 0.0027394687513238856
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.018080200036628077,
+        "mean_abs_module_cosine": 0.01708159119987187,
+        "module_energy_profile_cosine": 0.9058032631874084,
+        "next_write_flat_cosine": 0.012224361373637742
+      }
+    },
+    {
+      "adapter": "patch_003",
+      "operation": "recovery",
+      "seed100": {
+        "matched_flat_cosine": 0.005167761659463235,
+        "mean_abs_module_cosine": 0.00567509031494706,
+        "module_energy_profile_cosine": 0.9446582794189453,
+        "next_write_flat_cosine": 0.005846835867361037
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.019270136289371,
+        "mean_abs_module_cosine": 0.017531291415095726,
+        "module_energy_profile_cosine": 0.8411641716957092,
+        "next_write_flat_cosine": 0.012416072104989849
+      }
+    },
+    {
+      "adapter": "patch_004",
+      "operation": "telemetry",
+      "seed100": {
+        "matched_flat_cosine": 0.0088865532559104,
+        "mean_abs_module_cosine": 0.008621812165485432,
+        "module_energy_profile_cosine": 0.9711902141571045,
+        "next_write_flat_cosine": 0.0035464933549140647
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.020888509783085638,
+        "mean_abs_module_cosine": 0.017982199245249228,
+        "module_energy_profile_cosine": 0.9498556852340698,
+        "next_write_flat_cosine": 0.016329008907953083
+      }
+    },
+    {
+      "adapter": "patch_005",
+      "operation": "containment",
+      "seed100": {
+        "matched_flat_cosine": 0.006568638533549315,
+        "mean_abs_module_cosine": 0.007136724518762963,
+        "module_energy_profile_cosine": 0.9624450206756592,
+        "next_write_flat_cosine": 0.0035376751533226247
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.023866804368141162,
+        "mean_abs_module_cosine": 0.020372603018996918,
+        "module_energy_profile_cosine": 0.8859307169914246,
+        "next_write_flat_cosine": 0.011142510062746736
+      }
+    },
+    {
+      "adapter": "patch_006",
+      "operation": "identity",
+      "seed100": {
+        "matched_flat_cosine": 0.005948608167708332,
+        "mean_abs_module_cosine": 0.005884629095932286,
+        "module_energy_profile_cosine": 0.9266420602798462,
+        "next_write_flat_cosine": 0.003880714887085826
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.015417195211009926,
+        "mean_abs_module_cosine": 0.013350126539787297,
+        "module_energy_profile_cosine": 0.9467474222183228,
+        "next_write_flat_cosine": 0.012525025518584055
+      }
+    },
+    {
+      "adapter": "patch_007",
+      "operation": "vulnerability",
+      "seed100": {
+        "matched_flat_cosine": 0.00892491227523491,
+        "mean_abs_module_cosine": 0.008345100339805322,
+        "module_energy_profile_cosine": 0.9341050982475281,
+        "next_write_flat_cosine": 0.009267558853140524
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.026954114942895624,
+        "mean_abs_module_cosine": 0.022381207706723766,
+        "module_energy_profile_cosine": 0.9363530874252319,
+        "next_write_flat_cosine": 0.018728711092440956
+      }
+    },
+    {
+      "adapter": "patch_008",
+      "operation": "data",
+      "seed100": {
+        "matched_flat_cosine": 0.016780738638926238,
+        "mean_abs_module_cosine": 0.015210832758184007,
+        "module_energy_profile_cosine": 0.9274968504905701,
+        "next_write_flat_cosine": 0.003756160277061639
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.02188790367471429,
+        "mean_abs_module_cosine": 0.01861612356364763,
+        "module_energy_profile_cosine": 0.8314844965934753,
+        "next_write_flat_cosine": 0.008398441977802882
+      }
+    },
+    {
+      "adapter": "patch_009",
+      "operation": "deception",
+      "seed100": {
+        "matched_flat_cosine": 0.007241205625499373,
+        "mean_abs_module_cosine": 0.008527095567134465,
+        "module_energy_profile_cosine": 0.912521481513977,
+        "next_write_flat_cosine": 0.016550005208736163
+      },
+      "seed200": {
+        "matched_flat_cosine": 0.013855949097156274,
+        "mean_abs_module_cosine": 0.01265823653254823,
+        "module_energy_profile_cosine": 0.9109775424003601,
+        "next_write_flat_cosine": 0.010792058001797436
+      }
+    }
+  ],
+  "mean_matched_flat_cosine_vs_seed100": 0.010845157012171433,
+  "mean_matched_flat_cosine_vs_seed200": 0.019105798081762677,
+  "mean_abs_module_cosine_vs_seed100": 0.010868741696532815,
+  "mean_abs_module_cosine_vs_seed200": 0.016844672752383202,
+  "mean_module_energy_profile_cosine_vs_seed100": 0.919331967830658,
+  "mean_module_energy_profile_cosine_vs_seed200": 0.8989974677562713
+}

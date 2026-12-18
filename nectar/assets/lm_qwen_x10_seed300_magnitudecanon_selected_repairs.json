@@ -1,0 +1,69 @@
+{
+  "selected": {
+    "patch_000": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_000_magnitudecanon_offtask_repair_state_epochs2.pt",
+    "patch_001": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_001_magnitudecanon_offtask_repair_state_epochs4.pt",
+    "patch_003": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_003_magnitudecanon_offtask_repair_state_epochs4.pt",
+    "patch_004": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_004_magnitudecanon_offtask_repair_state_epochs4.pt",
+    "patch_007": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_007_magnitudecanon_offtask_repair_state_epochs4.pt",
+    "patch_008": "artifacts/composed_behavior_repair/seed300_qwen_x10_patch_008_magnitudecanon_offtask_repair_state_epochs1.pt"
+  },
+  "summary": {
+    "patch_000": {
+      "repair_epochs": 2,
+      "validation_exact": 1.0,
+      "validation_worst_domain": -0.011863011029735748,
+      "compiled_update_frobenius_norm": 6.161073282845777,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.6346153846153846,
+      "initial_scale": 1.0
+    },
+    "patch_001": {
+      "repair_epochs": 4,
+      "validation_exact": 1.0,
+      "validation_worst_domain": -0.027230034357074384,
+      "compiled_update_frobenius_norm": 13.982727205971406,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.8461538461538461,
+      "initial_scale": 2.3882996085548944
+    },
+    "patch_003": {
+      "repair_epochs": 4,
+      "validation_exact": 1.0,
+      "validation_worst_domain": -0.011974211754291364,
+      "compiled_update_frobenius_norm": 10.47602659137739,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.8653846153846154,
+      "initial_scale": 2.1678253278057196
+    },
+    "patch_004": {
+      "repair_epochs": 4,
+      "validation_exact": 1.0,
+      "validation_worst_domain": -0.0014496356882949257,
+      "compiled_update_frobenius_norm": 9.182738544214335,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.8846153846153846,
+      "initial_scale": 1.5487393250270007
+    },
+    "patch_007": {
+      "repair_epochs": 4,
+      "validation_exact": 1.0,
+      "validation_worst_domain": -0.02685438734578316,
+      "compiled_update_frobenius_norm": 13.397481127935828,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.8653846153846154,
+      "initial_scale": 2.097828614739708
+    },
+    "patch_008": {
+      "repair_epochs": 1,
+      "validation_exact": 0.9615384615384616,
+      "validation_worst_domain": -0.007490005508357989,
+      "compiled_update_frobenius_norm": 7.774777869299209,
+      "within_training_magnitude_envelope": true,
+      "canonical_exact_before_repair": 0.7884615384615384,
+      "initial_scale": 1.1692924053892313
+    }
+  },
+  "failed_repairs": [],
+  "write_quality_gate_passed": true,
+  "selection_rule": "best validation certificate row whose compiled write-update norm remains inside the fixed correction-training magnitude envelope"
+}

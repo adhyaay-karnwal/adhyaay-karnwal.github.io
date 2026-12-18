@@ -1,0 +1,73 @@
+{
+  "experiment": "sparse write independent-operation control measurement",
+  "state": "artifacts/projected_subspace_training/seed300_qwen_x10_magnitudecanon_writecert_independent_state.pt",
+  "seed": 300,
+  "model_name": "Qwen/Qwen2.5-0.5B",
+  "split": "validation",
+  "operation_scale": "x10",
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "operation": "isolation",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_001",
+      "operation": "credential",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_002",
+      "operation": "network",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_003",
+      "operation": "recovery",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_004",
+      "operation": "telemetry",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_005",
+      "operation": "containment",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_006",
+      "operation": "identity",
+      "independent_exact_accuracy": 0.9615384615384616,
+      "base_exact_accuracy": 0.34615384615384615
+    },
+    {
+      "adapter": "patch_007",
+      "operation": "vulnerability",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_008",
+      "operation": "data",
+      "independent_exact_accuracy": 0.9615384615384616,
+      "base_exact_accuracy": 0.3269230769230769
+    },
+    {
+      "adapter": "patch_009",
+      "operation": "deception",
+      "independent_exact_accuracy": 1.0,
+      "base_exact_accuracy": 0.3269230769230769
+    }
+  ],
+  "mean_independent_exact_accuracy": 0.9923076923076923,
+  "min_independent_exact_accuracy": 0.9615384615384616,
+  "mean_base_exact_accuracy": 0.3288461538461539
+}

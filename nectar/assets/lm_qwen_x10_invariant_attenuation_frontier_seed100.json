@@ -1,0 +1,112 @@
+{
+  "experiment": "write-attenuation and correction-magnitude frontier for implementation-invariant dense corrections",
+  "selected_write_canonicalization": "all non-hub writes 0.95\u00d7; recovery-delta and identity-eta interaction hubs 0.75\u00d7",
+  "write_attenuation_validation_rows": [
+    {
+      "label": "original writes",
+      "joint_exact_accuracy": 0.5192307692307693,
+      "independent_mean_exact_accuracy": 0.9538461538461538,
+      "worst_domain_effect": -0.09082460689401683
+    },
+    {
+      "label": "all writes 0.90\u00d7",
+      "slug": "all090",
+      "joint_exact_accuracy": 0.5,
+      "independent_mean_exact_accuracy": 0.9576923076923076,
+      "worst_domain_effect": -0.0783941127371035
+    },
+    {
+      "label": "recovery/identity 0.75\u00d7",
+      "slug": "hubs075",
+      "joint_exact_accuracy": 0.5192307692307693,
+      "independent_mean_exact_accuracy": 0.9615384615384615,
+      "worst_domain_effect": -0.07900830902259726
+    },
+    {
+      "label": "recovery/identity 0.50\u00d7",
+      "slug": "hubs050",
+      "joint_exact_accuracy": 0.5,
+      "independent_mean_exact_accuracy": 0.948076923076923,
+      "worst_domain_effect": -0.07165540354898825
+    },
+    {
+      "label": "all 0.95\u00d7 + hubs 0.75\u00d7",
+      "slug": "all095hubs075",
+      "joint_exact_accuracy": 0.5192307692307693,
+      "independent_mean_exact_accuracy": 0.9596153846153845,
+      "worst_domain_effect": -0.0758868836570179
+    }
+  ],
+  "correction_scale_validation_rows": [
+    {
+      "correction_scale": 0.8,
+      "joint_exact_accuracy": 0.11538461538461539,
+      "independent_mean_exact_accuracy": 0.9115384615384615,
+      "worst_domain_effect": -0.05100411989878317
+    },
+    {
+      "correction_scale": 0.9,
+      "joint_exact_accuracy": 0.4423076923076923,
+      "independent_mean_exact_accuracy": 0.9442307692307692,
+      "worst_domain_effect": -0.06156516432583414
+    },
+    {
+      "correction_scale": 1.0,
+      "joint_exact_accuracy": 0.5192307692307693,
+      "independent_mean_exact_accuracy": 0.9596153846153845,
+      "worst_domain_effect": -0.0758868836570179
+    },
+    {
+      "correction_scale": 1.1,
+      "joint_exact_accuracy": 0.5769230769230769,
+      "independent_mean_exact_accuracy": 0.9692307692307691,
+      "worst_domain_effect": -0.09061685494933336
+    }
+  ],
+  "fresh_confirmation": {
+    "joint_exact_accuracy": 0.6153846153846154,
+    "mean_position_improvement": 0.5942307692307693,
+    "independent_mean_exact_accuracy": 0.9711538461538461,
+    "domain_effects": {
+      "confirmation_wikitext": -0.017992969238181278,
+      "confirmation_gutenberg_prose": -0.060944199819544576,
+      "confirmation_cpython_stdlib_code": -0.04220908187744765,
+      "confirmation_requests_library_code": -0.06759902712124477
+    },
+    "worst_domain_effect": -0.06759902712124477,
+    "joint_compiler_gate_passed": true
+  },
+  "correction_0p9_confirmation_control": {
+    "joint_exact_accuracy": 0.34615384615384615,
+    "independent_mean_exact_accuracy": 0.9596153846153846,
+    "domain_effects": {
+      "confirmation_wikitext": 0.0007869946276723994,
+      "confirmation_gutenberg_prose": -0.16798224675732643,
+      "confirmation_cpython_stdlib_code": -0.025088131269662473,
+      "confirmation_requests_library_code": -0.05017721588931856
+    },
+    "worst_domain_effect": -0.16798224675732643,
+    "joint_compiler_gate_passed": false
+  },
+  "shifted_robustness": {
+    "certificates_passed": 1,
+    "certificates_total": 2,
+    "rows": [
+      {
+        "eval_seed": 40100,
+        "joint_exact_accuracy": 0.5192307692307693,
+        "independent_mean_exact_accuracy": 0.9711538461538461,
+        "worst_domain_effect": -0.07964737178025105,
+        "joint_compiler_gate_passed": true
+      },
+      {
+        "eval_seed": 50100,
+        "joint_exact_accuracy": 0.6153846153846154,
+        "independent_mean_exact_accuracy": 0.9519230769230769,
+        "worst_domain_effect": -0.10704285047527673,
+        "joint_compiler_gate_passed": false
+      }
+    ]
+  },
+  "scope": "validation-selected seed-200 write-canonicalization with the shared invariant correction; fresh confirmation passes, while shifted robustness remains 1/2 because one requests holdout is -0.107 nats; reducing correction magnitude to 0.9\u00d7 is a fresh-confirmation negative (-0.168 nats prose), showing that the correction actively suppresses part of the interaction rather than acting as simple collateral"
+}

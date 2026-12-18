@@ -662,6 +662,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/lm_qwen_x10_invariant_attenuation_frontier_seed100.png" alt="Interface-invariant dense correction after write canonicalization" />
+          <figcaption>
+            <strong>Dense implementation-invariant transfer now passes fresh confirmation—after interface canonicalization.</strong> Scaling only the recovery/identity interaction hubs to <strong>0.75×</strong> and the other seed-200 writes to <strong>0.95×</strong> preserves validation behavior (<strong>51.9% joint / 96.0% independent / -0.076 nats</strong>) and fresh-confirms the transferred implementation at <strong>61.5% joint exact / 97.1% independent / -0.068 nats</strong>. This is the first capability-safe fresh transfer certificate for a dense invariant correction, but it is not a bitwise unmodified hot swap: write magnitudes are canonicalized at the interface. Shifted robustness remains <strong>1/2</strong> because one shifted requests holdout is <strong>-0.107 nats</strong> despite <strong>51.9% / 61.5% joint</strong> behavior. A correction-magnitude control is sharply non-monotone: the validation-safer <strong>0.9×</strong> correction fresh-fails at <strong>34.6% joint / -0.168 nats prose</strong>, showing that the correction actively suppresses write/text interactions rather than acting as simple removable collateral. <a href="assets/lm_qwen_x10_invariant_attenuation_frontier_seed100.json">machine-readable frontier</a> · <a href="assets/lm_qwen_x10_invariant_seed200_all095hubs075_confirmation_seed100.json">fresh confirmation</a> · <a href="assets/lm_qwen_x10_invariant_seed200_all095hubs075_robustness_seed100.json">shifted robustness</a>
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_joint_independence_product_seed100.png" alt="Observed joint exactness versus marginal position-independence product" />
           <figcaption>
             <strong>Joint execution is largely marginal-position limited.</strong> Across certified frozen-source and monolithic artifacts, observed ten-action joint exactness closely tracks the product of marginal per-position accuracies. This does not relax the certificate—joint execution is still required—but it separates marginal-position insufficiency from exotic error correlation when interpreting direct-learning failures. <a href="assets/lm_qwen_x10_joint_independence_product_seed100.json">machine-readable diagnostic</a>

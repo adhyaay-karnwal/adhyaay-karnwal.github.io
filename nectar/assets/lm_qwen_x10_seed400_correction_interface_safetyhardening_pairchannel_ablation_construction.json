@@ -1,0 +1,101 @@
+{
+  "output_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2_pairchannel_ablated.pt",
+  "experiment": "family_channel_residual_ablation_state_construction",
+  "before_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_round4_corrlinearscale0.81.pt",
+  "after_state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_safetyhardening_round2.pt",
+  "library_name": "compiled_seed400_writecertcanon",
+  "source_rank_per_write": 4,
+  "factor_terms_per_write": 4,
+  "total_rank": 160,
+  "pairing": {
+    "isolation": "containment",
+    "credential": "identity",
+    "network": "vulnerability",
+    "recovery": "data",
+    "telemetry": "deception"
+  },
+  "pair_data": {
+    "isolation": {
+      "residual_norm": 0.9881501419429289,
+      "paired_residual_norm": 1.010100593870631,
+      "paired_residual_cosine": 0.6292651963808819,
+      "shared_unit_denominator": 1.8051399925661622,
+      "shared_projection_coefficient": 0.8995265171656,
+      "scaled_pair_coefficient": 0.49831399274847676
+    },
+    "credential": {
+      "residual_norm": 1.5257944945201416,
+      "paired_residual_norm": 1.8495971990928692,
+      "paired_residual_cosine": 0.3582504751637889,
+      "shared_unit_denominator": 1.6481811036192526,
+      "shared_projection_coefficient": 1.3277749424206005,
+      "scaled_pair_coefficient": 0.8056001488579926
+    },
+    "network": {
+      "residual_norm": 1.3991396266452965,
+      "paired_residual_norm": 1.458712039394192,
+      "paired_residual_cosine": 0.44513831174454105,
+      "shared_unit_denominator": 1.7000813579029335,
+      "shared_projection_coefficient": 1.204923653600595,
+      "scaled_pair_coefficient": 0.7087447009517708
+    },
+    "recovery": {
+      "residual_norm": 1.2167319217847048,
+      "paired_residual_norm": 1.0782000720905731,
+      "paired_residual_cosine": 0.505380941460811,
+      "shared_unit_denominator": 1.7351547144049206,
+      "shared_projection_coefficient": 1.0152602962007993,
+      "scaled_pair_coefficient": 0.5851122598880109
+    },
+    "telemetry": {
+      "residual_norm": 1.1289927872525427,
+      "paired_residual_norm": 1.1425134887807311,
+      "paired_residual_cosine": 0.49774949366858995,
+      "shared_unit_denominator": 1.7307509894081181,
+      "shared_projection_coefficient": 0.9808911323420694,
+      "scaled_pair_coefficient": 0.5667430718485473
+    },
+    "containment": {
+      "residual_norm": 1.010100593870631,
+      "paired_residual_norm": 0.9881501419429289,
+      "paired_residual_cosine": 0.6292651963808819,
+      "shared_unit_denominator": 1.8051399925661622,
+      "shared_projection_coefficient": 0.9040346420303086,
+      "scaled_pair_coefficient": 0.500811375158303
+    },
+    "identity": {
+      "residual_norm": 1.8495971990928692,
+      "paired_residual_norm": 1.5257944945201416,
+      "paired_residual_cosine": 0.3582504751637889,
+      "shared_unit_denominator": 1.6481811036192526,
+      "shared_projection_coefficient": 1.4538534609425748,
+      "scaled_pair_coefficient": 0.8820956979485128
+    },
+    "vulnerability": {
+      "residual_norm": 1.458712039394192,
+      "paired_residual_norm": 1.3991396266452965,
+      "paired_residual_cosine": 0.44513831174454105,
+      "shared_unit_denominator": 1.7000813579029335,
+      "shared_projection_coefficient": 1.2243665169421918,
+      "scaled_pair_coefficient": 0.7201811320679732
+    },
+    "data": {
+      "residual_norm": 1.0782000720905731,
+      "paired_residual_norm": 1.2167319217847048,
+      "paired_residual_cosine": 0.505380941460811,
+      "shared_unit_denominator": 1.7351547144049206,
+      "shared_projection_coefficient": 0.9757707380048875,
+      "scaled_pair_coefficient": 0.5623537370496282
+    },
+    "deception": {
+      "residual_norm": 1.1425134887807311,
+      "paired_residual_norm": 1.1289927872525427,
+      "paired_residual_cosine": 0.49774949366858995,
+      "shared_unit_denominator": 1.7307509894081181,
+      "shared_projection_coefficient": 0.9848147350036,
+      "scaled_pair_coefficient": 0.5690100661680897
+    }
+  },
+  "first_module_max_reconstruction_error": 8.381903171539307e-09,
+  "interpretation_scope": "The state removes each write's residual hardening component along the normalized direction shared with its semantic pair while preserving own-direction attenuation and unpaired residual components. It is a weight-space causal ablation probe, not a new certified artifact."
+}

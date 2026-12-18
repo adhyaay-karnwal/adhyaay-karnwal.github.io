@@ -300,6 +300,12 @@
 
         </div>
         <figure class="heatmap-card" data-reveal>
+          <img src="assets/network_incident_benchmark.png" alt="Machine-verifiable multi-host network incident benchmark comparing wait, seeded random, and heuristic oracle policies" />
+          <figcaption>
+            The cyber proving ground now has a multi-host abstract network incident environment with explicit topology, lateral movement, exfiltration, credential abuse, ransomware, edge controls, availability cost, partial observability, and seeded stochastic noise. Across 64 generated incidents per suite, the hand-coded heuristic oracle passes <strong>75.0% deterministic / 51.6% stochastic</strong>, versus <strong>9.4% / 7.8%</strong> seeded-random and <strong>0%</strong> waiting. This is an environment baseline for training verifiable modular defenders, not a real-world cyber-capability claim. Raw evidence: <a href="assets/network_incident_benchmark.json">benchmark JSON</a>.
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img src="assets/lm_qwen_x10_randomorder_distill_frontier.png" alt="Causal replay ablation for randomized-order monolithic composition" />
           <figcaption>
             Randomized printed-output-order monolithic composition is now fresh-confirmed and shifted-robust in the controlled ten-policy microcosm with canonical input-section layout. Ordinary-strength CE-free distillation fails to transition, while CE-free 3× conservative base-model distillation fresh-confirms at <strong>57.7% joint exact / 94.4% mean-position / -0.076 nats</strong> and passes <strong>2/2</strong> randomized shifted certificates. Raw artifacts: <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_confirmation_seed100.json">fresh confirmation</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_distill3cont_robustness_seed100.json">shifted robustness</a> · <a href="assets/lm_qwen_x10_monolithic_randomorder_ce0distill_validation_seed100.json">ordinary-distillation negative control</a>.
@@ -822,7 +828,7 @@
           </article>
           <article data-reveal>
             <h3>Incident response</h3>
-            <p>A seeded stochastic temporal incident environment verifies hidden-risk sensing, containment, attacker progression, reward, and availability cost; an audit-first adaptive probe reaches 82.8% versus 70.3% for the static escalation control. Certified temporal weight programs now replicate in distilgpt2 and across Qwen2.5-0.5B seeds; Qwen reaches 81.25% fresh pass in seed 100 and 65.6% in seed 200 at margin-preserving magnitudes, under the same machine-owned rollout certificate.</p>
+            <p>A seeded stochastic temporal incident environment verifies hidden-risk sensing, containment, attacker progression, reward, and availability cost; certified temporal weight programs replicate in distilgpt2 and Qwen. The next multi-host network environment now adds explicit topology, lateral movement, exfiltration, credentials, ransomware, edge controls, and noisy sensors: a hand-coded heuristic oracle passes 75.0% deterministic / 51.6% stochastic incidents versus 9.4% / 7.8% seeded-random and 0% waiting. That is a machine-verifiable benchmark foundation, not yet a trained cyber capability.</p>
           </article>
           <article data-reveal>
             <h3>Enterprise adaptation</h3>

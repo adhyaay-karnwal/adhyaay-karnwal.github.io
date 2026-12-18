@@ -1,0 +1,82 @@
+{
+  "experiment": "multi-host network incident-response environment benchmark",
+  "suites": {
+    "deterministic_seed100": {
+      "episodes": 64,
+      "policies": {
+        "wait": {
+          "episodes": 64,
+          "pass_rate": 0.0,
+          "mean_reward": -1.4696875,
+          "mean_availability": 1.0,
+          "failure_distribution": {
+            "data exfiltration": 41,
+            "lateral spread": 23
+          }
+        },
+        "seeded_random": {
+          "episodes": 64,
+          "pass_rate": 0.09375,
+          "mean_reward": -1.3257890625,
+          "mean_availability": 0.8095234375,
+          "failure_distribution": {
+            "data exfiltration": 32,
+            "lateral spread": 20,
+            "none": 9,
+            "ransomware detonation": 3
+          }
+        },
+        "heuristic_oracle": {
+          "episodes": 64,
+          "pass_rate": 0.75,
+          "mean_reward": 0.883703125,
+          "mean_availability": 0.820265625,
+          "failure_distribution": {
+            "lateral spread": 6,
+            "none": 49,
+            "ransomware detonation": 9
+          }
+        }
+      }
+    },
+    "stochastic_seed200": {
+      "episodes": 64,
+      "policies": {
+        "wait": {
+          "episodes": 64,
+          "pass_rate": 0.0,
+          "mean_reward": -1.463125,
+          "mean_availability": 1.0,
+          "failure_distribution": {
+            "data exfiltration": 19,
+            "lateral spread": 45
+          }
+        },
+        "seeded_random": {
+          "episodes": 64,
+          "pass_rate": 0.078125,
+          "mean_reward": -1.362078125,
+          "mean_availability": 0.815734375,
+          "failure_distribution": {
+            "data exfiltration": 16,
+            "lateral spread": 40,
+            "none": 8
+          }
+        },
+        "heuristic_oracle": {
+          "episodes": 64,
+          "pass_rate": 0.515625,
+          "mean_reward": 0.08796875,
+          "mean_availability": 0.82265625,
+          "failure_distribution": {
+            "data exfiltration": 1,
+            "lateral spread": 19,
+            "none": 36,
+            "ransomware detonation": 8
+          }
+        }
+      }
+    }
+  },
+  "scope": "A machine-verifiable multi-host partial-observability defensive cyber microcosm. The heuristic oracle is a strong hand-coded baseline, not an optimal planner; lower-than-perfect scores reflect sensing delay, availability cost, simultaneous attacker channels, and stochastic sensor noise."
+}

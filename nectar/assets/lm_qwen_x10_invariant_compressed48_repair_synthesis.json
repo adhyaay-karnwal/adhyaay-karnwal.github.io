@@ -1,0 +1,124 @@
+{
+  "experiment": "compressed-rank continuation repair of the implementation-invariant dense correction",
+  "scope": "The post-hoc rank-48 compressed correction is continuation-trained inside its compressed parameterization across the two certified write realizations. Seed-400 is not reused because it was already inspected when post-hoc compression failed asymmetrically; seed-500 is reserved for fresh confirmation and shifted robustness.",
+  "post_hoc_compression_negative": {
+    "rank": 48,
+    "scale": 0.95,
+    "fresh_confirmation": {
+      "seed100": {
+        "joint_exact_accuracy": 0.8076923076923077,
+        "mean_position_exact_accuracy": 0.9807692307692306,
+        "independent_mean_exact_accuracy": 0.9846153846153847,
+        "worst_domain_effect": -0.062279766624106614,
+        "joint_compiler_gate_passed": true
+      },
+      "seed200": {
+        "joint_exact_accuracy": 0.34615384615384615,
+        "mean_position_exact_accuracy": 0.9057692307692309,
+        "independent_mean_exact_accuracy": 0.9134615384615385,
+        "worst_domain_effect": -0.15001104665883958,
+        "joint_compiler_gate_passed": false
+      }
+    },
+    "shifted_robustness": {
+      "seed100": {
+        "certificates_passed": 2,
+        "certificates_total": 2,
+        "mean_joint_exact_accuracy": 0.7980769230769231,
+        "rows": [
+          {
+            "eval_seed": 60400,
+            "joint_exact_accuracy": 0.7307692307692307,
+            "worst_domain_effect": -0.07855851327096675,
+            "joint_compiler_gate_passed": true
+          },
+          {
+            "eval_seed": 70400,
+            "joint_exact_accuracy": 0.8653846153846154,
+            "worst_domain_effect": -0.08477386917283347,
+            "joint_compiler_gate_passed": true
+          }
+        ]
+      },
+      "seed200": null
+    }
+  },
+  "training_rounds": [
+    {
+      "round": 1,
+      "mean_chunk_loss": 0.24617566581635408,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.5769230769230769,
+          "mean_position_exact_accuracy": 0.95,
+          "independent_mean_exact_accuracy": 0.948076923076923,
+          "worst_domain_effect": -0.1260391482706371,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.0,
+          "mean_position_exact_accuracy": 0.6884615384615385,
+          "independent_mean_exact_accuracy": 0.7615384615384615,
+          "worst_domain_effect": -0.08841999395676492,
+          "joint_compiler_gate_passed": false
+        }
+      },
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_compressed48_repair_state_round1.pt"
+    },
+    {
+      "round": 2,
+      "mean_chunk_loss": 0.21089718803437008,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.5961538461538461,
+          "mean_position_exact_accuracy": 0.9538461538461537,
+          "independent_mean_exact_accuracy": 0.973076923076923,
+          "worst_domain_effect": -0.128325264314483,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.21153846153846154,
+          "mean_position_exact_accuracy": 0.8500000000000002,
+          "independent_mean_exact_accuracy": 0.923076923076923,
+          "worst_domain_effect": -0.09455385808644445,
+          "joint_compiler_gate_passed": true
+        }
+      },
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_compressed48_repair_state_round2.pt"
+    },
+    {
+      "round": 4,
+      "mean_chunk_loss": 0.13942155026721,
+      "libraries": {
+        "compiled_seed100": {
+          "joint_exact_accuracy": 0.7115384615384616,
+          "mean_position_exact_accuracy": 0.9711538461538461,
+          "independent_mean_exact_accuracy": 0.9807692307692308,
+          "worst_domain_effect": -0.1446831916225726,
+          "joint_compiler_gate_passed": false
+        },
+        "compiled_seed200": {
+          "joint_exact_accuracy": 0.6153846153846154,
+          "mean_position_exact_accuracy": 0.9576923076923076,
+          "independent_mean_exact_accuracy": 0.9134615384615385,
+          "worst_domain_effect": -0.09546552640923522,
+          "joint_compiler_gate_passed": true
+        }
+      },
+      "output_state": "artifacts/composed_behavior_repair/qwen_x10_invariant_compressed48_repair_state_round4.pt"
+    }
+  ],
+  "selection": {
+    "compressed_repair_validation_closed": false,
+    "reason": "no repaired compressed round passed strict validation for both write realizations"
+  },
+  "fresh_confirmation_seed500": {
+    "seed100": null,
+    "seed200": null
+  },
+  "shifted_robustness_seed500": {
+    "seed100": null,
+    "seed200": null
+  },
+  "compressed_repair_certified": false
+}

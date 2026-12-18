@@ -1,0 +1,230 @@
+{
+  "experiment": "compression of the certified two-realization implementation-invariant dense correction",
+  "selection_rule": "smallest per-module SVD rank passing strict validation for both write realizations; fresh confirmation is never used for rank selection",
+  "selection": {
+    "compression_validation_closed": false,
+    "reason": "no tested compressed rank passed strict validation for both write realizations"
+  },
+  "variants": {
+    "rank16": {
+      "compression": {
+        "rank": 16,
+        "correction_parameters": 6193152,
+        "mean_retained_energy": 0.810245974683799,
+        "min_retained_energy": 0.676342860938458,
+        "max_relative_frobenius_error": 0.568908726476877
+      },
+      "validation": {
+        "both_libraries_compiler_gate_passed": false,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.5192307692307693,
+            "mean_position_exact_accuracy": 0.9384615384615383,
+            "independent_mean_exact_accuracy": 0.9634615384615384,
+            "worst_domain_effect": -0.18197828361476898,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.019230769230769232,
+            "mean_position_exact_accuracy": 0.751923076923077,
+            "independent_mean_exact_accuracy": 0.848076923076923,
+            "worst_domain_effect": -0.13624272460880293,
+            "joint_compiler_gate_passed": false
+          }
+        }
+      },
+      "magnitude_validation": null,
+      "fresh_confirmation": {
+        "seed100": null,
+        "seed200": null
+      },
+      "shifted_robustness": {
+        "seed100": null,
+        "seed200": null
+      }
+    },
+    "rank32": {
+      "compression": {
+        "rank": 32,
+        "correction_parameters": 12386304,
+        "mean_retained_energy": 0.9540245206079525,
+        "min_retained_energy": 0.9077074581821231,
+        "max_relative_frobenius_error": 0.30379687591856
+      },
+      "validation": {
+        "both_libraries_compiler_gate_passed": false,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.6538461538461539,
+            "mean_position_exact_accuracy": 0.9596153846153845,
+            "independent_mean_exact_accuracy": 0.9807692307692308,
+            "worst_domain_effect": -0.12796429679847732,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.40384615384615385,
+            "mean_position_exact_accuracy": 0.9096153846153847,
+            "independent_mean_exact_accuracy": 0.925,
+            "worst_domain_effect": -0.09297903045185318,
+            "joint_compiler_gate_passed": true
+          }
+        }
+      },
+      "magnitude_validation": null,
+      "fresh_confirmation": {
+        "seed100": null,
+        "seed200": null
+      },
+      "shifted_robustness": {
+        "seed100": null,
+        "seed200": null
+      }
+    },
+    "rank48": {
+      "compression": {
+        "rank": 48,
+        "correction_parameters": 18579456,
+        "mean_retained_energy": 0.9892313268980747,
+        "min_retained_energy": 0.9753516712161414,
+        "max_relative_frobenius_error": 0.15699786235442376
+      },
+      "validation": {
+        "both_libraries_compiler_gate_passed": false,
+        "libraries": {
+          "compiled_seed100": {
+            "joint_exact_accuracy": 0.6153846153846154,
+            "mean_position_exact_accuracy": 0.9576923076923076,
+            "independent_mean_exact_accuracy": 0.9826923076923076,
+            "worst_domain_effect": -0.1000295543241716,
+            "joint_compiler_gate_passed": false
+          },
+          "compiled_seed200": {
+            "joint_exact_accuracy": 0.5192307692307693,
+            "mean_position_exact_accuracy": 0.9326923076923077,
+            "independent_mean_exact_accuracy": 0.9538461538461538,
+            "worst_domain_effect": -0.07268628759541418,
+            "joint_compiler_gate_passed": true
+          }
+        }
+      },
+      "magnitude_validation": [
+        {
+          "correction_scale": 0.95,
+          "both_libraries_compiler_gate_passed": true,
+          "libraries": {
+            "compiled_seed100": {
+              "joint_exact_accuracy": 0.6153846153846154,
+              "mean_position_exact_accuracy": 0.9576923076923076,
+              "independent_mean_exact_accuracy": 0.9826923076923076,
+              "worst_domain_effect": -0.09450663512257096,
+              "joint_compiler_gate_passed": true
+            },
+            "compiled_seed200": {
+              "joint_exact_accuracy": 0.46153846153846156,
+              "mean_position_exact_accuracy": 0.9230769230769231,
+              "independent_mean_exact_accuracy": 0.9365384615384615,
+              "worst_domain_effect": -0.06446864186734436,
+              "joint_compiler_gate_passed": true
+            }
+          }
+        },
+        {
+          "correction_scale": 0.975,
+          "both_libraries_compiler_gate_passed": true,
+          "libraries": {
+            "compiled_seed100": {
+              "joint_exact_accuracy": 0.6153846153846154,
+              "mean_position_exact_accuracy": 0.9576923076923076,
+              "independent_mean_exact_accuracy": 0.9826923076923076,
+              "worst_domain_effect": -0.09855968769879864,
+              "joint_compiler_gate_passed": true
+            },
+            "compiled_seed200": {
+              "joint_exact_accuracy": 0.4807692307692308,
+              "mean_position_exact_accuracy": 0.925,
+              "independent_mean_exact_accuracy": 0.948076923076923,
+              "worst_domain_effect": -0.0686334133863089,
+              "joint_compiler_gate_passed": true
+            }
+          }
+        },
+        {
+          "correction_scale": 1.0,
+          "both_libraries_compiler_gate_passed": false,
+          "libraries": {
+            "compiled_seed100": {
+              "joint_exact_accuracy": 0.6153846153846154,
+              "mean_position_exact_accuracy": 0.9576923076923076,
+              "independent_mean_exact_accuracy": 0.9826923076923076,
+              "worst_domain_effect": -0.1000295543241716,
+              "joint_compiler_gate_passed": false
+            },
+            "compiled_seed200": {
+              "joint_exact_accuracy": 0.5192307692307693,
+              "mean_position_exact_accuracy": 0.9326923076923077,
+              "independent_mean_exact_accuracy": 0.9538461538461538,
+              "worst_domain_effect": -0.07268628759541418,
+              "joint_compiler_gate_passed": true
+            }
+          }
+        }
+      ],
+      "fresh_confirmation": {
+        "seed100": null,
+        "seed200": null
+      },
+      "shifted_robustness": {
+        "seed100": null,
+        "seed200": null
+      }
+    }
+  },
+  "compressed_invariant_correction_certified": false,
+  "magnitude_selection": {
+    "compression_magnitude_validation_closed": true,
+    "selection_rule": "rank-48 validation pass selected after rank-32 scale-1 validation failure and rank-32 magnitude sweep showed a severe behavior/capability tradeoff; best worst validation capability margin",
+    "selected_rank": 48,
+    "selected_scale": 0.95,
+    "selected_metrics": {
+      "worst_domain": -0.09450663512257096,
+      "mean_joint": 0.5384615384615385,
+      "mean_independent": 0.9596153846153845
+    },
+    "candidates": [
+      {
+        "rank": 48,
+        "scale": 0.95,
+        "worst_domain": -0.09450663512257096,
+        "mean_joint": 0.5384615384615385,
+        "mean_independent": 0.9596153846153845
+      },
+      {
+        "rank": 48,
+        "scale": 0.975,
+        "worst_domain": -0.09855968769879864,
+        "mean_joint": 0.5480769230769231,
+        "mean_independent": 0.9653846153846153
+      }
+    ],
+    "rank32_note": "rank-32 failed strict validation at scale 1.0; the partial magnitude extension moved seed-100 capability only from -0.128 to -0.111 at 0.9 while seed-200 joint behavior collapsed to 15.4%, so the sweep was stopped as a clear tradeoff negative"
+  },
+  "magnitude_selected": {
+    "rank": 48,
+    "scale": 0.95,
+    "fresh_confirmation": {
+      "seed100": null,
+      "seed200": {
+        "joint_exact_accuracy": 0.34615384615384615,
+        "mean_position_exact_accuracy": 0.9057692307692309,
+        "independent_mean_exact_accuracy": 0.9134615384615385,
+        "worst_domain_effect": -0.15001104665883958,
+        "joint_compiler_gate_passed": false
+      }
+    },
+    "shifted_robustness": {
+      "seed100": null,
+      "seed200": null
+    }
+  },
+  "compressed_invariant_correction_magnitude_certified": false
+}

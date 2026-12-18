@@ -1,0 +1,27 @@
+{
+  "experiment": "rank96 dead-capacity control zero-padded capacity utilization during three-realization correction training",
+  "initial_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_rank96pad.pt",
+  "rows": [
+    {
+      "round": 1,
+      "modules": 120,
+      "correction_update_frobenius_norm": 22.486012553254845,
+      "old_rank64_block_frobenius_norm": 22.486012414753514,
+      "new_rank32_block_frobenius_norm": 0.0,
+      "new_block_energy_fraction_of_old_plus_new": 0.0,
+      "old_new_cross_inner_product_abs": 0.0,
+      "interpretation_note": "The new block is exactly zero at initialization; nonzero norm shows direct use of added capacity, though old/new cross terms mean block energies are not a complete additive decomposition of total update energy."
+    },
+    {
+      "round": 2,
+      "modules": 120,
+      "correction_update_frobenius_norm": 24.12219992383091,
+      "old_rank64_block_frobenius_norm": 24.122199826846295,
+      "new_rank32_block_frobenius_norm": 0.0,
+      "new_block_energy_fraction_of_old_plus_new": 0.0,
+      "old_new_cross_inner_product_abs": 0.0,
+      "interpretation_note": "The new block is exactly zero at initialization; nonzero norm shows direct use of added capacity, though old/new cross terms mean block energies are not a complete additive decomposition of total update energy."
+    }
+  ],
+  "control_flaw": "Exact zero padding of both LoRA factors leaves added ranks at a zero-gradient saddle; measured new-rank block remains exactly zero, so this is not a capacity test."
+}

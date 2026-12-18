@@ -1,6 +1,6 @@
 {
   "experiment": "evaluation split provenance audit",
-  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 are reserved for rank96 zero-shot evaluation and 14/15 for the seed300 hardening replication.",
+  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 are reserved for trainable-rank96 zero-shot evaluation and 14/15 for the seed300 hardening replication.",
   "behavioral_seed_usage": {
     "100": {
       "validation_reports": [
@@ -4241,14 +4241,14 @@
   },
   "forward_reservations": [
     {
-      "status": "reserved_before_rank96_selection",
+      "status": "reserved_before_trainable_rank96_selection",
       "behavioral_seed": 1000,
       "domain_indexes": [
         12,
         13
       ],
-      "purpose": "pre-registered unseen seed400-write-realization zero-shot test if rank96 three-realization validation closes positive; behavioral seed1000 avoids reuse of seed400 rows already consumed by compression experiments",
-      "name": "rank96_three_realization_zero_shot",
+      "purpose": "pre-registered unseen seed400-write-realization zero-shot test if trainable-rank96 three-realization validation closes positive; behavioral seed1000 avoids reuse of seed400 rows already consumed by compression experiments",
+      "name": "trainable_rank96_three_realization_zero_shot",
       "behavioral_confirmation_conflict_count": 0,
       "domain_conflict_count": 0,
       "behavioral_confirmation_conflicts": [],

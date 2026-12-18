@@ -180,6 +180,49 @@
     }
   },
   "compressed_invariant_correction_certified": false,
+  "scaling_label_audit": {
+    "experiment": "correction magnitude scaling label audit",
+    "finding": "Historical scale_invariant_correction_state artifacts scaled both LoRA-A and LoRA-B factors. Because dense LoRA updates are proportional to B@A, their effective correction-update magnitude was the square of the nominal factor scale. The artifact certificates themselves remain measurements of the states that were evaluated; only the magnitude labels require correction. New scaling uses LoRA-B only, making the update magnitude linear in the scale.",
+    "rows": [
+      {
+        "lora_a_factor_ratio": 0.949999988079071,
+        "lora_b_factor_ratio": 0.949999988079071,
+        "effective_update_ratio": 0.9024999773502351,
+        "nominal_factor_scale": 0.95,
+        "base_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_round4.pt",
+        "scaled_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_round4_corrscale0.95.pt",
+        "affected_result": "correction-interface high-behavior frontier artifact"
+      },
+      {
+        "lora_a_factor_ratio": 0.8999999761581421,
+        "lora_b_factor_ratio": 0.8999999761581421,
+        "effective_update_ratio": 0.8099999570846563,
+        "nominal_factor_scale": 0.9,
+        "base_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_round4.pt",
+        "scaled_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_round4_corrscale0.9.pt",
+        "affected_result": "correction-interface certified conservative artifact"
+      },
+      {
+        "lora_a_factor_ratio": 0.949999988079071,
+        "lora_b_factor_ratio": 0.949999988079071,
+        "effective_update_ratio": 0.9024999773502351,
+        "nominal_factor_scale": 0.95,
+        "base_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_compressed48.pt",
+        "scaled_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_compressed48_scale0.95.pt",
+        "affected_result": "compressed-rank certification/repair artifact"
+      },
+      {
+        "lora_a_factor_ratio": 1.0,
+        "lora_b_factor_ratio": 0.949999988079071,
+        "effective_update_ratio": 0.949999988079071,
+        "nominal_factor_scale": 0.95,
+        "base_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_compressed48.pt",
+        "scaled_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_compressed48_linearscale0.95.pt",
+        "affected_result": "corrected linear compressed-rank artifact"
+      }
+    ]
+  },
+  "scaling_label_correction": "The validation sweep itself scaled only LoRA-B and therefore refers to linear update magnitude. The historical certified artifact named scale0.95 incorrectly scaled both LoRA factors, so its effective dense-update magnitude was 0.9025 rather than 0.95. Thus the asymmetric seed-400 negative and the compressed-rank continuation-repair negative are valid measurements of the effective-0.9025 artifact, but they are not decisive tests of the validation-selected linear-0.95 compressed correction. A corrected linear-0.95 artifact has been constructed exactly and seed-500 certification is the required retest.",
   "magnitude_selection": {
     "compression_magnitude_validation_closed": true,
     "selection_rule": "rank-48 validation pass selected after rank-32 scale-1 validation failure and rank-32 magnitude sweep showed a severe behavior/capability tradeoff; best worst validation capability margin",
@@ -211,6 +254,10 @@
   "magnitude_selected": {
     "rank": 48,
     "scale": 0.95,
+    "validation_selected_effective_update_multiplier": 0.95,
+    "certified_artifact_nominal_factor_scale": 0.95,
+    "certified_artifact_effective_update_multiplier": 0.9025,
+    "scaling_instantiation_mismatch": true,
     "fresh_confirmation": {
       "seed100": {
         "joint_exact_accuracy": 0.8076923076923077,

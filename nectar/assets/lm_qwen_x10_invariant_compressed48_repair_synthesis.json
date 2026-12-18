@@ -1,9 +1,13 @@
 {
   "experiment": "compressed-rank continuation repair of the implementation-invariant dense correction",
-  "scope": "The post-hoc rank-48 compressed correction is continuation-trained inside its compressed parameterization across the two certified write realizations. Seed-400 is not reused because it was already inspected when post-hoc compression failed asymmetrically; seed-500 is reserved for fresh confirmation and shifted robustness.",
+  "scope": "The post-hoc rank-48 compressed correction is continuation-trained inside its compressed parameterization across the two certified write realizations. Seed-400 is not reused because it was already inspected when post-hoc compression failed asymmetrically; seed-500 is reserved for fresh confirmation and shifted robustness. A scaling audit later showed this run started from the historical effective-0.9025 artifact rather than the validation-selected linear-0.95 artifact, so it is a valid negative for that weaker instantiated state but not a decisive compressed-rank capacity test at linear 0.95.",
   "post_hoc_compression_negative": {
     "rank": 48,
     "scale": 0.95,
+    "validation_selected_effective_update_multiplier": 0.95,
+    "certified_artifact_nominal_factor_scale": 0.95,
+    "certified_artifact_effective_update_multiplier": 0.9025,
+    "scaling_instantiation_mismatch": true,
     "fresh_confirmation": {
       "seed100": {
         "joint_exact_accuracy": 0.8076923076923077,

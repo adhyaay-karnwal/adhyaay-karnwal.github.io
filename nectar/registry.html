@@ -35,7 +35,7 @@
           production-ready, or real-world cyber efficacy. Negative and partial entries are first-class evidence.
         </p>
       </section>
-      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>3</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>2</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>1</strong><span>in progress</span></div><div class="registry-count queued"><strong>1</strong><span>pre-registered · queued</span></div></section>
+      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>3</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>3</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>1</strong><span>in progress</span></div></section>
       <section class="registry-list">
       <article class="registry-card positive">
         <div class="registry-card-top">
@@ -173,21 +173,21 @@
           <div class="registry-links"><a href="assets/lm_qwen15_x20_marginalpos2_preregistration.json">pre registration</a><a href="assets/lm_qwen15_x20_marginalpos2_validation_certification_seed200_epoch6.json">validation certificate</a><a href="assets/lm_qwen15_x20_marginalpos2_confirmation_seed1400.json">fresh confirmation</a><a href="assets/lm_qwen15_x20_marginalpos2_write_update_provenance_epoch6.json">write update provenance</a><a href="assets/lm_qwen15_x20_marginalpos2_confirmation_error_structure_analysis.json">error structure analysis</a><a href="assets/lm_qwen15_x20_marginalpos2_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_qwen15_x20_marginalpos2_synthesis.json">synthesis</a><a href="assets/lm_qwen15_x20_marginalpos2.png">plot</a></div>
         </details>
       </article>
-      <article class="registry-card queued">
+      <article class="registry-card negative">
         <div class="registry-card-top">
           <div>
             <p class="registry-id">factorized-network-nonuniform-magnitude-allocation</p>
             <h2>Nonuniform action/host/edge magnitude allocation</h2>
           </div>
-          <span class="status-pill">in progress</span>
+          <span class="status-pill">fresh-confirmation negative</span>
         </div>
         <p class="registry-context">Qwen2.5-0.5B · seeded multi-host adaptive network-incident response microcosm</p>
-        <div class="registry-metrics"></div>
+        <div class="registry-metrics"><div class="registry-metric"><span>selected action type scale</span><strong>1</strong></div><div class="registry-metric"><span>selected host target scale</span><strong>0.6</strong></div><div class="registry-metric"><span>selected edge target scale</span><strong>0.6</strong></div><div class="registry-metric"><span>fresh validation pass rate</span><strong>66.4%</strong></div><div class="registry-metric"><span>fresh validation mean reward</span><strong>0.6704</strong></div><div class="registry-metric"><span>confirmation pass rate</span><strong>56.6%</strong></div><div class="registry-metric"><span>confirmation mean reward</span><strong>0.325</strong></div><div class="registry-metric"><span>confirmation availability</span><strong>79.5%</strong></div><div class="registry-metric"><span>confirmation oracle exact improvement</span><strong>0.7013</strong></div><div class="registry-metric"><span>confirmation worst capability effect nats</span><strong>-0.0411 nats</strong></div></div>
         <p class="registry-scope"><strong>Scope.</strong> Independent magnitude allocation over already trained factorized writes with fresh validation, confirmation, stochastic, and host-shift splits plus paired uniform-scale control.</p>
         <details>
           <summary>Limitations and evidence</summary>
-          <ul><li>candidate validation sweep is active on GPU</li><li>no outcome evidence yet</li></ul>
-          <div class="registry-links"><a href="assets/lm_factorized_network_nonuniform_magnitude_preregistration.json">pre registration</a><a href="assets/lm_factorized_network_nonuniform_magnitude_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_factorized_network_nonuniform_capability_corpus_overlap_audit.json">capability corpus overlap audit</a></div>
+          <ul><li>fresh validation passed strongly, but untouched deterministic confirmation failed the strict every-mode certificate because conservative mode pass/reward were 46.9%/-0.061</li><li>selective_ephemeral, selective_noncritical, and aggressive mode certificates passed</li><li>stochastic seed41201 and host-shift seeds51201/61201 were not consumed because deterministic confirmation failed</li><li>the paired uniform scale-0.5 control was not consumed because it was pre-registered only after a passing nonuniform deterministic confirmation; causal attribution to allocation therefore remains bounded</li><li>controlled small-model microcosm evidence, not real-world cyber capability</li></ul>
+          <div class="registry-links"><a href="assets/lm_factorized_network_nonuniform_magnitude_preregistration.json">pre registration</a><a href="assets/lm_factorized_network_nonuniform_magnitude_selection.json">validation selection</a><a href="assets/lm_factorized_network_nonuniform_magnitude_validation_seed23101.json">fresh validation gate</a><a href="assets/lm_factorized_network_nonuniform_magnitude_confirmation_seed31201.json">fresh confirmation</a><a href="assets/lm_factorized_network_nonuniform_magnitude_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_factorized_network_nonuniform_capability_corpus_overlap_audit.json">capability corpus overlap audit</a><a href="assets/lm_factorized_network_nonuniform_magnitude_synthesis.json">synthesis</a><a href="assets/lm_factorized_network_nonuniform_magnitude_report.png">plot</a></div>
         </details>
       </article>
       <article class="registry-card queued">
@@ -196,14 +196,14 @@
             <p class="registry-id">qwen15-x20-paired-control-third-marginal-position-iteration</p>
             <h2>Paired-control third x20 marginal-position few-for-many iteration</h2>
           </div>
-          <span class="status-pill">pre-registered · queued</span>
+          <span class="status-pill">in progress</span>
         </div>
         <p class="registry-context">Qwen2.5-1.5B · controlled twenty-operation text transformation microcosm with external deterministic scheduling</p>
         <div class="registry-metrics"></div>
         <p class="registry-scope"><strong>Scope.</strong> Paired-control continuation targeted only at isolation, application, endpoint, and insider writes, with the unchanged marginalpos2 epoch6 artifact evaluated on identical validation and confirmation contexts.</p>
         <details>
           <summary>Limitations and evidence</summary>
-          <ul><li>queued behind active nonuniform network magnitude allocation</li><li>no training or measurement has begun</li><li>behavioral seed1600 and shifted indexes18/19 remain unconsumed unless predetermined paired validation, certificate, causal-improvement, and robustness gates pass</li><li>controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability</li></ul>
+          <ul><li>epoch7 training is active on GPU after completion of the nonuniform network experiment</li><li>no paired validation, confirmation, or robustness outcome evidence yet</li><li>behavioral seed1600 and shifted indexes18/19 remain unconsumed unless predetermined paired validation, certificate, causal-improvement, and robustness gates pass</li><li>controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability</li></ul>
           <div class="registry-links"><a href="assets/lm_qwen15_x20_marginalpos3_preregistration.json">pre registration</a><a href="assets/lm_qwen15_x20_marginalpos3_split_overlap_audit.json">single query split overlap audit</a></div>
         </details>
       </article>

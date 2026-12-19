@@ -356,14 +356,39 @@
     {
       "id": "factorized-network-nonuniform-magnitude-allocation",
       "title": "Nonuniform action/host/edge magnitude allocation",
-      "status": "in_progress",
+      "status": "fresh_confirmation_negative",
       "model": "Qwen2.5-0.5B",
       "environment": "seeded multi-host adaptive network-incident response microcosm",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "selected_action_type_scale": 1.0,
+        "selected_host_target_scale": 0.6,
+        "selected_edge_target_scale": 0.6,
+        "fresh_validation_pass_rate": 0.6640625,
+        "fresh_validation_mean_reward": 0.6703671875,
+        "confirmation_pass_rate": 0.56640625,
+        "confirmation_mean_reward": 0.3250078125,
+        "confirmation_availability": 0.7949296875,
+        "confirmation_oracle_exact_improvement": 0.7012619094552861,
+        "confirmation_worst_capability_effect_nats": -0.04108196116137908,
+        "conservative_mode_confirmation_pass_rate": 0.46875,
+        "conservative_mode_confirmation_mean_reward": -0.06115625
+      },
       "evidence": [
         {
           "role": "pre_registration",
           "path": "results/lm_factorized_network_nonuniform_magnitude_preregistration.json"
+        },
+        {
+          "role": "validation_selection",
+          "path": "results/lm_factorized_network_nonuniform_magnitude_selection.json"
+        },
+        {
+          "role": "fresh_validation_gate",
+          "path": "results/lm_factorized_network_nonuniform_magnitude_validation_seed23101.json"
+        },
+        {
+          "role": "fresh_confirmation",
+          "path": "results/lm_factorized_network_nonuniform_magnitude_confirmation_seed31201.json"
         },
         {
           "role": "split_overlap_audit",
@@ -372,18 +397,29 @@
         {
           "role": "capability_corpus_overlap_audit",
           "path": "results/lm_factorized_network_nonuniform_capability_corpus_overlap_audit.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_factorized_network_nonuniform_magnitude_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_factorized_network_nonuniform_magnitude_report.png"
         }
       ],
       "scope": "Independent magnitude allocation over already trained factorized writes with fresh validation, confirmation, stochastic, and host-shift splits plus paired uniform-scale control.",
       "limitations": [
-        "candidate validation sweep is active on GPU",
-        "no outcome evidence yet"
+        "fresh validation passed strongly, but untouched deterministic confirmation failed the strict every-mode certificate because conservative mode pass/reward were 46.9%/-0.061",
+        "selective_ephemeral, selective_noncritical, and aggressive mode certificates passed",
+        "stochastic seed41201 and host-shift seeds51201/61201 were not consumed because deterministic confirmation failed",
+        "the paired uniform scale-0.5 control was not consumed because it was pre-registered only after a passing nonuniform deterministic confirmation; causal attribution to allocation therefore remains bounded",
+        "controlled small-model microcosm evidence, not real-world cyber capability"
       ]
     },
     {
       "id": "qwen15-x20-paired-control-third-marginal-position-iteration",
       "title": "Paired-control third x20 marginal-position few-for-many iteration",
-      "status": "pre_registered_queued",
+      "status": "in_progress",
       "model": "Qwen2.5-1.5B",
       "environment": "controlled twenty-operation text transformation microcosm with external deterministic scheduling",
       "headline_metrics": null,
@@ -399,8 +435,8 @@
       ],
       "scope": "Paired-control continuation targeted only at isolation, application, endpoint, and insider writes, with the unchanged marginalpos2 epoch6 artifact evaluated on identical validation and confirmation contexts.",
       "limitations": [
-        "queued behind active nonuniform network magnitude allocation",
-        "no training or measurement has begun",
+        "epoch7 training is active on GPU after completion of the nonuniform network experiment",
+        "no paired validation, confirmation, or robustness outcome evidence yet",
         "behavioral seed1600 and shifted indexes18/19 remain unconsumed unless predetermined paired validation, certificate, causal-improvement, and robustness gates pass",
         "controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability"
       ]

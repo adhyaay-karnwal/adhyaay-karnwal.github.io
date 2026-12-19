@@ -1,0 +1,49 @@
+{
+  "experiment": "Qwen2.5-0.5B corrected factorized network defender nonuniform per-module magnitude allocation",
+  "status": "fresh_confirmation_negative_robustness_untouched",
+  "candidate_count": 18,
+  "eligible_candidate_count": 8,
+  "selected_scales": {
+    "action_type": 1.0,
+    "host_target": 0.6,
+    "edge_target": 0.6
+  },
+  "selected_validation": {
+    "pass_rate": 0.5546875,
+    "mean_reward": 0.25780468749999996,
+    "mean_availability": 0.7576484375000001,
+    "oracle_exact": 0.8537318027111276,
+    "module_exact_accuracy": {
+      "action_type": 0.9438596491228071,
+      "host_target": 0.8170347003154574,
+      "edge_target": 0.9230769230769231
+    },
+    "worst_capability_effect": -0.06908064650216694,
+    "minimum_pass_delta": 0.40625
+  },
+  "fresh_evaluations": {
+    "fresh_validation_gate": {
+      "name": "fresh validation",
+      "passed": true,
+      "pass_rate": 0.6640625,
+      "mean_reward": 0.6703671875,
+      "mean_availability": 0.8092734374999999,
+      "oracle_exact_improvement": 0.6971698344933144,
+      "worst_capability_effect": -0.06908064650216694
+    },
+    "fresh_deterministic_confirmation": {
+      "name": "confirmation",
+      "passed": false,
+      "pass_rate": 0.56640625,
+      "mean_reward": 0.3250078125,
+      "mean_availability": 0.7949296875,
+      "oracle_exact_improvement": 0.7012619094552861,
+      "worst_capability_effect": -0.04108196116137908
+    }
+  },
+  "uniform_scale05_control_comparison": {
+    "available": false,
+    "reason": "nonuniform confirmation or uniform-scale control is absent"
+  },
+  "interpretation": "This tests independent write-level magnitude allocation for the already trained factorized network defender. A positive deterministic confirmation would certify the selected nonuniform artifact in this finite environment; causal attribution to magnitude allocation depends on the paired uniform-scale control. A negative would show that the trained write directions remain too entangled even when magnitudes are independently allocated."
+}

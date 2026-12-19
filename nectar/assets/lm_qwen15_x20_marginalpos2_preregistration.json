@@ -41,7 +41,10 @@
     ],
     "selection_rule": "target the four largest remaining marginal error counts because joint exactness tracks the product of marginals; leave all other writes frozen",
     "approximate_independence_upper_bound_if_targets_exact": 0.8071289369033342,
-    "disclosure": "target selection is adaptive on consumed seed1200 confirmation rows; therefore seed1400, validation offset23000, and indexes18/19 must remain untouched until their gated use"
+    "disclosure": "target selection is adaptive on consumed seed1200 confirmation rows; therefore seed1400, validation offset23000, and indexes18/19 must remain untouched until their gated use",
+    "exact_counterfactual_if_targets_exact_and_others_unchanged": "85/104 = 0.8173076923076923",
+    "seed1200_contexts_failing_solely_because_of_target_set": 20,
+    "counterfactual_interpretation": "On consumed seed1200 rows, 20 failed contexts have no non-target-write errors; this is an exact counterfactual upper bound under perfect target repair and zero collateral, stronger evidence for marginal-position allocation than the independence approximation."
   },
   "fixed_training_recipe": {
     "source_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt",

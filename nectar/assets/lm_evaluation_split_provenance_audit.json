@@ -1,6 +1,6 @@
 {
   "experiment": "evaluation split provenance audit",
-  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 are reserved for trainable-rank96 zero-shot evaluation and 14/15 for the seed300 hardening replication.",
+  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 remain unconsumed after the trainable-rank96 validation negative; 14/15 have now been consumed by the pre-registered seed300 hardening replication; 16/17 are reserved for the Qwen2.5-1.5B x20 replication.",
   "behavioral_seed_usage": {
     "100": {
       "validation_reports": [
@@ -251,6 +251,14 @@
         {
           "file": "results/lm_qwen_x10_invariant_seed200_hubs075_validation_seed100.json",
           "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_seed200_hubs075_state.pt"
+        },
+        {
+          "file": "results/lm_qwen_x10_invariant_three_realization_rank96trainable_validation_seed100.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen_x10_invariant_three_realization_rank96trainable_validation_seed100_round3to4.json",
+          "state": null
         },
         {
           "file": "results/lm_qwen_x10_invariant_three_realization_validation_seed100.json",
@@ -3145,6 +3153,10 @@
           "state": null
         },
         {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_validation.json",
+          "state": null
+        },
+        {
           "file": "results/lm_qwen_x10_seed300_correction_interface_validation.json",
           "state": null
         }
@@ -3428,6 +3440,21 @@
         {
           "file": "results/lm_qwen_x10_seed400_correction_interface_linearscale_robustness_seed600.json",
           "state": "artifacts/composed_behavior_repair/qwen_x10_seed400_correction_interface_linearscale_selected.pt"
+        }
+      ]
+    },
+    "900": {
+      "validation_reports": [],
+      "confirmation_reports": [
+        {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_confirmation_seed900.json",
+          "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+        }
+      ],
+      "other_reports": [
+        {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_robustness_seed900.json",
+          "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
         }
       ]
     },
@@ -4237,6 +4264,46 @@
         "wikitext"
       ],
       "artifact_count": 1
+    },
+    "14": {
+      "reports": [
+        {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_robustness_seed900.json",
+          "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+        }
+      ],
+      "eval_seeds": [
+        60900
+      ],
+      "domain_families": [
+        "cpython_stdlib_code",
+        "gutenberg_prose",
+        "json_family_code",
+        "stdlib_broad_code",
+        "urllib3_dependency_code",
+        "wikitext"
+      ],
+      "artifact_count": 1
+    },
+    "15": {
+      "reports": [
+        {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_robustness_seed900.json",
+          "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+        }
+      ],
+      "eval_seeds": [
+        70900
+      ],
+      "domain_families": [
+        "cpython_stdlib_code",
+        "gutenberg_prose",
+        "json_family_code",
+        "stdlib_broad_code",
+        "urllib3_dependency_code",
+        "wikitext"
+      ],
+      "artifact_count": 1
     }
   },
   "forward_reservations": [
@@ -4264,6 +4331,39 @@
       ],
       "purpose": "pre-registered replication of seed400 write-only safety hardening on the independently compiled seed300 interface",
       "name": "seed300_safety_hardening_replication",
+      "behavioral_confirmation_conflict_count": 1,
+      "domain_conflict_count": 2,
+      "behavioral_confirmation_conflicts": [
+        {
+          "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_confirmation_seed900.json",
+          "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+        }
+      ],
+      "domain_conflicts": {
+        "14": [
+          {
+            "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_robustness_seed900.json",
+            "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+          }
+        ],
+        "15": [
+          {
+            "file": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening_robustness_seed900.json",
+            "state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt"
+          }
+        ]
+      },
+      "currently_unconsumed": false
+    },
+    {
+      "status": "reserved_before_confirmation_execution",
+      "behavioral_seed": 1100,
+      "domain_indexes": [
+        16,
+        17
+      ],
+      "purpose": "fresh independent certification split for the pending Qwen2.5-1.5B x20 sparse-interface replication; amended before shard completion/confirmation so replication evidence is not reused from prior x20 or dense-interface experiments",
+      "name": "qwen15_x20_sparse_replication_fresh_certification",
       "behavioral_confirmation_conflict_count": 0,
       "domain_conflict_count": 0,
       "behavioral_confirmation_conflicts": [],

@@ -1,0 +1,59 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email continuation behavioral split overlap audit",
+  "audited_at_utc": "2026-12-19T06:30:47.495661+00:00",
+  "method": "generated 104 joint-context prompts per split with randomized printed order and independent input-section order, then computed exact prompt-set intersections",
+  "splits": {
+    "validation_seed200_offset20000": {
+      "seed": 200,
+      "offset": 20000,
+      "filter": "in_validation_joint_composition_v2",
+      "prompts": 104
+    },
+    "prior_confirmation_seed1100_offset30000": {
+      "seed": 1100,
+      "offset": 30000,
+      "filter": "in_confirmation_joint_composition_v2",
+      "prompts": 104
+    },
+    "confirmation_seed1200_offset30000": {
+      "seed": 1200,
+      "offset": 30000,
+      "filter": "in_confirmation_joint_composition_v2",
+      "prompts": 104
+    },
+    "robustness_seed1200_offset60000": {
+      "seed": 1200,
+      "offset": 60000,
+      "filter": "in_confirmation_joint_composition_v2",
+      "prompts": 104
+    },
+    "robustness_seed1200_offset70000": {
+      "seed": 1200,
+      "offset": 70000,
+      "filter": "in_confirmation_joint_composition_v2",
+      "prompts": 104
+    },
+    "validation_gate_seed200_offset21000": {
+      "seed": 200,
+      "offset": 21000,
+      "filter": "in_validation_joint_composition_v2",
+      "prompts": 104
+    },
+    "repair_selection_seed200_offset20000": {
+      "seed": 200,
+      "offset": 20000,
+      "filter": "in_validation_joint_composition_v2",
+      "prompts": 52
+    }
+  },
+  "exact_prompt_intersections": {
+    "validation_seed200_vs_confirmation_seed1200": 0,
+    "prior_confirmation_seed1100_vs_confirmation_seed1200": 0,
+    "confirmation_seed1200_vs_robustness_seed1200_offset60000": 0,
+    "robustness_seed1200_offset60000_vs_offset70000": 0,
+    "repair_selection_seed200_offset20000_vs_validation_gate_seed200_offset21000": 0,
+    "validation_gate_seed200_offset21000_vs_confirmation_seed1200": 0
+  },
+  "scope": "Exact textual disjointness does not by itself make procedurally generated splits statistically independent or unlimited; seed1200/domain18-19 remain reserved finite evidentiary resources under the continuation pre-registration.",
+  "provenance_note": "The direct validation gate was amended before continuation training to use disjoint validation offset21000 because a 104-example certificate at canonical offset20000 would contain the 52 repair-selection validation prompts. The audited offset21000 gate is exactly disjoint from those selection prompts and from seed1200 confirmation."
+}

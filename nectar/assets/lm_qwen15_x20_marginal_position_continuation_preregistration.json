@@ -1,0 +1,84 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 marginal-position few-for-many continuation",
+  "pre_registered_at_utc": "2026-12-19T08:41:29.367344+00:00",
+  "status": "pre-registered before any marginal-position continuation training; seed1200 and capability domains18/19 remain untouched",
+  "prior_result": {
+    "email_continuation_validation_certificate": "results/lm_qwen15_x20_emailcontinuation_validation_certification_seed200_epoch4.json",
+    "joint_exactness": "51/104 = 0.49038461538461536 versus predetermined 0.50 gate",
+    "mean_write_exactness": 0.9663461538461539,
+    "independent_mean": 0.9908653846153846,
+    "worst_domain_effect": 0.00010820866435201637,
+    "independence_product": 0.4983724021059707,
+    "observed_minus_product": -0.007987786721355361,
+    "interpretation": "strict validation negative, but marginal-position limited rather than interference-dominated"
+  },
+  "validation_adaptive_target_selection": {
+    "measured_at": "after email continuation validation certificate and before any new training",
+    "selected_writes": [
+      {
+        "operation": "containment",
+        "patch_index": 5,
+        "validation_errors": 12,
+        "validation_exactness": 0.8846153846153846
+      },
+      {
+        "operation": "application",
+        "patch_index": 10,
+        "validation_errors": 8,
+        "validation_exactness": 0.9230769230769231
+      },
+      {
+        "operation": "model",
+        "patch_index": 17,
+        "validation_errors": 8,
+        "validation_exactness": 0.9230769230769231
+      }
+    ],
+    "selection_rule": "target the three largest marginal error counts because joint exactness tracks the product of marginals; leave all other writes frozen",
+    "approximate_independence_upper_bound_if_targets_exact": "0.4983724021059707 / (0.8846153846153846*0.9230769230769231*0.9230769230769231) ~= 0.661"
+  },
+  "fixed_training_recipe": {
+    "source_state": "artifacts/composed_behavior_repair/qwen15_x20_emailcontinuation_state_seed200_epochs4.pt",
+    "patch_indices": [
+      5,
+      10,
+      17
+    ],
+    "operation_scale": "x20",
+    "torch_dtype": "float16",
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "learning_rate": 5e-05,
+    "batch_size": 2,
+    "variable_subset_training": true,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subset_train_examples_per_context": 8,
+    "subsets_per_size": 8,
+    "replay_count": 8,
+    "candidate_epochs": [
+      5,
+      6
+    ],
+    "epoch_offsets": "first continuation uses epoch-offset 4; second uses epoch-offset 5"
+  },
+  "selection_rule": "Merge target-write rows with the epoch4 cumulative validation rows and pre-repair rows for never-repaired operations. Epoch4 is ineligible as a new candidate. Among epoch5/6 candidates with worst validation capability effect at least -0.1 nats and independent mean/min within 0.05 of the epoch3 reference used in the email continuation, maximize independence product, then mean exactness, then minimum exactness. If neither is eligible, close as validation negative without confirmation.",
+  "fresh_validation_gate": {
+    "split": "validation seed200 offset22000",
+    "examples": 104,
+    "joint_threshold": 0.55,
+    "reason": "offset21000 was consumed by the email-continuation certificate; offset22000 is reserved now as the next validation gate, while the stricter 55% threshold protects the finite seed1200 confirmation split against validation-to-confirmation degradation",
+    "other_thresholds": "mean write exactness at least 0.9, minimum majority-normalized accuracy at least 0.5, independent retention within 0.05, worst domain effect at least -0.1"
+  },
+  "confirmation_rule": "Only if the offset22000 validation certificate passes, evaluate untouched behavioral seed1200 (104 examples) with the original predetermined joint threshold 0.40. If confirmation fails, do not consume shifted capability indexes18/19. Consume those indexes only after behavioral confirmation passes.",
+  "honest_negative_rule": "Publish the outcome even if validation or confirmation fails. Do not silently alter target writes, thresholds, or training recipe after inspecting validation outcomes; any further iteration requires another explicit amendment."
+}

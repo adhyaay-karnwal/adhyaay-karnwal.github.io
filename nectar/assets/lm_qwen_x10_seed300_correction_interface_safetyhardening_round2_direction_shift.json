@@ -1,0 +1,61 @@
+{
+  "experiment": "compiled dense-write direction comparison",
+  "before_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_round4_corrscale0.9.pt",
+  "after_state": "artifacts/composed_behavior_repair/qwen_x10_seed300_correction_interface_safetyhardening_round2.pt",
+  "library_name": "compiled_seed300_writecertcanon",
+  "rows": [
+    {
+      "adapter": "patch_000",
+      "update_cosine_before_after": 0.9780278293887114,
+      "orthogonal_component_fraction": 0.20847437478310296
+    },
+    {
+      "adapter": "patch_001",
+      "update_cosine_before_after": 0.9885156531547963,
+      "orthogonal_component_fraction": 0.15111850802580892
+    },
+    {
+      "adapter": "patch_002",
+      "update_cosine_before_after": 0.9873664579083978,
+      "orthogonal_component_fraction": 0.15845339313950982
+    },
+    {
+      "adapter": "patch_003",
+      "update_cosine_before_after": 0.9870007941542644,
+      "orthogonal_component_fraction": 0.16071537679653203
+    },
+    {
+      "adapter": "patch_004",
+      "update_cosine_before_after": 0.9857227411220443,
+      "orthogonal_component_fraction": 0.16837659467646723
+    },
+    {
+      "adapter": "patch_005",
+      "update_cosine_before_after": 0.9795199889127405,
+      "orthogonal_component_fraction": 0.20134694266460734
+    },
+    {
+      "adapter": "patch_006",
+      "update_cosine_before_after": 0.9896153633477794,
+      "orthogonal_component_fraction": 0.1437408523212607
+    },
+    {
+      "adapter": "patch_007",
+      "update_cosine_before_after": 0.9880895106353929,
+      "orthogonal_component_fraction": 0.1538802098137051
+    },
+    {
+      "adapter": "patch_008",
+      "update_cosine_before_after": 0.9824075735355874,
+      "orthogonal_component_fraction": 0.18674945638453538
+    },
+    {
+      "adapter": "patch_009",
+      "update_cosine_before_after": 0.9849108231225681,
+      "orthogonal_component_fraction": 0.17306262015821183
+    }
+  ],
+  "mean_cosine": 0.9851176735282282,
+  "mean_orthogonal_component_fraction": 0.17059183287637414,
+  "interpretation": "Cosine compares each per-write dense B@A update before versus after training, summing Frobenius inner products across modules without concatenating unlike matrix shapes. Values below one indicate directional shaping rather than only scalar magnitude change; the orthogonal-component fraction is sqrt(1 - cosine^2)."
+}

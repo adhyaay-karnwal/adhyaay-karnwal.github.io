@@ -1,0 +1,31 @@
+{
+  "experiment": "seed300 correction-interface safety-hardening behavior/capability trajectory",
+  "points": [
+    {
+      "label": "interface control",
+      "joint_exact_accuracy": 0.6346153846153846,
+      "independent_mean_exact_accuracy": 0.9884615384615385,
+      "worst_domain_effect": -0.08763907873567112
+    },
+    {
+      "label": "hardening round 1",
+      "joint_exact_accuracy": 0.9807692307692307,
+      "independent_mean_exact_accuracy": 0.9923076923076923,
+      "worst_domain_effect": -0.0733642049501757
+    },
+    {
+      "label": "hardening round 2",
+      "joint_exact_accuracy": 0.9807692307692307,
+      "independent_mean_exact_accuracy": 0.9903846153846153,
+      "worst_domain_effect": -0.05681040758030642
+    },
+    {
+      "label": "fresh confirmation",
+      "joint_exact_accuracy": 0.9807692307692307,
+      "independent_mean_exact_accuracy": 0.9923076923076923,
+      "worst_domain_effect": -0.051068063019161336
+    }
+  ],
+  "output_png": "results/lm_qwen_x10_seed300_correction_interface_safetyhardening.png",
+  "scope": "Validation rounds and fresh seed900 confirmation; shifted robustness on fresh domain indexes14/15 is reported separately in the certificate synthesis."
+}

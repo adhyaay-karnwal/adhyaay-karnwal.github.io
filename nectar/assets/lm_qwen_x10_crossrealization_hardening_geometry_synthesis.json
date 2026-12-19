@@ -1,0 +1,36 @@
+{
+  "experiment": "cross-realization correction-interface hardening geometry replication",
+  "seed400": {
+    "path": "results/lm_qwen_x10_seed400_correction_interface_safetyhardening_direction_structure.json",
+    "base_pair_mean": 0.39802940841945933,
+    "base_other_mean": 0.037422534557923715,
+    "delta_pair_mean": 0.501929246415449,
+    "delta_other_mean": 0.12159949876752454,
+    "residual_pair_mean": 0.4871207076435301,
+    "residual_other_mean": 0.10877090668234597
+  },
+  "seed300": {
+    "path": "results/lm_qwen_x10_seed300_correction_interface_hardening_direction_round2.json",
+    "base_pair_mean": 0.3926762660812182,
+    "base_other_mean": 0.036500248296603255,
+    "delta_pair_mean": 0.5066473129930367,
+    "delta_other_mean": 0.11137239846575256,
+    "residual_pair_mean": 0.4913036071769417,
+    "residual_other_mean": 0.09802461368906475
+  },
+  "pairwise_crossrealization_correlations": {
+    "preexisting_write_geometry": {
+      "pearson_correlation": 0.9926485778780229,
+      "pair_count": 45
+    },
+    "hardening_delta_geometry": {
+      "pearson_correlation": 0.9905039884114945,
+      "pair_count": 45
+    },
+    "residual_delta_geometry": {
+      "pearson_correlation": 0.9921745009430242,
+      "pair_count": 45
+    }
+  },
+  "interpretation_scope": "Both realizations were compiled against the same frozen correction interface. High cross-realization correlation therefore supports a stable interface-induced write geometry, not proof that semantic family channels are the causal unit. Pairwise correlations exclude diagonal self-alignment. Residual metrics remove each delta's own-direction attenuation component; causal ablation controls remain necessary."
+}

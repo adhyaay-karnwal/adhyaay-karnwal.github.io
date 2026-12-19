@@ -75,5 +75,11 @@
     "rule": "If the nonuniform artifact passes fresh validation gate seed23101 and enters confirmation seed31201, also evaluate the already trained strict uniform scale-0.5 artifact on the same confirmation incidents as a paired same-weights control. The control is not a new selection dimension and cannot alter the predetermined certificate outcome. Compare incident-level pass outcomes by (operating_mode, incident_id) with exact McNemar and report paired bootstrap intervals for reward/availability differences as diagnostics.",
     "control_output": "results/lm_factorized_network_uniform05_control_confirmation_seed31201.json",
     "interpretation_caution": "A positive nonuniform certificate alone does not prove that nonuniform allocation caused the improvement; the paired uniform control is required for that causal comparison. A uniform-control pass would instead suggest split noise or insensitive certificate margins."
+  },
+  "implementation_diagnostic_amendment": {
+    "amended_at_utc": "2026-12-19T12:35:23.285513+00:00",
+    "status": "before any nonuniform per-module magnitude measurement",
+    "rule": "Candidate rows additionally record validation module-level exactness for action_type, host_target, and edge_target as interpretive diagnostics. These fields do not change the pre-registered eligibility or selection rule.",
+    "selection_effect": "none"
   }
 }

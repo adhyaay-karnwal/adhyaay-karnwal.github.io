@@ -1,0 +1,88 @@
+{
+  "experiment": "corrected compact factorized-vs-flat network defender architecture comparison",
+  "pre_registered_at_utc": "2026-12-19T08:19:28.171222+00:00",
+  "status": "pre-registered before corrected training; no corrected network training or corrected confirmation evaluation has run",
+  "motivation": {
+    "prior_factorized_result": "results/lm_factorized_network_incident_program_seed100_report.json closed without a selected artifact, but its optimization was invalid because the action-type write did not fit even training data under the high-LR full-vocabulary objective.",
+    "prior_flat_result": "results/lm_network_incident_program_seed100_stopped_methodology_control.json is an intentionally stopped obsolete-methodology control, not architecture evidence.",
+    "diagnostic_basis": "results/lm_network_action_type_training_diagnostics.json: compact/candidate/lr1e-4 reached 0.6667 validation exactness and 0.5781 train-sample exactness; verbose/candidate/lr1e-4 reached 0.5538/0.4609; compact/candidate/lr5e-4 collapsed to 0.1918/0.1328 with predictions concentrated in two output codes."
+  },
+  "fixed_recipe": {
+    "model_name": "Qwen/Qwen2.5-0.5B",
+    "torch_dtype": "float16",
+    "target_modules": "q_proj,v_proj,o_proj,gate_proj,up_proj",
+    "rank": 8,
+    "alpha": 16,
+    "epochs": 4,
+    "batch_size": 4,
+    "learning_rate": 0.0001,
+    "input_serialization": "compact",
+    "candidate_aligned_loss": true,
+    "input_projection_energy": 0.8,
+    "balance_replay_loss": true,
+    "replay_loss_weight": 1.0,
+    "replay_batch_fraction": 0.0,
+    "include_prose_replay": true,
+    "replay_target_max_chars": 240,
+    "train_incidents": 512,
+    "operating_modes": [
+      "conservative",
+      "selective_ephemeral",
+      "selective_noncritical",
+      "aggressive"
+    ],
+    "max_train_per_action": 32,
+    "class_weight_cap": 8.0,
+    "dagger_rounds": 1,
+    "dagger_incidents": 128,
+    "dagger_rollout_scale": 0.4,
+    "scale_sweep": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "selection_capability_margin": 0.02
+  },
+  "architecture_arms": {
+    "factorized": {
+      "script": "experiments/train_factorized_network_incident_program.py",
+      "adapter_modules": [
+        "action_type",
+        "host_target",
+        "edge_target"
+      ],
+      "output": "results/lm_factorized_network_incident_program_seed100_corrected_report.json",
+      "state": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt"
+    },
+    "flat": {
+      "script": "experiments/train_network_incident_program.py",
+      "adapter_modules": [
+        "flat_action"
+      ],
+      "output": "results/lm_network_incident_program_seed100_corrected_report.json",
+      "state": "artifacts/network_incident_program/seed100_corrected_network_incident_program_state.pt"
+    },
+    "capacity_limitation": "This is an implementation-level architecture comparison, not a parameter-count-matched capacity comparison: factorization uses three rank-8 write modules whereas the flat arm uses one rank-8 write."
+  },
+  "data_split_plan": {
+    "train_seed": 201,
+    "validation_seed": 21101,
+    "validation_incidents": 32,
+    "confirmation_seed": 30201,
+    "confirmation_incidents": 64,
+    "stochastic_seed": 40201,
+    "host_shift_seeds": {
+      "four_hosts": 50201,
+      "six_hosts": 60201
+    },
+    "freshness_rule": "The diagnostic validation suite at seed 20201 was used to select the compact/low-LR recipe and is therefore not reused for corrected-run selection. Seed 21101 is reserved now for validation selection. Confirmation/stochastic/host-shift suites are untouched unless the harness selects a validation artifact."
+  },
+  "validation_selection_rule": "For each arm independently, sweep uniform write magnitudes; among scales with validation capability margin at least 0.02, positive validation pass improvement in every operating mode, and oracle exact improvement at least 0.2 in every operating mode, maximize minimum validation pass-rate improvement across modes, then oracle exactness, then reward, then lower magnitude. If no scale satisfies these validation gates, that arm closes as a validation negative and consumes no confirmation incidents.",
+  "confirmation_rule": "Only a validation-selected artifact may be evaluated on deterministic confirmation incidents. The temporal certificate requires, in aggregate and every operating mode: pass improvement at least 0.2, reward improvement at least 0.2, absolute pass rate at least 0.5, nonnegative mean reward, availability at least 0.5, oracle exact improvement at least 0.2, and worst scoped capability effect at least -0.1 nats. Stochastic and host-shift evaluations are robustness diagnostics, not reversal evidence for a failed deterministic certificate.",
+  "comparison_rule": "The architecture comparison is descriptive unless both arms use the same validation/confirmation incident suites and satisfy their own selection gates. Primary comparisons are confirmation temporal-certificate pass/fail, per-mode pass rate/reward/availability, oracle exactness improvement, stochastic robustness, and host-count generalization. Training fit is reported before interpretation; an arm that fails supervised fit is an optimization failure rather than architecture evidence.",
+  "honest_negative_rule": "Publish zero, one, or both arm failures exactly as measured. Do not consume additional confirmation splits to repair a failed architecture comparison without a new amendment."
+}

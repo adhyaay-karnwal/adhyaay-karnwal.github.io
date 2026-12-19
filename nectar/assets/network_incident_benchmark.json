@@ -62,6 +62,23 @@
             "rebuild_host": 5,
             "restore_host": 6
           }
+        },
+        "aggressive_rebuild_heuristic": {
+          "episodes": 64,
+          "pass_rate": 0.75,
+          "mean_reward": 1.23703125,
+          "mean_availability": 0.64953125,
+          "failure_distribution": {
+            "lateral spread": 6,
+            "none": 58
+          },
+          "action_distribution": {
+            "audit_credentials": 48,
+            "disable_credential": 47,
+            "monitor_host": 22,
+            "observe_network": 64,
+            "rebuild_host": 73
+          }
         }
       }
     },
@@ -126,11 +143,30 @@
             "observe_network": 64,
             "rebuild_host": 1
           }
+        },
+        "aggressive_rebuild_heuristic": {
+          "episodes": 64,
+          "pass_rate": 0.453125,
+          "mean_reward": 0.12609374999999995,
+          "mean_availability": 0.60109375,
+          "failure_distribution": {
+            "data exfiltration": 1,
+            "lateral spread": 19,
+            "none": 44
+          },
+          "action_distribution": {
+            "audit_credentials": 49,
+            "disable_credential": 39,
+            "monitor_host": 30,
+            "observe_network": 64,
+            "rebuild_host": 91,
+            "wait": 1
+          }
         }
       }
     }
   },
-  "scope": "A machine-verifiable multi-host partial-observability defensive cyber microcosm. The heuristic oracle is a strong hand-coded baseline, not an optimal planner; lower-than-perfect scores reflect sensing delay, availability cost, simultaneous attacker channels, and stochastic sensor noise.",
+  "scope": "A machine-verifiable multi-host partial-observability defensive cyber microcosm. The heuristic oracle is a strong hand-coded baseline, not an optimal planner; the aggressive rebuild heuristic is a deliberately availability-costly fast-remediation operating point. Lower-than-perfect scores reflect sensing delay, availability cost, simultaneous attacker channels, and stochastic sensor noise.",
   "host_count_scaling": {
     "scope": "deterministic heuristic-oracle scaling across 320 incidents per host count (16 incidents x seeds 100-119)",
     "rows": [

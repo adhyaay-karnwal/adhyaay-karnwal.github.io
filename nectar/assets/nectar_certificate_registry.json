@@ -590,10 +590,32 @@
     {
       "id": "factorized-network-targetcap64-supervision-allocation",
       "title": "Paired-control target-cap-64 supervision allocation",
-      "status": "pre_registered_queued",
+      "status": "fresh_validation_negative_confirmation_untouched",
       "model": "Qwen2.5-0.5B",
       "environment": "seeded multi-host adaptive network-incident response microcosm",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "candidate_action_type_scale": 0.75,
+        "candidate_host_target_scale": 0.6,
+        "candidate_edge_target_scale": 0.6,
+        "validation_control_pass_rate": 0.671875,
+        "validation_candidate_pass_rate": 0.6640625,
+        "paired_validation_pass_difference": -0.0078125,
+        "paired_validation_control_passed": 86,
+        "paired_validation_candidate_passed": 85,
+        "paired_validation_total": 128,
+        "paired_conservative_pass_difference": 0.0,
+        "paired_conservative_control_passed": 18,
+        "paired_conservative_candidate_passed": 18,
+        "paired_conservative_total": 32,
+        "paired_conservative_mcnemar_exact_two_sided_p": 1.0,
+        "candidate_certificate_passed": true,
+        "candidate_oracle_exact_accuracy": 0.7997609774676158,
+        "candidate_worst_capability_effect_nats": -0.07931107741135834,
+        "paired_validation_gate_passed": false,
+        "confirmation_split_consumed": false,
+        "robustness_consumed": false,
+        "paired_control_targetcap64_allocation_certified": false
+      },
       "evidence": [
         {
           "role": "pre_registration",
@@ -610,15 +632,39 @@
         {
           "role": "dependency_closure",
           "path": "results/lm_factorized_network_targetcap64_dependency_closure.json"
+        },
+        {
+          "role": "training_report",
+          "path": "results/lm_factorized_network_targetcap64_training_report.json"
+        },
+        {
+          "role": "magnitude_selection",
+          "path": "results/lm_factorized_network_targetcap64_magnitude_selection.json"
+        },
+        {
+          "role": "validation_control",
+          "path": "results/lm_factorized_network_targetcap64_validation_control_seed33101.json"
+        },
+        {
+          "role": "validation_candidate",
+          "path": "results/lm_factorized_network_targetcap64_validation_candidate_seed33101.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_factorized_network_targetcap64_allocation_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_factorized_network_targetcap64_allocation.png"
         }
       ],
-      "scope": "Pre-registered paired comparison of the existing cap32 factorized network defender against a candidate whose only intentional training-data difference is target cap64, with independent magnitude selection confined to consumed validation seed21101 and fresh paired validation/confirmation seeds33101/33201.",
+      "scope": "Completed paired target-supervision allocation comparison in the controlled small-model network microcosm. The control is the already trained cap32 factorized artifact at its validation-selected magnitudes; the candidate differs only in the pre-registered target cap and its own consumed-validation magnitude selection. This is not real-world cyber capability.",
       "limitations": [
-        "queued behind the active x20 marginalpos3 pipeline, the consumed-validation target-error diagnostic, and the conditionally activated higher-priority marginalpos4 repair; no cap64 behavioral measurement has been consumed",
-        "pre-measurement amendments are explicitly recorded for the confirmation urllib3 window and expanded incident-split audit scope",
-        "positive causal claims require candidate certificate pass plus conservative-mode McNemar-significant improvement on identical fresh incidents",
+        "fresh validation is a strict causal negative: candidate certificate pass did not yield the required conservative-mode improvement, so confirmation seed33201 and robustness seeds were not consumed",
+        "not a compute-or-update-count-matched comparison: raising the target cap intentionally increases target supervision examples and therefore gradient-update exposure per fixed epoch",
+        "the intervention combines target-cap allocation with independent magnitude selection, so even a positive would not isolate cap size from optimization exposure",
+        "candidate magnitude selection used consumed validation seed21101 and is disclosed",
         "controlled small-model microcosm evidence only, not real-world cyber capability",
-        "not a compute-or-update-count-matched comparison: raising the target cap intentionally increases target supervision examples and therefore gradient-update exposure per fixed epoch, so a positive result supports the combined supervision-allocation intervention rather than isolating cap size from optimization compute",
         "operational queue race disclosed before behavioral measurement: a transient marginalpos4 preflight-failure marker briefly started initial targetcap64 training; the process was killed before any behavioral measurement, recipe/splits/gates unchanged, and the watcher was corrected"
       ]
     },

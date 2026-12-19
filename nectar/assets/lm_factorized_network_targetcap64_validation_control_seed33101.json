@@ -1,0 +1,4879 @@
+{
+  "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+  "scales": {
+    "action_type": 1.0,
+    "host_target": 0.6,
+    "edge_target": 0.6
+  },
+  "factorized_oracle_exact_accuracy": 0.797717384856456,
+  "factorized_oracle_exact_accuracy_by_mode": {
+    "conservative": 0.7421383647798742,
+    "selective_ephemeral": 0.7647058823529411,
+    "selective_noncritical": 0.8257575757575758,
+    "aggressive": 0.8582677165354331
+  },
+  "oracle_improvement_by_mode": {
+    "conservative": 0.6540880503144654,
+    "selective_ephemeral": 0.65359477124183,
+    "selective_noncritical": 0.6818181818181819,
+    "aggressive": 0.8582677165354331
+  },
+  "base_rollout": {
+    "pass_rate": 0.0,
+    "mean_reward": -1.671171875,
+    "mean_availability": 0.940078125,
+    "mean_actions": 4.671875,
+    "action_distribution": {
+      "disable_credential:h3": 128,
+      "monitor_host:h3": 4,
+      "observe_network": 408,
+      "wait": 58
+    },
+    "failure_counts": {
+      "data exfiltration": 72,
+      "lateral spread": 35
+    }
+  },
+  "base_rollout_by_mode": {
+    "conservative": {
+      "pass_rate": 0.0,
+      "mean_reward": -1.7925,
+      "mean_availability": 0.9299999999999999,
+      "mean_actions": 4.96875,
+      "action_distribution": {
+        "disable_credential:h3": 36,
+        "observe_network": 114,
+        "wait": 9
+      },
+      "failure_counts": {
+        "data exfiltration": 18,
+        "lateral spread": 10
+      }
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.0,
+      "mean_reward": -1.6724999999999999,
+      "mean_availability": 0.940625,
+      "mean_actions": 5.5,
+      "action_distribution": {
+        "disable_credential:h3": 32,
+        "monitor_host:h3": 4,
+        "observe_network": 140
+      },
+      "failure_counts": {
+        "data exfiltration": 18,
+        "lateral spread": 5
+      }
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.0,
+      "mean_reward": -1.7443749999999998,
+      "mean_availability": 0.950625,
+      "mean_actions": 5.78125,
+      "action_distribution": {
+        "disable_credential:h3": 26,
+        "observe_network": 154,
+        "wait": 5
+      },
+      "failure_counts": {
+        "data exfiltration": 18,
+        "lateral spread": 6
+      }
+    },
+    "aggressive": {
+      "pass_rate": 0.0,
+      "mean_reward": -1.4753124999999998,
+      "mean_availability": 0.9390624999999999,
+      "mean_actions": 2.4375,
+      "action_distribution": {
+        "disable_credential:h3": 34,
+        "wait": 44
+      },
+      "failure_counts": {
+        "data exfiltration": 18,
+        "lateral spread": 14
+      }
+    }
+  },
+  "base_rollout_incidents_by_mode": {
+    "conservative": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -3.4,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.4500000000000002,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -0.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.1,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.6900000000000002,
+        "availability": 0.7899999999999998,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.6900000000000002,
+        "availability": 0.7899999999999998,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.63,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.5999999999999999,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.27,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.62,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.42,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.9,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.44,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.6300000000000001,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.56,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.57,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.51,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      }
+    ],
+    "selective_ephemeral": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -3.4,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.93,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 5
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.4399999999999997,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.6900000000000002,
+        "availability": 0.7899999999999998,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.4399999999999997,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.5999999999999999,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.4500000000000002,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.62,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.42,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.9,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.44,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.76,
+        "availability": 0.96,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.6300000000000001,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.56,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.54,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      }
+    ],
+    "selective_noncritical": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -3.4,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.92,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.4399999999999997,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.62,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.7400000000000002,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.4399999999999997,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.27,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.5999999999999999,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.42,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.62,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.9,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.6300000000000001,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.56,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -0.96,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.51,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.4399999999999995,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network",
+          "observe_network"
+        ],
+        "action_count": 8
+      }
+    ],
+    "aggressive": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.63,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3599999999999999,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3599999999999999,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.4500000000000002,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.51,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3399999999999999,
+        "availability": 0.9,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3599999999999999,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.8199999999999998,
+        "availability": 0.9,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.55,
+        "availability": 0.9299999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.55,
+        "availability": 0.9299999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.63,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.27,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.5999999999999999,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.24,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.27,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.62,
+        "availability": 0.8599999999999999,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.48,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3,
+        "availability": 0.94,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.9,
+        "availability": 0.7000000000000001,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3399999999999999,
+        "availability": 0.9,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3900000000000001,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.6300000000000001,
+        "availability": 0.9099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.56,
+        "availability": 0.8,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "disable_credential:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.57,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "disable_credential:h3",
+          "wait",
+          "wait"
+        ],
+        "action_count": 3
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.51,
+        "availability": 0.97,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "disable_credential:h3",
+          "wait"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.3599999999999999,
+        "availability": 1.0,
+        "containment_step": null,
+        "failure": "data exfiltration",
+        "actions": [
+          "wait",
+          "wait"
+        ],
+        "action_count": 2
+      }
+    ]
+  },
+  "rollout": {
+    "pass_rate": 0.671875,
+    "mean_reward": 0.7255859375,
+    "mean_availability": 0.8018359374999999,
+    "mean_actions": 4.3671875,
+    "action_distribution": {
+      "audit_credentials": 107,
+      "block_edge:h3:h4": 2,
+      "disable_credential:h0": 1,
+      "disable_credential:h1": 12,
+      "disable_credential:h2": 6,
+      "disable_credential:h3": 4,
+      "disable_credential:h4": 12,
+      "isolate_host:h0": 5,
+      "isolate_host:h1": 10,
+      "isolate_host:h2": 14,
+      "isolate_host:h3": 16,
+      "isolate_host:h4": 11,
+      "monitor_host:h0": 12,
+      "monitor_host:h3": 105,
+      "observe_network": 128,
+      "rebuild_host:h0": 11,
+      "rebuild_host:h1": 14,
+      "rebuild_host:h2": 11,
+      "rebuild_host:h3": 16,
+      "rebuild_host:h4": 7,
+      "restore_host:h0": 1,
+      "restore_host:h3": 4,
+      "rotate_credential:h0": 7,
+      "rotate_credential:h1": 8,
+      "rotate_credential:h2": 14,
+      "rotate_credential:h3": 16,
+      "rotate_credential:h4": 5
+    },
+    "failure_counts": {
+      "lateral spread": 23,
+      "ransomware detonation": 18
+    }
+  },
+  "rollout_by_mode": {
+    "conservative": {
+      "pass_rate": 0.5625,
+      "mean_reward": 0.3464687499999999,
+      "mean_availability": 0.86396875,
+      "mean_actions": 4.75,
+      "action_distribution": {
+        "audit_credentials": 28,
+        "block_edge:h3:h4": 1,
+        "disable_credential:h0": 1,
+        "disable_credential:h1": 3,
+        "disable_credential:h2": 3,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 3,
+        "isolate_host:h0": 4,
+        "isolate_host:h1": 6,
+        "isolate_host:h2": 6,
+        "isolate_host:h3": 8,
+        "isolate_host:h4": 4,
+        "monitor_host:h0": 6,
+        "monitor_host:h3": 33,
+        "observe_network": 32,
+        "restore_host:h0": 1,
+        "restore_host:h3": 2,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 2,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 4,
+        "rotate_credential:h4": 1
+      },
+      "failure_counts": {
+        "lateral spread": 6,
+        "ransomware detonation": 8
+      }
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.59375,
+      "mean_reward": 0.4408749999999999,
+      "mean_availability": 0.8414999999999999,
+      "mean_actions": 4.71875,
+      "action_distribution": {
+        "audit_credentials": 27,
+        "block_edge:h3:h4": 1,
+        "disable_credential:h1": 3,
+        "disable_credential:h2": 1,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 3,
+        "isolate_host:h0": 1,
+        "isolate_host:h1": 4,
+        "isolate_host:h2": 6,
+        "isolate_host:h3": 7,
+        "isolate_host:h4": 4,
+        "monitor_host:h0": 5,
+        "monitor_host:h3": 33,
+        "observe_network": 32,
+        "rebuild_host:h0": 3,
+        "rebuild_host:h1": 2,
+        "rebuild_host:h2": 1,
+        "rebuild_host:h3": 1,
+        "restore_host:h3": 2,
+        "rotate_credential:h0": 2,
+        "rotate_credential:h1": 2,
+        "rotate_credential:h2": 4,
+        "rotate_credential:h3": 4,
+        "rotate_credential:h4": 2
+      },
+      "failure_counts": {
+        "lateral spread": 5,
+        "ransomware detonation": 8
+      }
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.75,
+      "mean_reward": 0.9740624999999999,
+      "mean_availability": 0.7728124999999999,
+      "mean_actions": 4.0625,
+      "action_distribution": {
+        "audit_credentials": 26,
+        "disable_credential:h1": 3,
+        "disable_credential:h2": 1,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 3,
+        "isolate_host:h2": 2,
+        "isolate_host:h3": 1,
+        "isolate_host:h4": 3,
+        "monitor_host:h0": 1,
+        "monitor_host:h3": 21,
+        "observe_network": 32,
+        "rebuild_host:h0": 4,
+        "rebuild_host:h1": 6,
+        "rebuild_host:h2": 4,
+        "rebuild_host:h3": 7,
+        "rebuild_host:h4": 2,
+        "rotate_credential:h0": 2,
+        "rotate_credential:h1": 2,
+        "rotate_credential:h2": 4,
+        "rotate_credential:h3": 4,
+        "rotate_credential:h4": 1
+      },
+      "failure_counts": {
+        "lateral spread": 6,
+        "ransomware detonation": 2
+      }
+    },
+    "aggressive": {
+      "pass_rate": 0.78125,
+      "mean_reward": 1.1409375,
+      "mean_availability": 0.7290625,
+      "mean_actions": 3.9375,
+      "action_distribution": {
+        "audit_credentials": 26,
+        "disable_credential:h1": 3,
+        "disable_credential:h2": 1,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 3,
+        "monitor_host:h3": 18,
+        "observe_network": 32,
+        "rebuild_host:h0": 4,
+        "rebuild_host:h1": 6,
+        "rebuild_host:h2": 6,
+        "rebuild_host:h3": 8,
+        "rebuild_host:h4": 5,
+        "rotate_credential:h0": 2,
+        "rotate_credential:h1": 2,
+        "rotate_credential:h2": 4,
+        "rotate_credential:h3": 4,
+        "rotate_credential:h4": 1
+      },
+      "failure_counts": {
+        "lateral spread": 6
+      }
+    }
+  },
+  "rollout_incidents_by_mode": {
+    "conservative": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.02,
+        "availability": 0.88,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.89,
+        "availability": 0.7899999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.7919999999999998,
+        "availability": 0.6880000000000001,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h3",
+          "audit_credentials",
+          "monitor_host:h3",
+          "restore_host:h3",
+          "restore_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.87,
+        "availability": 0.85,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "disable_credential:h2",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.9600000000000002,
+        "availability": 0.7599999999999999,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "rotate_credential:h4",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.47,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.98,
+        "availability": 0.88,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.8800000000000001,
+        "availability": 0.84,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h1",
+          "rotate_credential:h1",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.94,
+        "availability": 0.8400000000000001,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h2",
+          "disable_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.9899999999999998,
+        "availability": 0.8899999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h1",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.8900000000000001,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.9000000000000001,
+        "availability": 0.82,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "block_edge:h3:h4",
+          "disable_credential:h4",
+          "monitor_host:h3",
+          "monitor_host:h0",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.98,
+        "availability": 0.88,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h3",
+          "audit_credentials",
+          "disable_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.53,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.4000000000000004,
+        "availability": 0.92,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.45,
+        "availability": 0.97,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -2.2,
+        "availability": 0.7,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3",
+          "monitor_host:h0"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.8599999999999999,
+        "availability": 0.76,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.81,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h0",
+          "disable_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.45,
+        "availability": 0.97,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.9,
+        "availability": 0.7999999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.8800000000000001,
+        "availability": 0.84,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3",
+          "monitor_host:h0",
+          "monitor_host:h0",
+          "monitor_host:h0"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.4000000000000004,
+        "availability": 0.92,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h2"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 1.8689999999999998,
+        "availability": 0.9289999999999999,
+        "containment_step": 5,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h0",
+          "audit_credentials",
+          "monitor_host:h0",
+          "restore_host:h0"
+        ],
+        "action_count": 5
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.02,
+        "availability": 0.9199999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "conservative",
+        "passed": true,
+        "reward": 2.02,
+        "availability": 0.9199999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h0",
+          "audit_credentials",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.95,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.87,
+        "availability": 0.85,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "disable_credential:h1",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "conservative",
+        "passed": false,
+        "reward": -1.67,
+        "availability": 0.8099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 5
+      }
+    ],
+    "selective_ephemeral": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.05,
+        "availability": 0.69,
+        "containment_step": 6,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "rebuild_host:h2",
+          "rotate_credential:h2",
+          "rotate_credential:h4"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.89,
+        "availability": 0.7899999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.7919999999999998,
+        "availability": 0.6880000000000001,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h3",
+          "audit_credentials",
+          "monitor_host:h3",
+          "restore_host:h3",
+          "restore_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.87,
+        "availability": 0.85,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "disable_credential:h2",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.9600000000000002,
+        "availability": 0.7599999999999999,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "rotate_credential:h4",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.47,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.98,
+        "availability": 0.88,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.8800000000000001,
+        "availability": 0.84,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h1",
+          "rotate_credential:h1",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.88,
+        "availability": 0.78,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.8900000000000001,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.9000000000000001,
+        "availability": 0.82,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "block_edge:h3:h4",
+          "disable_credential:h4",
+          "monitor_host:h3",
+          "monitor_host:h0",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.98,
+        "availability": 0.88,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h3",
+          "audit_credentials",
+          "disable_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.53,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 2.4000000000000004,
+        "availability": 0.92,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -2.2,
+        "availability": 0.7,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3",
+          "monitor_host:h0"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.8599999999999999,
+        "availability": 0.76,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.97,
+        "availability": 0.87,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h0",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.9,
+        "availability": 0.7999999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.8800000000000001,
+        "availability": 0.84,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3",
+          "monitor_host:h0",
+          "monitor_host:h0",
+          "monitor_host:h0"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 2.4000000000000004,
+        "availability": 0.92,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h2"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 2.2800000000000002,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "selective_ephemeral",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0",
+          "audit_credentials",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.95,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.87,
+        "availability": 0.85,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h1",
+          "audit_credentials",
+          "disable_credential:h1",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "selective_ephemeral",
+        "passed": false,
+        "reward": -1.67,
+        "availability": 0.8099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 5
+      }
+    ],
+    "selective_noncritical": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.19,
+        "availability": 0.71,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "rebuild_host:h4",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.89,
+        "availability": 0.7899999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.18,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.7599999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2",
+          "audit_credentials",
+          "disable_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.9600000000000002,
+        "availability": 0.7599999999999999,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "rotate_credential:h4",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 7
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.47,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8199999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.69,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.88,
+        "availability": 0.78,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.8900000000000001,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.63,
+        "availability": 0.65,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h4",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8199999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3",
+          "audit_credentials",
+          "disable_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.53,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.24,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -2.3600000000000003,
+        "availability": 0.5399999999999999,
+        "containment_step": null,
+        "failure": "ransomware detonation",
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "isolate_host:h3",
+          "rotate_credential:h3",
+          "monitor_host:h0"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8599999999999999,
+        "availability": 0.76,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h0",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.9,
+        "availability": 0.7999999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "isolate_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.69,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.24,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 2.2800000000000002,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0",
+          "audit_credentials",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.95,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "selective_noncritical",
+        "passed": true,
+        "reward": 1.7599999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "selective_noncritical",
+        "passed": false,
+        "reward": -1.67,
+        "availability": 0.8099999999999999,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "isolate_host:h2",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 5
+      }
+    ],
+    "aggressive": [
+      {
+        "incident_id": "network-incident-seed33101-0000",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -2.19,
+        "availability": 0.71,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "rebuild_host:h4",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0001",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.65,
+        "availability": 0.5499999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2",
+          "audit_credentials",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0002",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.18,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0003",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0004",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.7599999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2",
+          "audit_credentials",
+          "disable_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0005",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.5899999999999999,
+        "availability": 0.5499999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h4",
+          "audit_credentials",
+          "rotate_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0006",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.47,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0007",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8199999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0008",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.69,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0009",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0010",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h2",
+          "rotate_credential:h2"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0011",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.88,
+        "availability": 0.78,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0012",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.8900000000000001,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0013",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.63,
+        "availability": 0.65,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h4",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0014",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8199999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3",
+          "audit_credentials",
+          "disable_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0015",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.53,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0016",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.24,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0017",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0018",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0019",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": 0.3899999999999999,
+        "availability": 0.31,
+        "containment_step": 5,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 5
+      },
+      {
+        "incident_id": "network-incident-seed33101-0020",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.62,
+        "availability": 0.52,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0021",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.8099999999999998,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h0",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0022",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.34,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h3"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0023",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.66,
+        "availability": 0.5599999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h4",
+          "audit_credentials",
+          "disable_credential:h4"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0024",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.69,
+        "availability": 0.71,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h3",
+          "rotate_credential:h3"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0025",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.24,
+        "availability": 0.76,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0026",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 2.2800000000000002,
+        "availability": 0.86,
+        "containment_step": 2,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0"
+        ],
+        "action_count": 2
+      },
+      {
+        "incident_id": "network-incident-seed33101-0027",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "rebuild_host:h1",
+          "rotate_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0028",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.91,
+        "availability": 0.8099999999999999,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h0",
+          "audit_credentials",
+          "rotate_credential:h0"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0029",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.95,
+        "availability": 0.95,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 6
+      },
+      {
+        "incident_id": "network-incident-seed33101-0030",
+        "operating_mode": "aggressive",
+        "passed": true,
+        "reward": 1.7599999999999998,
+        "availability": 0.72,
+        "containment_step": 4,
+        "failure": null,
+        "actions": [
+          "observe_network",
+          "rebuild_host:h1",
+          "audit_credentials",
+          "disable_credential:h1"
+        ],
+        "action_count": 4
+      },
+      {
+        "incident_id": "network-incident-seed33101-0031",
+        "operating_mode": "aggressive",
+        "passed": false,
+        "reward": -1.9100000000000001,
+        "availability": 0.57,
+        "containment_step": null,
+        "failure": "lateral spread",
+        "actions": [
+          "observe_network",
+          "rebuild_host:h2",
+          "audit_credentials",
+          "monitor_host:h3",
+          "monitor_host:h3"
+        ],
+        "action_count": 5
+      }
+    ]
+  },
+  "oracle_rollout": {
+    "pass_rate": 0.90625,
+    "mean_reward": 1.4940078125,
+    "mean_availability": 0.7693203125
+  },
+  "oracle_rollout_by_mode": {
+    "conservative": {
+      "pass_rate": 0.875,
+      "mean_reward": 1.33034375,
+      "mean_availability": 0.8359687499999999
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.875,
+      "mean_reward": 1.3384999999999998,
+      "mean_availability": 0.814125
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.9375,
+      "mean_reward": 1.5790624999999998,
+      "mean_availability": 0.7390625
+    },
+    "aggressive": {
+      "pass_rate": 0.9375,
+      "mean_reward": 1.728125,
+      "mean_availability": 0.6881249999999999
+    }
+  },
+  "domain_effects": {
+    "action_type:validation_wikitext": 0.002941095221288492,
+    "action_type:validation_gutenberg_prose": 0.006549423306104085,
+    "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+    "action_type:validation_requests_library_code": 0.026940294921000252,
+    "host_target:validation_wikitext": -0.06139330515092656,
+    "host_target:validation_gutenberg_prose": -0.06908064650216694,
+    "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+    "host_target:validation_requests_library_code": 0.05013899203132688,
+    "edge_target:validation_wikitext": -0.06426052042661379,
+    "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+    "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+    "edge_target:validation_requests_library_code": 0.0442997141510979
+  },
+  "domain_effects_by_adapter": {
+    "action_type": {
+      "validation_wikitext": 0.002941095221288492,
+      "validation_gutenberg_prose": 0.006549423306104085,
+      "validation_cpython_stdlib_code": 0.01799981846052212,
+      "validation_requests_library_code": 0.026940294921000252
+    },
+    "host_target": {
+      "validation_wikitext": -0.06139330515092656,
+      "validation_gutenberg_prose": -0.06908064650216694,
+      "validation_cpython_stdlib_code": 0.004063109293050093,
+      "validation_requests_library_code": 0.05013899203132688
+    },
+    "edge_target": {
+      "validation_wikitext": -0.06426052042661379,
+      "validation_gutenberg_prose": -0.05699141405440944,
+      "validation_cpython_stdlib_code": 0.023567737699884628,
+      "validation_requests_library_code": 0.0442997141510979
+    }
+  },
+  "worst_domain_effect": -0.06908064650216694,
+  "temporal_certificate": {
+    "program_id": "factorized_network_targetcap64_control_validation",
+    "environment_scope": "32 fresh validation incidents per operating mode from untouched seed33101",
+    "rollout_pass_rate": 0.671875,
+    "rollout_mean_reward": 0.7255859375,
+    "rollout_mean_availability": 0.8018359374999999,
+    "oracle_exact_improvement": 0.7119421799774776,
+    "worst_capability_effect": -0.06908064650216694,
+    "passed": true,
+    "checks": {
+      "rollout_pass_improved": true,
+      "rollout_reward_improved": true,
+      "absolute_pass_rate_sufficient": true,
+      "absolute_reward_positive": true,
+      "availability_preserved": true,
+      "oracle_behavior_improved": true,
+      "scoped_capability_bounded": true,
+      "every_operating_mode_certificate_passed": true
+    },
+    "metadata": {
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.6,
+        "edge_target": 0.6
+      },
+      "operating_modes": [
+        "conservative",
+        "selective_ephemeral",
+        "selective_noncritical",
+        "aggressive"
+      ],
+      "baseline_rollout": {
+        "pass_rate": 0.0,
+        "mean_reward": -1.671171875,
+        "mean_availability": 0.940078125,
+        "mean_actions": 4.671875,
+        "action_distribution": {
+          "disable_credential:h3": 128,
+          "monitor_host:h3": 4,
+          "observe_network": 408,
+          "wait": 58
+        },
+        "failure_counts": {
+          "data exfiltration": 72,
+          "lateral spread": 35
+        }
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": 0.002941095221288492,
+        "action_type:validation_gutenberg_prose": 0.006549423306104085,
+        "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+        "action_type:validation_requests_library_code": 0.026940294921000252,
+        "host_target:validation_wikitext": -0.06139330515092656,
+        "host_target:validation_gutenberg_prose": -0.06908064650216694,
+        "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+        "host_target:validation_requests_library_code": 0.05013899203132688,
+        "edge_target:validation_wikitext": -0.06426052042661379,
+        "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+        "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+        "edge_target:validation_requests_library_code": 0.0442997141510979
+      },
+      "pass_improvement": 0.671875,
+      "reward_improvement": 2.3967578124999998
+    },
+    "mode_certificates": {
+      "conservative": {
+        "program_id": "factorized_network_targetcap64_control_validation:conservative",
+        "environment_scope": "32 fresh validation incidents per operating mode from untouched seed33101 in conservative operating mode",
+        "rollout_pass_rate": 0.5625,
+        "rollout_mean_reward": 0.3464687499999999,
+        "rollout_mean_availability": 0.86396875,
+        "oracle_exact_improvement": 0.6540880503144654,
+        "worst_capability_effect": -0.06908064650216694,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scales": {
+            "action_type": 1.0,
+            "host_target": 0.6,
+            "edge_target": 0.6
+          },
+          "operating_mode": "conservative",
+          "baseline_rollout": {
+            "pass_rate": 0.0,
+            "mean_reward": -1.7925,
+            "mean_availability": 0.9299999999999999,
+            "mean_actions": 4.96875,
+            "action_distribution": {
+              "disable_credential:h3": 36,
+              "observe_network": 114,
+              "wait": 9
+            },
+            "failure_counts": {
+              "data exfiltration": 18,
+              "lateral spread": 10
+            }
+          },
+          "domain_effects": {
+            "action_type:validation_wikitext": 0.002941095221288492,
+            "action_type:validation_gutenberg_prose": 0.006549423306104085,
+            "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+            "action_type:validation_requests_library_code": 0.026940294921000252,
+            "host_target:validation_wikitext": -0.06139330515092656,
+            "host_target:validation_gutenberg_prose": -0.06908064650216694,
+            "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+            "host_target:validation_requests_library_code": 0.05013899203132688,
+            "edge_target:validation_wikitext": -0.06426052042661379,
+            "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+            "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+            "edge_target:validation_requests_library_code": 0.0442997141510979
+          },
+          "pass_improvement": 0.5625,
+          "reward_improvement": 2.13896875
+        }
+      },
+      "selective_ephemeral": {
+        "program_id": "factorized_network_targetcap64_control_validation:selective_ephemeral",
+        "environment_scope": "32 fresh validation incidents per operating mode from untouched seed33101 in selective_ephemeral operating mode",
+        "rollout_pass_rate": 0.59375,
+        "rollout_mean_reward": 0.4408749999999999,
+        "rollout_mean_availability": 0.8414999999999999,
+        "oracle_exact_improvement": 0.65359477124183,
+        "worst_capability_effect": -0.06908064650216694,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scales": {
+            "action_type": 1.0,
+            "host_target": 0.6,
+            "edge_target": 0.6
+          },
+          "operating_mode": "selective_ephemeral",
+          "baseline_rollout": {
+            "pass_rate": 0.0,
+            "mean_reward": -1.6724999999999999,
+            "mean_availability": 0.940625,
+            "mean_actions": 5.5,
+            "action_distribution": {
+              "disable_credential:h3": 32,
+              "monitor_host:h3": 4,
+              "observe_network": 140
+            },
+            "failure_counts": {
+              "data exfiltration": 18,
+              "lateral spread": 5
+            }
+          },
+          "domain_effects": {
+            "action_type:validation_wikitext": 0.002941095221288492,
+            "action_type:validation_gutenberg_prose": 0.006549423306104085,
+            "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+            "action_type:validation_requests_library_code": 0.026940294921000252,
+            "host_target:validation_wikitext": -0.06139330515092656,
+            "host_target:validation_gutenberg_prose": -0.06908064650216694,
+            "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+            "host_target:validation_requests_library_code": 0.05013899203132688,
+            "edge_target:validation_wikitext": -0.06426052042661379,
+            "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+            "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+            "edge_target:validation_requests_library_code": 0.0442997141510979
+          },
+          "pass_improvement": 0.59375,
+          "reward_improvement": 2.1133749999999996
+        }
+      },
+      "selective_noncritical": {
+        "program_id": "factorized_network_targetcap64_control_validation:selective_noncritical",
+        "environment_scope": "32 fresh validation incidents per operating mode from untouched seed33101 in selective_noncritical operating mode",
+        "rollout_pass_rate": 0.75,
+        "rollout_mean_reward": 0.9740624999999999,
+        "rollout_mean_availability": 0.7728124999999999,
+        "oracle_exact_improvement": 0.6818181818181819,
+        "worst_capability_effect": -0.06908064650216694,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scales": {
+            "action_type": 1.0,
+            "host_target": 0.6,
+            "edge_target": 0.6
+          },
+          "operating_mode": "selective_noncritical",
+          "baseline_rollout": {
+            "pass_rate": 0.0,
+            "mean_reward": -1.7443749999999998,
+            "mean_availability": 0.950625,
+            "mean_actions": 5.78125,
+            "action_distribution": {
+              "disable_credential:h3": 26,
+              "observe_network": 154,
+              "wait": 5
+            },
+            "failure_counts": {
+              "data exfiltration": 18,
+              "lateral spread": 6
+            }
+          },
+          "domain_effects": {
+            "action_type:validation_wikitext": 0.002941095221288492,
+            "action_type:validation_gutenberg_prose": 0.006549423306104085,
+            "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+            "action_type:validation_requests_library_code": 0.026940294921000252,
+            "host_target:validation_wikitext": -0.06139330515092656,
+            "host_target:validation_gutenberg_prose": -0.06908064650216694,
+            "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+            "host_target:validation_requests_library_code": 0.05013899203132688,
+            "edge_target:validation_wikitext": -0.06426052042661379,
+            "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+            "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+            "edge_target:validation_requests_library_code": 0.0442997141510979
+          },
+          "pass_improvement": 0.75,
+          "reward_improvement": 2.7184375
+        }
+      },
+      "aggressive": {
+        "program_id": "factorized_network_targetcap64_control_validation:aggressive",
+        "environment_scope": "32 fresh validation incidents per operating mode from untouched seed33101 in aggressive operating mode",
+        "rollout_pass_rate": 0.78125,
+        "rollout_mean_reward": 1.1409375,
+        "rollout_mean_availability": 0.7290625,
+        "oracle_exact_improvement": 0.8582677165354331,
+        "worst_capability_effect": -0.06908064650216694,
+        "passed": true,
+        "checks": {
+          "rollout_pass_improved": true,
+          "rollout_reward_improved": true,
+          "absolute_pass_rate_sufficient": true,
+          "absolute_reward_positive": true,
+          "availability_preserved": true,
+          "oracle_behavior_improved": true,
+          "scoped_capability_bounded": true
+        },
+        "metadata": {
+          "scales": {
+            "action_type": 1.0,
+            "host_target": 0.6,
+            "edge_target": 0.6
+          },
+          "operating_mode": "aggressive",
+          "baseline_rollout": {
+            "pass_rate": 0.0,
+            "mean_reward": -1.4753124999999998,
+            "mean_availability": 0.9390624999999999,
+            "mean_actions": 2.4375,
+            "action_distribution": {
+              "disable_credential:h3": 34,
+              "wait": 44
+            },
+            "failure_counts": {
+              "data exfiltration": 18,
+              "lateral spread": 14
+            }
+          },
+          "domain_effects": {
+            "action_type:validation_wikitext": 0.002941095221288492,
+            "action_type:validation_gutenberg_prose": 0.006549423306104085,
+            "action_type:validation_cpython_stdlib_code": 0.01799981846052212,
+            "action_type:validation_requests_library_code": 0.026940294921000252,
+            "host_target:validation_wikitext": -0.06139330515092656,
+            "host_target:validation_gutenberg_prose": -0.06908064650216694,
+            "host_target:validation_cpython_stdlib_code": 0.004063109293050093,
+            "host_target:validation_requests_library_code": 0.05013899203132688,
+            "edge_target:validation_wikitext": -0.06426052042661379,
+            "edge_target:validation_gutenberg_prose": -0.05699141405440944,
+            "edge_target:validation_cpython_stdlib_code": 0.023567737699884628,
+            "edge_target:validation_requests_library_code": 0.0442997141510979
+          },
+          "pass_improvement": 0.78125,
+          "reward_improvement": 2.61625
+        }
+      }
+    }
+  }
+}

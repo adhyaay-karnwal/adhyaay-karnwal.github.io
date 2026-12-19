@@ -1,0 +1,220 @@
+{
+  "experiment": "factorized network target-cap-64 supervision allocation paired-control evaluation",
+  "status": "fresh_validation_negative_confirmation_untouched",
+  "control_state": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt",
+  "candidate_state": "artifacts/network_incident_program/seed100_targetcap64_factorized_network_incident_program_state.pt",
+  "control_scales": {
+    "action_type": 1.0,
+    "host_target": 0.6,
+    "edge_target": 0.6
+  },
+  "candidate_scales": {
+    "action_type": 0.75,
+    "host_target": 0.6,
+    "edge_target": 0.6
+  },
+  "paired_validation_comparison": {
+    "pairing_key": "(operating_mode, incident_id)",
+    "aggregate": {
+      "examples": 128,
+      "control_passed": 86,
+      "candidate_passed": 85,
+      "control_pass_rate": 0.671875,
+      "candidate_pass_rate": 0.6640625,
+      "candidate_minus_control_pass_rate": -0.0078125,
+      "control_wilson95": [
+        0.5865640159976144,
+        0.7471701552833669
+      ],
+      "candidate_wilson95": [
+        0.5785182090110383,
+        0.7400462272117168
+      ],
+      "both_passed": 85,
+      "control_only_passed": 1,
+      "candidate_only_passed": 0,
+      "neither_passed": 42,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "candidate_minus_control_mean_reward": -0.03156249999999994,
+      "reward_difference_bootstrap95": [
+        -0.08367187499999999,
+        -0.003359374999999991
+      ],
+      "candidate_minus_control_mean_availability": -0.0034374999999999822,
+      "availability_difference_bootstrap95": [
+        -0.007890624999999998,
+        0.001015625000000001
+      ]
+    },
+    "by_mode": {
+      "aggressive": {
+        "examples": 32,
+        "control_passed": 25,
+        "candidate_passed": 25,
+        "control_pass_rate": 0.78125,
+        "candidate_pass_rate": 0.78125,
+        "candidate_minus_control_pass_rate": 0.0,
+        "control_wilson95": [
+          0.6124500635075647,
+          0.8897616374739581
+        ],
+        "candidate_wilson95": [
+          0.6124500635075647,
+          0.8897616374739581
+        ],
+        "both_passed": 25,
+        "control_only_passed": 0,
+        "candidate_only_passed": 0,
+        "neither_passed": 7,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "candidate_minus_control_mean_reward": -0.007500000000000062,
+        "reward_difference_bootstrap95": [
+          -0.020312499999999997,
+          0.0009375000000000008
+        ],
+        "candidate_minus_control_mean_availability": -0.005624999999999991,
+        "availability_difference_bootstrap95": [
+          -0.014687499999999996,
+          0.0009374999999999904
+        ]
+      },
+      "conservative": {
+        "examples": 32,
+        "control_passed": 18,
+        "candidate_passed": 18,
+        "control_pass_rate": 0.5625,
+        "candidate_pass_rate": 0.5625,
+        "candidate_minus_control_pass_rate": 0.0,
+        "control_wilson95": [
+          0.3932559113685198,
+          0.7183466888495963
+        ],
+        "candidate_wilson95": [
+          0.3932559113685198,
+          0.7183466888495963
+        ],
+        "both_passed": 18,
+        "control_only_passed": 0,
+        "candidate_only_passed": 0,
+        "neither_passed": 14,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "candidate_minus_control_mean_reward": -0.008437499999999876,
+        "reward_difference_bootstrap95": [
+          -0.026562499999999996,
+          0.004687499999999997
+        ],
+        "candidate_minus_control_mean_availability": -0.0015624999999999112,
+        "availability_difference_bootstrap95": [
+          -0.0109375,
+          0.006249999999999985
+        ]
+      },
+      "selective_ephemeral": {
+        "examples": 32,
+        "control_passed": 19,
+        "candidate_passed": 18,
+        "control_pass_rate": 0.59375,
+        "candidate_pass_rate": 0.5625,
+        "candidate_minus_control_pass_rate": -0.03125,
+        "control_wilson95": [
+          0.42260024875382873,
+          0.7448036515733456
+        ],
+        "candidate_wilson95": [
+          0.3932559113685198,
+          0.7183466888495963
+        ],
+        "both_passed": 18,
+        "control_only_passed": 1,
+        "candidate_only_passed": 0,
+        "neither_passed": 13,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "candidate_minus_control_mean_reward": -0.10062499999999996,
+        "reward_difference_bootstrap95": [
+          -0.29812500000000003,
+          0.00032031250000002837
+        ],
+        "candidate_minus_control_mean_availability": 0.0012500000000000844,
+        "availability_difference_bootstrap95": [
+          -0.008124999999999993,
+          0.013750000000000009
+        ]
+      },
+      "selective_noncritical": {
+        "examples": 32,
+        "control_passed": 24,
+        "candidate_passed": 24,
+        "control_pass_rate": 0.75,
+        "candidate_pass_rate": 0.75,
+        "candidate_minus_control_pass_rate": 0.0,
+        "control_wilson95": [
+          0.5789344100575552,
+          0.8674759908149096
+        ],
+        "candidate_wilson95": [
+          0.5789344100575552,
+          0.8674759908149096
+        ],
+        "both_passed": 24,
+        "control_only_passed": 0,
+        "candidate_only_passed": 0,
+        "neither_passed": 8,
+        "mcnemar_exact_two_sided_p": 1.0,
+        "candidate_minus_control_mean_reward": -0.00968749999999996,
+        "reward_difference_bootstrap95": [
+          -0.023124999999999958,
+          -0.0006249999999999726
+        ],
+        "candidate_minus_control_mean_availability": -0.007812499999999889,
+        "availability_difference_bootstrap95": [
+          -0.016882812500000007,
+          -0.0006249999999999971
+        ]
+      }
+    },
+    "interpretation": "Exact McNemar compares discordant incident-level pass outcomes on identical generated incidents. Reward and availability intervals are paired bootstrap percentile intervals, not confirmatory gates."
+  },
+  "validation_artifacts": {
+    "control": {
+      "pass_rate": 0.671875,
+      "mean_reward": 0.7255859375,
+      "mean_availability": 0.8018359374999999,
+      "oracle_exact_accuracy": 0.797717384856456,
+      "oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7421383647798742,
+        "selective_ephemeral": 0.7647058823529411,
+        "selective_noncritical": 0.8257575757575758,
+        "aggressive": 0.8582677165354331
+      },
+      "oracle_exact_improvement": 0.7119421799774776,
+      "worst_capability_effect_nats": -0.06908064650216694,
+      "certificate_passed": true,
+      "operating_mode_certificates_passed": 4,
+      "operating_mode_certificates_total": 4
+    },
+    "candidate": {
+      "pass_rate": 0.6640625,
+      "mean_reward": 0.6940234374999998,
+      "mean_availability": 0.7983984375,
+      "oracle_exact_accuracy": 0.7997609774676158,
+      "oracle_exact_accuracy_by_mode": {
+        "conservative": 0.779874213836478,
+        "selective_ephemeral": 0.7581699346405228,
+        "selective_noncritical": 0.8106060606060606,
+        "aggressive": 0.8503937007874016
+      },
+      "oracle_exact_improvement": 0.7139857725886374,
+      "worst_capability_effect_nats": -0.07931107741135834,
+      "certificate_passed": true,
+      "operating_mode_certificates_passed": 4,
+      "operating_mode_certificates_total": 4
+    }
+  },
+  "validation_candidate_certificate_passed": true,
+  "validation_conservative_improvement": 0.0,
+  "paired_validation_gate_passed": false,
+  "confirmation_split_consumed": false,
+  "paired_control_targetcap64_allocation_certified": false,
+  "robustness_consumed": false,
+  "scope": "Paired target-supervision allocation comparison in the controlled small-model network microcosm. The control is the already trained cap32 factorized artifact at its validation-selected magnitudes; the candidate differs only in the pre-registered target cap and its own consumed-validation magnitude selection. This is not real-world cyber capability."
+}

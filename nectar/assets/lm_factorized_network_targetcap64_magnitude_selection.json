@@ -1,0 +1,5028 @@
+{
+  "experiment": "factorized network target-cap-64 supervision allocation",
+  "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+  "pre_registration": "results/lm_factorized_network_targetcap64_allocation_preregistration.json",
+  "selection_split": "consumed validation seed21101",
+  "candidate_count": 18,
+  "capability_rows": {
+    "action_type": {
+      "0.75": {
+        "validation_wikitext": -0.018218028311878687,
+        "validation_gutenberg_prose": -0.0014749843995649492,
+        "validation_cpython_stdlib_code": 0.020095312652344877,
+        "validation_requests_library_code": 0.04384875855095416
+      },
+      "1.0": {
+        "validation_wikitext": -0.1718566855315431,
+        "validation_gutenberg_prose": -0.11155605231948318,
+        "validation_cpython_stdlib_code": -0.03898862809876569,
+        "validation_requests_library_code": -0.01880471385135918
+      }
+    },
+    "host_target": {
+      "0.5": {
+        "validation_wikitext": 0.0021476525403070212,
+        "validation_gutenberg_prose": -0.030652189834900145,
+        "validation_cpython_stdlib_code": 0.031014857492229098,
+        "validation_requests_library_code": 0.048254157227769046
+      },
+      "0.6": {
+        "validation_wikitext": -0.04130590597561712,
+        "validation_gutenberg_prose": -0.07931107741135834,
+        "validation_cpython_stdlib_code": -0.008187027985405049,
+        "validation_requests_library_code": 0.018655476697569284
+      },
+      "0.7": {
+        "validation_wikitext": -0.13152764273116624,
+        "validation_gutenberg_prose": -0.18039231781308285,
+        "validation_cpython_stdlib_code": -0.1035047490357468,
+        "validation_requests_library_code": -0.058221660106378526
+      }
+    },
+    "edge_target": {
+      "0.5": {
+        "validation_wikitext": 0.02148939793421345,
+        "validation_gutenberg_prose": 0.006065003913088951,
+        "validation_cpython_stdlib_code": 0.05011352477273734,
+        "validation_requests_library_code": 0.055960693975333875
+      },
+      "0.6": {
+        "validation_wikitext": 0.018914352178975857,
+        "validation_gutenberg_prose": 0.0008160044297316205,
+        "validation_cpython_stdlib_code": 0.054003707158457814,
+        "validation_requests_library_code": 0.05970701276592294
+      },
+      "0.7": {
+        "validation_wikitext": 0.009514593895592949,
+        "validation_gutenberg_prose": -0.009299396907141766,
+        "validation_cpython_stdlib_code": 0.05414363544036638,
+        "validation_requests_library_code": 0.05961130722062924
+      }
+    }
+  },
+  "candidate_rows": [
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.5,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.7937128087655019,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7391304347826086,
+        "selective_ephemeral": 0.7320261437908496,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6335403726708074,
+        "selective_ephemeral": 0.6078431372549019,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.578125,
+        "mean_reward": 0.3864218749999999,
+        "mean_availability": 0.744234375,
+        "mean_actions": 4.3359375,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h3:h4": 13,
+          "disable_credential:h0": 6,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 23,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 12,
+          "monitor_host:h0": 16,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 24,
+          "restore_host:h0": 4,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 23,
+          "ransomware detonation": 16
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.46875,
+          "mean_reward": -0.1679375000000001,
+          "mean_availability": 0.8289375,
+          "mean_actions": 4.8125,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 7,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.050499999999999934,
+          "mean_availability": 0.8029999999999999,
+          "mean_actions": 4.625,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 3,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 7,
+            "ransomware detonation": 6
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7328124999999999,
+          "mean_availability": 0.7028125,
+          "mean_actions": 4.125,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9303124999999999,
+          "mean_availability": 0.6421874999999999,
+          "mean_actions": 3.78125,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 5,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 12,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.46875,
+        "selective_ephemeral": 0.53125,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.46875,
+      "minimum_oracle_improvement": 0.6078431372549019,
+      "key": "action_type:0.75__host_target:0.5__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8138801261829653,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.030652189834900145,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.5,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8000863726838229,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7515527950310559,
+        "selective_ephemeral": 0.7450980392156863,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6459627329192547,
+        "selective_ephemeral": 0.6209150326797386,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.59375,
+        "mean_reward": 0.4387656249999998,
+        "mean_availability": 0.7431406250000001,
+        "mean_actions": 4.3828125,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 10,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 23,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 12,
+          "monitor_host:h0": 17,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 24,
+          "restore_host:h0": 4,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 19,
+          "ransomware detonation": 18
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.06325000000000006,
+          "mean_availability": 0.82675,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 9
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.15518749999999995,
+          "mean_availability": 0.8008124999999999,
+          "mean_actions": 4.71875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 3,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7328124999999999,
+          "mean_availability": 0.7028125,
+          "mean_actions": 4.125,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9303124999999999,
+          "mean_availability": 0.6421874999999999,
+          "mean_actions": 3.78125,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 5,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 12,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6209150326797386,
+      "key": "action_type:0.75__host_target:0.5__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8138801261829653,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.030652189834900145,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.5,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8000863726838229,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7515527950310559,
+        "selective_ephemeral": 0.7450980392156863,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6459627329192547,
+        "selective_ephemeral": 0.6209150326797386,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.59375,
+        "mean_reward": 0.4387656249999998,
+        "mean_availability": 0.7431406250000001,
+        "mean_actions": 4.3828125,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 10,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 23,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 12,
+          "monitor_host:h0": 17,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 24,
+          "restore_host:h0": 4,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 8
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 19,
+          "ransomware detonation": 18
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.06325000000000006,
+          "mean_availability": 0.82675,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 9
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.15518749999999995,
+          "mean_availability": 0.8008124999999999,
+          "mean_actions": 4.71875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 3,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7328124999999999,
+          "mean_availability": 0.7028125,
+          "mean_actions": 4.125,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9303124999999999,
+          "mean_availability": 0.6421874999999999,
+          "mean_actions": 3.78125,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 5,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 12,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6209150326797386,
+      "key": "action_type:0.75__host_target:0.5__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8138801261829653,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.030652189834900145,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.6,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8025231664963806,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7391304347826086,
+        "selective_ephemeral": 0.7516339869281046,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6335403726708074,
+        "selective_ephemeral": 0.6274509803921569,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5452109374999999,
+        "mean_availability": 0.7391171875,
+        "mean_actions": 4.4140625,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h3:h4": 13,
+          "disable_credential:h0": 6,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 2,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 12,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 12,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "restore_host:h4": 1,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 20,
+          "ransomware detonation": 20
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.044968750000000085,
+          "mean_availability": 0.82690625,
+          "mean_actions": 4.875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 2,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 6,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.2856875,
+          "mean_availability": 0.8031874999999999,
+          "mean_actions": 4.65625,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 6,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8223124999999999,
+          "mean_availability": 0.6910624999999999,
+          "mean_actions": 4.21875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "restore_host:h4": 1,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1178124999999999,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6274509803921569,
+      "key": "action_type:0.75__host_target:0.6__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8359621451104101,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.07931107741135834,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.6,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8088967304147014,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7515527950310559,
+        "selective_ephemeral": 0.7647058823529411,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6459627329192547,
+        "selective_ephemeral": 0.6405228758169934,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6328125,
+        "mean_reward": 0.5975546875,
+        "mean_availability": 0.7380234375,
+        "mean_actions": 4.4609375,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 10,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 12,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 12,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "restore_host:h4": 1,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 16,
+          "ransomware detonation": 22
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.059718749999999876,
+          "mean_availability": 0.82471875,
+          "mean_actions": 4.96875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 11
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.3903749999999999,
+          "mean_availability": 0.8009999999999999,
+          "mean_actions": 4.75,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8223124999999999,
+          "mean_availability": 0.6910624999999999,
+          "mean_actions": 4.21875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "restore_host:h4": 1,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1178124999999999,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6405228758169934,
+      "key": "action_type:0.75__host_target:0.6__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8359621451104101,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.07931107741135834,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.6,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8088967304147014,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7515527950310559,
+        "selective_ephemeral": 0.7647058823529411,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6459627329192547,
+        "selective_ephemeral": 0.6405228758169934,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6328125,
+        "mean_reward": 0.5975546875,
+        "mean_availability": 0.7380234375,
+        "mean_actions": 4.4609375,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 10,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 12,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 12,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "restore_host:h4": 1,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 16,
+          "ransomware detonation": 22
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.059718749999999876,
+          "mean_availability": 0.82471875,
+          "mean_actions": 4.96875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 11
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.3903749999999999,
+          "mean_availability": 0.8009999999999999,
+          "mean_actions": 4.75,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8223124999999999,
+          "mean_availability": 0.6910624999999999,
+          "mean_actions": 4.21875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 2,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "restore_host:h4": 1,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1178124999999999,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6405228758169934,
+      "key": "action_type:0.75__host_target:0.6__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8359621451104101,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.07931107741135834,
+      "selection_eligible": true
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.7,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.805244781483785,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7329192546583851,
+        "selective_ephemeral": 0.7450980392156863,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.888
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6273291925465839,
+        "selective_ephemeral": 0.6209150326797386,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.888
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5461953125,
+        "mean_availability": 0.7397890625,
+        "mean_actions": 4.390625,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h3:h4": 13,
+          "disable_credential:h0": 5,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 13,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 24,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 13,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 21,
+          "ransomware detonation": 19
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.04403125000000008,
+          "mean_availability": 0.8297187500000001,
+          "mean_actions": 4.8125,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 7,
+            "ransomware detonation": 9
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.2856875,
+          "mean_availability": 0.8031874999999999,
+          "mean_actions": 4.65625,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 6,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8271875,
+          "mean_availability": 0.6909375,
+          "mean_actions": 4.1875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 3,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1159374999999998,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6209150326797386,
+      "key": "action_type:0.75__host_target:0.7__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8391167192429022,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.7,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.811618345402106,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7581699346405228,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.888
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6339869281045751,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.888
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6328125,
+        "mean_reward": 0.5985390625,
+        "mean_availability": 0.7386953125,
+        "mean_actions": 4.4375,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 9,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 13,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 26,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 13,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 17,
+          "ransomware detonation": 21
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.060656249999999884,
+          "mean_availability": 0.82753125,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 5,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.3903749999999999,
+          "mean_availability": 0.8009999999999999,
+          "mean_actions": 4.75,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8271875,
+          "mean_availability": 0.6909375,
+          "mean_actions": 4.1875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 3,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1159374999999998,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6339869281045751,
+      "key": "action_type:0.75__host_target:0.7__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8391167192429022,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 0.75,
+        "host_target": 0.7,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.811618345402106,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7581699346405228,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.888
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6339869281045751,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.888
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6328125,
+        "mean_reward": 0.5985390625,
+        "mean_availability": 0.7386953125,
+        "mean_actions": 4.4375,
+        "action_distribution": {
+          "audit_credentials": 111,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 9,
+          "disable_credential:h0": 9,
+          "disable_credential:h1": 3,
+          "disable_credential:h2": 14,
+          "disable_credential:h3": 12,
+          "disable_credential:h4": 24,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 16,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 13,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 26,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 13,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 21,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 13,
+          "rotate_credential:h2": 2,
+          "rotate_credential:h3": 4,
+          "rotate_credential:h4": 11
+        },
+        "failure_counts": {
+          "lateral spread": 17,
+          "ransomware detonation": 21
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.060656249999999884,
+          "mean_availability": 0.82753125,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 5,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.3903749999999999,
+          "mean_availability": 0.8009999999999999,
+          "mean_actions": 4.75,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h2": 1,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 2,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8271875,
+          "mean_availability": 0.6909375,
+          "mean_actions": 4.1875,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "block_edge:h3:h4": 1,
+            "disable_credential:h0": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 3,
+            "isolate_host:h3": 1,
+            "isolate_host:h4": 1,
+            "monitor_host:h0": 3,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 4,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 3
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.71875,
+          "mean_reward": 1.1159374999999998,
+          "mean_availability": 0.6353125,
+          "mean_actions": 3.90625,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 4,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 7,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.71875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6339869281045751,
+      "key": "action_type:0.75__host_target:0.7__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8947368421052632,
+        "host_target": 0.8391167192429022,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.018218028311878687,
+        "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+        "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+        "action_type:validation_requests_library_code": 0.04384875855095416,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.018218028311878687,
+          "validation_gutenberg_prose": -0.0014749843995649492,
+          "validation_cpython_stdlib_code": 0.020095312652344877,
+          "validation_requests_library_code": 0.04384875855095416
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.5,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.7937940006625507,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7329192546583851,
+        "selective_ephemeral": 0.738562091503268,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6273291925465839,
+        "selective_ephemeral": 0.6143790849673203,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.5859375,
+        "mean_reward": 0.4166718749999999,
+        "mean_availability": 0.7507343750000001,
+        "mean_actions": 4.3125,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h3:h4": 12,
+          "disable_credential:h0": 4,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 25,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 16,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 21,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 20,
+          "restore_host:h0": 2,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 12
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 23,
+          "ransomware detonation": 15
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.06600000000000009,
+          "mean_availability": 0.827125,
+          "mean_actions": 4.78125,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "rebuild_host:h0": 1,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 7,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.05581249999999993,
+          "mean_availability": 0.8158125,
+          "mean_actions": 4.625,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 7,
+            "ransomware detonation": 6
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7356249999999999,
+          "mean_availability": 0.704375,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9412499999999999,
+          "mean_availability": 0.6556249999999999,
+          "mean_actions": 3.75,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.53125,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6143790849673203,
+      "key": "action_type:1__host_target:0.5__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8138801261829653,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.5,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8001675645808716,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7516339869281046,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6274509803921569,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6015625,
+        "mean_reward": 0.46901562499999994,
+        "mean_availability": 0.7496406250000001,
+        "mean_actions": 4.359375,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 25,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 17,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 21,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 20,
+          "restore_host:h0": 2,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 12
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 19,
+          "ransomware detonation": 17
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.0386874999999999,
+          "mean_availability": 0.8249375,
+          "mean_actions": 4.875,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "rebuild_host:h0": 1,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.16049999999999995,
+          "mean_availability": 0.813625,
+          "mean_actions": 4.71875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7356249999999999,
+          "mean_availability": 0.704375,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9412499999999999,
+          "mean_availability": 0.6556249999999999,
+          "mean_actions": 3.75,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6274509803921569,
+      "key": "action_type:1__host_target:0.5__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8138801261829653,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.5,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8001675645808716,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7516339869281046,
+        "selective_noncritical": 0.8396946564885496,
+        "aggressive": 0.864
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6274509803921569,
+        "selective_noncritical": 0.6870229007633587,
+        "aggressive": 0.864
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6015625,
+        "mean_reward": 0.46901562499999994,
+        "mean_availability": 0.7496406250000001,
+        "mean_actions": 4.359375,
+        "action_distribution": {
+          "audit_credentials": 107,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 25,
+          "isolate_host:h0": 13,
+          "isolate_host:h1": 18,
+          "isolate_host:h2": 14,
+          "isolate_host:h3": 13,
+          "isolate_host:h4": 11,
+          "monitor_host:h0": 17,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 33,
+          "monitor_host:h3": 5,
+          "monitor_host:h4": 10,
+          "observe_network": 128,
+          "rebuild_host:h0": 21,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 9,
+          "rebuild_host:h3": 16,
+          "rebuild_host:h4": 20,
+          "restore_host:h0": 2,
+          "restore_host:h2": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 12
+        },
+        "failure_counts": {
+          "data exfiltration": 7,
+          "lateral spread": 19,
+          "ransomware detonation": 17
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.0386874999999999,
+          "mean_availability": 0.8249375,
+          "mean_actions": 4.875,
+          "action_distribution": {
+            "audit_credentials": 29,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 7,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 6,
+            "monitor_host:h0": 9,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 12,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 6,
+            "observe_network": 32,
+            "rebuild_host:h0": 1,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.16049999999999995,
+          "mean_availability": 0.813625,
+          "mean_actions": 4.71875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 5,
+            "isolate_host:h1": 7,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 5,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 13,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h2": 1,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 5,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.625,
+          "mean_reward": 0.7356249999999999,
+          "mean_availability": 0.704375,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 8,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 6,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 5,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 0.9412499999999999,
+          "mean_availability": 0.6556249999999999,
+          "mean_actions": 3.75,
+          "action_distribution": {
+            "audit_credentials": 24,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 5,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 10,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 2,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6274509803921569,
+      "key": "action_type:1__host_target:0.5__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8138801261829653,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": 0.0021476525403070212,
+        "host_target:validation_gutenberg_prose": -0.030652189834900145,
+        "host_target:validation_cpython_stdlib_code": 0.031014857492229098,
+        "host_target:validation_requests_library_code": 0.048254157227769046,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": 0.0021476525403070212,
+          "validation_gutenberg_prose": -0.030652189834900145,
+          "validation_cpython_stdlib_code": 0.031014857492229098,
+          "validation_requests_library_code": 0.048254157227769046
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.6,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8026043583934293,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7329192546583851,
+        "selective_ephemeral": 0.7581699346405228,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6273291925465839,
+        "selective_ephemeral": 0.6339869281045751,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6015625,
+        "mean_reward": 0.49947656249999994,
+        "mean_availability": 0.7461953125,
+        "mean_actions": 4.34375,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h3:h4": 12,
+          "disable_credential:h0": 4,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 11,
+          "monitor_host:h1": 3,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 11,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 13
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 20,
+          "ransomware detonation": 19
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.04590625000000009,
+          "mean_availability": 0.82596875,
+          "mean_actions": 4.875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 6,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.18443749999999995,
+          "mean_availability": 0.8144374999999999,
+          "mean_actions": 4.59375,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 6,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8371874999999999,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0221874999999998,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6273291925465839,
+      "key": "action_type:1__host_target:0.6__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8359621451104101,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.6,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8089779223117501,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7712418300653595,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6470588235294118,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5518203125,
+        "mean_availability": 0.7451015625,
+        "mean_actions": 4.390625,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 11,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 11,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 13
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 16,
+          "ransomware detonation": 21
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.058781249999999896,
+          "mean_availability": 0.82378125,
+          "mean_actions": 4.96875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 4,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 11
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.28912499999999997,
+          "mean_availability": 0.8122499999999999,
+          "mean_actions": 4.6875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8371874999999999,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0221874999999998,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.639751552795031,
+      "key": "action_type:1__host_target:0.6__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8359621451104101,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.6,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8089779223117501,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7453416149068323,
+        "selective_ephemeral": 0.7712418300653595,
+        "selective_noncritical": 0.8473282442748091,
+        "aggressive": 0.872
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.639751552795031,
+        "selective_ephemeral": 0.6470588235294118,
+        "selective_noncritical": 0.6946564885496183,
+        "aggressive": 0.872
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5518203125,
+        "mean_availability": 0.7451015625,
+        "mean_actions": 4.390625,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 15,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 11,
+          "monitor_host:h1": 5,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 23,
+          "monitor_host:h4": 11,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 3,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 13
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 16,
+          "ransomware detonation": 21
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.058781249999999896,
+          "mean_availability": 0.82378125,
+          "mean_actions": 4.96875,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 8,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 4,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 4,
+            "ransomware detonation": 11
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.28912499999999997,
+          "mean_availability": 0.8122499999999999,
+          "mean_actions": 4.6875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 4,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8371874999999999,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 2,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 4
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0221874999999998,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 1,
+            "monitor_host:h4": 1,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 3
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.639751552795031,
+      "key": "action_type:1__host_target:0.6__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8359621451104101,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.04130590597561712,
+        "host_target:validation_gutenberg_prose": -0.07931107741135834,
+        "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+        "host_target:validation_requests_library_code": 0.018655476697569284,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.04130590597561712,
+          "validation_gutenberg_prose": -0.07931107741135834,
+          "validation_cpython_stdlib_code": -0.008187027985405049,
+          "validation_requests_library_code": 0.018655476697569284
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.1718566855315431,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.7,
+        "edge_target": 0.5
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8033259733808337,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7267080745341615,
+        "selective_ephemeral": 0.7516339869281046,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.88
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6211180124223603,
+        "selective_ephemeral": 0.6274509803921569,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.88
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6015625,
+        "mean_reward": 0.49689843749999996,
+        "mean_availability": 0.7468984375000001,
+        "mean_actions": 4.328125,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h3:h4": 12,
+          "disable_credential:h0": 4,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 24,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 9,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 7
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 21,
+          "ransomware detonation": 18
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.5,
+          "mean_reward": -0.044968750000000085,
+          "mean_availability": 0.82878125,
+          "mean_actions": 4.8125,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h3:h4": 7,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 7,
+            "ransomware detonation": 9
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.5625,
+          "mean_reward": 0.18068749999999992,
+          "mean_availability": 0.8144374999999999,
+          "mean_actions": 4.59375,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 9,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 2,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 6,
+            "ransomware detonation": 7
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8334374999999998,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0184374999999999,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.5,
+        "selective_ephemeral": 0.5625,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.5,
+      "minimum_oracle_improvement": 0.6211180124223603,
+      "key": "action_type:1__host_target:0.7__edge_target:0.5",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8391167192429022,
+        "edge_target": 0.6923076923076923
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.02148939793421345,
+        "edge_target:validation_gutenberg_prose": 0.006065003913088951,
+        "edge_target:validation_cpython_stdlib_code": 0.05011352477273734,
+        "edge_target:validation_requests_library_code": 0.055960693975333875
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.02148939793421345,
+          "validation_gutenberg_prose": 0.006065003913088951,
+          "validation_cpython_stdlib_code": 0.05011352477273734,
+          "validation_requests_library_code": 0.055960693975333875
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.7,
+        "edge_target": 0.6
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8096995372991546,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7391304347826086,
+        "selective_ephemeral": 0.7647058823529411,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.88
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6335403726708074,
+        "selective_ephemeral": 0.6405228758169934,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.88
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5492421875,
+        "mean_availability": 0.7458046875,
+        "mean_actions": 4.375,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 26,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 9,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 7
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 17,
+          "ransomware detonation": 20
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.059718749999999904,
+          "mean_availability": 0.82659375,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 5,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.28537499999999993,
+          "mean_availability": 0.8122499999999999,
+          "mean_actions": 4.6875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 2,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8334374999999998,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0184374999999999,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6335403726708074,
+      "key": "action_type:1__host_target:0.7__edge_target:0.6",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8391167192429022,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.018914352178975857,
+        "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+        "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+        "edge_target:validation_requests_library_code": 0.05970701276592294
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.018914352178975857,
+          "validation_gutenberg_prose": 0.0008160044297316205,
+          "validation_cpython_stdlib_code": 0.054003707158457814,
+          "validation_requests_library_code": 0.05970701276592294
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    },
+    {
+      "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+      "scales": {
+        "action_type": 1.0,
+        "host_target": 0.7,
+        "edge_target": 0.7
+      },
+      "validation_factorized_oracle_exact_accuracy": 0.8096995372991546,
+      "validation_factorized_oracle_exact_accuracy_by_mode": {
+        "conservative": 0.7391304347826086,
+        "selective_ephemeral": 0.7647058823529411,
+        "selective_noncritical": 0.8549618320610687,
+        "aggressive": 0.88
+      },
+      "validation_oracle_improvement_by_mode": {
+        "conservative": 0.6335403726708074,
+        "selective_ephemeral": 0.6405228758169934,
+        "selective_noncritical": 0.7022900763358778,
+        "aggressive": 0.88
+      },
+      "validation_rollout": {
+        "pass_rate": 0.6171875,
+        "mean_reward": 0.5492421875,
+        "mean_availability": 0.7458046875,
+        "mean_actions": 4.375,
+        "action_distribution": {
+          "audit_credentials": 109,
+          "block_edge:h0:h1": 4,
+          "block_edge:h3:h4": 8,
+          "disable_credential:h0": 8,
+          "disable_credential:h1": 4,
+          "disable_credential:h2": 13,
+          "disable_credential:h3": 13,
+          "disable_credential:h4": 26,
+          "isolate_host:h0": 15,
+          "isolate_host:h1": 14,
+          "isolate_host:h2": 15,
+          "isolate_host:h3": 14,
+          "isolate_host:h4": 10,
+          "monitor_host:h0": 12,
+          "monitor_host:h1": 4,
+          "monitor_host:h2": 19,
+          "monitor_host:h3": 26,
+          "monitor_host:h4": 7,
+          "observe_network": 128,
+          "rebuild_host:h0": 20,
+          "rebuild_host:h1": 6,
+          "rebuild_host:h2": 10,
+          "rebuild_host:h3": 17,
+          "rebuild_host:h4": 19,
+          "restore_host:h0": 4,
+          "restore_host:h3": 3,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 12,
+          "rotate_credential:h2": 9,
+          "rotate_credential:h3": 3,
+          "rotate_credential:h4": 7
+        },
+        "failure_counts": {
+          "data exfiltration": 3,
+          "lateral spread": 17,
+          "ransomware detonation": 20
+        }
+      },
+      "validation_rollout_by_mode": {
+        "conservative": {
+          "pass_rate": 0.53125,
+          "mean_reward": 0.059718749999999904,
+          "mean_availability": 0.82659375,
+          "mean_actions": 4.90625,
+          "action_distribution": {
+            "audit_credentials": 30,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 5,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "isolate_host:h0": 8,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 7,
+            "isolate_host:h3": 7,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 5,
+            "monitor_host:h1": 3,
+            "monitor_host:h2": 8,
+            "monitor_host:h3": 11,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "restore_host:h0": 2,
+            "restore_host:h3": 2,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 1,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "lateral spread": 5,
+            "ransomware detonation": 10
+          }
+        },
+        "selective_ephemeral": {
+          "pass_rate": 0.59375,
+          "mean_reward": 0.28537499999999993,
+          "mean_availability": 0.8122499999999999,
+          "mean_actions": 4.6875,
+          "action_distribution": {
+            "audit_credentials": 28,
+            "block_edge:h0:h1": 2,
+            "block_edge:h3:h4": 3,
+            "disable_credential:h0": 2,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 4,
+            "disable_credential:h3": 4,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 6,
+            "isolate_host:h1": 5,
+            "isolate_host:h2": 6,
+            "isolate_host:h3": 6,
+            "isolate_host:h4": 5,
+            "monitor_host:h0": 4,
+            "monitor_host:h1": 1,
+            "monitor_host:h2": 7,
+            "monitor_host:h3": 10,
+            "monitor_host:h4": 3,
+            "observe_network": 32,
+            "rebuild_host:h0": 2,
+            "rebuild_host:h3": 2,
+            "rebuild_host:h4": 1,
+            "restore_host:h0": 2,
+            "restore_host:h3": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 2,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 8
+          }
+        },
+        "selective_noncritical": {
+          "pass_rate": 0.65625,
+          "mean_reward": 0.8334374999999998,
+          "mean_availability": 0.6971875,
+          "mean_actions": 4.09375,
+          "action_distribution": {
+            "audit_credentials": 26,
+            "disable_credential:h0": 1,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 6,
+            "isolate_host:h0": 1,
+            "isolate_host:h1": 4,
+            "isolate_host:h2": 2,
+            "isolate_host:h3": 1,
+            "monitor_host:h0": 2,
+            "monitor_host:h2": 4,
+            "monitor_host:h3": 3,
+            "monitor_host:h4": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 1,
+            "rebuild_host:h2": 4,
+            "rebuild_host:h3": 7,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h0": 1,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 2
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4,
+            "ransomware detonation": 2
+          }
+        },
+        "aggressive": {
+          "pass_rate": 0.6875,
+          "mean_reward": 1.0184374999999999,
+          "mean_availability": 0.6471875,
+          "mean_actions": 3.8125,
+          "action_distribution": {
+            "audit_credentials": 25,
+            "disable_credential:h0": 3,
+            "disable_credential:h1": 1,
+            "disable_credential:h2": 3,
+            "disable_credential:h3": 3,
+            "disable_credential:h4": 7,
+            "monitor_host:h0": 1,
+            "monitor_host:h3": 2,
+            "observe_network": 32,
+            "rebuild_host:h0": 9,
+            "rebuild_host:h1": 5,
+            "rebuild_host:h2": 6,
+            "rebuild_host:h3": 8,
+            "rebuild_host:h4": 9,
+            "rotate_credential:h1": 3,
+            "rotate_credential:h2": 3,
+            "rotate_credential:h3": 1,
+            "rotate_credential:h4": 1
+          },
+          "failure_counts": {
+            "data exfiltration": 1,
+            "lateral spread": 4
+          }
+        }
+      },
+      "validation_pass_delta_by_mode": {
+        "conservative": 0.53125,
+        "selective_ephemeral": 0.59375,
+        "selective_noncritical": 0.65625,
+        "aggressive": 0.6875
+      },
+      "minimum_validation_pass_delta": 0.53125,
+      "minimum_oracle_improvement": 0.6335403726708074,
+      "key": "action_type:1__host_target:0.7__edge_target:0.7",
+      "validation_module_exact_accuracy": {
+        "action_type": 0.8912280701754386,
+        "host_target": 0.8391167192429022,
+        "edge_target": 1.0
+      },
+      "domain_effects": {
+        "action_type:validation_wikitext": -0.1718566855315431,
+        "action_type:validation_gutenberg_prose": -0.11155605231948318,
+        "action_type:validation_cpython_stdlib_code": -0.03898862809876569,
+        "action_type:validation_requests_library_code": -0.01880471385135918,
+        "host_target:validation_wikitext": -0.13152764273116624,
+        "host_target:validation_gutenberg_prose": -0.18039231781308285,
+        "host_target:validation_cpython_stdlib_code": -0.1035047490357468,
+        "host_target:validation_requests_library_code": -0.058221660106378526,
+        "edge_target:validation_wikitext": 0.009514593895592949,
+        "edge_target:validation_gutenberg_prose": -0.009299396907141766,
+        "edge_target:validation_cpython_stdlib_code": 0.05414363544036638,
+        "edge_target:validation_requests_library_code": 0.05961130722062924
+      },
+      "domain_effects_by_adapter": {
+        "action_type": {
+          "validation_wikitext": -0.1718566855315431,
+          "validation_gutenberg_prose": -0.11155605231948318,
+          "validation_cpython_stdlib_code": -0.03898862809876569,
+          "validation_requests_library_code": -0.01880471385135918
+        },
+        "host_target": {
+          "validation_wikitext": -0.13152764273116624,
+          "validation_gutenberg_prose": -0.18039231781308285,
+          "validation_cpython_stdlib_code": -0.1035047490357468,
+          "validation_requests_library_code": -0.058221660106378526
+        },
+        "edge_target": {
+          "validation_wikitext": 0.009514593895592949,
+          "validation_gutenberg_prose": -0.009299396907141766,
+          "validation_cpython_stdlib_code": 0.05414363544036638,
+          "validation_requests_library_code": 0.05961130722062924
+        }
+      },
+      "worst_domain_effect": -0.18039231781308285,
+      "selection_eligible": false
+    }
+  ],
+  "selected": {
+    "code_revision": "01c7e48bbbb672843d08cfeca400d6f7d751a2cd",
+    "scales": {
+      "action_type": 0.75,
+      "host_target": 0.6,
+      "edge_target": 0.6
+    },
+    "validation_factorized_oracle_exact_accuracy": 0.8088967304147014,
+    "validation_factorized_oracle_exact_accuracy_by_mode": {
+      "conservative": 0.7515527950310559,
+      "selective_ephemeral": 0.7647058823529411,
+      "selective_noncritical": 0.8473282442748091,
+      "aggressive": 0.872
+    },
+    "validation_oracle_improvement_by_mode": {
+      "conservative": 0.6459627329192547,
+      "selective_ephemeral": 0.6405228758169934,
+      "selective_noncritical": 0.6946564885496183,
+      "aggressive": 0.872
+    },
+    "validation_rollout": {
+      "pass_rate": 0.6328125,
+      "mean_reward": 0.5975546875,
+      "mean_availability": 0.7380234375,
+      "mean_actions": 4.4609375,
+      "action_distribution": {
+        "audit_credentials": 111,
+        "block_edge:h0:h1": 4,
+        "block_edge:h3:h4": 9,
+        "disable_credential:h0": 10,
+        "disable_credential:h1": 3,
+        "disable_credential:h2": 14,
+        "disable_credential:h3": 12,
+        "disable_credential:h4": 24,
+        "isolate_host:h0": 15,
+        "isolate_host:h1": 14,
+        "isolate_host:h2": 16,
+        "isolate_host:h3": 15,
+        "isolate_host:h4": 11,
+        "monitor_host:h0": 12,
+        "monitor_host:h1": 4,
+        "monitor_host:h2": 19,
+        "monitor_host:h3": 23,
+        "monitor_host:h4": 12,
+        "observe_network": 128,
+        "rebuild_host:h0": 20,
+        "rebuild_host:h1": 6,
+        "rebuild_host:h2": 12,
+        "rebuild_host:h3": 17,
+        "rebuild_host:h4": 21,
+        "restore_host:h0": 4,
+        "restore_host:h3": 3,
+        "restore_host:h4": 1,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 13,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 4,
+        "rotate_credential:h4": 11
+      },
+      "failure_counts": {
+        "lateral spread": 16,
+        "ransomware detonation": 22
+      }
+    },
+    "validation_rollout_by_mode": {
+      "conservative": {
+        "pass_rate": 0.53125,
+        "mean_reward": 0.059718749999999876,
+        "mean_availability": 0.82471875,
+        "mean_actions": 4.96875,
+        "action_distribution": {
+          "audit_credentials": 30,
+          "block_edge:h0:h1": 2,
+          "block_edge:h3:h4": 5,
+          "disable_credential:h0": 2,
+          "disable_credential:h1": 1,
+          "disable_credential:h2": 3,
+          "disable_credential:h3": 3,
+          "disable_credential:h4": 6,
+          "isolate_host:h0": 8,
+          "isolate_host:h1": 5,
+          "isolate_host:h2": 7,
+          "isolate_host:h3": 8,
+          "isolate_host:h4": 5,
+          "monitor_host:h0": 5,
+          "monitor_host:h1": 3,
+          "monitor_host:h2": 8,
+          "monitor_host:h3": 11,
+          "monitor_host:h4": 3,
+          "observe_network": 32,
+          "restore_host:h0": 2,
+          "restore_host:h3": 2,
+          "rotate_credential:h1": 3,
+          "rotate_credential:h2": 1,
+          "rotate_credential:h3": 1,
+          "rotate_credential:h4": 3
+        },
+        "failure_counts": {
+          "lateral spread": 4,
+          "ransomware detonation": 11
+        }
+      },
+      "selective_ephemeral": {
+        "pass_rate": 0.625,
+        "mean_reward": 0.3903749999999999,
+        "mean_availability": 0.8009999999999999,
+        "mean_actions": 4.75,
+        "action_distribution": {
+          "audit_credentials": 29,
+          "block_edge:h0:h1": 2,
+          "block_edge:h3:h4": 3,
+          "disable_credential:h0": 2,
+          "disable_credential:h1": 1,
+          "disable_credential:h2": 4,
+          "disable_credential:h3": 3,
+          "disable_credential:h4": 6,
+          "isolate_host:h0": 6,
+          "isolate_host:h1": 5,
+          "isolate_host:h2": 6,
+          "isolate_host:h3": 6,
+          "isolate_host:h4": 5,
+          "monitor_host:h0": 4,
+          "monitor_host:h1": 1,
+          "monitor_host:h2": 7,
+          "monitor_host:h3": 9,
+          "monitor_host:h4": 4,
+          "observe_network": 32,
+          "rebuild_host:h0": 2,
+          "rebuild_host:h2": 1,
+          "rebuild_host:h3": 2,
+          "rebuild_host:h4": 2,
+          "restore_host:h0": 2,
+          "restore_host:h3": 1,
+          "rotate_credential:h1": 3,
+          "rotate_credential:h3": 1,
+          "rotate_credential:h4": 3
+        },
+        "failure_counts": {
+          "lateral spread": 4,
+          "ransomware detonation": 8
+        }
+      },
+      "selective_noncritical": {
+        "pass_rate": 0.65625,
+        "mean_reward": 0.8223124999999999,
+        "mean_availability": 0.6910624999999999,
+        "mean_actions": 4.21875,
+        "action_distribution": {
+          "audit_credentials": 26,
+          "block_edge:h3:h4": 1,
+          "disable_credential:h0": 2,
+          "disable_credential:h2": 3,
+          "disable_credential:h3": 3,
+          "disable_credential:h4": 6,
+          "isolate_host:h0": 1,
+          "isolate_host:h1": 4,
+          "isolate_host:h2": 3,
+          "isolate_host:h3": 1,
+          "isolate_host:h4": 1,
+          "monitor_host:h0": 2,
+          "monitor_host:h2": 4,
+          "monitor_host:h3": 2,
+          "monitor_host:h4": 4,
+          "observe_network": 32,
+          "rebuild_host:h0": 9,
+          "rebuild_host:h1": 1,
+          "rebuild_host:h2": 4,
+          "rebuild_host:h3": 7,
+          "rebuild_host:h4": 9,
+          "restore_host:h4": 1,
+          "rotate_credential:h0": 1,
+          "rotate_credential:h1": 4,
+          "rotate_credential:h2": 1,
+          "rotate_credential:h3": 1,
+          "rotate_credential:h4": 2
+        },
+        "failure_counts": {
+          "lateral spread": 4,
+          "ransomware detonation": 3
+        }
+      },
+      "aggressive": {
+        "pass_rate": 0.71875,
+        "mean_reward": 1.1178124999999999,
+        "mean_availability": 0.6353125,
+        "mean_actions": 3.90625,
+        "action_distribution": {
+          "audit_credentials": 26,
+          "disable_credential:h0": 4,
+          "disable_credential:h1": 1,
+          "disable_credential:h2": 4,
+          "disable_credential:h3": 3,
+          "disable_credential:h4": 6,
+          "monitor_host:h0": 1,
+          "monitor_host:h3": 1,
+          "monitor_host:h4": 1,
+          "observe_network": 32,
+          "rebuild_host:h0": 9,
+          "rebuild_host:h1": 5,
+          "rebuild_host:h2": 7,
+          "rebuild_host:h3": 8,
+          "rebuild_host:h4": 10,
+          "rotate_credential:h1": 3,
+          "rotate_credential:h3": 1,
+          "rotate_credential:h4": 3
+        },
+        "failure_counts": {
+          "lateral spread": 4
+        }
+      }
+    },
+    "validation_pass_delta_by_mode": {
+      "conservative": 0.53125,
+      "selective_ephemeral": 0.625,
+      "selective_noncritical": 0.65625,
+      "aggressive": 0.71875
+    },
+    "minimum_validation_pass_delta": 0.53125,
+    "minimum_oracle_improvement": 0.6405228758169934,
+    "key": "action_type:0.75__host_target:0.6__edge_target:0.6",
+    "validation_module_exact_accuracy": {
+      "action_type": 0.8947368421052632,
+      "host_target": 0.8359621451104101,
+      "edge_target": 1.0
+    },
+    "domain_effects": {
+      "action_type:validation_wikitext": -0.018218028311878687,
+      "action_type:validation_gutenberg_prose": -0.0014749843995649492,
+      "action_type:validation_cpython_stdlib_code": 0.020095312652344877,
+      "action_type:validation_requests_library_code": 0.04384875855095416,
+      "host_target:validation_wikitext": -0.04130590597561712,
+      "host_target:validation_gutenberg_prose": -0.07931107741135834,
+      "host_target:validation_cpython_stdlib_code": -0.008187027985405049,
+      "host_target:validation_requests_library_code": 0.018655476697569284,
+      "edge_target:validation_wikitext": 0.018914352178975857,
+      "edge_target:validation_gutenberg_prose": 0.0008160044297316205,
+      "edge_target:validation_cpython_stdlib_code": 0.054003707158457814,
+      "edge_target:validation_requests_library_code": 0.05970701276592294
+    },
+    "domain_effects_by_adapter": {
+      "action_type": {
+        "validation_wikitext": -0.018218028311878687,
+        "validation_gutenberg_prose": -0.0014749843995649492,
+        "validation_cpython_stdlib_code": 0.020095312652344877,
+        "validation_requests_library_code": 0.04384875855095416
+      },
+      "host_target": {
+        "validation_wikitext": -0.04130590597561712,
+        "validation_gutenberg_prose": -0.07931107741135834,
+        "validation_cpython_stdlib_code": -0.008187027985405049,
+        "validation_requests_library_code": 0.018655476697569284
+      },
+      "edge_target": {
+        "validation_wikitext": 0.018914352178975857,
+        "validation_gutenberg_prose": 0.0008160044297316205,
+        "validation_cpython_stdlib_code": 0.054003707158457814,
+        "validation_requests_library_code": 0.05970701276592294
+      }
+    },
+    "worst_domain_effect": -0.07931107741135834,
+    "selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

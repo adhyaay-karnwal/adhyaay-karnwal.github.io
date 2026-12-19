@@ -586,6 +586,10 @@
         {
           "role": "training_supervision_diagnostic",
           "path": "results/lm_network_oracle_supervision_structure.json"
+        },
+        {
+          "role": "dependency_closure",
+          "path": "results/lm_factorized_network_targetcap64_dependency_closure.json"
         }
       ],
       "scope": "Pre-registered paired comparison of the existing cap32 factorized network defender against a candidate whose only intentional training-data difference is target cap64, with independent magnitude selection confined to consumed validation seed21101 and fresh paired validation/confirmation seeds33101/33201.",
@@ -650,6 +654,10 @@
         {
           "role": "targeted_positive_synthesis",
           "path": "results/lm_qwen15_x20_marginalpos3_synthesis.json"
+        },
+        {
+          "role": "dependency_closure",
+          "path": "results/lm_qwen15_x20_write_allocation_controls_dependency_closure.json"
         }
       ],
       "scope": "Pre-registered matched-contrast test of whether the certified marginalpos3 benefit comes from validation-selected marginal write allocation rather than generic repair compute. A deterministic random four-write arm uses the same recipe, while an all-twenty-write arm uses approximately matched total per-write supervision; both are compared against the existing targeted arm on already-consumed paired rows.",

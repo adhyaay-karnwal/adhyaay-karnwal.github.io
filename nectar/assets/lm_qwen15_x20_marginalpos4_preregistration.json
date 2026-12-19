@@ -5,7 +5,9 @@
   "activation_condition": {
     "start_after": "artifacts/logs/qwen15-x20-marginalpos3-complete",
     "required_marginalpos3_outcome": "candidate confirmation certificate passed plus positive paired McNemar-significant causal improvement",
-    "if_condition_fails": "do not start marginalpos4 automatically; reassess the source-state causal validity and target selection instead"
+    "if_condition_fails": "do not start marginalpos4 automatically; reassess the source-state causal validity and target selection instead",
+    "also_start_after": "artifacts/logs/network-target-validation-error-breakdown-complete",
+    "queue_position": "after the short consumed-validation network target diagnostic and before the long cap64 network-allocation experiment, preventing GPU queue collisions"
   },
   "source_state": {
     "path": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
@@ -121,5 +123,12 @@
     "experiments/certify_qwen_x10_sparse_jointcontext.py": "7024d826fdf6fb080538bec83de061bb523f42f5ec378813408387970af8fdd0",
     "experiments/synthesize_qwen15_x20_marginalpos4.py": "315847ca9e9fc40c2cc3731ae12cae4d52318d5113eca3251f1299f4f62464f9",
     "experiments/plot_qwen15_x20_marginalpos4.py": "0ccaab341c8813265e58a6609fa21c3b3840bc94f5e3667e04d08e5cbd208758"
-  }
+  },
+  "pre_measurement_amendments": [
+    {
+      "amended_at_utc": "2026-12-19T15:46:55.345845+00:00",
+      "amendment": "queue sequencing clarified before any marginalpos4 measurement: wait for the short network target-error diagnostic after marginalpos3, then run marginalpos4 before cap64 so concurrent GPU pipelines cannot collide",
+      "effective_before_any_behavioral_measurement": true
+    }
+  ]
 }

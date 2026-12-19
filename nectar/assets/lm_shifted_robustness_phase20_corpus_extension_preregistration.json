@@ -1,0 +1,17 @@
+{
+  "experiment": "phase12 shifted-robustness corpus extension pre-registration",
+  "pre_registered_at_utc": "2026-12-19T15:41:18.119562+00:00",
+  "timing": "before any behavioral or capability evaluation/consumption of shifted domain indexes 20/21",
+  "amended_shifted_domain_indexes": [
+    20,
+    21
+  ],
+  "reason": "Indexes 18/19 exhaust the reserved shorter urllib3 and JSON-test windows. Indexes 20/21 are predefined before use to exploit the unused phase-12 line phase in the cached code corpora: historical chunks use phase 0 with a 25-line stride and ten-line width, so phase-12 chunks come from disjoint source lines while remaining normal-length capability probes. WikiText and prose use still-shorter length bands excluded by every prior extraction helper.",
+  "implementation": "experiments/evaluate_x10_correction_robustness.py shifted_domains(index) now uses wikitext_phase20_shortline_examples, phase20_prose_examples, phase12_cpython_examples, phase12_json_test_examples, and phase12_urllib3_examples for indexes 20/21.",
+  "implementation_sha256": {
+    "experiments/evaluate_x10_correction_robustness.py": "8400a408502fac23b4f18fb76c1201c249f75e517c782fd00bc198c0aecaa40f",
+    "experiments/validate_projection_independent.py": "ecbd9987bf3d5d5e71b3ae478b41ac48deaa0f74e2f6aa4d13a9cf9a7b2c5d7d"
+  },
+  "disjointness_tests": "tests/test_shifted_domain_extensions.py verifies feasibility, exact textual disjointness across corresponding domain families for indexes 18-21, exact within-index cross-family disjointness for indexes 20/21, and phase12 disjointness from phase0 code windows.",
+  "scope_boundary": "Phase-12 probes are same-source source-line-disjoint capability probes, not independent corpora; adjacent source regions may be semantically related. Exact disjointness is necessary but not sufficient for semantic independence, and this limitation must be disclosed with any index20/21 robustness result."
+}

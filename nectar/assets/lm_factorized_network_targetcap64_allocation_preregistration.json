@@ -126,7 +126,8 @@
     "not evidence that cap64 is globally optimal",
     "not a real-world cyber capability claim",
     "not dense co-active modular composition or learned routing",
-    "not a claim that target supervision allocation alone explains all factorized/flat differences"
+    "not a claim that target supervision allocation alone explains all factorized/flat differences",
+    "not a compute-or-update-count-matched comparison: raising the target cap intentionally increases target supervision examples and therefore gradient-update exposure per fixed epoch, so a positive result supports the combined supervision-allocation intervention rather than isolating cap size from optimization compute"
   ],
   "pre_measurement_amendments": [
     {
@@ -142,6 +143,11 @@
       "change": "evidence-separation audit expanded to include original stochastic/host-shift network splits, nonuniform fresh validation, and reserved nonuniform robustness splits in addition to train/validation/confirmation incident splits",
       "reason": "the first audit version omitted several consumed or reserved network incident groups; the expanded pre-measurement audit still shows zero exact prompt overlap and zero exact capability-target overlap",
       "audit": "results/lm_factorized_network_targetcap64_evidence_separation_audit.json"
+    },
+    {
+      "amended_at_utc": "2026-12-19T16:18:00.171460+00:00",
+      "amendment": "compute/update-count confound disclosed before any candidate behavioral measurement: cap64 changes supervision quantity and update exposure by design",
+      "effective_before_any_behavioral_measurement": true
     }
   ]
 }

@@ -1,0 +1,475 @@
+{
+  "experiment": "network-oracle supervision support structure",
+  "train_incidents": 512,
+  "seed": 100,
+  "input_serialization": "compact_derived",
+  "max_train_per_action_or_target": 32,
+  "scope": "Consumed training seed201 oracle supervision only. This is a data-structure diagnostic, not a fresh behavioral certificate.",
+  "examples_by_mode": {
+    "conservative": 2621,
+    "selective_ephemeral": 2481,
+    "selective_noncritical": 2209,
+    "aggressive": 2089
+  },
+  "action_type_distribution": {
+    "conservative": {
+      "audit_credentials": 466,
+      "block_edge": 73,
+      "disable_credential": 173,
+      "isolate_host": 462,
+      "monitor_host": 663,
+      "observe_network": 512,
+      "rebuild_host": 24,
+      "restore_host": 69,
+      "rotate_credential": 179
+    },
+    "selective_ephemeral": {
+      "audit_credentials": 449,
+      "block_edge": 63,
+      "disable_credential": 175,
+      "isolate_host": 357,
+      "monitor_host": 557,
+      "observe_network": 512,
+      "rebuild_host": 135,
+      "restore_host": 54,
+      "rotate_credential": 179
+    },
+    "selective_noncritical": {
+      "audit_credentials": 430,
+      "block_edge": 17,
+      "disable_credential": 171,
+      "isolate_host": 111,
+      "monitor_host": 350,
+      "observe_network": 512,
+      "rebuild_host": 413,
+      "restore_host": 25,
+      "rotate_credential": 180
+    },
+    "aggressive": {
+      "audit_credentials": 424,
+      "disable_credential": 173,
+      "monitor_host": 265,
+      "observe_network": 512,
+      "rebuild_host": 536,
+      "rotate_credential": 179
+    }
+  },
+  "type_target_support": {
+    "conservative": {
+      "block_edge": {
+        "h0 h1": 37,
+        "h2 h3": 1,
+        "h3 h4": 35
+      },
+      "disable_credential": {
+        "h0": 32,
+        "h1": 37,
+        "h2": 41,
+        "h3": 31,
+        "h4": 32
+      },
+      "isolate_host": {
+        "h0": 62,
+        "h1": 120,
+        "h2": 115,
+        "h3": 105,
+        "h4": 60
+      },
+      "monitor_host": {
+        "h0": 91,
+        "h1": 180,
+        "h2": 171,
+        "h3": 159,
+        "h4": 62
+      },
+      "rebuild_host": {
+        "h0": 3,
+        "h1": 5,
+        "h2": 6,
+        "h3": 5,
+        "h4": 5
+      },
+      "restore_host": {
+        "h0": 4,
+        "h1": 20,
+        "h2": 18,
+        "h3": 24,
+        "h4": 3
+      },
+      "rotate_credential": {
+        "h0": 36,
+        "h1": 43,
+        "h2": 29,
+        "h3": 35,
+        "h4": 36
+      }
+    },
+    "selective_ephemeral": {
+      "block_edge": {
+        "h0 h1": 31,
+        "h3 h4": 32
+      },
+      "disable_credential": {
+        "h0": 32,
+        "h1": 36,
+        "h2": 42,
+        "h3": 32,
+        "h4": 33
+      },
+      "isolate_host": {
+        "h0": 51,
+        "h1": 91,
+        "h2": 83,
+        "h3": 84,
+        "h4": 48
+      },
+      "monitor_host": {
+        "h0": 78,
+        "h1": 153,
+        "h2": 142,
+        "h3": 134,
+        "h4": 50
+      },
+      "rebuild_host": {
+        "h0": 19,
+        "h1": 30,
+        "h2": 38,
+        "h3": 29,
+        "h4": 19
+      },
+      "restore_host": {
+        "h0": 4,
+        "h1": 16,
+        "h2": 14,
+        "h3": 18,
+        "h4": 2
+      },
+      "rotate_credential": {
+        "h0": 36,
+        "h1": 43,
+        "h2": 28,
+        "h3": 36,
+        "h4": 36
+      }
+    },
+    "selective_noncritical": {
+      "block_edge": {
+        "h0 h1": 10,
+        "h3 h4": 7
+      },
+      "disable_credential": {
+        "h0": 32,
+        "h1": 35,
+        "h2": 42,
+        "h3": 30,
+        "h4": 32
+      },
+      "isolate_host": {
+        "h0": 13,
+        "h1": 31,
+        "h2": 25,
+        "h3": 26,
+        "h4": 16
+      },
+      "monitor_host": {
+        "h0": 49,
+        "h1": 95,
+        "h2": 87,
+        "h3": 86,
+        "h4": 33
+      },
+      "rebuild_host": {
+        "h0": 76,
+        "h1": 88,
+        "h2": 92,
+        "h3": 83,
+        "h4": 74
+      },
+      "restore_host": {
+        "h0": 1,
+        "h1": 7,
+        "h2": 7,
+        "h3": 8,
+        "h4": 2
+      },
+      "rotate_credential": {
+        "h0": 36,
+        "h1": 43,
+        "h2": 29,
+        "h3": 36,
+        "h4": 36
+      }
+    },
+    "aggressive": {
+      "disable_credential": {
+        "h0": 32,
+        "h1": 37,
+        "h2": 41,
+        "h3": 31,
+        "h4": 32
+      },
+      "monitor_host": {
+        "h0": 42,
+        "h1": 69,
+        "h2": 62,
+        "h3": 64,
+        "h4": 28
+      },
+      "rebuild_host": {
+        "h0": 99,
+        "h1": 120,
+        "h2": 115,
+        "h3": 107,
+        "h4": 95
+      },
+      "rotate_credential": {
+        "h0": 36,
+        "h1": 43,
+        "h2": 29,
+        "h3": 35,
+        "h4": 36
+      }
+    }
+  },
+  "support_stats": {
+    "conservative": {
+      "nonzero_type_target_combinations": 33,
+      "combinations_with_fewer_than_5_examples": 4,
+      "combinations_with_fewer_than_10_examples": 8,
+      "minimum_nonzero_support": 1,
+      "maximum_support": 180
+    },
+    "selective_ephemeral": {
+      "nonzero_type_target_combinations": 32,
+      "combinations_with_fewer_than_5_examples": 2,
+      "combinations_with_fewer_than_10_examples": 2,
+      "minimum_nonzero_support": 2,
+      "maximum_support": 153
+    },
+    "selective_noncritical": {
+      "nonzero_type_target_combinations": 32,
+      "combinations_with_fewer_than_5_examples": 2,
+      "combinations_with_fewer_than_10_examples": 6,
+      "minimum_nonzero_support": 1,
+      "maximum_support": 95
+    },
+    "aggressive": {
+      "nonzero_type_target_combinations": 20,
+      "combinations_with_fewer_than_5_examples": 0,
+      "combinations_with_fewer_than_10_examples": 0,
+      "minimum_nonzero_support": 28,
+      "maximum_support": 120
+    }
+  },
+  "host_target_balanced_type_support": {
+    "conservative": {
+      "disable_credential": {
+        "h0": 6,
+        "h1": 5,
+        "h2": 6,
+        "h3": 5,
+        "h4": 5
+      },
+      "isolate_host": {
+        "h0": 6,
+        "h1": 5,
+        "h2": 5,
+        "h3": 6,
+        "h4": 5
+      },
+      "monitor_host": {
+        "h0": 5,
+        "h1": 6,
+        "h2": 5,
+        "h3": 5,
+        "h4": 6
+      },
+      "rebuild_host": {
+        "h0": 3,
+        "h1": 5,
+        "h2": 6,
+        "h3": 5,
+        "h4": 5
+      },
+      "restore_host": {
+        "h0": 4,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 3
+      },
+      "rotate_credential": {
+        "h0": 5,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      }
+    },
+    "selective_ephemeral": {
+      "disable_credential": {
+        "h0": 5,
+        "h1": 6,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      },
+      "isolate_host": {
+        "h0": 5,
+        "h1": 6,
+        "h2": 6,
+        "h3": 5,
+        "h4": 5
+      },
+      "monitor_host": {
+        "h0": 5,
+        "h1": 5,
+        "h2": 6,
+        "h3": 6,
+        "h4": 6
+      },
+      "rebuild_host": {
+        "h0": 6,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      },
+      "restore_host": {
+        "h0": 4,
+        "h1": 5,
+        "h2": 5,
+        "h3": 6,
+        "h4": 2
+      },
+      "rotate_credential": {
+        "h0": 6,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      }
+    },
+    "selective_noncritical": {
+      "disable_credential": {
+        "h0": 5,
+        "h1": 6,
+        "h2": 6,
+        "h3": 6,
+        "h4": 6
+      },
+      "isolate_host": {
+        "h0": 5,
+        "h1": 6,
+        "h2": 5,
+        "h3": 5,
+        "h4": 6
+      },
+      "monitor_host": {
+        "h0": 6,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      },
+      "rebuild_host": {
+        "h0": 5,
+        "h1": 5,
+        "h2": 6,
+        "h3": 6,
+        "h4": 5
+      },
+      "restore_host": {
+        "h0": 1,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 2
+      },
+      "rotate_credential": {
+        "h0": 5,
+        "h1": 5,
+        "h2": 5,
+        "h3": 5,
+        "h4": 5
+      }
+    },
+    "aggressive": {
+      "disable_credential": {
+        "h0": 8,
+        "h1": 8,
+        "h2": 8,
+        "h3": 8,
+        "h4": 8
+      },
+      "monitor_host": {
+        "h0": 8,
+        "h1": 8,
+        "h2": 8,
+        "h3": 8,
+        "h4": 8
+      },
+      "rebuild_host": {
+        "h0": 8,
+        "h1": 8,
+        "h2": 8,
+        "h3": 8,
+        "h4": 8
+      },
+      "rotate_credential": {
+        "h0": 8,
+        "h1": 8,
+        "h2": 8,
+        "h3": 8,
+        "h4": 8
+      }
+    }
+  },
+  "host_target_balanced_support_stats": {
+    "conservative": {
+      "nonzero_type_target_combinations": 30,
+      "combinations_with_fewer_than_5_examples": 3,
+      "combinations_with_fewer_than_10_examples": 30,
+      "minimum_nonzero_support": 3,
+      "maximum_support": 6
+    },
+    "selective_ephemeral": {
+      "nonzero_type_target_combinations": 30,
+      "combinations_with_fewer_than_5_examples": 2,
+      "combinations_with_fewer_than_10_examples": 30,
+      "minimum_nonzero_support": 2,
+      "maximum_support": 6
+    },
+    "selective_noncritical": {
+      "nonzero_type_target_combinations": 30,
+      "combinations_with_fewer_than_5_examples": 2,
+      "combinations_with_fewer_than_10_examples": 30,
+      "minimum_nonzero_support": 1,
+      "maximum_support": 6
+    },
+    "aggressive": {
+      "nonzero_type_target_combinations": 20,
+      "combinations_with_fewer_than_5_examples": 0,
+      "combinations_with_fewer_than_10_examples": 20,
+      "minimum_nonzero_support": 8,
+      "maximum_support": 8
+    }
+  },
+  "pairwise_action_type_total_variation": {
+    "conservative__vs__selective_ephemeral": 0.06784503854629023,
+    "conservative__vs__selective_noncritical": 0.255698437369652,
+    "conservative__vs__aggressive": 0.35654832666668984,
+    "selective_ephemeral__vs__selective_noncritical": 0.18785339882336177,
+    "selective_ephemeral__vs__aggressive": 0.2887032881203996,
+    "selective_noncritical__vs__aggressive": 0.10084988929703782
+  },
+  "host_action_types": [
+    "isolate_host",
+    "monitor_host",
+    "rebuild_host",
+    "restore_host",
+    "disable_credential",
+    "rotate_credential"
+  ],
+  "interpretation": "The host-target write is not learning a single static host label: the correct host depends jointly on visible state, operating mode, and the already selected action type. Type-target combinations are highly uneven, so uniform per-target caps can leave rare but important combinations with very small support even when raw oracle data contain them."
+}

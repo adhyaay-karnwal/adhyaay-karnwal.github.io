@@ -1,0 +1,39 @@
+{
+  "experiment": "cross-scale x20 sparse-interface confirmation evidence synthesis",
+  "rows": [
+    {
+      "model": "Qwen2.5-0.5B",
+      "evidence_tier": "three independent sparse-interface confirmation certificates pooled",
+      "evaluations": 3,
+      "joint_correct": 80,
+      "joint_total": 156,
+      "joint_exactness": 0.5128205128205128,
+      "joint_wilson95": [
+        0.43502447920532394,
+        0.5900003174244859
+      ],
+      "mean_write_exactness": 0.9692307692307693,
+      "min_write_exactness": 0.8269230769230769,
+      "certificate_passed": true
+    },
+    {
+      "model": "Qwen2.5-1.5B",
+      "evidence_tier": "iterative marginal-position artifact fresh confirmation certificate",
+      "evaluations": 1,
+      "joint_correct": 65,
+      "joint_total": 104,
+      "joint_exactness": 0.625,
+      "joint_wilson95": [
+        0.5290673810155041,
+        0.7120272803913829
+      ],
+      "mean_write_exactness": 0.9740384615384616,
+      "independent_mean_exactness": 0.9971153846153846,
+      "independent_min_exactness": 0.9615384615384616,
+      "worst_capability_effect": -0.000240898119025168,
+      "certificate_passed": true
+    }
+  ],
+  "pooled_across_scales": false,
+  "interpretation": "The rows are deliberately not pooled across model scale because the artifacts and evidence tiers differ. The 0.5B row pools three independent confirmation seeds of the original sparse certificate. The 1.5B row is one fresh confirmation of an iteratively repaired marginal-position artifact selected through validation-adaptive few-for-many repair; it is scale evidence, not an equally strict independent replication series."
+}

@@ -1,0 +1,92 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 second marginal-position few-for-many continuation",
+  "pre_registered_at_utc": "2026-12-19T10:00:42.499125+00:00",
+  "status": "pre-registered before any second marginal-position continuation training and before behavioral seed1400 or shifted capability indexes18/19 are consumed",
+  "prior_result": {
+    "marginal_position_confirmation": "results/lm_qwen15_x20_marginalpos_confirmation_seed1200.json",
+    "joint_exactness": "65/104 = 0.625 versus predetermined 0.40 sparse-interface certificate gate",
+    "mean_write_exactness": 0.9740384615384616,
+    "independent_mean": 0.9971153846153846,
+    "independent_min": 0.9615384615384616,
+    "worst_domain_effect": -0.000240898119025168,
+    "interpretation": "fresh confirmation positive, but joint exactness remains marginal-position limited rather than interference dominated"
+  },
+  "confirmation_adaptive_target_selection": {
+    "measured_at": "after consuming the seed1200 confirmation certificate and before any new training",
+    "selected_writes": [
+      {
+        "operation": "network",
+        "patch_index": 2,
+        "confirmation_exactness": 0.9230769230769231,
+        "confirmation_errors": 8
+      },
+      {
+        "operation": "supplychain",
+        "patch_index": 13,
+        "confirmation_exactness": 0.9423076923076923,
+        "confirmation_errors": 6
+      },
+      {
+        "operation": "forensic",
+        "patch_index": 15,
+        "confirmation_exactness": 0.8942307692307693,
+        "confirmation_errors": 11
+      },
+      {
+        "operation": "infrastructure",
+        "patch_index": 16,
+        "confirmation_exactness": 0.9326923076923077,
+        "confirmation_errors": 7
+      }
+    ],
+    "selection_rule": "target the four largest remaining marginal error counts because joint exactness tracks the product of marginals; leave all other writes frozen",
+    "approximate_independence_upper_bound_if_targets_exact": 0.8071289369033342,
+    "disclosure": "target selection is adaptive on consumed seed1200 confirmation rows; therefore seed1400, validation offset23000, and indexes18/19 must remain untouched until their gated use"
+  },
+  "fixed_training_recipe": {
+    "source_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt",
+    "patch_indices": [
+      2,
+      13,
+      15,
+      16
+    ],
+    "operation_scale": "x20",
+    "torch_dtype": "float16",
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "learning_rate": 5e-05,
+    "batch_size": 2,
+    "variable_subset_training": true,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subset_train_examples_per_context": 8,
+    "subsets_per_size": 8,
+    "replay_count": 8,
+    "candidate_epochs": [
+      6,
+      7
+    ],
+    "epoch_offsets": "first continuation uses epoch-offset 5; second uses epoch-offset 6"
+  },
+  "selection_rule": "Merge target-write rows with the cumulative validation rows represented by the selected epoch5 artifact and earlier rows for never-repaired operations. Epoch5 is ineligible as a new candidate. Among epoch6/7 candidates with worst validation capability effect at least -0.1 nats and independent mean/min within 0.05 of the established reference, maximize independence product, then mean exactness, then minimum exactness. If neither is eligible, close as validation negative without confirmation.",
+  "fresh_validation_gate": {
+    "split": "validation seed200 offset23000",
+    "examples": 104,
+    "joint_threshold": 0.65,
+    "reason": "offsets21000/22000 were consumed by earlier validation certificates; offset23000 is reserved now as the next validation gate. The strict 65% threshold requires meaningful improvement before the finite seed1400 confirmation split is consumed.",
+    "other_thresholds": "mean write exactness at least 0.9, minimum majority-normalized accuracy at least 0.5, independent retention within 0.05, worst domain effect at least -0.1"
+  },
+  "confirmation_rule": "Only if the offset23000 validation certificate passes, evaluate untouched behavioral seed1400 (104 examples) with a stricter predetermined joint threshold 0.70. The threshold is deliberately higher than the original 0.40 sparse-interface floor because this iteration is testing substantive few-for-many improvement beyond the 62.5% seed1200 result, not merely sparse-interface existence.",
+  "robustness_rule": "Only if seed1400 confirmation passes, evaluate shifted capability indexes18/19 under the pre-registered short-window corpus extension in results/lm_shifted_robustness_corpus_extension_preregistration.json. If confirmation fails, do not consume indexes18/19.",
+  "honest_negative_rule": "Publish the outcome even if validation or confirmation fails. Do not silently alter target writes, thresholds, or training recipe after inspecting validation outcomes; any further iteration requires another explicit amendment."
+}

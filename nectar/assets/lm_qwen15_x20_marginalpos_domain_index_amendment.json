@@ -1,0 +1,22 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 marginal-position continuation domain-index amendment",
+  "amendment_utc": "2026-12-19T09:30:19.215518+00:00",
+  "timing": "before seed1200 confirmation completion and before any shifted-domain robustness evaluation for this artifact",
+  "original_preregistration": "results/lm_qwen15_x20_marginal_position_continuation_preregistration.json",
+  "original_shifted_domain_indexes": [
+    18,
+    19
+  ],
+  "amended_shifted_domain_indexes": [
+    16,
+    17
+  ],
+  "reason": "Implementation feasibility audit found that shifted indexes 18/19 exceed the currently finite WikiText/prose/CPython robustness windows. Indexes 16/17 were reserved for the earlier x20 replication but never consumed because that fresh confirmation failed before robustness; they are therefore still fresh and feasible. This amendment uses those untouched indexes rather than silently redefining exhausted 18/19 windows.",
+  "feasibility_check": {
+    "shift16": "all six capability domains materialize nonempty: 40 WikiText, 20 prose, 20 CPython, 17 JSON-family, 32 broad-stdlib, 20 urllib3 examples",
+    "shift17": "all six capability domains materialize nonempty: 40 WikiText, 20 prose, 20 CPython, 17 JSON-family, 32 broad-stdlib, 20 urllib3 examples",
+    "shift18": "fails before evaluation because late broad-stdlib window is exhausted",
+    "shift19": "fails before evaluation because WikiText/prose/broad-stdlib windows are exhausted"
+  },
+  "confirmation_gate_unchanged": "seed1200 confirmation must still pass the predetermined 0.4 joint certificate before any shifted domain is consumed"
+}

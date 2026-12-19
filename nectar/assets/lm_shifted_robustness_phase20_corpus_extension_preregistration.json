@@ -13,5 +13,15 @@
     "experiments/validate_projection_independent.py": "ecbd9987bf3d5d5e71b3ae478b41ac48deaa0f74e2f6aa4d13a9cf9a7b2c5d7d"
   },
   "disjointness_tests": "tests/test_shifted_domain_extensions.py verifies feasibility, exact textual disjointness across corresponding domain families for indexes 18-21, exact within-index cross-family disjointness for indexes 20/21, and phase12 disjointness from phase0 code windows.",
-  "scope_boundary": "Phase-12 probes are same-source source-line-disjoint capability probes, not independent corpora; adjacent source regions may be semantically related. Exact disjointness is necessary but not sufficient for semantic independence, and this limitation must be disclosed with any index20/21 robustness result."
+  "scope_boundary": "Phase-12 probes are same-source source-line-disjoint capability probes, not independent corpora; adjacent source regions may be semantically related. Exact disjointness is necessary but not sufficient for semantic independence, and this limitation must be disclosed with any index20/21 robustness result.",
+  "evidence_separation_audit": "results/lm_shifted_robustness_phase20_evidence_separation_audit.json",
+  "evidence_separation_audit_sha256": "6a0f59b2d223e44aef9c56721d802aeb908a826d4b83d959089f85b6f8e29b71",
+  "evidence_separation_audit_all_disjoint": true,
+  "pre_measurement_amendments": [
+    {
+      "amended_at_utc": "2026-12-19T15:49:52.101975+00:00",
+      "amendment": "exact separation audit added before any index20/21 capability evaluation; it covers broad replay, targeted replay, validation/confirmation, and shifted indexes0-19",
+      "effective_before_any_behavioral_measurement": true
+    }
+  ]
 }

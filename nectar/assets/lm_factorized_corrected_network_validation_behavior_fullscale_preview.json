@@ -1,0 +1,680 @@
+{
+  "experiment": "validation-only corrected network comparison per-class behavior analysis",
+  "validation_seed": 21101,
+  "validation_incidents": 32,
+  "input_serialization": "compact_derived",
+  "split_discipline": "train/validation only; no confirmation, stochastic, or host-shift incidents are generated or measured",
+  "scale_note": "A best-validation-sweep scale is diagnostic only when strict selection did not select an artifact.",
+  "arms": {
+    "factorized": {
+      "scale": 1.0,
+      "scale_provenance": "best_validation_sweep_diagnostic_not_selected",
+      "modules": {
+        "action_type": {
+          "aggregate": {
+            "examples": 570,
+            "exact_accuracy": 0.9438596491228071,
+            "by_target": {
+              "audit_credentials": {
+                "examples": 112,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "audit_credentials": 112
+                }
+              },
+              "block_edge": {
+                "examples": 13,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "block_edge": 13
+                }
+              },
+              "disable_credential": {
+                "examples": 28,
+                "exact_accuracy": 0.8214285714285714,
+                "top_predictions": {
+                  "disable_credential": 23,
+                  "rotate_credential": 4,
+                  "rebuild_host": 1
+                }
+              },
+              "isolate_host": {
+                "examples": 66,
+                "exact_accuracy": 0.9848484848484849,
+                "top_predictions": {
+                  "isolate_host": 65,
+                  "block_edge": 1
+                }
+              },
+              "monitor_host": {
+                "examples": 65,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "monitor_host": 65
+                }
+              },
+              "observe_network": {
+                "examples": 128,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "observe_network": 128
+                }
+              },
+              "rebuild_host": {
+                "examples": 85,
+                "exact_accuracy": 0.9176470588235294,
+                "top_predictions": {
+                  "rebuild_host": 78,
+                  "restore_host": 6,
+                  "block_edge": 1
+                }
+              },
+              "restore_host": {
+                "examples": 5,
+                "exact_accuracy": 0.4,
+                "top_predictions": {
+                  "rebuild_host": 3,
+                  "restore_host": 2
+                }
+              },
+              "rotate_credential": {
+                "examples": 68,
+                "exact_accuracy": 0.7647058823529411,
+                "top_predictions": {
+                  "rotate_credential": 52,
+                  "disable_credential": 16
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 161,
+              "exact_accuracy": 0.9316770186335404,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 30,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "audit_credentials": 30
+                  }
+                },
+                "block_edge": {
+                  "examples": 7,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "block_edge": 7
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "disable_credential": 6,
+                    "rotate_credential": 1
+                  }
+                },
+                "isolate_host": {
+                  "examples": 32,
+                  "exact_accuracy": 0.96875,
+                  "top_predictions": {
+                    "isolate_host": 31,
+                    "block_edge": 1
+                  }
+                },
+                "monitor_host": {
+                  "examples": 30,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 30
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 3,
+                  "exact_accuracy": 0.3333333333333333,
+                  "top_predictions": {
+                    "restore_host": 2,
+                    "rebuild_host": 1
+                  }
+                },
+                "restore_host": {
+                  "examples": 3,
+                  "exact_accuracy": 0.3333333333333333,
+                  "top_predictions": {
+                    "rebuild_host": 2,
+                    "restore_host": 1
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.7058823529411765,
+                  "top_predictions": {
+                    "rotate_credential": 12,
+                    "disable_credential": 5
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 153,
+              "exact_accuracy": 0.934640522875817,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 29,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "audit_credentials": 29
+                  }
+                },
+                "block_edge": {
+                  "examples": 6,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "block_edge": 6
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.7142857142857143,
+                  "top_predictions": {
+                    "disable_credential": 5,
+                    "rotate_credential": 2
+                  }
+                },
+                "isolate_host": {
+                  "examples": 27,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "isolate_host": 27
+                  }
+                },
+                "monitor_host": {
+                  "examples": 24,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 24
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 9,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "rebuild_host": 6,
+                    "restore_host": 2,
+                    "block_edge": 1
+                  }
+                },
+                "restore_host": {
+                  "examples": 2,
+                  "exact_accuracy": 0.5,
+                  "top_predictions": {
+                    "rebuild_host": 1,
+                    "restore_host": 1
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.7647058823529411,
+                  "top_predictions": {
+                    "rotate_credential": 13,
+                    "disable_credential": 4
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 131,
+              "exact_accuracy": 0.9541984732824428,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 27,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "audit_credentials": 27
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "disable_credential": 7
+                  }
+                },
+                "isolate_host": {
+                  "examples": 7,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "isolate_host": 7
+                  }
+                },
+                "monitor_host": {
+                  "examples": 7,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 7
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 34,
+                  "exact_accuracy": 0.9411764705882353,
+                  "top_predictions": {
+                    "rebuild_host": 32,
+                    "restore_host": 2
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.7647058823529411,
+                  "top_predictions": {
+                    "rotate_credential": 13,
+                    "disable_credential": 4
+                  }
+                }
+              }
+            },
+            "aggressive": {
+              "examples": 125,
+              "exact_accuracy": 0.96,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 26,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "audit_credentials": 26
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.7142857142857143,
+                  "top_predictions": {
+                    "disable_credential": 5,
+                    "rebuild_host": 1,
+                    "rotate_credential": 1
+                  }
+                },
+                "monitor_host": {
+                  "examples": 4,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 4
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 39,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "rebuild_host": 39
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.8235294117647058,
+                  "top_predictions": {
+                    "rotate_credential": 14,
+                    "disable_credential": 3
+                  }
+                }
+              }
+            }
+          }
+        },
+        "host_target": {
+          "aggregate": {
+            "examples": 317,
+            "exact_accuracy": 0.8548895899053628,
+            "by_target": {
+              "h0": {
+                "examples": 62,
+                "exact_accuracy": 0.8709677419354839,
+                "top_predictions": {
+                  "h0": 54,
+                  "h2": 5,
+                  "h1": 3
+                }
+              },
+              "h1": {
+                "examples": 66,
+                "exact_accuracy": 0.7424242424242424,
+                "top_predictions": {
+                  "h1": 49,
+                  "h2": 8,
+                  "h0": 5,
+                  "h3": 2,
+                  "h4": 2
+                }
+              },
+              "h2": {
+                "examples": 52,
+                "exact_accuracy": 0.9230769230769231,
+                "top_predictions": {
+                  "h2": 48,
+                  "h0": 3,
+                  "h3": 1
+                }
+              },
+              "h3": {
+                "examples": 64,
+                "exact_accuracy": 0.796875,
+                "top_predictions": {
+                  "h3": 51,
+                  "h0": 8,
+                  "h1": 4,
+                  "h2": 1
+                }
+              },
+              "h4": {
+                "examples": 73,
+                "exact_accuracy": 0.9452054794520548,
+                "top_predictions": {
+                  "h4": 69,
+                  "h1": 2,
+                  "h3": 2
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 92,
+              "exact_accuracy": 0.7717391304347826,
+              "by_target": {
+                "h0": {
+                  "examples": 18,
+                  "exact_accuracy": 0.7777777777777778,
+                  "top_predictions": {
+                    "h0": 14,
+                    "h2": 3,
+                    "h1": 1
+                  }
+                },
+                "h1": {
+                  "examples": 21,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "h1": 14,
+                    "h2": 3,
+                    "h0": 2,
+                    "h3": 1,
+                    "h4": 1
+                  }
+                },
+                "h2": {
+                  "examples": 17,
+                  "exact_accuracy": 0.8235294117647058,
+                  "top_predictions": {
+                    "h2": 14,
+                    "h0": 2,
+                    "h3": 1
+                  }
+                },
+                "h3": {
+                  "examples": 19,
+                  "exact_accuracy": 0.7368421052631579,
+                  "top_predictions": {
+                    "h3": 14,
+                    "h0": 3,
+                    "h1": 1,
+                    "h2": 1
+                  }
+                },
+                "h4": {
+                  "examples": 17,
+                  "exact_accuracy": 0.8823529411764706,
+                  "top_predictions": {
+                    "h4": 15,
+                    "h1": 1,
+                    "h3": 1
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 86,
+              "exact_accuracy": 0.813953488372093,
+              "by_target": {
+                "h0": {
+                  "examples": 17,
+                  "exact_accuracy": 0.8235294117647058,
+                  "top_predictions": {
+                    "h0": 14,
+                    "h1": 2,
+                    "h2": 1
+                  }
+                },
+                "h1": {
+                  "examples": 21,
+                  "exact_accuracy": 0.7142857142857143,
+                  "top_predictions": {
+                    "h1": 15,
+                    "h2": 3,
+                    "h0": 1,
+                    "h3": 1,
+                    "h4": 1
+                  }
+                },
+                "h2": {
+                  "examples": 13,
+                  "exact_accuracy": 0.9230769230769231,
+                  "top_predictions": {
+                    "h2": 12,
+                    "h0": 1
+                  }
+                },
+                "h3": {
+                  "examples": 17,
+                  "exact_accuracy": 0.7647058823529411,
+                  "top_predictions": {
+                    "h3": 13,
+                    "h0": 3,
+                    "h1": 1
+                  }
+                },
+                "h4": {
+                  "examples": 18,
+                  "exact_accuracy": 0.8888888888888888,
+                  "top_predictions": {
+                    "h4": 16,
+                    "h1": 1,
+                    "h3": 1
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 72,
+              "exact_accuracy": 0.9166666666666666,
+              "by_target": {
+                "h0": {
+                  "examples": 14,
+                  "exact_accuracy": 0.9285714285714286,
+                  "top_predictions": {
+                    "h0": 13,
+                    "h2": 1
+                  }
+                },
+                "h1": {
+                  "examples": 14,
+                  "exact_accuracy": 0.7857142857142857,
+                  "top_predictions": {
+                    "h1": 11,
+                    "h2": 2,
+                    "h0": 1
+                  }
+                },
+                "h2": {
+                  "examples": 11,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h2": 11
+                  }
+                },
+                "h3": {
+                  "examples": 14,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "h3": 12,
+                    "h0": 1,
+                    "h1": 1
+                  }
+                },
+                "h4": {
+                  "examples": 19,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h4": 19
+                  }
+                }
+              }
+            },
+            "aggressive": {
+              "examples": 67,
+              "exact_accuracy": 0.9552238805970149,
+              "by_target": {
+                "h0": {
+                  "examples": 13,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h0": 13
+                  }
+                },
+                "h1": {
+                  "examples": 10,
+                  "exact_accuracy": 0.9,
+                  "top_predictions": {
+                    "h1": 9,
+                    "h0": 1
+                  }
+                },
+                "h2": {
+                  "examples": 11,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h2": 11
+                  }
+                },
+                "h3": {
+                  "examples": 14,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "h3": 12,
+                    "h0": 1,
+                    "h1": 1
+                  }
+                },
+                "h4": {
+                  "examples": 19,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h4": 19
+                  }
+                }
+              }
+            }
+          }
+        },
+        "edge_target": {
+          "aggregate": {
+            "examples": 13,
+            "exact_accuracy": 1.0,
+            "by_target": {
+              "h0 h1": {
+                "examples": 4,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "h0 h1": 4
+                }
+              },
+              "h3 h4": {
+                "examples": 9,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "h3 h4": 9
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 7,
+              "exact_accuracy": 1.0,
+              "by_target": {
+                "h0 h1": {
+                  "examples": 2,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h0 h1": 2
+                  }
+                },
+                "h3 h4": {
+                  "examples": 5,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h3 h4": 5
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 6,
+              "exact_accuracy": 1.0,
+              "by_target": {
+                "h0 h1": {
+                  "examples": 2,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h0 h1": 2
+                  }
+                },
+                "h3 h4": {
+                  "examples": 4,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h3 h4": 4
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 0,
+              "exact_accuracy": null,
+              "by_target": {}
+            },
+            "aggressive": {
+              "examples": 0,
+              "exact_accuracy": null,
+              "by_target": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

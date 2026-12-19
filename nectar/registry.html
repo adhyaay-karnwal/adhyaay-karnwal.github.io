@@ -35,7 +35,7 @@
           production-ready, or real-world cyber efficacy. Negative and partial entries are first-class evidence.
         </p>
       </section>
-      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>4</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>3</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>1</strong><span>in progress</span></div><div class="registry-count queued"><strong>1</strong><span>pre-registered · queued</span></div></section>
+      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>4</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>3</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>1</strong><span>in progress</span></div><div class="registry-count queued"><strong>2</strong><span>pre-registered · queued</span></div></section>
       <section class="registry-list">
       <article class="registry-card positive">
         <div class="registry-card-top">
@@ -239,6 +239,23 @@
           <summary>Limitations and evidence</summary>
           <ul><li>pre-measurement implementation amendment records source-provenance/analysis-script hash updates before training; no experimental factor, target, epoch, gate, seed, or split changed</li><li>the source-state activation condition is explicit; a marginalpos3 causal negative blocks automatic execution</li><li>validation offset25000, confirmation seed1700, and shifted capability indexes20/21 remain untouched unless their gates activate</li><li>index20/21 capability probes use same-source source-line-disjoint phase-12 windows rather than independent corpora</li></ul>
           <div class="registry-links"><a href="assets/lm_qwen15_x20_marginalpos4_preregistration.json">pre registration</a><a href="assets/lm_qwen15_x20_marginalpos4_target_selection_diagnostic.json">target selection diagnostic</a><a href="assets/lm_qwen15_x20_marginalpos4_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_shifted_robustness_phase20_corpus_extension_preregistration.json">robustness corpus extension</a></div>
+        </details>
+      </article>
+      <article class="registry-card queued">
+        <div class="registry-card-top">
+          <div>
+            <p class="registry-id">qwen15-x20-write-allocation-controls</p>
+            <h2>Matched random-write and all-write allocation controls</h2>
+          </div>
+          <span class="status-pill">pre-registered · queued</span>
+        </div>
+        <p class="registry-context">Qwen2.5-1.5B · externally scheduled twenty-operation sparse modular execution microcosm</p>
+        <div class="registry-metrics"></div>
+        <p class="registry-scope"><strong>Scope.</strong> Pre-registered matched-contrast test of whether the certified marginalpos3 benefit comes from validation-selected marginal write allocation rather than generic repair compute. A deterministic random four-write arm uses the same recipe, while an all-twenty-write arm uses approximately matched total per-write supervision; both are compared against the existing targeted arm on already-consumed paired rows.</p>
+        <details>
+          <summary>Limitations and evidence</summary>
+          <ul><li>queued behind marginalpos4 and targetcap64; no control-arm training or behavioral measurement has started</li><li>uses already-consumed paired validation offset24000 and confirmation seed1600 rows, so it is a causal-control diagnostic rather than a fresh certificate for the control arms</li><li>all-write matching is approximate supervision/update-count matching, not exact wall-clock or optimizer-step matching</li><li>tests only the pre-registered random and all-write controls, not every possible alternative repair recipe</li></ul>
+          <div class="registry-links"><a href="assets/lm_qwen15_x20_write_allocation_controls_preregistration.json">pre registration</a><a href="assets/lm_qwen15_x20_write_allocation_controls_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_qwen15_x20_marginalpos3_synthesis.json">targeted positive synthesis</a></div>
         </details>
       </article>
       </section>

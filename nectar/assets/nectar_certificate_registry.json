@@ -629,6 +629,35 @@
         "validation offset25000, confirmation seed1700, and shifted capability indexes20/21 remain untouched unless their gates activate",
         "index20/21 capability probes use same-source source-line-disjoint phase-12 windows rather than independent corpora"
       ]
+    },
+    {
+      "id": "qwen15-x20-write-allocation-controls",
+      "title": "Matched random-write and all-write allocation controls",
+      "status": "pre_registered_queued",
+      "model": "Qwen2.5-1.5B",
+      "environment": "externally scheduled twenty-operation sparse modular execution microcosm",
+      "headline_metrics": null,
+      "evidence": [
+        {
+          "role": "pre_registration",
+          "path": "results/lm_qwen15_x20_write_allocation_controls_preregistration.json"
+        },
+        {
+          "role": "split_overlap_audit",
+          "path": "results/lm_qwen15_x20_write_allocation_controls_split_overlap_audit.json"
+        },
+        {
+          "role": "targeted_positive_synthesis",
+          "path": "results/lm_qwen15_x20_marginalpos3_synthesis.json"
+        }
+      ],
+      "scope": "Pre-registered matched-contrast test of whether the certified marginalpos3 benefit comes from validation-selected marginal write allocation rather than generic repair compute. A deterministic random four-write arm uses the same recipe, while an all-twenty-write arm uses approximately matched total per-write supervision; both are compared against the existing targeted arm on already-consumed paired rows.",
+      "limitations": [
+        "queued behind marginalpos4 and targetcap64; no control-arm training or behavioral measurement has started",
+        "uses already-consumed paired validation offset24000 and confirmation seed1600 rows, so it is a causal-control diagnostic rather than a fresh certificate for the control arms",
+        "all-write matching is approximate supervision/update-count matching, not exact wall-clock or optimizer-step matching",
+        "tests only the pre-registered random and all-write controls, not every possible alternative repair recipe"
+      ]
     }
   ]
 }

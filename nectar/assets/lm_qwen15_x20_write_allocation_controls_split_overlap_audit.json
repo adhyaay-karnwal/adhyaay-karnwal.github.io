@@ -1,0 +1,50 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 write-allocation controls exact single-query split-overlap audit",
+  "scope": "Exact string overlap over generated operation-level behavioral queries embedded in joint contexts. The control comparison reuses already-consumed paired validation offset24000 and confirmation seed1600 rows; it is a matched-contrast diagnostic, not a fresh confirmation certificate for the new control arms.",
+  "dataset_sizes": {
+    "targeted_marginalpos3_training_behavioral_query_superset": 6080,
+    "allwrite_matched_training_behavioral_query_superset": 2360,
+    "paired_validation_seed24200_offset24000_joint104": 2080,
+    "confirmation_seed31600_behavior1600_joint104": 2080
+  },
+  "unique_prompt_counts": {
+    "targeted_marginalpos3_training_behavioral_query_superset": 6080,
+    "allwrite_matched_training_behavioral_query_superset": 2360,
+    "paired_validation_seed24200_offset24000_joint104": 2080,
+    "confirmation_seed31600_behavior1600_joint104": 2080
+  },
+  "pairwise_overlaps": {
+    "targeted_marginalpos3_training_behavioral_query_superset__vs__allwrite_matched_training_behavioral_query_superset": {
+      "exact_prompt_overlap_count": 704,
+      "overlap_fraction_of_left": 0.11578947368421053,
+      "overlap_fraction_of_right": 0.2983050847457627
+    },
+    "targeted_marginalpos3_training_behavioral_query_superset__vs__paired_validation_seed24200_offset24000_joint104": {
+      "exact_prompt_overlap_count": 0,
+      "overlap_fraction_of_left": 0.0,
+      "overlap_fraction_of_right": 0.0
+    },
+    "targeted_marginalpos3_training_behavioral_query_superset__vs__confirmation_seed31600_behavior1600_joint104": {
+      "exact_prompt_overlap_count": 0,
+      "overlap_fraction_of_left": 0.0,
+      "overlap_fraction_of_right": 0.0
+    },
+    "allwrite_matched_training_behavioral_query_superset__vs__paired_validation_seed24200_offset24000_joint104": {
+      "exact_prompt_overlap_count": 0,
+      "overlap_fraction_of_left": 0.0,
+      "overlap_fraction_of_right": 0.0
+    },
+    "allwrite_matched_training_behavioral_query_superset__vs__confirmation_seed31600_behavior1600_joint104": {
+      "exact_prompt_overlap_count": 0,
+      "overlap_fraction_of_left": 0.0,
+      "overlap_fraction_of_right": 0.0
+    },
+    "paired_validation_seed24200_offset24000_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+      "exact_prompt_overlap_count": 0,
+      "overlap_fraction_of_left": 0.0,
+      "overlap_fraction_of_right": 0.0
+    }
+  },
+  "training_arm_overlap_is_expected": true,
+  "all_disjoint": true
+}

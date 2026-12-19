@@ -1,0 +1,129 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 marginalpos3 matched write-allocation random/all-write controls",
+  "pre_registered_at_utc": "2026-12-19T17:27:00.905674+00:00",
+  "timing": "before any training or behavioral/capability evaluation of the random-write or all-write control arms",
+  "purpose": "Test whether the certified marginalpos3 improvement is causally attributable to validation-selected marginal write allocation rather than generic additional repair compute. The already-certified targeted arm is not retrained or reselected.",
+  "source_state": {
+    "path": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos2_state_seed200_epochs6.pt",
+    "sha256": "be281a194e59ad6081031f947e73e32c041815cb87eb1a484cebb0097a0d22a6",
+    "role": "shared source state for random-write and all-write control arms; identical to the marginalpos3 source state"
+  },
+  "targeted_state": {
+    "path": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "sha256": "4f524b9d08dfcb6119a4248753d1713196cbbefe0595d41848f6afedab02859a",
+    "role": "existing certified marginalpos3 epoch8 arm; reused without retraining"
+  },
+  "targeted_arm": {
+    "patch_indices": [
+      0,
+      10,
+      11,
+      14
+    ],
+    "target_operations": [
+      "isolation",
+      "application",
+      "endpoint",
+      "insider"
+    ],
+    "selected_epoch": 8,
+    "existing_validation_certificate": "results/lm_qwen15_x20_marginalpos3_validation_candidate_epoch8_seed200_offset24000.json",
+    "existing_confirmation_certificate": "results/lm_qwen15_x20_marginalpos3_confirmation_candidate_epoch8_seed1600.json"
+  },
+  "random_write_control": {
+    "random_seed_derivation": "first 8 bytes of sha256(\"nectar-qwen15-x20-marginalpos3-write-allocation-control-random-arm-v1\") as a big-endian integer seed to random.Random",
+    "eligible_pool": "all x20 patch indices except targeted indices 0/10/11/14",
+    "sampled_order": [
+      15,
+      13,
+      5,
+      18
+    ],
+    "canonical_training_patch_indices": [
+      5,
+      13,
+      15,
+      18
+    ],
+    "target_operations": [
+      "containment",
+      "supplychain",
+      "forensic",
+      "availability"
+    ],
+    "training": "exactly the marginalpos3 recipe, epochs7/8, same per-write supervision counts, learning rate, replay, validation-selection eligibility and lexicographic epoch-selection rule"
+  },
+  "all_write_control": {
+    "patch_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "training": "one epoch over all twenty writes with per-write supervision scaled to approximately 0.4x: subset3/8, joint64/160, query96/240, full-context48/120, independent16/40",
+    "compute_matching": "The targeted arm exposes four writes to two epochs, eight write-epoch equivalents. Twenty writes at approximately 0.4x per-write supervision give approximately the same total write-level supervision. This is supervision/update-count matching, not exact wall-clock or optimizer-step matching; disclose that boundary."
+  },
+  "measurement_scope": {
+    "no_new_behavioral_split_consumed": true,
+    "paired_validation": "already-consumed seed200 offset24000 rows from marginalpos3",
+    "paired_confirmation": "already-consumed seed1600 offset30000 rows from marginalpos3",
+    "status": "matched-contrast causal diagnostic, not a fresh certificate for the control arms",
+    "certificates": "run the full sparse-interface certificate harness on identical rows so joint correctness, independent retention, and capability collateral remain comparable"
+  },
+  "primary_outcome_rule": {
+    "primary_comparisons": [
+      "targeted minus random-write on consumed confirmation seed1600",
+      "targeted minus all-write on consumed confirmation seed1600"
+    ],
+    "pass_requirement": "both paired differences are positive and exact two-sided McNemar p<0.025 for each comparison (Bonferroni across two primary control comparisons)",
+    "replication_requirement": "targeted minus random-write and targeted minus all-write are nonnegative on consumed paired validation offset24000",
+    "supported_label": "targeted_allocation_advantage_supported only if primary and replication requirements both pass; otherwise publish not-supported/inconclusive honestly"
+  },
+  "secondary_comparisons": [
+    "random-write minus unchanged control",
+    "all-write minus unchanged control",
+    "the same four comparisons on paired validation offset24000",
+    "operation exactness, independent retention, worst capability effects, adapter-update provenance, and error redistribution"
+  ],
+  "immutable_outcome_rules": [
+    "random patch identities, all-write scaling, seeds, rows, thresholds, and outcome rules may not be altered after inspecting control-arm validation or confirmation behavior",
+    "if random epoch selection finds no eligible candidate, publish a validation-selection negative and do not evaluate that arm behaviorally",
+    "no shifted robustness indexes or fresh confirmation seeds are consumed by this diagnostic",
+    "do not use this diagnostic to claim superiority over every possible random/all-write recipe; it tests exactly the pre-registered matched controls"
+  ],
+  "evidence_separation": {
+    "split_overlap_audit": "results/lm_qwen15_x20_write_allocation_controls_split_overlap_audit.json",
+    "split_overlap_audit_sha256": "54aadb396e72b6095c99d95530b5d68532ed4855a2ab3bb9949f74949517f26b",
+    "audit_requires_all_exact_prompt_overlaps_zero": true,
+    "actual_observed_all_disjoint": true,
+    "training_arm_overlap_note": "the audit reports overlap between the two training supersets separately; that overlap is expected and is excluded from the evidence-separation criterion"
+  },
+  "supporting_artifacts_sha256": {
+    "experiments/select_qwen15_x20_write_allocation_random_epoch.py": "dd1e0fe87b261f1061fb414edc949f3f05bcd19d0c79e9f79dbfcb1b3d99411f",
+    "experiments/audit_qwen15_x20_write_allocation_controls_split_overlap.py": "0a5df0296b96dd5019f5d79d20cec5fbe57fac7bdd299bbcbd06c0acc21ea52c",
+    "experiments/synthesize_qwen15_x20_write_allocation_controls.py": "79648654a22dbb8cd4500f1051cd36eecb8bcad77f4e3235dedff068716c609f",
+    "experiments/plot_qwen15_x20_write_allocation_controls.py": "6d6779c6fe782c77b65a5df5b045bf7e62bb6ea009c8e7744c7fb20cd09503d4",
+    "experiments/certify_qwen_x10_sparse_jointcontext.py": "be71de757cf51c3d7a40f01ace80cab75f6ba0d95758036603de77dd1874b203",
+    "experiments/compare_qwen15_x20_paired_joint_certificates.py": "797687172f374fccf9fdc6bc4f805cdc5af55aa9f39c1f5fc92dad059fed2760",
+    "experiments/compare_adapter_state_provenance.py": "ddedf5b0b7d26d2a6631788a84c4f380d42ca0d8417305bf66c65b2b7adf0ce2",
+    "scripts/run_qwen15_x20_write_allocation_controls_fp16.sh": "13a3b23401595591b36f1e09e164b2601fafe2fc5c4d6225fdded19d0631d20c",
+    "scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh": "4a1bdc27eab56ea3e261be00fa6f11daa7ebc05f2fe3a3dc3c5d4d7ffdd3be2c"
+  },
+  "queue_position": "after marginalpos4 and after the already-queued targetcap64 network allocation experiment; do not start early or concurrently on the GPU"
+}

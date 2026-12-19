@@ -1,0 +1,71 @@
+{
+  "experiment": "Qwen2.5-0.5B corrected factorized network defender nonuniform per-module magnitude allocation",
+  "pre_registered_at_utc": "2026-12-19T11:54:58Z",
+  "status": "pre-registered before any nonuniform per-module magnitude measurement",
+  "motivation": "The corrected uniform-magnitude factorized arm showed a sharp validation behavior/capability frontier: high uniform magnitudes reached much stronger defense behavior but target-write collateral made them ineligible, while the strict selected uniform 0.5 magnitude preserved capability yet failed the deterministic confirmation certificate. This follow-up tests the central few-for-many hypothesis that independent write-level magnitude allocation can preserve capability without sacrificing as much defense behavior. The motivation is validation-adaptive and also confirmation-aware because the uniform-arm negative has been observed; all fresh gate splits below are nevertheless untouched by any nonuniform measurement.",
+  "source_state": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt",
+  "fixed_interface": {
+    "input_serialization": "compact_derived",
+    "candidate_aligned_loss": true,
+    "input_projection": true,
+    "adapter_names": {
+      "action_type": "patch_000",
+      "host_target": "patch_001",
+      "edge_target": "patch_002"
+    },
+    "operating_modes": [
+      "conservative",
+      "selective_ephemeral",
+      "selective_noncritical",
+      "aggressive"
+    ],
+    "execution": "exactly one write active per neural decision stage; deterministic external composition and validation"
+  },
+  "validation_selection_plan": {
+    "split": "existing consumed validation seed21101, 32 incidents per operating mode",
+    "candidate_scales": {
+      "action_type": [
+        0.75,
+        1.0
+      ],
+      "host_target": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "edge_target": [
+        0.5,
+        0.6,
+        0.7
+      ]
+    },
+    "candidate_count": 18,
+    "eligibility": "worst validation capability effect at least -0.08 nats, oracle exact improvement at least 0.2 in every operating mode, and positive validation pass-rate improvement in every operating mode",
+    "selection_rule": "among eligible candidates maximize minimum validation pass-rate improvement across operating modes, then aggregate validation pass rate, then mean reward, then factorized oracle exactness, then prefer lower host_target+edge_target magnitude",
+    "negative_rule": "if no candidate is eligible, close as a validation negative without consuming seed23101/31201/41201/51201/61201"
+  },
+  "fresh_validation_gate": {
+    "split": "untouched validation seed23101, 32 incidents per operating mode",
+    "rule": "evaluate only the single selected nonuniform artifact. Consume no confirmation or robustness split unless the temporal certificate passes in aggregate and every operating mode: pass improvement at least 0.2, reward improvement at least 0.2, absolute pass rate at least 0.5, nonnegative mean reward, availability at least 0.5, oracle exact improvement at least 0.2, and worst scoped capability effect at least -0.1 nats."
+  },
+  "confirmation_rule": {
+    "split": "untouched deterministic confirmation seed31201, 64 incidents per operating mode",
+    "rule": "only if the fresh validation gate passes, evaluate the same temporal certificate in aggregate and every operating mode with the same predetermined thresholds. Deterministic confirmation is decisive; stochastic and host-shift rows are diagnostics, not reversal evidence."
+  },
+  "robustness_rule": {
+    "stochastic_split": "untouched stochastic seed41201, 64 incidents per operating mode, transition noise 0.5 and sensor noise 0.1",
+    "host_shift_splits": "untouched four-host seed51201 and six-host seed61201, 32 incidents per operating mode each",
+    "rule": "consume these robustness diagnostics only if deterministic confirmation passes. The six-host row remains a topology-generalization stress test because five-host training never exposes h5 target codes."
+  },
+  "split_discipline": "Before outcome publication, run machine exact prompt/config overlap audits covering training seed201, validation seeds21101/23101, confirmation seed31201, stochastic seed41201, and host-shift seeds51201/61201. Existing seed30201/40201/50201/60201 confirmation and robustness rows are consumed by the uniform-arm comparison and must not be reused as evidence for the nonuniform artifact.",
+  "honest_negative_rule": "Publish validation-negative, confirmation-negative, partial, or positive outcomes exactly. Do not alter scale grids, thresholds, seeds, or target modules after inspecting nonuniform validation outcomes; any further iteration requires another explicit amendment.",
+  "capability_corpus_amendment": {
+    "amended_at_utc": "2026-12-19T12:06:58Z",
+    "reason": "Before any nonuniform magnitude measurement, the originally planned confirmation capability corpora were discovered to be the same finite broad-corpus slices already consumed by the corrected uniform-arm comparison. They are therefore replaced with unused offsets for the nonuniform confirmation/robustness evaluations. Validation capability corpora remain validation-stage evidence because candidates are selected with them.",
+    "confirmation_wikitext": "fresh_wikitext_examples(start=600)",
+    "confirmation_gutenberg_prose": "prose_examples(offset=600)",
+    "confirmation_cpython_stdlib_code": "cpython_examples(offset=1100)",
+    "confirmation_requests_library_code": "requests_examples(offset=120)",
+    "machine_check": "No repository call site used these exact offsets before this amendment."
+  }
+}

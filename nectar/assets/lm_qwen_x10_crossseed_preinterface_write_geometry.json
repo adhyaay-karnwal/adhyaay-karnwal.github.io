@@ -1,0 +1,361 @@
+{
+  "experiment": "cross-seed pre-interface write-write geometry",
+  "seed300": {
+    "state": "artifacts/projected_subspace_training/seed300_qwen_x10_magnitudecanon_writecert_independent_state.pt",
+    "module_key_count": 120,
+    "write_update_frobenius_norms": {
+      "isolation": 3.242670167081764,
+      "credential": 7.359330202860262,
+      "network": 6.411825946634771,
+      "recovery": 6.984017710086372,
+      "telemetry": 4.833020333096405,
+      "containment": 3.48501072497262,
+      "identity": 11.90514629203185,
+      "vulnerability": 7.051305952718382,
+      "data": 4.091988400071579,
+      "deception": 4.67701284303058
+    },
+    "offset_five_pair_mean_cosine": 0.3949009723325222,
+    "other_pair_mean_cosine": 0.04380441509601014
+  },
+  "seed400": {
+    "state": "artifacts/projected_subspace_training/seed400_qwen_x10_magnitudecanon_writecert_independent_state.pt",
+    "module_key_count": 120,
+    "write_update_frobenius_norms": {
+      "isolation": 3.2256574775830646,
+      "credential": 7.210369282096804,
+      "network": 6.653012177224418,
+      "recovery": 6.709977743021995,
+      "telemetry": 4.5093007593109755,
+      "containment": 3.485010557214812,
+      "identity": 12.68072603142263,
+      "vulnerability": 6.954435452388831,
+      "data": 4.056205567026464,
+      "deception": 4.677012513922345
+    },
+    "offset_five_pair_mean_cosine": 0.39874746515934056,
+    "other_pair_mean_cosine": 0.04433725275555744
+  },
+  "cross_seed_pairwise_correlation": {
+    "pearson_correlation": 0.992283697346667,
+    "pair_count": 45
+  },
+  "pairwise_rows": [
+    {
+      "left_write": "isolation",
+      "right_write": "credential",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03579292060502235,
+      "seed400_dense_update_cosine": 0.04369868485462245
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "network",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05058348915726544,
+      "seed400_dense_update_cosine": 0.04884105129027444
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "recovery",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04076370982032949,
+      "seed400_dense_update_cosine": 0.0566966660019986
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "telemetry",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03374887041972602,
+      "seed400_dense_update_cosine": 0.043243088066482555
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "containment",
+      "offset_five_pair": true,
+      "seed300_dense_update_cosine": 0.3895922759066907,
+      "seed400_dense_update_cosine": 0.452380623055697
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "identity",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04107298013078734,
+      "seed400_dense_update_cosine": 0.05102135729634524
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.048380556039048186,
+      "seed400_dense_update_cosine": 0.04859939446017312
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.040974919588165355,
+      "seed400_dense_update_cosine": 0.05239050908040109
+    },
+    {
+      "left_write": "isolation",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.037355145528248576,
+      "seed400_dense_update_cosine": 0.03613654731637866
+    },
+    {
+      "left_write": "credential",
+      "right_write": "network",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.0510120989424428,
+      "seed400_dense_update_cosine": 0.04735392791345042
+    },
+    {
+      "left_write": "credential",
+      "right_write": "recovery",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04628549132460428,
+      "seed400_dense_update_cosine": 0.044735081239242705
+    },
+    {
+      "left_write": "credential",
+      "right_write": "telemetry",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03402628932072347,
+      "seed400_dense_update_cosine": 0.04274460757295134
+    },
+    {
+      "left_write": "credential",
+      "right_write": "containment",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04755547577958243,
+      "seed400_dense_update_cosine": 0.04579207921109807
+    },
+    {
+      "left_write": "credential",
+      "right_write": "identity",
+      "offset_five_pair": true,
+      "seed300_dense_update_cosine": 0.41546985548707427,
+      "seed400_dense_update_cosine": 0.3849396099438855
+    },
+    {
+      "left_write": "credential",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04833926138198444,
+      "seed400_dense_update_cosine": 0.046460414949908185
+    },
+    {
+      "left_write": "credential",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04210327693809207,
+      "seed400_dense_update_cosine": 0.03998020252974927
+    },
+    {
+      "left_write": "credential",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.028688597097124683,
+      "seed400_dense_update_cosine": 0.029058366826444988
+    },
+    {
+      "left_write": "network",
+      "right_write": "recovery",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.049220865543563475,
+      "seed400_dense_update_cosine": 0.04679465727959067
+    },
+    {
+      "left_write": "network",
+      "right_write": "telemetry",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.043165897081020234,
+      "seed400_dense_update_cosine": 0.049990206716617684
+    },
+    {
+      "left_write": "network",
+      "right_write": "containment",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05714815640329163,
+      "seed400_dense_update_cosine": 0.04860827924552972
+    },
+    {
+      "left_write": "network",
+      "right_write": "identity",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05357516916320482,
+      "seed400_dense_update_cosine": 0.0470123986349187
+    },
+    {
+      "left_write": "network",
+      "right_write": "vulnerability",
+      "offset_five_pair": true,
+      "seed300_dense_update_cosine": 0.44325096684868004,
+      "seed400_dense_update_cosine": 0.4061005728499347
+    },
+    {
+      "left_write": "network",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.049304714611032065,
+      "seed400_dense_update_cosine": 0.04673024859566434
+    },
+    {
+      "left_write": "network",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03974810185301996,
+      "seed400_dense_update_cosine": 0.03137533194216374
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "telemetry",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03621274141199003,
+      "seed400_dense_update_cosine": 0.04434554704954072
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "containment",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.050021836683244,
+      "seed400_dense_update_cosine": 0.0546340544151707
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "identity",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04794818291883024,
+      "seed400_dense_update_cosine": 0.04238038769686879
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.047719408840656626,
+      "seed400_dense_update_cosine": 0.04481151080980576
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "data",
+      "offset_five_pair": true,
+      "seed300_dense_update_cosine": 0.3978398137094007,
+      "seed400_dense_update_cosine": 0.39215161193461745
+    },
+    {
+      "left_write": "recovery",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03439282443303609,
+      "seed400_dense_update_cosine": 0.034012775629021344
+    },
+    {
+      "left_write": "telemetry",
+      "right_write": "containment",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04280339475234456,
+      "seed400_dense_update_cosine": 0.046464078524157834
+    },
+    {
+      "left_write": "telemetry",
+      "right_write": "identity",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03617826662524562,
+      "seed400_dense_update_cosine": 0.040778832883700836
+    },
+    {
+      "left_write": "telemetry",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.046149591876233846,
+      "seed400_dense_update_cosine": 0.05811281119225603
+    },
+    {
+      "left_write": "telemetry",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03702215357647388,
+      "seed400_dense_update_cosine": 0.04362189909844472
+    },
+    {
+      "left_write": "telemetry",
+      "right_write": "deception",
+      "offset_five_pair": true,
+      "seed300_dense_update_cosine": 0.3283519497107653,
+      "seed400_dense_update_cosine": 0.3581649080125681
+    },
+    {
+      "left_write": "containment",
+      "right_write": "identity",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05526214942308595,
+      "seed400_dense_update_cosine": 0.05370047890768396
+    },
+    {
+      "left_write": "containment",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05097984324087613,
+      "seed400_dense_update_cosine": 0.044115971352178165
+    },
+    {
+      "left_write": "containment",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.052949146678908494,
+      "seed400_dense_update_cosine": 0.0528624632074387
+    },
+    {
+      "left_write": "containment",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04049614360077195,
+      "seed400_dense_update_cosine": 0.034586742853286785
+    },
+    {
+      "left_write": "identity",
+      "right_write": "vulnerability",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04762425975029891,
+      "seed400_dense_update_cosine": 0.04203969782782308
+    },
+    {
+      "left_write": "identity",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.05052373405562881,
+      "seed400_dense_update_cosine": 0.046049178431909366
+    },
+    {
+      "left_write": "identity",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.03497758104942095,
+      "seed400_dense_update_cosine": 0.030513187746333225
+    },
+    {
+      "left_write": "vulnerability",
+      "right_write": "data",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.04203224951691569,
+      "seed400_dense_update_cosine": 0.03957700199554973
+    },
+    {
+      "left_write": "vulnerability",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.0443765375463549,
+      "seed400_dense_update_cosine": 0.03749673139195943
+    },
+    {
+      "left_write": "data",
+      "right_write": "deception",
+      "offset_five_pair": false,
+      "seed300_dense_update_cosine": 0.035660571131809524,
+      "seed400_dense_update_cosine": 0.03612365818516231
+    }
+  ],
+  "interpretation_scope": "These are independently trained and repaired canonical x10 write libraries before correction-interface compilation. Pairwise cosine geometry is aggregated over exact dense LoRA updates at matched module keys. High cross-seed correlation means the write-write geometry is stable across independent training realizations and is not created by the frozen correction interface. It does not establish that semantic family channels are the causal unit; exact ablation controls previously rejected family-direction specificity in favor of distributed redundant interference-channel reshaping."
+}

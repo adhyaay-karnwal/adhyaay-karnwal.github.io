@@ -1,0 +1,27 @@
+{
+  "experiment": "paired x20 sparse-interface joint-correctness comparison",
+  "baseline_certificate": "results/lm_qwen15_x20_marginalpos3_confirmation_control_epoch6_seed1600.json",
+  "candidate_certificate": "results/lm_qwen15_x20_marginalpos3_confirmation_candidate_epoch8_seed1600.json",
+  "baseline_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos2_state_seed200_epochs6.pt",
+  "candidate_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+  "eval_seed": 31600,
+  "comparison": {
+    "contexts": 104,
+    "baseline_joint_correct": 78,
+    "candidate_joint_correct": 86,
+    "baseline_joint_exactness": 0.75,
+    "candidate_joint_exactness": 0.8269230769230769,
+    "candidate_minus_baseline": 0.07692307692307693,
+    "both_correct": 78,
+    "baseline_only_correct": 0,
+    "candidate_only_correct": 8,
+    "neither_correct": 18,
+    "discordant_pairs": 8,
+    "mcnemar_exact_two_sided_p": 0.0078125,
+    "paired_bootstrap95_difference": [
+      0.028846153846153855,
+      0.13461538461538458
+    ]
+  },
+  "interpretation": "Contexts are paired because both artifacts are evaluated with the same generated behavioral seed, split, count, and ordering. The exact McNemar test conditions on discordant joint-correct outcomes."
+}

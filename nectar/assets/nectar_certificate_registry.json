@@ -436,7 +436,21 @@
       "status": "in_progress",
       "model": "Qwen2.5-1.5B",
       "environment": "controlled twenty-operation text transformation microcosm with external deterministic scheduling",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "paired_validation_control_joint_exactness": "78.8%",
+        "paired_validation_candidate_joint_exactness": "84.6%",
+        "paired_validation_improvement_points": 5.8,
+        "paired_validation_mcnemar_exact_two_sided_p": 0.03125,
+        "paired_confirmation_control_joint_exactness": "75.0%",
+        "paired_confirmation_candidate_joint_exactness": "82.7%",
+        "paired_confirmation_improvement_points": 7.7,
+        "paired_confirmation_mcnemar_exact_two_sided_p": 0.0078125,
+        "confirmation_candidate_mean_write_exactness": "99.1%",
+        "confirmation_candidate_independent_mean_exactness": "99.8%",
+        "confirmation_candidate_worst_capability_effect_nats": "+0.0011 nats",
+        "targeted_joint_error_reduction_count": 11,
+        "untargeted_joint_exactness_delta_max_abs": 0.0
+      },
       "evidence": [
         {
           "role": "pre_registration",
@@ -445,13 +459,57 @@
         {
           "role": "single_query_split_overlap_audit",
           "path": "results/lm_qwen15_x20_marginalpos3_split_overlap_audit.json"
+        },
+        {
+          "role": "paired_validation_control",
+          "path": "results/lm_qwen15_x20_marginalpos3_validation_control_epoch6_seed200_offset24000.json"
+        },
+        {
+          "role": "paired_validation_candidate",
+          "path": "results/lm_qwen15_x20_marginalpos3_validation_candidate_epoch8_seed200_offset24000.json"
+        },
+        {
+          "role": "paired_validation_comparison",
+          "path": "results/lm_qwen15_x20_marginalpos3_validation_paired_comparison.json"
+        },
+        {
+          "role": "paired_confirmation_control",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_control_epoch6_seed1600.json"
+        },
+        {
+          "role": "paired_confirmation_candidate",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_candidate_epoch8_seed1600.json"
+        },
+        {
+          "role": "paired_confirmation_comparison",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_paired_comparison.json"
+        },
+        {
+          "role": "confirmation_control_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_control_error_structure_analysis.json"
+        },
+        {
+          "role": "confirmation_candidate_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_error_structure_analysis.json"
+        },
+        {
+          "role": "confirmation_target_mechanism",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_target_mechanism_analysis.json"
+        },
+        {
+          "role": "epoch_selection",
+          "path": "results/lm_qwen15_x20_marginalpos3_epoch_selection.json"
+        },
+        {
+          "role": "write_update_provenance",
+          "path": "results/lm_qwen15_x20_marginalpos3_write_update_provenance.json"
         }
       ],
       "scope": "Paired-control continuation targeted only at isolation, application, endpoint, and insider writes, with the unchanged marginalpos2 epoch6 artifact evaluated on identical validation and confirmation contexts.",
       "limitations": [
-        "epoch7 training is active on GPU after completion of the nonuniform network experiment",
-        "no paired validation, confirmation, or robustness outcome evidence yet",
-        "behavioral seed1600 and shifted indexes18/19 remain unconsumed unless predetermined paired validation, certificate, causal-improvement, and robustness gates pass",
+        "confirmation certificate and causal-improvement gates have passed, but shifted robustness indexes18/19 are still being evaluated; final certified-positive status is not claimed yet",
+        "target selection was validation-adaptive on consumed residual-error rows and is disclosed",
+        "the causal comparison is against the unchanged marginalpos2 epoch6 predecessor on identical fresh contexts, not a cross-seed comparison against the first marginal artifact",
         "controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability"
       ]
     },

@@ -135,6 +135,13 @@
       "change": "confirmation capability corpus urllib3_dependency_code changed from offset360 count20 to offset380 count20",
       "reason": "the initially drafted offset360 window exactly overlapped 20 capability targets with x10 shifted-domain index18; after the pre-measurement change, the exact-overlap audit passed for all capability reference groups and incident prompt pairs",
       "audit": "results/lm_factorized_network_targetcap64_evidence_separation_audit.json"
+    },
+    {
+      "recorded_at_utc": "2026-12-19T15:20:19.301525+00:00",
+      "effective_before_any_behavioral_measurement": true,
+      "change": "evidence-separation audit expanded to include original stochastic/host-shift network splits, nonuniform fresh validation, and reserved nonuniform robustness splits in addition to train/validation/confirmation incident splits",
+      "reason": "the first audit version omitted several consumed or reserved network incident groups; the expanded pre-measurement audit still shows zero exact prompt overlap and zero exact capability-target overlap",
+      "audit": "results/lm_factorized_network_targetcap64_evidence_separation_audit.json"
     }
   ]
 }

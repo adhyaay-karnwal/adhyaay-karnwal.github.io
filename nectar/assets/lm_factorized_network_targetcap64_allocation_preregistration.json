@@ -1,0 +1,131 @@
+{
+  "experiment": "factorized network target-cap-64 supervision allocation",
+  "pre_registered_at_utc": "2026-12-19T15:03:29.616484+00:00",
+  "status": "pre_registered_before_cap64_behavioral_measurement",
+  "motivation": {
+    "consumed_training_diagnostic": "results/lm_network_oracle_supervision_structure.json",
+    "diagnostic_sha256": "d217bbd9209185af544a59265dec4f283d33c841fa847e6fa0af7d2ce1756b26",
+    "observed_constraint": "uniform target cap 32 is divided across candidate action types, leaving every nonzero conservative type-host combination only 3-6 balanced examples; target cap 64 counterfactually raises conservative support to 3-11 and leaves only 7/30 combinations below ten, while cap128 does not repair additional scarce combinations because raw oracle support is absent",
+    "hypothesis": "increasing target-level supervision cap from 32 to 64, with magnitude allocation held to the same validation grid, improves conservative-mode factorized network defense without violating capability constraints"
+  },
+  "control": {
+    "artifact": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt",
+    "artifact_sha256": "1c2ac24f8945361a435cdcef246d8bce61905becaa22cadae474981af33ecd1a",
+    "target_cap": 32,
+    "scales": {
+      "action_type": 1.0,
+      "host_target": 0.6,
+      "edge_target": 0.6
+    },
+    "scale_provenance": "same 18-candidate independent magnitude grid selected on consumed validation seed21101 in the completed nonuniform magnitude experiment"
+  },
+  "candidate_training_recipe": {
+    "only_intentional_difference_from_control": "--max-train-per-target 64",
+    "seed": 100,
+    "model_name": "Qwen/Qwen2.5-0.5B",
+    "target_modules": [
+      "q_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj"
+    ],
+    "torch_dtype": "float16",
+    "gradient_checkpointing": true,
+    "rank": 8,
+    "alpha": 16,
+    "epochs": 8,
+    "batch_size": 4,
+    "inference_batch_size": 16,
+    "learning_rate": 0.0001,
+    "train_incidents": 512,
+    "validation_incidents": 32,
+    "operating_modes": [
+      "conservative",
+      "selective_ephemeral",
+      "selective_noncritical",
+      "aggressive"
+    ],
+    "max_train_per_action": 32,
+    "max_train_per_target": 64,
+    "class_weight_cap": 8.0,
+    "dagger_rounds": 1,
+    "dagger_incidents": 128,
+    "dagger_rollout_scale": 0.4,
+    "energy": 0.8,
+    "include_prose_replay": true,
+    "replay_target_max_chars": 240,
+    "candidate_aligned_loss": true,
+    "input_serialization": "compact_derived",
+    "input_projection": true,
+    "replay_batch_fraction": 0.0,
+    "skip_deferred_confirmation": true
+  },
+  "magnitude_selection": {
+    "split": "already consumed validation seed21101",
+    "grid": {
+      "action_type": [
+        0.75,
+        1.0
+      ],
+      "host_target": [
+        0.5,
+        0.6,
+        0.7
+      ],
+      "edge_target": [
+        0.5,
+        0.6,
+        0.7
+      ]
+    },
+    "selection_rule": "same encoded rule as the completed nonuniform magnitude experiment: among candidates with worst validation capability effect >= -0.08, minimum oracle improvement >= 0.2, and positive pass improvement in every operating mode, maximize minimum validation pass delta, then oracle exactness, then reward; no fresh split is used for selection"
+  },
+  "fresh_splits": {
+    "paired_validation_seed": 33101,
+    "paired_deterministic_confirmation_seed": 33201,
+    "stochastic_diagnostic_seed": 34201,
+    "four_host_diagnostic_seed": 35201,
+    "six_host_diagnostic_seed": 36201,
+    "incident_counts": {
+      "validation_per_mode": 32,
+      "confirmation_per_mode": 64,
+      "host_shift_per_mode": 32
+    }
+  },
+  "capability_corpora": {
+    "validation": "same validation corpus family used by prior validation selection (WikiText default start120, prose offset20, CPython offset40, requests offset40)",
+    "fresh_confirmation": {
+      "wikitext": "start1000 count40; the gap between shifted windows ending at 999 and starting at 1040",
+      "gutenberg_prose": "short-prose offset100 count20",
+      "cpython_stdlib_code": "offset2420 count20; a gap in append-only robustness windows",
+      "urllib3_dependency_code": "offset380 count20; requests-library normal chunks are exhausted, so the adjacent HTTP dependency corpus is used"
+    },
+    "constraint": "confirmation capability windows must be exact-overlap audited before any confirmation evaluation"
+  },
+  "gates": {
+    "paired_validation_gate": "candidate temporal certificate must pass aggregate and every operating mode on seed33101, and candidate-minus-control conservative-mode pass-rate improvement must be at least 0.05 on identical incidents",
+    "confirmation_consumption": "seed33201 is consumed only if the paired validation gate passes",
+    "confirmation_causal_gate": "candidate deterministic temporal certificate must pass aggregate and every operating mode on seed33201, and candidate-minus-control conservative-mode pass-rate improvement must be positive with exact two-sided McNemar p < 0.05 on identical incidents",
+    "final_claim": "paired-control targetcap64 few-for-many allocation is certified only if both confirmation certificate and causal gates pass; stochastic and host-shift rows are post-certificate diagnostics, not reversal evidence",
+    "negative_handling": "if validation or confirmation gates fail, later splits are not consumed and the result is published as a sharp negative or certificate-positive/causal-negative distinction as applicable"
+  },
+  "primary_statistics": {
+    "pairing_key": "(operating_mode, incident_id)",
+    "primary_endpoint": "conservative-mode incident pass-rate difference candidate minus control",
+    "secondary_endpoints": [
+      "aggregate pass-rate difference",
+      "reward difference",
+      "availability difference",
+      "oracle exactness",
+      "capability effects"
+    ],
+    "test": "exact two-sided McNemar on discordant incident pass outcomes; paired bootstrap intervals are secondary"
+  },
+  "non_goals": [
+    "not evidence that cap64 is globally optimal",
+    "not a real-world cyber capability claim",
+    "not dense co-active modular composition or learned routing",
+    "not a claim that target supervision allocation alone explains all factorized/flat differences"
+  ]
+}

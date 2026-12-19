@@ -1,0 +1,150 @@
+{
+  "experiment": "x20 marginal-position error-structure analysis",
+  "certificate": "results/lm_qwen15_x20_marginalpos3_validation_control_epoch6_seed200_offset24000.json",
+  "contexts": 104,
+  "observed_joint_correct": 82,
+  "observed_joint_exactness": 0.7884615384615384,
+  "product_of_marginals": 0.7834681973435588,
+  "mean_pairwise_correctness_correlation": 0.01041478048581046,
+  "operation_exactness": {
+    "isolation": 0.9903846153846154,
+    "credential": 0.9903846153846154,
+    "network": 0.9615384615384616,
+    "recovery": 0.9807692307692307,
+    "telemetry": 1.0,
+    "containment": 1.0,
+    "identity": 1.0,
+    "vulnerability": 0.9903846153846154,
+    "data": 1.0,
+    "deception": 1.0,
+    "application": 0.9711538461538461,
+    "endpoint": 0.9615384615384616,
+    "email": 1.0,
+    "supplychain": 1.0,
+    "insider": 0.9807692307692307,
+    "forensic": 1.0,
+    "infrastructure": 1.0,
+    "model": 0.9711538461538461,
+    "availability": 1.0,
+    "secrets": 0.9615384615384616
+  },
+  "target_operations": [
+    "application",
+    "endpoint",
+    "insider",
+    "isolation"
+  ],
+  "contexts_failing_solely_because_of_target_set": 7,
+  "counterfactual_target_perfect_joint_correct": 89,
+  "counterfactual_target_perfect_joint_exactness": 0.8557692307692307,
+  "target_nontarget_error_pattern_counts": {
+    "target0_nontarget0": 82,
+    "target0_nontarget1": 13,
+    "target1_nontarget0": 7,
+    "target1_nontarget1": 1,
+    "target2_nontarget1": 1
+  },
+  "per_operation_marginal_rescue": {
+    "isolation": {
+      "errors": 1,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "credential": {
+      "errors": 1,
+      "contexts_where_operation_is_the_only_error": 1,
+      "sole_error_fraction_of_operation_errors": 1.0
+    },
+    "network": {
+      "errors": 4,
+      "contexts_where_operation_is_the_only_error": 3,
+      "sole_error_fraction_of_operation_errors": 0.75
+    },
+    "recovery": {
+      "errors": 2,
+      "contexts_where_operation_is_the_only_error": 2,
+      "sole_error_fraction_of_operation_errors": 1.0
+    },
+    "telemetry": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "containment": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "identity": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "vulnerability": {
+      "errors": 1,
+      "contexts_where_operation_is_the_only_error": 1,
+      "sole_error_fraction_of_operation_errors": 1.0
+    },
+    "data": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "deception": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "application": {
+      "errors": 3,
+      "contexts_where_operation_is_the_only_error": 3,
+      "sole_error_fraction_of_operation_errors": 1.0
+    },
+    "endpoint": {
+      "errors": 4,
+      "contexts_where_operation_is_the_only_error": 3,
+      "sole_error_fraction_of_operation_errors": 0.75
+    },
+    "email": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "supplychain": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "insider": {
+      "errors": 2,
+      "contexts_where_operation_is_the_only_error": 1,
+      "sole_error_fraction_of_operation_errors": 0.5
+    },
+    "forensic": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "infrastructure": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "model": {
+      "errors": 3,
+      "contexts_where_operation_is_the_only_error": 3,
+      "sole_error_fraction_of_operation_errors": 1.0
+    },
+    "availability": {
+      "errors": 0,
+      "contexts_where_operation_is_the_only_error": 0,
+      "sole_error_fraction_of_operation_errors": 0.0
+    },
+    "secrets": {
+      "errors": 4,
+      "contexts_where_operation_is_the_only_error": 3,
+      "sole_error_fraction_of_operation_errors": 0.75
+    }
+  },
+  "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+}

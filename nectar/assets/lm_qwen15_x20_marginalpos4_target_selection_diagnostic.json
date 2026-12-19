@@ -1,0 +1,177 @@
+{
+  "experiment": "qwen15-x20-next-marginal-target-selection-diagnostic",
+  "input_analyses": [
+    "results/lm_qwen15_x20_marginalpos3_validation_error_structure_analysis.json"
+  ],
+  "selection_rule": "rank by sole-error marginal-rescue count, then total error contexts, then canonical operation order; this diagnostic ranks targets only and does not itself consume confirmation evidence",
+  "selection_basis": "sole_error_marginal_rescue",
+  "selected_operations": [
+    "network",
+    "secrets",
+    "model",
+    "recovery"
+  ],
+  "selection_warning": null,
+  "ranked_operations": [
+    {
+      "operation": "network",
+      "sole_error_contexts": 4,
+      "total_error_contexts": 4,
+      "minimum_operation_exactness": 0.9615384615384616,
+      "mean_operation_exactness": 0.9615384615384616,
+      "operation_order": 2
+    },
+    {
+      "operation": "secrets",
+      "sole_error_contexts": 4,
+      "total_error_contexts": 4,
+      "minimum_operation_exactness": 0.9615384615384616,
+      "mean_operation_exactness": 0.9615384615384616,
+      "operation_order": 19
+    },
+    {
+      "operation": "model",
+      "sole_error_contexts": 3,
+      "total_error_contexts": 3,
+      "minimum_operation_exactness": 0.9711538461538461,
+      "mean_operation_exactness": 0.9711538461538461,
+      "operation_order": 17
+    },
+    {
+      "operation": "recovery",
+      "sole_error_contexts": 2,
+      "total_error_contexts": 2,
+      "minimum_operation_exactness": 0.9807692307692307,
+      "mean_operation_exactness": 0.9807692307692307,
+      "operation_order": 3
+    },
+    {
+      "operation": "credential",
+      "sole_error_contexts": 1,
+      "total_error_contexts": 1,
+      "minimum_operation_exactness": 0.9903846153846154,
+      "mean_operation_exactness": 0.9903846153846154,
+      "operation_order": 1
+    },
+    {
+      "operation": "vulnerability",
+      "sole_error_contexts": 1,
+      "total_error_contexts": 1,
+      "minimum_operation_exactness": 0.9903846153846154,
+      "mean_operation_exactness": 0.9903846153846154,
+      "operation_order": 7
+    },
+    {
+      "operation": "endpoint",
+      "sole_error_contexts": 1,
+      "total_error_contexts": 1,
+      "minimum_operation_exactness": 0.9903846153846154,
+      "mean_operation_exactness": 0.9903846153846154,
+      "operation_order": 11
+    },
+    {
+      "operation": "isolation",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 0
+    },
+    {
+      "operation": "telemetry",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 4
+    },
+    {
+      "operation": "containment",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 5
+    },
+    {
+      "operation": "identity",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 6
+    },
+    {
+      "operation": "data",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 8
+    },
+    {
+      "operation": "deception",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 9
+    },
+    {
+      "operation": "application",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 10
+    },
+    {
+      "operation": "email",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 12
+    },
+    {
+      "operation": "supplychain",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 13
+    },
+    {
+      "operation": "insider",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 14
+    },
+    {
+      "operation": "forensic",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 15
+    },
+    {
+      "operation": "infrastructure",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 16
+    },
+    {
+      "operation": "availability",
+      "sole_error_contexts": 0,
+      "total_error_contexts": 0,
+      "minimum_operation_exactness": 1.0,
+      "mean_operation_exactness": 1.0,
+      "operation_order": 18
+    }
+  ]
+}

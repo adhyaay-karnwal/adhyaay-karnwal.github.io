@@ -1,0 +1,125 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position continuation",
+  "pre_registered_at_utc": "2026-12-19T15:43:27.459680+00:00",
+  "timing": "before any marginalpos4 training, validation, confirmation, robustness, or behavioral measurement; target selection uses only the already-consumed marginalpos3 paired-validation split",
+  "activation_condition": {
+    "start_after": "artifacts/logs/qwen15-x20-marginalpos3-complete",
+    "required_marginalpos3_outcome": "candidate confirmation certificate passed plus positive paired McNemar-significant causal improvement",
+    "if_condition_fails": "do not start marginalpos4 automatically; reassess the source-state causal validity and target selection instead"
+  },
+  "source_state": {
+    "path": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "sha256": "4f524b9d08dfcb6119a4248753d1713196cbbefe0595d41848f6afedab02859a",
+    "rationale": "marginalpos3 epoch8 is the selected candidate whose validation repair left exactly network/secrets/model/recovery as the largest sole-error marginal-rescue targets"
+  },
+  "target_selection_evidence": {
+    "path": "results/lm_qwen15_x20_marginalpos4_target_selection_diagnostic.json",
+    "sha256": "b125c2f22700b28407710cbc6aceece04de77973f3f842ca1b3a640560ca5130",
+    "input_analysis": "results/lm_qwen15_x20_marginalpos3_validation_error_structure_analysis.json",
+    "selection_basis": "sole_error_marginal_rescue on consumed validation only; no seed1700 confirmation evidence inspected"
+  },
+  "patch_indices": [
+    2,
+    3,
+    17,
+    19
+  ],
+  "target_operations": [
+    "network",
+    "recovery",
+    "model",
+    "secrets"
+  ],
+  "candidate_epochs": [
+    9,
+    10
+  ],
+  "epoch_selection": "maximize target exactness product, then target mean/min exactness among otherwise eligible epoch9/10 candidates, using the same independent-retention and worst-domain eligibility discipline as marginalpos3",
+  "training_recipe": {
+    "seed": 200,
+    "operation_scale": "x20",
+    "torch_dtype": "float16",
+    "randomize_order": true,
+    "preserve_printed_order": true,
+    "independent_section_order": true,
+    "variable_subset_training": true,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subset_train_examples_per_context": 8,
+    "subsets_per_size": 8,
+    "joint_train_examples": 160,
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "repair_epochs_per_candidate": 1,
+    "learning_rate": 5e-05,
+    "batch_size": 2,
+    "eval_batch_size": 4,
+    "eval_examples": 52,
+    "domain_eval_examples": 8,
+    "replay_count": 8
+  },
+  "paired_validation": {
+    "seed": 200,
+    "eval_offset": 25000,
+    "eval_examples": 104,
+    "control_state": "source epoch8",
+    "candidate_joint_threshold": 0.7,
+    "gate": "candidate sparse-interface certificate passes and paired candidate-minus-control joint exactness is at least +0.05 on identical contexts",
+    "split_consumption": "offset25000 is consumed only for paired validation regardless of outcome"
+  },
+  "confirmation": {
+    "seed": 1700,
+    "eval_offset": 30000,
+    "eval_examples": 104,
+    "control_state": "source epoch8",
+    "candidate_joint_threshold": 0.7,
+    "activation_gate": "consume only if paired validation gate passes",
+    "causal_gate": "candidate sparse-interface certificate passes, paired candidate-minus-control joint exactness is positive, and exact two-sided McNemar p<0.05"
+  },
+  "robustness": {
+    "domain_index_offset": 20,
+    "shifted_domain_indexes": [
+      20,
+      21
+    ],
+    "eval_offsets": [
+      60000,
+      70000
+    ],
+    "eval_examples": 104,
+    "activation_gate": "consume only if both confirmation certificate and causal gates pass",
+    "final_certified_positive_requires": "both shifted rows pass the same full sparse-interface certificate gates",
+    "corpus_extension_preregistration": "results/lm_shifted_robustness_phase20_corpus_extension_preregistration.json",
+    "corpus_extension_scope_boundary": "phase-12 probes are same-source source-line-disjoint capability probes, not independent corpora; disclose this limitation",
+    "corpus_extension_preregistration_sha256": "4f1fdcfddb9abbe6d790f516be6c2146a5c4f4dbc8f02a3e56b19055dc434b6a"
+  },
+  "evidence_separation": {
+    "split_overlap_audit": "results/lm_qwen15_x20_marginalpos4_split_overlap_audit.json",
+    "split_overlap_audit_sha256": "4a27937f02c8ef7de70276c9682f15beee8a35d7ba4de864d539b5e0d3eec9da",
+    "audit_requires_all_exact_prompt_overlaps_zero": true,
+    "actual_observed_all_disjoint": true
+  },
+  "immutable_outcome_rules": [
+    "if epoch selection finds no eligible candidate, publish validation-selection negative and do not consume offset25000/seed1700/indexes20/21",
+    "if paired validation gate fails, publish paired-validation negative and do not consume seed1700/indexes20/21",
+    "if confirmation certificate or causal gate fails, publish confirmation/causal negative and do not consume indexes20/21",
+    "if robustness is gated in, final certified-positive requires both shifted rows to pass; otherwise publish robustness-partial or negative honestly",
+    "target operations, candidate epochs, seeds, thresholds, and gates may not be altered after inspecting marginalpos4 validation or confirmation outcomes"
+  ],
+  "supporting_artifacts_sha256": {
+    "experiments/select_qwen15_x20_marginalpos4_epoch.py": "594fbaf9e4054764e84f7ef029ee580967908380fc758f5031323e2e0dade590",
+    "experiments/audit_qwen15_x20_marginalpos4_split_overlap.py": "52da0c4fb3e193a78e8589ab2ce0135448e3f6219bcecb6798e80a5702f49415",
+    "experiments/certify_qwen_x10_sparse_jointcontext.py": "7024d826fdf6fb080538bec83de061bb523f42f5ec378813408387970af8fdd0",
+    "experiments/synthesize_qwen15_x20_marginalpos4.py": "315847ca9e9fc40c2cc3731ae12cae4d52318d5113eca3251f1299f4f62464f9",
+    "experiments/plot_qwen15_x20_marginalpos4.py": "0ccaab341c8813265e58a6609fa21c3b3840bc94f5e3667e04d08e5cbd208758"
+  }
+}

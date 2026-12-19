@@ -288,20 +288,64 @@
     {
       "id": "qwen15-x20-second-marginal-position-iteration",
       "title": "Second x20 marginal-position few-for-many iteration",
-      "status": "pre_registered_queued",
+      "status": "fresh_confirmation_negative",
       "model": "Qwen2.5-1.5B",
       "environment": "controlled twenty-operation text transformation microcosm with external deterministic scheduling",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "confirmation_joint_correct": 68,
+        "confirmation_joint_total": 104,
+        "confirmation_joint_exactness": 0.6538461538461539,
+        "confirmation_gate": 0.7,
+        "confirmation_joint_wilson95": [
+          0.5584089429877084,
+          0.7383229479746141
+        ],
+        "confirmation_mean_write_exactness": 0.9802884615384615,
+        "confirmation_independent_mean_exactness": 0.998076923076923,
+        "confirmation_worst_capability_effect_nats": -0.000240898119025168,
+        "independence_product": 0.6681347468097323,
+        "target_perfect_upper_bound": 0.6923076923076923,
+        "validation_joint_exactness": 0.7403846153846154,
+        "validation_joint_correct": 77,
+        "validation_joint_total": 104
+      },
       "evidence": [
         {
           "role": "pre_registration",
           "path": "results/lm_qwen15_x20_marginalpos2_preregistration.json"
+        },
+        {
+          "role": "validation_certificate",
+          "path": "results/lm_qwen15_x20_marginalpos2_validation_certification_seed200_epoch6.json"
+        },
+        {
+          "role": "fresh_confirmation",
+          "path": "results/lm_qwen15_x20_marginalpos2_confirmation_seed1400.json"
+        },
+        {
+          "role": "error_structure_analysis",
+          "path": "results/lm_qwen15_x20_marginalpos2_confirmation_error_structure_analysis.json"
+        },
+        {
+          "role": "split_overlap_audit",
+          "path": "results/lm_qwen15_x20_marginalpos2_split_overlap_audit.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_qwen15_x20_marginalpos2_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_qwen15_x20_marginalpos2.png"
         }
       ],
-      "scope": "Targeted repair of network, supplychain, forensic, and infrastructure writes only; untouched seed1400 confirmation and shifted indexes18/19 remain gated.",
+      "scope": "Confirmation-adaptive targeted repair of network, supplychain, forensic, and infrastructure writes only, evaluated under externally scheduled one-write-at-a-time twenty-operation execution in the controlled microcosm.",
       "limitations": [
-        "queued behind corrected network comparison",
-        "no outcome evidence yet"
+        "fresh validation passed but untouched seed1400 confirmation missed the stricter predetermined 70% joint-exactness gate",
+        "shifted capability indexes18/19 were not consumed because confirmation failed",
+        "target selection was adaptive on consumed seed1200 confirmation rows and is not independent evidence",
+        "even perfect target-write behavior would upper-bound observed seed1400 joint exactness at 69.2%, below the 70% gate",
+        "controlled small-model microcosm evidence, not dense composition, learned routing, or real-world cyber capability"
       ]
     },
     {

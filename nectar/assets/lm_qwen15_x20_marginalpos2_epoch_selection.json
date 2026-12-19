@@ -1,0 +1,59 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 second marginal-position continuation validation selection",
+  "pre_registration": "results/lm_qwen15_x20_marginalpos2_preregistration.json",
+  "selection_rule": "among epoch6/7 candidates with independent retention within 0.05 of the established reference and worst validation capability effect at least -0.1, maximize independence product, then mean exactness, then minimum exactness; epoch5 is ineligible as a new candidate",
+  "selection_caveat": "base rows for never-repaired operations inherit earlier 26/52-example validation rows, whereas second-continuation rows use 52 examples; epoch6/7 ordering remains controlled because that base is constant across candidates, but absolute selection independence products are mixed-denominator diagnostics rather than a fresh certificate",
+  "reference_independent_mean": 0.9942307692307691,
+  "reference_independent_min": 0.9615384615384616,
+  "epochs": [
+    {
+      "repair_epochs": 6,
+      "mean_exact": 0.9884615384615385,
+      "min_exact": 0.9423076923076923,
+      "independence_product": 0.7903022454582844,
+      "mean_independent": 0.9951923076923077,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "target_exactness": {
+        "network": 1.0,
+        "supplychain": 1.0,
+        "forensic": 1.0,
+        "infrastructure": 0.9615384615384616
+      },
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 7,
+      "mean_exact": 0.9875,
+      "min_exact": 0.9423076923076923,
+      "independence_product": 0.7751041253533174,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9423076923076923,
+      "worst_domain": -0.00318145751953125,
+      "target_exactness": {
+        "network": 0.9807692307692307,
+        "supplychain": 1.0,
+        "forensic": 1.0,
+        "infrastructure": 0.9615384615384616
+      },
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 6,
+    "mean_exact": 0.9884615384615385,
+    "min_exact": 0.9423076923076923,
+    "independence_product": 0.7903022454582844,
+    "mean_independent": 0.9951923076923077,
+    "min_independent": 0.9615384615384616,
+    "worst_domain": -0.00318145751953125,
+    "target_exactness": {
+      "network": 1.0,
+      "supplychain": 1.0,
+      "forensic": 1.0,
+      "infrastructure": 0.9615384615384616
+    },
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

@@ -35,7 +35,7 @@
           production-ready, or real-world cyber efficacy. Negative and partial entries are first-class evidence.
         </p>
       </section>
-      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>3</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>1</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>2</strong><span>pre-registered · queued</span></div></section>
+      <section class="registry-counts" aria-label="Registry status counts"><div class="registry-count positive"><strong>3</strong><span>fresh-certified positive</span></div><div class="registry-count partial"><strong>1</strong><span>partial positive · robustness limited</span></div><div class="registry-count negative"><strong>2</strong><span>fresh-confirmation negative</span></div><div class="registry-count partial"><strong>1</strong><span>behavioral positive · not certified</span></div><div class="registry-count comparison"><strong>1</strong><span>completed comparison</span></div><div class="registry-count queued"><strong>1</strong><span>pre-registered · queued</span></div></section>
       <section class="registry-list">
       <article class="registry-card positive">
         <div class="registry-card-top">
@@ -156,21 +156,21 @@
           <div class="registry-links"><a href="assets/lm_corrected_network_architecture_comparison_preregistration.json">pre registration</a><a href="assets/lm_corrected_network_architecture_comparison_synthesis.json">synthesis</a><a href="assets/lm_corrected_network_architecture_comparison.png">comparison figure</a><a href="assets/lm_corrected_network_architecture_comparison_run_provenance.json">runtime provenance</a><a href="assets/lm_corrected_network_validation_behavior_analysis.json">validation behavior analysis</a></div>
         </details>
       </article>
-      <article class="registry-card queued">
+      <article class="registry-card negative">
         <div class="registry-card-top">
           <div>
             <p class="registry-id">qwen15-x20-second-marginal-position-iteration</p>
             <h2>Second x20 marginal-position few-for-many iteration</h2>
           </div>
-          <span class="status-pill">pre-registered · queued</span>
+          <span class="status-pill">fresh-confirmation negative</span>
         </div>
         <p class="registry-context">Qwen2.5-1.5B · controlled twenty-operation text transformation microcosm with external deterministic scheduling</p>
-        <div class="registry-metrics"></div>
-        <p class="registry-scope"><strong>Scope.</strong> Targeted repair of network, supplychain, forensic, and infrastructure writes only; untouched seed1400 confirmation and shifted indexes18/19 remain gated.</p>
+        <div class="registry-metrics"><div class="registry-metric"><span>confirmation joint correct</span><strong>68</strong></div><div class="registry-metric"><span>confirmation joint total</span><strong>104</strong></div><div class="registry-metric"><span>confirmation joint exactness</span><strong>65.4%</strong></div><div class="registry-metric"><span>confirmation gate</span><strong>70.0%</strong></div><div class="registry-metric"><span>confirmation joint wilson95</span><strong>0.5584 – 0.7383</strong></div><div class="registry-metric"><span>confirmation mean write exactness</span><strong>98.0%</strong></div><div class="registry-metric"><span>confirmation independent mean exactness</span><strong>99.8%</strong></div><div class="registry-metric"><span>confirmation worst capability effect nats</span><strong>-0.0002 nats</strong></div><div class="registry-metric"><span>independence product</span><strong>0.6681</strong></div><div class="registry-metric"><span>target perfect upper bound</span><strong>0.6923</strong></div></div>
+        <p class="registry-scope"><strong>Scope.</strong> Confirmation-adaptive targeted repair of network, supplychain, forensic, and infrastructure writes only, evaluated under externally scheduled one-write-at-a-time twenty-operation execution in the controlled microcosm.</p>
         <details>
           <summary>Limitations and evidence</summary>
-          <ul><li>queued behind corrected network comparison</li><li>no outcome evidence yet</li></ul>
-          <div class="registry-links"><a href="assets/lm_qwen15_x20_marginalpos2_preregistration.json">pre registration</a></div>
+          <ul><li>fresh validation passed but untouched seed1400 confirmation missed the stricter predetermined 70% joint-exactness gate</li><li>shifted capability indexes18/19 were not consumed because confirmation failed</li><li>target selection was adaptive on consumed seed1200 confirmation rows and is not independent evidence</li><li>even perfect target-write behavior would upper-bound observed seed1400 joint exactness at 69.2%, below the 70% gate</li><li>controlled small-model microcosm evidence, not dense composition, learned routing, or real-world cyber capability</li></ul>
+          <div class="registry-links"><a href="assets/lm_qwen15_x20_marginalpos2_preregistration.json">pre registration</a><a href="assets/lm_qwen15_x20_marginalpos2_validation_certification_seed200_epoch6.json">validation certificate</a><a href="assets/lm_qwen15_x20_marginalpos2_confirmation_seed1400.json">fresh confirmation</a><a href="assets/lm_qwen15_x20_marginalpos2_confirmation_error_structure_analysis.json">error structure analysis</a><a href="assets/lm_qwen15_x20_marginalpos2_split_overlap_audit.json">split overlap audit</a><a href="assets/lm_qwen15_x20_marginalpos2_synthesis.json">synthesis</a><a href="assets/lm_qwen15_x20_marginalpos2.png">plot</a></div>
         </details>
       </article>
       <article class="registry-card queued">

@@ -1,0 +1,218 @@
+{
+  "experiment": "x20 joint-context direct write repair validation",
+  "seed": 200,
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "torch_dtype": "float16",
+  "epoch_offset": 5,
+  "reuse_control_report": null,
+  "source_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt",
+  "training_mixture": {
+    "torch_dtype": "float16",
+    "joint_train_examples": 160,
+    "randomize_order": true,
+    "independent_section_order": true,
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "train_factors": "lora_A,lora_B",
+    "replay_count": 8,
+    "domain_eval_examples": 8,
+    "patch_indices": [
+      2,
+      13,
+      15,
+      16
+    ],
+    "operation_scale": "x20",
+    "preserve_printed_order": true,
+    "variable_subset_training": true,
+    "subset_train_examples_per_context": 8,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subsets_per_size": 8
+  },
+  "validation_control_rows": [
+    {
+      "adapter": "patch_002",
+      "operation": "network",
+      "joint_context_exact_accuracy": 0.9423076923076923,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 0.9026569056513074,
+      "independent_exact_accuracy": 0.9807692307692307,
+      "domain_effects": {
+        "validation_wikitext": 0.0024268627166748047,
+        "validation_gutenberg_prose": 0.02245640754699707,
+        "validation_cpython_stdlib_code": 0.037867069244384766,
+        "validation_requests_library_code": 0.03138303756713867,
+        "validation_json_shift": 0.026387572288513184,
+        "validation_stdlib_shift": 0.03744959831237793
+      },
+      "worst_domain_effect": 0.0024268627166748047,
+      "repair_epochs": 5
+    },
+    {
+      "adapter": "patch_013",
+      "operation": "supplychain",
+      "joint_context_exact_accuracy": 0.9615384615384616,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 0.9351046037675383,
+      "independent_exact_accuracy": 1.0,
+      "domain_effects": {
+        "validation_wikitext": 0.0036330223083496094,
+        "validation_gutenberg_prose": 0.014604806900024414,
+        "validation_cpython_stdlib_code": 0.012941598892211914,
+        "validation_requests_library_code": 0.01220393180847168,
+        "validation_json_shift": 0.007610678672790527,
+        "validation_stdlib_shift": 0.016237974166870117
+      },
+      "worst_domain_effect": 0.0036330223083496094,
+      "repair_epochs": 5
+    },
+    {
+      "adapter": "patch_015",
+      "operation": "forensic",
+      "joint_context_exact_accuracy": 0.9423076923076923,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 0.9026569056513074,
+      "independent_exact_accuracy": 1.0,
+      "domain_effects": {
+        "validation_wikitext": -0.0011322498321533203,
+        "validation_gutenberg_prose": 0.005659341812133789,
+        "validation_cpython_stdlib_code": 0.010360240936279297,
+        "validation_requests_library_code": 0.011070489883422852,
+        "validation_json_shift": 0.010356783866882324,
+        "validation_stdlib_shift": 0.007593870162963867
+      },
+      "worst_domain_effect": -0.0011322498321533203,
+      "repair_epochs": 5
+    },
+    {
+      "adapter": "patch_016",
+      "operation": "infrastructure",
+      "joint_context_exact_accuracy": 0.9230769230769231,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 0.8702092075350767,
+      "independent_exact_accuracy": 1.0,
+      "domain_effects": {
+        "validation_wikitext": 0.012086153030395508,
+        "validation_gutenberg_prose": 0.023664236068725586,
+        "validation_cpython_stdlib_code": 0.02276468276977539,
+        "validation_requests_library_code": 0.024009227752685547,
+        "validation_json_shift": 0.020845413208007812,
+        "validation_stdlib_shift": 0.02985095977783203
+      },
+      "worst_domain_effect": 0.012086153030395508,
+      "repair_epochs": 5
+    }
+  ],
+  "validation_control_aggregate": {
+    "mean_joint_context_exact_accuracy": 0.9423076923076923,
+    "mean_joint_context_majority_normalized_accuracy": 0.9026569056513075,
+    "min_joint_context_majority_normalized_accuracy": 0.8702092075350767,
+    "mean_independent_exact_accuracy": 0.9951923076923077,
+    "min_independent_exact_accuracy": 0.9807692307692307,
+    "worst_domain_effect": -0.0011322498321533203
+  },
+  "epoch_rows": [
+    {
+      "repair_epochs": 6,
+      "rows": [
+        {
+          "adapter": "patch_002",
+          "operation": "network",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 0.9615384615384616,
+          "domain_effects": {
+            "validation_wikitext": 0.006504058837890625,
+            "validation_gutenberg_prose": 0.03323674201965332,
+            "validation_cpython_stdlib_code": 0.0628204345703125,
+            "validation_requests_library_code": 0.05691862106323242,
+            "validation_json_shift": 0.04600334167480469,
+            "validation_stdlib_shift": 0.06312799453735352
+          },
+          "worst_domain_effect": 0.006504058837890625,
+          "repair_epochs": 6
+        },
+        {
+          "adapter": "patch_013",
+          "operation": "supplychain",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "validation_wikitext": 0.011022329330444336,
+            "validation_gutenberg_prose": 0.03195977210998535,
+            "validation_cpython_stdlib_code": 0.043210506439208984,
+            "validation_requests_library_code": 0.04672384262084961,
+            "validation_json_shift": 0.03423786163330078,
+            "validation_stdlib_shift": 0.049173593521118164
+          },
+          "worst_domain_effect": 0.011022329330444336,
+          "repair_epochs": 6
+        },
+        {
+          "adapter": "patch_015",
+          "operation": "forensic",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "validation_wikitext": 0.0018684864044189453,
+            "validation_gutenberg_prose": 0.015591621398925781,
+            "validation_cpython_stdlib_code": 0.022550582885742188,
+            "validation_requests_library_code": 0.024420976638793945,
+            "validation_json_shift": 0.022005319595336914,
+            "validation_stdlib_shift": 0.024059534072875977
+          },
+          "worst_domain_effect": 0.0018684864044189453,
+          "repair_epochs": 6
+        },
+        {
+          "adapter": "patch_016",
+          "operation": "infrastructure",
+          "joint_context_exact_accuracy": 0.9615384615384616,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 0.9351046037675383,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "validation_wikitext": 0.024495601654052734,
+            "validation_gutenberg_prose": 0.04359030723571777,
+            "validation_cpython_stdlib_code": 0.061913251876831055,
+            "validation_requests_library_code": 0.06595706939697266,
+            "validation_json_shift": 0.05375635623931885,
+            "validation_stdlib_shift": 0.07108235359191895
+          },
+          "worst_domain_effect": 0.024495601654052734,
+          "repair_epochs": 6
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 0.9903846153846154,
+        "mean_joint_context_majority_normalized_accuracy": 0.9837761509418845,
+        "min_joint_context_majority_normalized_accuracy": 0.9351046037675383,
+        "mean_independent_exact_accuracy": 0.9903846153846154,
+        "min_independent_exact_accuracy": 0.9615384615384616,
+        "worst_domain_effect": 0.0018684864044189453
+      }
+    }
+  ],
+  "training_losses": {
+    "patch_002_epoch6": 0.3558390620278149,
+    "patch_013_epoch6": 0.36934702747907394,
+    "patch_015_epoch6": 0.3782661935178245,
+    "patch_016_epoch6": 0.3629756101020953
+  },
+  "interpretation": "Each certified source write is trained separately on explicit operation-specific queries embedded in full joint contexts. Positive majority-normalized binding with preserved independent accuracy would support direct contextual write repair; failure would favor data scaling, routing, or correction capacity instead. This validation diagnostic does not measure full cross-policy write certificates or co-active composition safety."
+}

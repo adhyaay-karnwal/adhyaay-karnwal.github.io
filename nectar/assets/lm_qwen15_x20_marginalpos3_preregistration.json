@@ -106,6 +106,12 @@
       "status": "before any paired validation or seed1600 measurement",
       "rule": "The split-overlap audit is strengthened to compare actual operation-level evaluation queries against a conservative superset of full-context and variable-cardinality training queries, rather than comparing only full joint-context prompts. Across the x20 lineage and reserved splits all 153 pairwise exact overlaps are zero.",
       "selection_effect": "none; this is stricter provenance evidence, not a behavioral measurement"
+    },
+    {
+      "amended_at_utc": "2026-12-19T14:42:11.362614+00:00",
+      "status": "before any paired validation, seed1600 confirmation, or shifted robustness measurement",
+      "rule": "Clarification only: if robustness is gated in, the final certified-positive outcome requires both shifted rows (indexes18/19) to pass the same full sparse-interface certificate gates. If either row fails, the outcome is robustness-partial/negative rather than certified. This restates the established certificate convention and does not alter any behavioral threshold.",
+      "selection_effect": "none"
     }
   ]
 }

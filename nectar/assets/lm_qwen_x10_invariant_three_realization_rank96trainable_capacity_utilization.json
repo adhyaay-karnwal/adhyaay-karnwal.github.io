@@ -1,0 +1,36 @@
+{
+  "experiment": "trainable rank96 capacity utilization during three-realization correction training",
+  "initial_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_rank96trainablepad.pt",
+  "rows": [
+    {
+      "round": 1,
+      "modules": 120,
+      "correction_update_frobenius_norm": 22.46638818465461,
+      "old_rank64_block_frobenius_norm": 22.318098790630543,
+      "new_rank32_block_frobenius_norm": 2.11530297963162,
+      "new_block_energy_fraction_of_old_plus_new": 0.00890321453766891,
+      "old_new_cross_inner_product_abs": 1.0832781631906983,
+      "interpretation_note": "The new block is exactly zero at initialization; nonzero norm shows direct use of added capacity, though old/new cross terms mean block energies are not a complete additive decomposition of total update energy."
+    },
+    {
+      "round": 2,
+      "modules": 120,
+      "correction_update_frobenius_norm": 24.324863744454078,
+      "old_rank64_block_frobenius_norm": 24.00838769868552,
+      "new_rank32_block_frobenius_norm": 3.2365834485286906,
+      "new_block_energy_fraction_of_old_plus_new": 0.017849484391373578,
+      "old_new_cross_inner_product_abs": 2.410423171822913,
+      "interpretation_note": "The new block is exactly zero at initialization; nonzero norm shows direct use of added capacity, though old/new cross terms mean block energies are not a complete additive decomposition of total update energy."
+    },
+    {
+      "round": 4,
+      "modules": 120,
+      "correction_update_frobenius_norm": 27.80864655877763,
+      "old_rank64_block_frobenius_norm": 27.055225182185083,
+      "new_rank32_block_frobenius_norm": 5.2573371971014815,
+      "new_block_energy_fraction_of_old_plus_new": 0.03638585029898914,
+      "old_new_cross_inner_product_abs": 6.848008472006768,
+      "interpretation_note": "The new block is exactly zero at initialization; nonzero norm shows direct use of added capacity, though old/new cross terms mean block energies are not a complete additive decomposition of total update energy."
+    }
+  ]
+}

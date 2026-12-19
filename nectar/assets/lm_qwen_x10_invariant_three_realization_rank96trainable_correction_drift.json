@@ -1,0 +1,44 @@
+{
+  "experiment": "trainable rank96 three-realization correction drift versus the certified two-realization correction",
+  "initial_state": "artifacts/composed_behavior_repair/qwen_x10_crossseed_invariant_round11_interp02_corrscale0.925_rank96trainablepad.pt",
+  "correction_name": "implementation_invariant_correction",
+  "rows": [
+    {
+      "round": 1,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_rank96trainable_state_round1.pt",
+      "update_cosine": 0.9554849615454402,
+      "orthogonal_component_fraction": 0.29503980792514883,
+      "after_before_norm_ratio": 1.092304039297572,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 22.466388265572895,
+      "mean_module_cosine": 0.9528066297843789,
+      "min_module_cosine": 0.9156629617064577,
+      "max_module_cosine": 0.9651310509896281
+    },
+    {
+      "round": 2,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_rank96trainable_state_round2.pt",
+      "update_cosine": 0.9123165687153414,
+      "orthogonal_component_fraction": 0.4094856266677327,
+      "after_before_norm_ratio": 1.1826621470363214,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 24.32486379836197,
+      "mean_module_cosine": 0.9068154081288496,
+      "min_module_cosine": 0.858428176210936,
+      "max_module_cosine": 0.9310116216125299
+    },
+    {
+      "round": 4,
+      "state": "artifacts/composed_behavior_repair/qwen_x10_invariant_three_realization_rank96trainable_state_round4.pt",
+      "update_cosine": 0.8263708202896275,
+      "orthogonal_component_fraction": 0.5631263334047238,
+      "after_before_norm_ratio": 1.35204183781096,
+      "before_frobenius_norm": 20.56788902842505,
+      "after_frobenius_norm": 27.808646481883684,
+      "mean_module_cosine": 0.8159518559537317,
+      "min_module_cosine": 0.728551207206139,
+      "max_module_cosine": 0.8608156167157816
+    }
+  ],
+  "interpretation": "Dense correction updates are compared as B@A module by module using summed Frobenius inner products. A falling cosine/rising orthogonal fraction means the shared correction is being directionally reshaped, while after/before norm ratio measures magnitude inflation."
+}

@@ -320,6 +320,12 @@
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
+          <img loading="lazy" decoding="async" src="assets/network_incident_operating_mode_storyboards.png" alt="One network incident replayed under conservative, selective, and aggressive operating modes" />
+          <figcaption>
+            One exact replay-verified incident under four explicit operating modes: conservative isolation preserves availability (<strong>0.73</strong>) and passes at reward <strong>+1.49</strong>; selective rebuilding of the ephemeral host accelerates remediation while still passing at availability <strong>0.62</strong>; aggressive rebuilding of a critical host destroys availability (<strong>0.38</strong>) and fails the episode. This is the control distinction the multi-mode sparse defender must learn, not a cosmetic policy label.
+          </figcaption>
+        </figure>
+        <figure class="heatmap-card" data-reveal>
           <img loading="lazy" decoding="async" src="assets/x20-sparse-replication.png" alt="Statistical replication of the twenty-operation sparse certificate" />
           <figcaption>
             <strong>The x20 sparse certificate replicates across three independent seeds.</strong> Canonical seed-300/400/500 confirmations pass the same predetermined gate at <strong>44.2% / 55.8% / 53.8% twenty-action joint exactness</strong>. Pooling those disjoint confirmations gives <strong>3/3 certificates</strong>, <strong>80/156 exactly correct contexts</strong> (<strong>51.3% pooled joint exactness</strong>, Wilson 95% interval <strong>43.5–59.0%</strong>), pooled mean write exactness <strong>96.9%</strong>, and pooled product-of-marginals <strong>52.6%</strong>. The interval is still wide because strict all-twenty exactness is a low-count measurement, but the pass is no longer a single-split event. <a href="assets/lm_qwen_x20_sparse_certificate_replication_analysis.json">machine-readable replication analysis</a> · <a href="assets/lm_qwen_x20_sparse_jointcontext_correctedbottleneck_replication_seed500.json">seed-500 certificate</a>

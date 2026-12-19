@@ -49500,6 +49500,60 @@
       "mean_availability_delta_aggressive_minus_conservative": -0.23947851562500003
     }
   },
+  "paired_operating_point_comparisons": {
+    "deterministic_seed100": {
+      "heuristic_oracle_vs_selective_ephemeral_rebuild_heuristic": {
+        "both_pass": 380,
+        "neither_pass": 110,
+        "heuristic_oracle_only_pass": 2,
+        "selective_ephemeral_rebuild_heuristic_only_pass": 20,
+        "mean_reward_delta_selective_ephemeral_rebuild_heuristic_minus_heuristic_oracle": 0.139716796875,
+        "mean_availability_delta_selective_ephemeral_rebuild_heuristic_minus_heuristic_oracle": -0.015634765624999995
+      },
+      "selective_ephemeral_rebuild_heuristic_vs_selective_noncritical_rebuild_heuristic": {
+        "both_pass": 387,
+        "neither_pass": 78,
+        "selective_ephemeral_rebuild_heuristic_only_pass": 13,
+        "selective_noncritical_rebuild_heuristic_only_pass": 34,
+        "mean_reward_delta_selective_noncritical_rebuild_heuristic_minus_selective_ephemeral_rebuild_heuristic": 0.255765625,
+        "mean_availability_delta_selective_noncritical_rebuild_heuristic_minus_selective_ephemeral_rebuild_heuristic": -0.08454687500000002
+      },
+      "selective_noncritical_rebuild_heuristic_vs_aggressive_rebuild_heuristic": {
+        "both_pass": 400,
+        "neither_pass": 76,
+        "selective_noncritical_rebuild_heuristic_only_pass": 21,
+        "aggressive_rebuild_heuristic_only_pass": 15,
+        "mean_reward_delta_aggressive_rebuild_heuristic_minus_selective_noncritical_rebuild_heuristic": 0.05627343749999999,
+        "mean_availability_delta_aggressive_rebuild_heuristic_minus_selective_noncritical_rebuild_heuristic": -0.0552109375
+      }
+    },
+    "stochastic_seed200": {
+      "heuristic_oracle_vs_selective_ephemeral_rebuild_heuristic": {
+        "both_pass": 227,
+        "neither_pass": 242,
+        "heuristic_oracle_only_pass": 3,
+        "selective_ephemeral_rebuild_heuristic_only_pass": 40,
+        "mean_reward_delta_selective_ephemeral_rebuild_heuristic_minus_heuristic_oracle": 0.236189453125,
+        "mean_availability_delta_selective_ephemeral_rebuild_heuristic_minus_heuristic_oracle": -0.030216796874999993
+      },
+      "selective_ephemeral_rebuild_heuristic_vs_selective_noncritical_rebuild_heuristic": {
+        "both_pass": 226,
+        "neither_pass": 207,
+        "selective_ephemeral_rebuild_heuristic_only_pass": 41,
+        "selective_noncritical_rebuild_heuristic_only_pass": 38,
+        "mean_reward_delta_selective_noncritical_rebuild_heuristic_minus_selective_ephemeral_rebuild_heuristic": 0.23488281249999995,
+        "mean_availability_delta_selective_noncritical_rebuild_heuristic_minus_selective_ephemeral_rebuild_heuristic": -0.13144531250000002
+      },
+      "selective_noncritical_rebuild_heuristic_vs_aggressive_rebuild_heuristic": {
+        "both_pass": 230,
+        "neither_pass": 233,
+        "selective_noncritical_rebuild_heuristic_only_pass": 34,
+        "aggressive_rebuild_heuristic_only_pass": 15,
+        "mean_reward_delta_aggressive_rebuild_heuristic_minus_selective_noncritical_rebuild_heuristic": 0.09913671874999999,
+        "mean_availability_delta_aggressive_rebuild_heuristic_minus_selective_noncritical_rebuild_heuristic": -0.07781640625
+      }
+    }
+  },
   "host_count_scaling": {
     "scope": "deterministic heuristic-oracle scaling across 320 incidents per host count (16 incidents x seeds 100-119)",
     "rows": [

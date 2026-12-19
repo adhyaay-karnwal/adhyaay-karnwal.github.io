@@ -237,6 +237,50 @@ h3 {
   background: var(--paper-deep);
 }
 
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 720px;
+  margin-top: 28px;
+  border: 1px solid var(--line-strong);
+  background: var(--line-strong);
+}
+
+.proof-strip div {
+  padding: 16px 14px 14px;
+  background: color-mix(in srgb, var(--paper) 86%, white);
+}
+
+.proof-strip strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.proof-strip span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.45;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.proof-note {
+  max-width: 720px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
 .hero-visual {
   position: relative;
 }
@@ -837,5 +881,11 @@ footer a:hover {
   .archive-grid {
     grid-template-columns: 1fr;
     padding: 0 18px 22px;
+  }
+}
+
+@media (max-width: 680px) {
+  .proof-strip {
+    grid-template-columns: 1fr;
   }
 }

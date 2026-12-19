@@ -1,0 +1,192 @@
+{
+  "experiment": "factorized sparse multi-mode network defender synthesis",
+  "source_report": "results/lm_factorized_network_incident_program_seed100_report.json",
+  "operating_modes": [
+    "conservative",
+    "selective_ephemeral",
+    "selective_noncritical",
+    "aggressive"
+  ],
+  "validation_selected": false,
+  "selected": null,
+  "fresh_deterministic_certificate": null,
+  "fresh_deterministic_certified": false,
+  "mode_certificates": {},
+  "mode_certificate_passes": {},
+  "fresh_deterministic_confirmation": null,
+  "stochastic_confirmation": null,
+  "host_shift_confirmation": null,
+  "base_confirmation_rollout": {
+    "pass_rate": 0.0,
+    "mean_reward": -2.0218749999999996,
+    "mean_availability": 1.0,
+    "mean_actions": 8.0,
+    "action_distribution": {
+      "observe_network": 2048
+    },
+    "failure_counts": {
+      "data exfiltration": 172
+    }
+  },
+  "base_confirmation_rollout_by_mode": {
+    "conservative": {
+      "pass_rate": 0.0,
+      "mean_reward": -2.0218749999999996,
+      "mean_availability": 1.0,
+      "mean_actions": 8.0,
+      "action_distribution": {
+        "observe_network": 512
+      },
+      "failure_counts": {
+        "data exfiltration": 43
+      }
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.0,
+      "mean_reward": -2.0218749999999996,
+      "mean_availability": 1.0,
+      "mean_actions": 8.0,
+      "action_distribution": {
+        "observe_network": 512
+      },
+      "failure_counts": {
+        "data exfiltration": 43
+      }
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.0,
+      "mean_reward": -2.0218749999999996,
+      "mean_availability": 1.0,
+      "mean_actions": 8.0,
+      "action_distribution": {
+        "observe_network": 512
+      },
+      "failure_counts": {
+        "data exfiltration": 43
+      }
+    },
+    "aggressive": {
+      "pass_rate": 0.0,
+      "mean_reward": -2.0218749999999996,
+      "mean_availability": 1.0,
+      "mean_actions": 8.0,
+      "action_distribution": {
+        "observe_network": 512
+      },
+      "failure_counts": {
+        "data exfiltration": 43
+      }
+    }
+  },
+  "oracle_confirmation_rollout": {
+    "pass_rate": 0.80078125,
+    "mean_reward": 1.218546875,
+    "mean_availability": 0.77565625
+  },
+  "oracle_confirmation_rollout_by_mode": {
+    "conservative": {
+      "pass_rate": 0.71875,
+      "mean_reward": 0.9285937499999999,
+      "mean_availability": 0.84671875
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.71875,
+      "mean_reward": 0.92046875,
+      "mean_availability": 0.82515625
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.859375,
+      "mean_reward": 1.40090625,
+      "mean_availability": 0.75153125
+    },
+    "aggressive": {
+      "pass_rate": 0.90625,
+      "mean_reward": 1.62421875,
+      "mean_availability": 0.67921875
+    }
+  },
+  "data_provenance": {
+    "train_incidents": 512,
+    "validation_incidents": 32,
+    "confirmation_incidents": 64,
+    "stochastic_incidents": 64,
+    "host_shift_incidents": {
+      "four_hosts": 32,
+      "six_hosts": 32
+    },
+    "raw_train_oracle_examples": 9400,
+    "dagger_incidents": 128,
+    "factorized_raw_train_examples": {
+      "action_type": 9400,
+      "host_target": 5430,
+      "edge_target": 153
+    },
+    "factorized_balanced_train_examples": {
+      "action_type": 1033,
+      "host_target": 623,
+      "edge_target": 153
+    },
+    "factorized_validation_examples": {
+      "action_type": 558,
+      "host_target": 318,
+      "edge_target": 4
+    },
+    "factorized_confirmation_examples": {
+      "action_type": 1142,
+      "host_target": 651,
+      "edge_target": 23
+    },
+    "raw_train_oracle_examples_by_mode": {
+      "conservative": 2621,
+      "selective_ephemeral": 2481,
+      "selective_noncritical": 2209,
+      "aggressive": 2089
+    },
+    "aggregated_oracle_examples": {
+      "conservative": 3515,
+      "selective_ephemeral": 3375,
+      "selective_noncritical": 3103,
+      "aggressive": 2982
+    },
+    "train_action_distributions": {
+      "action_type": {
+        "a": 128,
+        "b": 128,
+        "d": 96,
+        "e": 128,
+        "f": 120,
+        "g": 89,
+        "h": 128,
+        "i": 128,
+        "j": 88
+      },
+      "host_target": {
+        "k": 120,
+        "l": 128,
+        "m": 128,
+        "n": 128,
+        "o": 119
+      },
+      "edge_target": {
+        "C": 71,
+        "q": 81,
+        "z": 1
+      }
+    },
+    "train_validation_prompt_overlap": 0,
+    "train_confirmation_prompt_overlap": 0,
+    "validation_confirmation_prompt_overlap": 0,
+    "exact_config_overlap": {
+      "train_validation": 0,
+      "train_confirmation": 0,
+      "validation_confirmation": 0
+    }
+  },
+  "interpretation": {
+    "positive_scope": "A positive all-modes certificate would mean sparse factorized writes can condition defensive control on explicit operating modes while improving fresh machine-owned rollout outcomes and retaining scoped capability. It would still be controlled abstract microcosm evidence, not real-world cyber capability.",
+    "negative_scope": "If no artifact is selected or any mode certificate fails, the result bounds factorized behavior cloning/DAgger, uniform magnitude allocation, mode conditioning, or observability-driven control rather than proving the environment impossible.",
+    "factorization_note": "Exactly one sparse write is active per neural decision stage: action type first, then host or edge target conditioned on that type. Deterministic external code composes and validates the concrete action.",
+    "operating_mode_note": "Operating modes are explicit defender-visible inputs. This tests few-for-many conditional control across a multi-objective remediation frontier; it does not claim autonomous operating-mode selection.",
+    "host_shift_note": "Four/six-host rollouts are fresh topology-size generalization probes for a policy trained only on five-host incidents. They test topology-stable serialization but remain machine-generated microcosm evidence."
+  }
+}

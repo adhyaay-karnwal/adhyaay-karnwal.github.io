@@ -976,8 +976,8 @@
     }
   ],
   "confirmation_certificate_passed": true,
-  "shifted_robustness_consumed": false,
-  "shifted_robustness_not_consumed_reason": "validation or confirmation failed the predetermined gate; shifted capability indexes 16/17 remain unconsumed",
+  "shifted_robustness_consumed": true,
+  "shifted_robustness_not_consumed_reason": null,
   "shifted_domain_index_amendment": {
     "experiment": "Qwen2.5-1.5B x20 marginal-position continuation domain-index amendment",
     "amendment_utc": "2026-12-19T09:30:19.215518+00:00",
@@ -1000,7 +1000,70 @@
     },
     "confirmation_gate_unchanged": "seed1200 confirmation must still pass the predetermined 0.4 joint certificate before any shifted domain is consumed"
   },
-  "shifted_robustness_seed1200_domain_index16": null,
-  "marginal_position_continuation_certified": false,
+  "shifted_robustness_seed1200_domain_index16": {
+    "joint_successes": [
+      54,
+      67
+    ],
+    "joint_totals": [
+      104,
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.42424497820417745,
+        0.6128465081661127
+      ],
+      [
+        0.5485904730681371,
+        0.7295956747090403
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.5192307692307693,
+      0.6442307692307693
+    ],
+    "operation_independence_product": [
+      0.49769430818418997,
+      0.6394350841308534
+    ],
+    "joint_minus_independence_product": [
+      0.021536461046579303,
+      0.004795685099915903
+    ],
+    "mean_pairwise_correctness_correlation": [
+      0.005697700913060714,
+      0.01600569962468606
+    ],
+    "pairwise_correlation_count": [
+      91,
+      45
+    ],
+    "correct_count_distribution": [
+      {
+        "16": 1,
+        "17": 2,
+        "18": 13,
+        "19": 34,
+        "20": 54
+      },
+      {
+        "17": 2,
+        "18": 4,
+        "19": 31,
+        "20": 67
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.5817307692307693,
+    "min_joint_exact_accuracy": 0.5192307692307693,
+    "mean_operation_exact_accuracy": 0.9723557692307692,
+    "min_operation_exact_accuracy": 0.875,
+    "mean_independent_exact_accuracy": 0.996875,
+    "min_independent_exact_accuracy": 0.9519230769230769,
+    "worst_domain_effect": -0.002121587402113656,
+    "certificates_passed": 2,
+    "certificates_total": 2
+  },
+  "marginal_position_continuation_certified": true,
   "scope": "Validation-adaptive few-for-many continuation targeted only at containment/application/model, the three largest marginal error positions measured after the email continuation. It tests externally scheduled one-write-at-a-time twenty-operation execution in the controlled microcosm, not dense composition, learned routing, or real-world cyber efficacy."
 }

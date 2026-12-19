@@ -18,7 +18,7 @@
     },
     {
       "model": "Qwen2.5-1.5B",
-      "evidence_tier": "iterative marginal-position artifact fresh confirmation certificate",
+      "evidence_tier": "iterative marginal-position artifact fresh confirmation plus shifted robustness certificates",
       "evaluations": 1,
       "joint_correct": 65,
       "joint_total": 104,
@@ -31,9 +31,11 @@
       "independent_mean_exactness": 0.9971153846153846,
       "independent_min_exactness": 0.9615384615384616,
       "worst_capability_effect": -0.000240898119025168,
-      "certificate_passed": true
+      "certificate_passed": true,
+      "shifted_robustness_certificates_passed": 2,
+      "shifted_robustness_certificates_total": 2
     }
   ],
   "pooled_across_scales": false,
-  "interpretation": "The rows are deliberately not pooled across model scale because the artifacts and evidence tiers differ. The 0.5B row pools three independent confirmation seeds of the original sparse certificate. The 1.5B row is one fresh confirmation of an iteratively repaired marginal-position artifact selected through validation-adaptive few-for-many repair; it is scale evidence, not an equally strict independent replication series."
+  "interpretation": "The rows are deliberately not pooled across model scale because the artifacts and evidence tiers differ. The 0.5B row pools three independent confirmation seeds of the original sparse certificate. The 1.5B row is one fresh confirmation of an iteratively repaired marginal-position artifact selected through validation-adaptive few-for-many repair, followed by 2/2 shifted robustness certificates; it is scale evidence, not an equally strict independent replication series."
 }

@@ -121,16 +121,35 @@
     "target operations, candidate epochs, seeds, thresholds, and gates may not be altered after inspecting marginalpos4 validation or confirmation outcomes"
   ],
   "supporting_artifacts_sha256": {
-    "experiments/select_qwen15_x20_marginalpos4_epoch.py": "594fbaf9e4054764e84f7ef029ee580967908380fc758f5031323e2e0dade590",
+    "experiments/select_qwen15_x20_marginalpos4_epoch.py": "8ae2219cf3ebc949dbd4a1b30a2f660a9e55bc40aaa6c99e9c04632f1b05d028",
     "experiments/audit_qwen15_x20_marginalpos4_split_overlap.py": "52da0c4fb3e193a78e8589ab2ce0135448e3f6219bcecb6798e80a5702f49415",
-    "experiments/certify_qwen_x10_sparse_jointcontext.py": "7024d826fdf6fb080538bec83de061bb523f42f5ec378813408387970af8fdd0",
-    "experiments/synthesize_qwen15_x20_marginalpos4.py": "315847ca9e9fc40c2cc3731ae12cae4d52318d5113eca3251f1299f4f62464f9",
+    "experiments/certify_qwen_x10_sparse_jointcontext.py": "be71de757cf51c3d7a40f01ace80cab75f6ba0d95758036603de77dd1874b203",
+    "experiments/synthesize_qwen15_x20_marginalpos4.py": "0974b21d1a80ef9d3f4b667141f0d30fddcc5d9fb4070d8cc5d1cb6ceba6aa8a",
     "experiments/plot_qwen15_x20_marginalpos4.py": "0ccaab341c8813265e58a6609fa21c3b3840bc94f5e3667e04d08e5cbd208758"
   },
   "pre_measurement_amendments": [
     {
       "amended_at_utc": "2026-12-19T15:46:55.345845+00:00",
       "amendment": "queue sequencing clarified before any marginalpos4 measurement: wait for the short network target-error diagnostic after marginalpos3, then run marginalpos4 before cap64 so concurrent GPU pipelines cannot collide",
+      "effective_before_any_behavioral_measurement": true
+    },
+    {
+      "amended_at_utc": "2026-12-19T16:52:52.647746+00:00",
+      "amendment": "supporting analysis scripts updated before any marginalpos4 training or behavioral measurement to record git source provenance in future artifacts and to analyze validation and confirmation mechanism/position structure separately; no experiment factors, target writes, epochs, gates, seeds, or split resources changed",
+      "changed_supporting_artifact_hashes": {
+        "experiments/select_qwen15_x20_marginalpos4_epoch.py": {
+          "old_sha256": "594fbaf9e4054764e84f7ef029ee580967908380fc758f5031323e2e0dade590",
+          "new_sha256": "8ae2219cf3ebc949dbd4a1b30a2f660a9e55bc40aaa6c99e9c04632f1b05d028"
+        },
+        "experiments/certify_qwen_x10_sparse_jointcontext.py": {
+          "old_sha256": "7024d826fdf6fb080538bec83de061bb523f42f5ec378813408387970af8fdd0",
+          "new_sha256": "be71de757cf51c3d7a40f01ace80cab75f6ba0d95758036603de77dd1874b203"
+        },
+        "experiments/synthesize_qwen15_x20_marginalpos4.py": {
+          "old_sha256": "315847ca9e9fc40c2cc3731ae12cae4d52318d5113eca3251f1299f4f62464f9",
+          "new_sha256": "0974b21d1a80ef9d3f4b667141f0d30fddcc5d9fb4070d8cc5d1cb6ceba6aa8a"
+        }
+      },
       "effective_before_any_behavioral_measurement": true
     }
   ]

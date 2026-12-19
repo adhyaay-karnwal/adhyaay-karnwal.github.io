@@ -433,7 +433,7 @@
     {
       "id": "qwen15-x20-paired-control-third-marginal-position-iteration",
       "title": "Paired-control third x20 marginal-position few-for-many iteration",
-      "status": "in_progress",
+      "status": "fresh_certified_positive",
       "model": "Qwen2.5-1.5B",
       "environment": "controlled twenty-operation text transformation microcosm with external deterministic scheduling",
       "headline_metrics": {
@@ -449,7 +449,28 @@
         "confirmation_candidate_independent_mean_exactness": "99.8%",
         "confirmation_candidate_worst_capability_effect_nats": "+0.0011 nats",
         "targeted_joint_error_reduction_count": 11,
-        "untargeted_joint_exactness_delta_max_abs": 0.0
+        "untargeted_joint_exactness_delta_max_abs": 0.0,
+        "shifted_robustness_certificates": "2/2",
+        "shifted_index18_joint_exactness": "91/104 = 87.5%",
+        "shifted_index19_joint_exactness": "94/104 = 90.4%",
+        "shifted_mean_write_exactness": "99.4%",
+        "shifted_independent_mean_exactness": "99.8%",
+        "shifted_worst_capability_effect_nats": "-0.0089 nats",
+        "confirmation_independence_product": "83.9%",
+        "confirmation_residual_position_boundary_error_rate": "0.865%",
+        "confirmation_residual_position_middle_error_rate": "0.865%",
+        "selected_repair_epoch": 8,
+        "validation_joint_correct": 88,
+        "validation_joint_total": 104,
+        "validation_joint_exactness": 0.8461538461538461,
+        "paired_validation_improvement": 0.057692307692307696,
+        "paired_validation_gate_passed": true,
+        "confirmation_split_consumed": true,
+        "confirmation_joint_exactness": 0.8269230769230769,
+        "paired_confirmation_improvement": 0.07692307692307693,
+        "mcnemar_exact_two_sided_p": 0.0078125,
+        "shifted_robustness_consumed": true,
+        "paired_control_third_marginal_position_iteration_certified": true
       },
       "evidence": [
         {
@@ -477,7 +498,7 @@
           "path": "results/lm_qwen15_x20_marginalpos3_confirmation_control_epoch6_seed1600.json"
         },
         {
-          "role": "paired_confirmation_candidate",
+          "role": "fresh_confirmation",
           "path": "results/lm_qwen15_x20_marginalpos3_confirmation_candidate_epoch8_seed1600.json"
         },
         {
@@ -503,15 +524,47 @@
         {
           "role": "write_update_provenance",
           "path": "results/lm_qwen15_x20_marginalpos3_write_update_provenance.json"
+        },
+        {
+          "role": "shifted_robustness",
+          "path": "results/lm_qwen15_x20_marginalpos3_robustness_seed1600.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_qwen15_x20_marginalpos3_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_qwen15_x20_marginalpos3.png"
+        },
+        {
+          "role": "plot_data",
+          "path": "results/lm_qwen15_x20_marginalpos3_plot.json"
+        },
+        {
+          "role": "validation_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos3_validation_error_structure_analysis.json"
+        },
+        {
+          "role": "validation_target_mechanism",
+          "path": "results/lm_qwen15_x20_marginalpos3_validation_target_mechanism_analysis.json"
+        },
+        {
+          "role": "confirmation_position_error_analysis",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_position_error_analysis.json"
+        },
+        {
+          "role": "confirmation_control_position_error_analysis",
+          "path": "results/lm_qwen15_x20_marginalpos3_confirmation_control_position_error_analysis.json"
         }
       ],
       "scope": "Paired-control continuation targeted only at isolation, application, endpoint, and insider writes, with the unchanged marginalpos2 epoch6 artifact evaluated on identical validation and confirmation contexts.",
       "limitations": [
-        "confirmation certificate and causal-improvement gates have passed, but shifted robustness indexes18/19 are still being evaluated; final certified-positive status is not claimed yet",
         "target selection was validation-adaptive on consumed residual-error rows and is disclosed",
         "the causal comparison is against the unchanged marginalpos2 epoch6 predecessor on identical fresh contexts, not a cross-seed comparison against the first marginal artifact",
-        "controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability",
-        "the causal comparison establishes targeted-repair benefit versus the unchanged predecessor, but does not yet establish superiority over random-write or all-write repair under matched compute"
+        "the causal comparison establishes targeted-repair benefit versus the unchanged predecessor, but does not yet establish superiority over random-write or all-write repair under matched compute",
+        "early training/selection/provenance/comparison artifacts omit code_revision despite the pre-registered implementation-provenance wording; the behavioral certificate artifacts do record code_revision, exact artifacts are committed, and future artifact generation is corrected",
+        "controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability"
       ]
     },
     {
@@ -547,7 +600,7 @@
     {
       "id": "qwen15-x20-paired-control-fourth-marginal-position-iteration",
       "title": "Paired-control fourth x20 marginal-position iteration",
-      "status": "pre_registered_queued",
+      "status": "in_progress",
       "model": "Qwen2.5-1.5B",
       "environment": "externally scheduled twenty-operation sparse modular execution microcosm",
       "headline_metrics": null,
@@ -571,7 +624,7 @@
       ],
       "scope": "Conditionally queued few-for-many repair of network/recovery/model/secrets, selected as the largest sole-error marginal-rescue writes on the already-consumed marginalpos3 paired-validation split. It starts only if marginalpos3 establishes confirmation certificate pass plus McNemar-significant causal improvement.",
       "limitations": [
-        "no marginalpos4 training or behavioral measurement has occurred",
+        "pre-measurement implementation amendment records source-provenance/analysis-script hash updates before training; no experimental factor, target, epoch, gate, seed, or split changed",
         "the source-state activation condition is explicit; a marginalpos3 causal negative blocks automatic execution",
         "validation offset25000, confirmation seed1700, and shifted capability indexes20/21 remain untouched unless their gates activate",
         "index20/21 capability probes use same-source source-line-disjoint phase-12 windows rather than independent corpora"

@@ -1,0 +1,1131 @@
+{
+  "experiment": "factorized network target-validation error breakdown",
+  "validation_seed": 21101,
+  "validation_incidents": 32,
+  "input_serialization": "compact_derived",
+  "scope": "Consumed validation seed21101 oracle-trajectory target supervision only. This diagnostic does not consume confirmation, stochastic, or host-shift incidents.",
+  "scales": {
+    "0.6": {
+      "host_target": {
+        "count": 317,
+        "exact": 259,
+        "exactness": 0.8170347003154574,
+        "by_operating_mode": {
+          "aggressive": {
+            "count": 67,
+            "exact": 62,
+            "exactness": 0.9253731343283582,
+            "top_confusions": [
+              [
+                "h3",
+                4
+              ],
+              [
+                "h0",
+                1
+              ]
+            ]
+          },
+          "conservative": {
+            "count": 92,
+            "exact": 66,
+            "exactness": 0.717391304347826,
+            "top_confusions": [
+              [
+                "h0",
+                14
+              ],
+              [
+                "h3",
+                8
+              ],
+              [
+                "h4",
+                3
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral": {
+            "count": 86,
+            "exact": 65,
+            "exactness": 0.7558139534883721,
+            "top_confusions": [
+              [
+                "h0",
+                9
+              ],
+              [
+                "h3",
+                8
+              ],
+              [
+                "h4",
+                3
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical": {
+            "count": 72,
+            "exact": 66,
+            "exactness": 0.9166666666666666,
+            "top_confusions": [
+              [
+                "h3",
+                3
+              ],
+              [
+                "h0",
+                2
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          }
+        },
+        "by_action_type": {
+          "disable_credential": {
+            "count": 28,
+            "exact": 25,
+            "exactness": 0.8928571428571429,
+            "top_confusions": [
+              [
+                "h4",
+                2
+              ],
+              [
+                "h3",
+                1
+              ]
+            ]
+          },
+          "isolate_host": {
+            "count": 66,
+            "exact": 66,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "monitor_host": {
+            "count": 65,
+            "exact": 14,
+            "exactness": 0.2153846153846154,
+            "top_confusions": [
+              [
+                "h0",
+                26
+              ],
+              [
+                "h3",
+                20
+              ],
+              [
+                "h2",
+                3
+              ],
+              [
+                "h4",
+                2
+              ]
+            ]
+          },
+          "rebuild_host": {
+            "count": 85,
+            "exact": 83,
+            "exactness": 0.9764705882352941,
+            "top_confusions": [
+              [
+                "h3",
+                2
+              ]
+            ]
+          },
+          "restore_host": {
+            "count": 5,
+            "exact": 5,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "rotate_credential": {
+            "count": 68,
+            "exact": 66,
+            "exactness": 0.9705882352941176,
+            "top_confusions": [
+              [
+                "h4",
+                2
+              ]
+            ]
+          }
+        },
+        "by_operating_mode_action_type": {
+          "aggressive|disable_credential": {
+            "count": 7,
+            "exact": 6,
+            "exactness": 0.8571428571428571,
+            "top_confusions": [
+              [
+                "h3",
+                1
+              ]
+            ]
+          },
+          "aggressive|monitor_host": {
+            "count": 4,
+            "exact": 1,
+            "exactness": 0.25,
+            "top_confusions": [
+              [
+                "h3",
+                2
+              ],
+              [
+                "h0",
+                1
+              ]
+            ]
+          },
+          "aggressive|rebuild_host": {
+            "count": 39,
+            "exact": 38,
+            "exactness": 0.9743589743589743,
+            "top_confusions": [
+              [
+                "h3",
+                1
+              ]
+            ]
+          },
+          "aggressive|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|disable_credential": {
+            "count": 7,
+            "exact": 6,
+            "exactness": 0.8571428571428571,
+            "top_confusions": [
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "conservative|isolate_host": {
+            "count": 32,
+            "exact": 32,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|monitor_host": {
+            "count": 30,
+            "exact": 6,
+            "exactness": 0.2,
+            "top_confusions": [
+              [
+                "h0",
+                14
+              ],
+              [
+                "h3",
+                8
+              ],
+              [
+                "h4",
+                1
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "conservative|rebuild_host": {
+            "count": 3,
+            "exact": 3,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|restore_host": {
+            "count": 3,
+            "exact": 3,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|rotate_credential": {
+            "count": 17,
+            "exact": 16,
+            "exactness": 0.9411764705882353,
+            "top_confusions": [
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral|disable_credential": {
+            "count": 7,
+            "exact": 6,
+            "exactness": 0.8571428571428571,
+            "top_confusions": [
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral|isolate_host": {
+            "count": 27,
+            "exact": 27,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|monitor_host": {
+            "count": 24,
+            "exact": 5,
+            "exactness": 0.20833333333333334,
+            "top_confusions": [
+              [
+                "h0",
+                9
+              ],
+              [
+                "h3",
+                8
+              ],
+              [
+                "h4",
+                1
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral|rebuild_host": {
+            "count": 9,
+            "exact": 9,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|restore_host": {
+            "count": 2,
+            "exact": 2,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|rotate_credential": {
+            "count": 17,
+            "exact": 16,
+            "exactness": 0.9411764705882353,
+            "top_confusions": [
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical|disable_credential": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|isolate_host": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|monitor_host": {
+            "count": 7,
+            "exact": 2,
+            "exactness": 0.2857142857142857,
+            "top_confusions": [
+              [
+                "h0",
+                2
+              ],
+              [
+                "h3",
+                2
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical|rebuild_host": {
+            "count": 34,
+            "exact": 33,
+            "exactness": 0.9705882352941176,
+            "top_confusions": [
+              [
+                "h3",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_oracle_target": {
+          "h0": {
+            "count": 62,
+            "exact": 49,
+            "exactness": 0.7903225806451613,
+            "top_confusions": [
+              [
+                "h3",
+                9
+              ],
+              [
+                "h4",
+                4
+              ]
+            ]
+          },
+          "h1": {
+            "count": 66,
+            "exact": 42,
+            "exactness": 0.6363636363636364,
+            "top_confusions": [
+              [
+                "h3",
+                10
+              ],
+              [
+                "h0",
+                9
+              ],
+              [
+                "h2",
+                3
+              ],
+              [
+                "h4",
+                2
+              ]
+            ]
+          },
+          "h2": {
+            "count": 52,
+            "exact": 44,
+            "exactness": 0.8461538461538461,
+            "top_confusions": [
+              [
+                "h0",
+                8
+              ]
+            ]
+          },
+          "h3": {
+            "count": 64,
+            "exact": 55,
+            "exactness": 0.859375,
+            "top_confusions": [
+              [
+                "h0",
+                9
+              ]
+            ]
+          },
+          "h4": {
+            "count": 73,
+            "exact": 69,
+            "exactness": 0.9452054794520548,
+            "top_confusions": [
+              [
+                "h3",
+                4
+              ]
+            ]
+          }
+        },
+        "confusion_counts": [
+          [
+            "h1\u2192h3",
+            10
+          ],
+          [
+            "h1\u2192h0",
+            9
+          ],
+          [
+            "h3\u2192h0",
+            9
+          ],
+          [
+            "h0\u2192h3",
+            9
+          ],
+          [
+            "h2\u2192h0",
+            8
+          ],
+          [
+            "h0\u2192h4",
+            4
+          ],
+          [
+            "h4\u2192h3",
+            4
+          ],
+          [
+            "h1\u2192h2",
+            3
+          ],
+          [
+            "h1\u2192h4",
+            2
+          ]
+        ]
+      },
+      "edge_target": {
+        "count": 13,
+        "exact": 12,
+        "exactness": 0.9230769230769231,
+        "by_operating_mode": {
+          "conservative": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral": {
+            "count": 6,
+            "exact": 5,
+            "exactness": 0.8333333333333334,
+            "top_confusions": [
+              [
+                "h3 h4",
+                1
+              ]
+            ]
+          }
+        },
+        "by_action_type": {
+          "block_edge": {
+            "count": 13,
+            "exact": 12,
+            "exactness": 0.9230769230769231,
+            "top_confusions": [
+              [
+                "h3 h4",
+                1
+              ]
+            ]
+          }
+        },
+        "by_operating_mode_action_type": {
+          "conservative|block_edge": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|block_edge": {
+            "count": 6,
+            "exact": 5,
+            "exactness": 0.8333333333333334,
+            "top_confusions": [
+              [
+                "h3 h4",
+                1
+              ]
+            ]
+          }
+        },
+        "by_oracle_target": {
+          "h0 h1": {
+            "count": 4,
+            "exact": 3,
+            "exactness": 0.75,
+            "top_confusions": [
+              [
+                "h3 h4",
+                1
+              ]
+            ]
+          },
+          "h3 h4": {
+            "count": 9,
+            "exact": 9,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "confusion_counts": [
+          [
+            "h0 h1\u2192h3 h4",
+            1
+          ]
+        ]
+      }
+    },
+    "1.0": {
+      "host_target": {
+        "count": 317,
+        "exact": 271,
+        "exactness": 0.8548895899053628,
+        "by_operating_mode": {
+          "aggressive": {
+            "count": 67,
+            "exact": 64,
+            "exactness": 0.9552238805970149,
+            "top_confusions": [
+              [
+                "h0",
+                2
+              ],
+              [
+                "h1",
+                1
+              ]
+            ]
+          },
+          "conservative": {
+            "count": 92,
+            "exact": 71,
+            "exactness": 0.7717391304347826,
+            "top_confusions": [
+              [
+                "h2",
+                7
+              ],
+              [
+                "h0",
+                7
+              ],
+              [
+                "h1",
+                3
+              ],
+              [
+                "h3",
+                3
+              ],
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral": {
+            "count": 86,
+            "exact": 70,
+            "exactness": 0.813953488372093,
+            "top_confusions": [
+              [
+                "h0",
+                5
+              ],
+              [
+                "h1",
+                4
+              ],
+              [
+                "h2",
+                4
+              ],
+              [
+                "h3",
+                2
+              ],
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical": {
+            "count": 72,
+            "exact": 66,
+            "exactness": 0.9166666666666666,
+            "top_confusions": [
+              [
+                "h2",
+                3
+              ],
+              [
+                "h0",
+                2
+              ],
+              [
+                "h1",
+                1
+              ]
+            ]
+          }
+        },
+        "by_action_type": {
+          "disable_credential": {
+            "count": 28,
+            "exact": 28,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "isolate_host": {
+            "count": 66,
+            "exact": 66,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "monitor_host": {
+            "count": 65,
+            "exact": 19,
+            "exactness": 0.2923076923076923,
+            "top_confusions": [
+              [
+                "h0",
+                16
+              ],
+              [
+                "h2",
+                14
+              ],
+              [
+                "h1",
+                9
+              ],
+              [
+                "h3",
+                5
+              ],
+              [
+                "h4",
+                2
+              ]
+            ]
+          },
+          "rebuild_host": {
+            "count": 85,
+            "exact": 85,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "restore_host": {
+            "count": 5,
+            "exact": 5,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "rotate_credential": {
+            "count": 68,
+            "exact": 68,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_operating_mode_action_type": {
+          "aggressive|disable_credential": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "aggressive|monitor_host": {
+            "count": 4,
+            "exact": 1,
+            "exactness": 0.25,
+            "top_confusions": [
+              [
+                "h0",
+                2
+              ],
+              [
+                "h1",
+                1
+              ]
+            ]
+          },
+          "aggressive|rebuild_host": {
+            "count": 39,
+            "exact": 39,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "aggressive|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|disable_credential": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|isolate_host": {
+            "count": 32,
+            "exact": 32,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|monitor_host": {
+            "count": 30,
+            "exact": 9,
+            "exactness": 0.3,
+            "top_confusions": [
+              [
+                "h2",
+                7
+              ],
+              [
+                "h0",
+                7
+              ],
+              [
+                "h1",
+                3
+              ],
+              [
+                "h3",
+                3
+              ],
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "conservative|rebuild_host": {
+            "count": 3,
+            "exact": 3,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|restore_host": {
+            "count": 3,
+            "exact": 3,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "conservative|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|disable_credential": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|isolate_host": {
+            "count": 27,
+            "exact": 27,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|monitor_host": {
+            "count": 24,
+            "exact": 8,
+            "exactness": 0.3333333333333333,
+            "top_confusions": [
+              [
+                "h0",
+                5
+              ],
+              [
+                "h1",
+                4
+              ],
+              [
+                "h2",
+                4
+              ],
+              [
+                "h3",
+                2
+              ],
+              [
+                "h4",
+                1
+              ]
+            ]
+          },
+          "selective_ephemeral|rebuild_host": {
+            "count": 9,
+            "exact": 9,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|restore_host": {
+            "count": 2,
+            "exact": 2,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|disable_credential": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|isolate_host": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|monitor_host": {
+            "count": 7,
+            "exact": 1,
+            "exactness": 0.14285714285714285,
+            "top_confusions": [
+              [
+                "h2",
+                3
+              ],
+              [
+                "h0",
+                2
+              ],
+              [
+                "h1",
+                1
+              ]
+            ]
+          },
+          "selective_noncritical|rebuild_host": {
+            "count": 34,
+            "exact": 34,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_noncritical|rotate_credential": {
+            "count": 17,
+            "exact": 17,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_oracle_target": {
+          "h0": {
+            "count": 62,
+            "exact": 54,
+            "exactness": 0.8709677419354839,
+            "top_confusions": [
+              [
+                "h2",
+                5
+              ],
+              [
+                "h1",
+                3
+              ]
+            ]
+          },
+          "h1": {
+            "count": 66,
+            "exact": 49,
+            "exactness": 0.7424242424242424,
+            "top_confusions": [
+              [
+                "h2",
+                8
+              ],
+              [
+                "h0",
+                5
+              ],
+              [
+                "h4",
+                2
+              ],
+              [
+                "h3",
+                2
+              ]
+            ]
+          },
+          "h2": {
+            "count": 52,
+            "exact": 48,
+            "exactness": 0.9230769230769231,
+            "top_confusions": [
+              [
+                "h0",
+                3
+              ],
+              [
+                "h3",
+                1
+              ]
+            ]
+          },
+          "h3": {
+            "count": 64,
+            "exact": 51,
+            "exactness": 0.796875,
+            "top_confusions": [
+              [
+                "h0",
+                8
+              ],
+              [
+                "h1",
+                4
+              ],
+              [
+                "h2",
+                1
+              ]
+            ]
+          },
+          "h4": {
+            "count": 73,
+            "exact": 69,
+            "exactness": 0.9452054794520548,
+            "top_confusions": [
+              [
+                "h3",
+                2
+              ],
+              [
+                "h1",
+                2
+              ]
+            ]
+          }
+        },
+        "confusion_counts": [
+          [
+            "h1\u2192h2",
+            8
+          ],
+          [
+            "h3\u2192h0",
+            8
+          ],
+          [
+            "h0\u2192h2",
+            5
+          ],
+          [
+            "h1\u2192h0",
+            5
+          ],
+          [
+            "h3\u2192h1",
+            4
+          ],
+          [
+            "h2\u2192h0",
+            3
+          ],
+          [
+            "h0\u2192h1",
+            3
+          ],
+          [
+            "h1\u2192h4",
+            2
+          ],
+          [
+            "h4\u2192h3",
+            2
+          ],
+          [
+            "h1\u2192h3",
+            2
+          ],
+          [
+            "h4\u2192h1",
+            2
+          ],
+          [
+            "h3\u2192h2",
+            1
+          ],
+          [
+            "h2\u2192h3",
+            1
+          ]
+        ]
+      },
+      "edge_target": {
+        "count": 13,
+        "exact": 13,
+        "exactness": 1.0,
+        "by_operating_mode": {
+          "conservative": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral": {
+            "count": 6,
+            "exact": 6,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_action_type": {
+          "block_edge": {
+            "count": 13,
+            "exact": 13,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_operating_mode_action_type": {
+          "conservative|block_edge": {
+            "count": 7,
+            "exact": 7,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "selective_ephemeral|block_edge": {
+            "count": 6,
+            "exact": 6,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "by_oracle_target": {
+          "h0 h1": {
+            "count": 4,
+            "exact": 4,
+            "exactness": 1.0,
+            "top_confusions": []
+          },
+          "h3 h4": {
+            "count": 9,
+            "exact": 9,
+            "exactness": 1.0,
+            "top_confusions": []
+          }
+        },
+        "confusion_counts": []
+      }
+    }
+  },
+  "interpretation": "Rows are conditioned on the true oracle action type, so they isolate target-write competence from upstream action-type errors. Low exactness concentrated in specific operating-mode/action-type/host combinations supports conditional data-or-repair allocation rather than uniform magnitude tuning."
+}

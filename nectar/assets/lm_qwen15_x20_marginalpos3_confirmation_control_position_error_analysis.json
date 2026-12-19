@@ -1,0 +1,237 @@
+{
+  "experiment": "x20 output-position error-structure diagnostic",
+  "certificate": "results/lm_qwen15_x20_marginalpos3_confirmation_control_epoch6_seed1600.json",
+  "split": "confirmation",
+  "eval_seed": 31600,
+  "contexts": 104,
+  "operation_count": 20,
+  "total_operation_errors": 29,
+  "total_operation_trials": 2080,
+  "overall_operation_error_rate": 0.013942307692307693,
+  "errors_by_output_position": [
+    2,
+    0,
+    2,
+    0,
+    2,
+    1,
+    2,
+    1,
+    0,
+    1,
+    2,
+    5,
+    2,
+    2,
+    1,
+    0,
+    3,
+    0,
+    1,
+    2
+  ],
+  "trials_by_output_position": [
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104
+  ],
+  "error_rate_by_output_position": [
+    0.019230769230769232,
+    0.0,
+    0.019230769230769232,
+    0.0,
+    0.019230769230769232,
+    0.009615384615384616,
+    0.019230769230769232,
+    0.009615384615384616,
+    0.0,
+    0.009615384615384616,
+    0.019230769230769232,
+    0.04807692307692308,
+    0.019230769230769232,
+    0.019230769230769232,
+    0.009615384615384616,
+    0.0,
+    0.028846153846153848,
+    0.0,
+    0.009615384615384616,
+    0.019230769230769232
+  ],
+  "expected_errors_per_position_if_uniform": 1.45,
+  "max_minus_min_position_error_rate": 0.04807692307692308,
+  "boundary_positions": {
+    "errors": 12,
+    "trials": 1040,
+    "error_rate": 0.011538461538461539
+  },
+  "middle_positions": {
+    "errors": 17,
+    "trials": 1040,
+    "error_rate": 0.016346153846153847
+  },
+  "error_cells": [
+    {
+      "operation": "endpoint",
+      "position": 7,
+      "context_index": 1
+    },
+    {
+      "operation": "application",
+      "position": 0,
+      "context_index": 2
+    },
+    {
+      "operation": "isolation",
+      "position": 12,
+      "context_index": 5
+    },
+    {
+      "operation": "model",
+      "position": 9,
+      "context_index": 5
+    },
+    {
+      "operation": "vulnerability",
+      "position": 2,
+      "context_index": 11
+    },
+    {
+      "operation": "insider",
+      "position": 6,
+      "context_index": 13
+    },
+    {
+      "operation": "model",
+      "position": 10,
+      "context_index": 14
+    },
+    {
+      "operation": "isolation",
+      "position": 11,
+      "context_index": 24
+    },
+    {
+      "operation": "endpoint",
+      "position": 11,
+      "context_index": 29
+    },
+    {
+      "operation": "isolation",
+      "position": 10,
+      "context_index": 38
+    },
+    {
+      "operation": "endpoint",
+      "position": 19,
+      "context_index": 40
+    },
+    {
+      "operation": "insider",
+      "position": 11,
+      "context_index": 43
+    },
+    {
+      "operation": "secrets",
+      "position": 11,
+      "context_index": 54
+    },
+    {
+      "operation": "model",
+      "position": 4,
+      "context_index": 58
+    },
+    {
+      "operation": "data",
+      "position": 16,
+      "context_index": 63
+    },
+    {
+      "operation": "insider",
+      "position": 6,
+      "context_index": 63
+    },
+    {
+      "operation": "model",
+      "position": 19,
+      "context_index": 64
+    },
+    {
+      "operation": "application",
+      "position": 11,
+      "context_index": 69
+    },
+    {
+      "operation": "insider",
+      "position": 16,
+      "context_index": 71
+    },
+    {
+      "operation": "data",
+      "position": 13,
+      "context_index": 75
+    },
+    {
+      "operation": "infrastructure",
+      "position": 2,
+      "context_index": 77
+    },
+    {
+      "operation": "secrets",
+      "position": 0,
+      "context_index": 85
+    },
+    {
+      "operation": "infrastructure",
+      "position": 12,
+      "context_index": 86
+    },
+    {
+      "operation": "isolation",
+      "position": 5,
+      "context_index": 90
+    },
+    {
+      "operation": "insider",
+      "position": 18,
+      "context_index": 94
+    },
+    {
+      "operation": "insider",
+      "position": 13,
+      "context_index": 97
+    },
+    {
+      "operation": "model",
+      "position": 16,
+      "context_index": 98
+    },
+    {
+      "operation": "network",
+      "position": 14,
+      "context_index": 102
+    },
+    {
+      "operation": "application",
+      "position": 4,
+      "context_index": 102
+    }
+  ],
+  "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+}

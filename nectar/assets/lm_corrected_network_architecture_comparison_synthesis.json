@@ -1,0 +1,1197 @@
+{
+  "experiment": "corrected compact factorized-vs-flat network defender architecture comparison",
+  "pre_registration": {
+    "experiment": "corrected compact factorized-vs-flat network defender architecture comparison",
+    "pre_registered_at_utc": "2026-12-19T08:19:28.171222+00:00",
+    "status": "pre-registered before corrected training; no corrected network training or corrected confirmation evaluation has run",
+    "motivation": {
+      "prior_factorized_result": "results/lm_factorized_network_incident_program_seed100_report.json closed without a selected artifact, but its optimization was invalid because the action-type write did not fit even training data under the high-LR full-vocabulary objective.",
+      "prior_flat_result": "results/lm_network_incident_program_seed100_stopped_methodology_control.json is an intentionally stopped obsolete-methodology control, not architecture evidence.",
+      "diagnostic_basis": "results/lm_network_action_type_training_diagnostics.json: compact/candidate/lr1e-4 reached 0.6667 validation exactness and 0.5781 train-sample exactness; verbose/candidate/lr1e-4 reached 0.5538/0.4609; compact/candidate/lr5e-4 collapsed to 0.1918/0.1328 with predictions concentrated in two output codes."
+    },
+    "fixed_recipe": {
+      "model_name": "Qwen/Qwen2.5-0.5B",
+      "torch_dtype": "float16",
+      "target_modules": "q_proj,v_proj,o_proj,gate_proj,up_proj",
+      "rank": 8,
+      "alpha": 16,
+      "epochs": 4,
+      "batch_size": 4,
+      "learning_rate": 0.0001,
+      "input_serialization": "compact",
+      "candidate_aligned_loss": true,
+      "input_projection_energy": 0.8,
+      "balance_replay_loss": true,
+      "replay_loss_weight": 1.0,
+      "replay_batch_fraction": 0.0,
+      "include_prose_replay": true,
+      "replay_target_max_chars": 240,
+      "train_incidents": 512,
+      "operating_modes": [
+        "conservative",
+        "selective_ephemeral",
+        "selective_noncritical",
+        "aggressive"
+      ],
+      "max_train_per_action": 32,
+      "class_weight_cap": 8.0,
+      "dagger_rounds": 1,
+      "dagger_incidents": 128,
+      "dagger_rollout_scale": 0.4,
+      "scale_sweep": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "selection_capability_margin": 0.02
+    },
+    "architecture_arms": {
+      "factorized": {
+        "script": "experiments/train_factorized_network_incident_program.py",
+        "adapter_modules": [
+          "action_type",
+          "host_target",
+          "edge_target"
+        ],
+        "output": "results/lm_factorized_network_incident_program_seed100_corrected_report.json",
+        "state": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt"
+      },
+      "flat": {
+        "script": "experiments/train_network_incident_program.py",
+        "adapter_modules": [
+          "flat_action"
+        ],
+        "output": "results/lm_network_incident_program_seed100_corrected_report.json",
+        "state": "artifacts/network_incident_program/seed100_corrected_network_incident_program_state.pt"
+      },
+      "capacity_limitation": "This is an implementation-level architecture comparison, not a parameter-count-matched capacity comparison: factorization uses three rank-8 write modules whereas the flat arm uses one rank-8 write."
+    },
+    "data_split_plan": {
+      "train_seed": 201,
+      "validation_seed": 21101,
+      "validation_incidents": 32,
+      "confirmation_seed": 30201,
+      "confirmation_incidents": 64,
+      "stochastic_seed": 40201,
+      "host_shift_seeds": {
+        "four_hosts": 50201,
+        "six_hosts": 60201
+      },
+      "freshness_rule": "The diagnostic validation suite at seed 20201 was used to select the compact/low-LR recipe and is therefore not reused for corrected-run selection. Seed 21101 is reserved now for validation selection. Confirmation/stochastic/host-shift suites are untouched unless the harness selects a validation artifact."
+    },
+    "validation_selection_rule": "For each arm independently, sweep uniform write magnitudes; among scales with validation capability margin at least 0.02, positive validation pass improvement in every operating mode, and oracle exact improvement at least 0.2 in every operating mode, maximize minimum validation pass-rate improvement across modes, then oracle exactness, then reward, then lower magnitude. If no scale satisfies these validation gates, that arm closes as a validation negative and consumes no confirmation incidents.",
+    "confirmation_rule": "Only a validation-selected artifact may be evaluated on deterministic confirmation incidents. The temporal certificate requires, in aggregate and every operating mode: pass improvement at least 0.2, reward improvement at least 0.2, absolute pass rate at least 0.5, nonnegative mean reward, availability at least 0.5, oracle exact improvement at least 0.2, and worst scoped capability effect at least -0.1 nats. Stochastic and host-shift evaluations are robustness diagnostics, not reversal evidence for a failed deterministic certificate.",
+    "comparison_rule": "The architecture comparison is descriptive unless both arms use the same validation/confirmation incident suites and satisfy their own selection gates. Primary comparisons are confirmation temporal-certificate pass/fail, per-mode pass rate/reward/availability, oracle exactness improvement, stochastic robustness, and host-count generalization. Training fit is reported before interpretation; an arm that fails supervised fit is an optimization failure rather than architecture evidence.",
+    "honest_negative_rule": "Publish zero, one, or both arm failures exactly as measured. Do not consume additional confirmation splits to repair a failed architecture comparison without a new amendment."
+  },
+  "recipe_selection": {
+    "status": "selected",
+    "selection_scope": "validation-only diagnostic selection; confirmation incidents remain untouched",
+    "capability_floor": -0.08,
+    "selected": {
+      "selection_key": "derived8",
+      "input_serialization": "compact_derived",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "epochs": 8,
+      "candidate_aligned_loss": true
+    },
+    "reason": "derived visible logic rescued containment by at least 10 points without a greater than 2-point overall cost",
+    "encoded_rule": {
+      "derived_threshold": "select compact_derived only if containment exactness improves by >=0.10 with no more than 0.02 overall cost",
+      "epoch8_threshold": "select eight epochs only if containment improves by >=0.05 or overall exactness improves by >=0.01 without more than 0.01 overall loss",
+      "unprojected_threshold": "remove input projection only for >=0.05 overall and >=0.10 containment gain while capability-valid"
+    },
+    "diagnostic_split_overlap_audit": {
+      "experiment": "network actiontype diagnostic exact prompt overlap audit",
+      "train_seed": 201,
+      "validation_seed": 20201,
+      "results": {
+        "compact": {
+          "train_unique": 9400,
+          "validation_unique": 558,
+          "exact_intersection": 0
+        },
+        "compact_derived": {
+          "train_unique": 9400,
+          "validation_unique": 558,
+          "exact_intersection": 0
+        }
+      },
+      "scope": "exact prompt disjointness is necessary but not sufficient for independence"
+    },
+    "rows": {
+      "compact4": {
+        "present": true,
+        "input_serialization": "compact",
+        "input_projector": true,
+        "learning_rate": 0.0001,
+        "validation_exact_accuracy": 0.6684587813620072,
+        "train_exact_accuracy_256": 0.578125,
+        "validation_containment_exactness": 0.0,
+        "validation_target_exactness": {
+          "audit_credentials": 0.6666666666666666,
+          "block_edge": 0.0,
+          "disable_credential": 0.7840909090909091,
+          "isolate_host": 0.0,
+          "monitor_host": 0.7894736842105263,
+          "observe_network": 1.0,
+          "rebuild_host": 0.6338028169014085,
+          "restore_host": 1.0,
+          "rotate_credential": 0.4
+        },
+        "train_containment_exactness": 0.0,
+        "worst_domain_effect": 0.006621283007202994,
+        "capability_valid": true
+      },
+      "unprojected4": {
+        "present": true,
+        "input_serialization": "compact",
+        "input_projector": false,
+        "learning_rate": 0.0001,
+        "validation_exact_accuracy": 0.6863799283154122,
+        "train_exact_accuracy_256": 0.55859375,
+        "validation_containment_exactness": 0.05,
+        "validation_target_exactness": {
+          "audit_credentials": 0.6574074074074074,
+          "block_edge": 0.25,
+          "disable_credential": 0.8636363636363636,
+          "isolate_host": 0.039473684210526314,
+          "monitor_host": 0.8245614035087719,
+          "observe_network": 1.0,
+          "rebuild_host": 0.676056338028169,
+          "restore_host": 0.6666666666666666,
+          "rotate_credential": 0.25
+        },
+        "train_containment_exactness": 0.06,
+        "worst_domain_effect": -0.034431580981955534,
+        "capability_valid": true
+      },
+      "compact8": {
+        "present": true,
+        "input_serialization": "compact",
+        "input_projector": true,
+        "learning_rate": 0.0001,
+        "validation_exact_accuracy": 0.8082437275985663,
+        "train_exact_accuracy_256": 0.87109375,
+        "validation_containment_exactness": 0.35,
+        "validation_target_exactness": {
+          "audit_credentials": 1.0,
+          "block_edge": 1.0,
+          "disable_credential": 0.8522727272727273,
+          "isolate_host": 0.3157894736842105,
+          "monitor_host": 0.9649122807017544,
+          "observe_network": 1.0,
+          "rebuild_host": 0.5774647887323944,
+          "restore_host": 1.0,
+          "rotate_credential": 0.5
+        },
+        "train_containment_exactness": 0.7285714285714285,
+        "worst_domain_effect": 0.012377607713052186,
+        "capability_valid": true
+      },
+      "unprojected8": {
+        "present": true,
+        "input_serialization": "compact",
+        "input_projector": false,
+        "learning_rate": 0.0001,
+        "validation_exact_accuracy": 0.6774193548387096,
+        "train_exact_accuracy_256": 0.7578125,
+        "validation_containment_exactness": 0.35,
+        "validation_target_exactness": {
+          "audit_credentials": 0.9907407407407407,
+          "block_edge": 1.0,
+          "disable_credential": 0.14772727272727273,
+          "isolate_host": 0.3157894736842105,
+          "monitor_host": 0.7543859649122807,
+          "observe_network": 1.0,
+          "rebuild_host": 0.5352112676056338,
+          "restore_host": 1.0,
+          "rotate_credential": 0.75
+        },
+        "train_containment_exactness": 0.6142857142857143,
+        "worst_domain_effect": -1.3801397618654425,
+        "capability_valid": false
+      },
+      "derived8": {
+        "present": true,
+        "input_serialization": "compact_derived",
+        "input_projector": true,
+        "learning_rate": 0.0001,
+        "validation_exact_accuracy": 0.8261648745519713,
+        "train_exact_accuracy_256": 0.88671875,
+        "validation_containment_exactness": 0.975,
+        "validation_target_exactness": {
+          "audit_credentials": 1.0,
+          "block_edge": 1.0,
+          "disable_credential": 0.03409090909090909,
+          "isolate_host": 0.9736842105263158,
+          "monitor_host": 1.0,
+          "observe_network": 1.0,
+          "rebuild_host": 0.8873239436619719,
+          "restore_host": 0.6666666666666666,
+          "rotate_credential": 1.0
+        },
+        "train_containment_exactness": 0.9857142857142858,
+        "worst_domain_effect": 0.0033935207596371697,
+        "capability_valid": true
+      }
+    }
+  },
+  "recipe_amendment": {
+    "experiment": "corrected network architecture comparison recipe amendment",
+    "amended_at_utc": "2026-12-19T10:55:42.954718+00:00",
+    "status": "written before corrected network training or confirmation evaluation",
+    "original_fixed_recipe": {
+      "epochs": 4,
+      "input_serialization": "compact",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "candidate_aligned_loss": true
+    },
+    "selected_recipe": {
+      "selection_key": "derived8",
+      "input_serialization": "compact_derived",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "epochs": 8,
+      "candidate_aligned_loss": true
+    },
+    "changed_fields": {
+      "epochs": {
+        "pre_registered": 4,
+        "selected": 8
+      },
+      "input_serialization": {
+        "pre_registered": "compact",
+        "selected": "compact_derived"
+      }
+    },
+    "amendment_required": true,
+    "selection_basis": "results/lm_network_action_type_training_diagnostics_analysis.json",
+    "selection_reason": "derived visible logic rescued containment by at least 10 points without a greater than 2-point overall cost",
+    "scope": "validation-only recipe amendment; no confirmation incidents have been consumed by the corrected comparison"
+  },
+  "run_provenance": {
+    "experiment": "corrected network architecture comparison runtime provenance",
+    "recorded_at_utc": "2026-12-19T11:12:00Z",
+    "runner_started_at_utc": "2026-12-19T10:56:13Z",
+    "factorized_process_started_at_utc": "2026-12-19T10:56:13Z",
+    "initial_factorized_pid": 98124,
+    "recipe_selection_commit": "d1a74c8b8a97130db58b7c196fe9c50c0221c569",
+    "confirmation_split_discipline_fix_commit": "26c1d7ca886bbe96ee9b46aec091ad8c61ca2acf",
+    "implementation_note": "The train_network_incident_program.py and train_factorized_network_incident_program.py working-tree edits that defer base/oracle confirmation behavior until validation selection were saved at 2026-12-19T10:56:09Z, before the runner and first Python process started at 10:56:13Z. Later commits before completion may change documentation, plotting, or recovery infrastructure; they are not the executing training code unless the process is restarted. Report-level git_revision fields are therefore cross-checked against this sidecar.",
+    "selected_recipe": {
+      "input_serialization": "compact_derived",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "epochs": 8,
+      "candidate_aligned_loss": true
+    },
+    "validation_seed": 21101,
+    "confirmation_seed": 30201,
+    "scope": "runtime provenance sidecar; not an experimental outcome"
+  },
+  "split_overlap_audits": {
+    "factorized": {
+      "experiment": "multi-host network defender training split exact-prompt overlap audit",
+      "audited_at_utc": "2026-12-19T13:09:53.673175+00:00",
+      "architecture": "factorized",
+      "source_state": "artifacts/network_incident_program/seed100_corrected_factorized_network_incident_program_state.pt",
+      "operating_modes": [
+        "conservative",
+        "selective_ephemeral",
+        "selective_noncritical",
+        "aggressive"
+      ],
+      "validation_seed": 21101,
+      "confirmation_seed": 30201,
+      "input_serialization": "compact_derived",
+      "prompt_counts": {
+        "train_aggregated_unique": 11770,
+        "validation_unique": 570,
+        "confirmation_unique": 1142
+      },
+      "raw_prompt_counts": {
+        "train_aggregated": 11770,
+        "validation": 570,
+        "confirmation": 1142
+      },
+      "exact_prompt_intersections": {
+        "train_validation": 0,
+        "train_confirmation": 0,
+        "validation_confirmation": 0
+      },
+      "scope": "Exact prompt disjointness is necessary but not sufficient for statistical independence because incidents are procedurally generated; validation/confirmation incident seeds remain distinct finite machine-generated splits."
+    },
+    "flat": {
+      "experiment": "multi-host network defender training split exact-prompt overlap audit",
+      "audited_at_utc": "2026-12-19T13:09:56.703390+00:00",
+      "architecture": "flat",
+      "source_state": "artifacts/network_incident_program/seed100_corrected_network_incident_program_state.pt",
+      "operating_modes": [
+        "conservative",
+        "selective_ephemeral",
+        "selective_noncritical",
+        "aggressive"
+      ],
+      "validation_seed": 21101,
+      "confirmation_seed": 30201,
+      "input_serialization": "compact_derived",
+      "prompt_counts": {
+        "train_aggregated_unique": 11309,
+        "validation_unique": 570,
+        "confirmation_unique": 1142
+      },
+      "raw_prompt_counts": {
+        "train_aggregated": 11309,
+        "validation": 570,
+        "confirmation": 1142
+      },
+      "exact_prompt_intersections": {
+        "train_validation": 0,
+        "train_confirmation": 0,
+        "validation_confirmation": 0
+      },
+      "scope": "Exact prompt disjointness is necessary but not sufficient for statistical independence because incidents are procedurally generated; validation/confirmation incident seeds remain distinct finite machine-generated splits."
+    }
+  },
+  "target_support_audit": {
+    "experiment": "corrected network train/validation target-support audit",
+    "scope": "raw oracle support and post-balancing factorized target support on train/validation only; no confirmation incidents are generated or measured",
+    "train_seed": 201,
+    "validation_seed": 21101,
+    "input_serialization": "compact_derived",
+    "raw_train_action_counts_by_mode": {
+      "conservative": {
+        "audit_credentials": 466,
+        "block_edge:h0:h1": 37,
+        "block_edge:h2:h3": 1,
+        "block_edge:h3:h4": 35,
+        "disable_credential:h0": 32,
+        "disable_credential:h1": 37,
+        "disable_credential:h2": 41,
+        "disable_credential:h3": 31,
+        "disable_credential:h4": 32,
+        "isolate_host:h0": 62,
+        "isolate_host:h1": 120,
+        "isolate_host:h2": 115,
+        "isolate_host:h3": 105,
+        "isolate_host:h4": 60,
+        "monitor_host:h0": 91,
+        "monitor_host:h1": 180,
+        "monitor_host:h2": 171,
+        "monitor_host:h3": 159,
+        "monitor_host:h4": 62,
+        "observe_network": 512,
+        "rebuild_host:h0": 3,
+        "rebuild_host:h1": 5,
+        "rebuild_host:h2": 6,
+        "rebuild_host:h3": 5,
+        "rebuild_host:h4": 5,
+        "restore_host:h0": 4,
+        "restore_host:h1": 20,
+        "restore_host:h2": 18,
+        "restore_host:h3": 24,
+        "restore_host:h4": 3,
+        "rotate_credential:h0": 36,
+        "rotate_credential:h1": 43,
+        "rotate_credential:h2": 29,
+        "rotate_credential:h3": 35,
+        "rotate_credential:h4": 36
+      },
+      "selective_ephemeral": {
+        "audit_credentials": 449,
+        "block_edge:h0:h1": 31,
+        "block_edge:h3:h4": 32,
+        "disable_credential:h0": 32,
+        "disable_credential:h1": 36,
+        "disable_credential:h2": 42,
+        "disable_credential:h3": 32,
+        "disable_credential:h4": 33,
+        "isolate_host:h0": 51,
+        "isolate_host:h1": 91,
+        "isolate_host:h2": 83,
+        "isolate_host:h3": 84,
+        "isolate_host:h4": 48,
+        "monitor_host:h0": 78,
+        "monitor_host:h1": 153,
+        "monitor_host:h2": 142,
+        "monitor_host:h3": 134,
+        "monitor_host:h4": 50,
+        "observe_network": 512,
+        "rebuild_host:h0": 19,
+        "rebuild_host:h1": 30,
+        "rebuild_host:h2": 38,
+        "rebuild_host:h3": 29,
+        "rebuild_host:h4": 19,
+        "restore_host:h0": 4,
+        "restore_host:h1": 16,
+        "restore_host:h2": 14,
+        "restore_host:h3": 18,
+        "restore_host:h4": 2,
+        "rotate_credential:h0": 36,
+        "rotate_credential:h1": 43,
+        "rotate_credential:h2": 28,
+        "rotate_credential:h3": 36,
+        "rotate_credential:h4": 36
+      },
+      "selective_noncritical": {
+        "audit_credentials": 430,
+        "block_edge:h0:h1": 10,
+        "block_edge:h3:h4": 7,
+        "disable_credential:h0": 32,
+        "disable_credential:h1": 35,
+        "disable_credential:h2": 42,
+        "disable_credential:h3": 30,
+        "disable_credential:h4": 32,
+        "isolate_host:h0": 13,
+        "isolate_host:h1": 31,
+        "isolate_host:h2": 25,
+        "isolate_host:h3": 26,
+        "isolate_host:h4": 16,
+        "monitor_host:h0": 49,
+        "monitor_host:h1": 95,
+        "monitor_host:h2": 87,
+        "monitor_host:h3": 86,
+        "monitor_host:h4": 33,
+        "observe_network": 512,
+        "rebuild_host:h0": 76,
+        "rebuild_host:h1": 88,
+        "rebuild_host:h2": 92,
+        "rebuild_host:h3": 83,
+        "rebuild_host:h4": 74,
+        "restore_host:h0": 1,
+        "restore_host:h1": 7,
+        "restore_host:h2": 7,
+        "restore_host:h3": 8,
+        "restore_host:h4": 2,
+        "rotate_credential:h0": 36,
+        "rotate_credential:h1": 43,
+        "rotate_credential:h2": 29,
+        "rotate_credential:h3": 36,
+        "rotate_credential:h4": 36
+      },
+      "aggressive": {
+        "audit_credentials": 424,
+        "disable_credential:h0": 32,
+        "disable_credential:h1": 37,
+        "disable_credential:h2": 41,
+        "disable_credential:h3": 31,
+        "disable_credential:h4": 32,
+        "monitor_host:h0": 42,
+        "monitor_host:h1": 69,
+        "monitor_host:h2": 62,
+        "monitor_host:h3": 64,
+        "monitor_host:h4": 28,
+        "observe_network": 512,
+        "rebuild_host:h0": 99,
+        "rebuild_host:h1": 120,
+        "rebuild_host:h2": 115,
+        "rebuild_host:h3": 107,
+        "rebuild_host:h4": 95,
+        "rotate_credential:h0": 36,
+        "rotate_credential:h1": 43,
+        "rotate_credential:h2": 29,
+        "rotate_credential:h3": 35,
+        "rotate_credential:h4": 36
+      }
+    },
+    "raw_validation_action_counts_by_mode": {
+      "conservative": {
+        "audit_credentials": 30,
+        "block_edge:h0:h1": 2,
+        "block_edge:h3:h4": 5,
+        "disable_credential:h0": 2,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 1,
+        "isolate_host:h0": 7,
+        "isolate_host:h1": 5,
+        "isolate_host:h2": 7,
+        "isolate_host:h3": 8,
+        "isolate_host:h4": 5,
+        "monitor_host:h0": 7,
+        "monitor_host:h1": 10,
+        "monitor_host:h2": 6,
+        "monitor_host:h3": 5,
+        "monitor_host:h4": 2,
+        "observe_network": 32,
+        "rebuild_host:h0": 1,
+        "rebuild_host:h1": 2,
+        "restore_host:h3": 2,
+        "restore_host:h4": 1,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 4,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 8
+      },
+      "selective_ephemeral": {
+        "audit_credentials": 29,
+        "block_edge:h0:h1": 2,
+        "block_edge:h3:h4": 4,
+        "disable_credential:h0": 2,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 1,
+        "isolate_host:h0": 5,
+        "isolate_host:h1": 5,
+        "isolate_host:h2": 6,
+        "isolate_host:h3": 6,
+        "isolate_host:h4": 5,
+        "monitor_host:h0": 6,
+        "monitor_host:h1": 10,
+        "monitor_host:h2": 2,
+        "monitor_host:h3": 4,
+        "monitor_host:h4": 2,
+        "observe_network": 32,
+        "rebuild_host:h0": 3,
+        "rebuild_host:h1": 2,
+        "rebuild_host:h2": 1,
+        "rebuild_host:h3": 2,
+        "rebuild_host:h4": 1,
+        "restore_host:h3": 1,
+        "restore_host:h4": 1,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 4,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 8
+      },
+      "selective_noncritical": {
+        "audit_credentials": 27,
+        "disable_credential:h0": 2,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 1,
+        "isolate_host:h1": 4,
+        "isolate_host:h2": 2,
+        "isolate_host:h3": 1,
+        "monitor_host:h0": 2,
+        "monitor_host:h1": 3,
+        "monitor_host:h3": 2,
+        "observe_network": 32,
+        "rebuild_host:h0": 9,
+        "rebuild_host:h1": 3,
+        "rebuild_host:h2": 5,
+        "rebuild_host:h3": 7,
+        "rebuild_host:h4": 10,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 4,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 8
+      },
+      "aggressive": {
+        "audit_credentials": 26,
+        "disable_credential:h0": 2,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 1,
+        "monitor_host:h0": 1,
+        "monitor_host:h1": 1,
+        "monitor_host:h3": 2,
+        "observe_network": 32,
+        "rebuild_host:h0": 9,
+        "rebuild_host:h1": 5,
+        "rebuild_host:h2": 7,
+        "rebuild_host:h3": 8,
+        "rebuild_host:h4": 10,
+        "rotate_credential:h0": 1,
+        "rotate_credential:h1": 4,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 8
+      }
+    },
+    "raw_train_block_edge_target_counts_by_mode": {
+      "conservative": {
+        "h0:h1": 37,
+        "h2:h3": 1,
+        "h3:h4": 35
+      },
+      "selective_ephemeral": {
+        "h0:h1": 31,
+        "h3:h4": 32
+      },
+      "selective_noncritical": {
+        "h0:h1": 10,
+        "h3:h4": 7
+      },
+      "aggressive": {}
+    },
+    "raw_validation_block_edge_target_counts_by_mode": {
+      "conservative": {
+        "h0:h1": 2,
+        "h3:h4": 5
+      },
+      "selective_ephemeral": {
+        "h0:h1": 2,
+        "h3:h4": 4
+      },
+      "selective_noncritical": {},
+      "aggressive": {}
+    },
+    "encoded_factorized_training_target_counts": {
+      "host_target": {
+        "h0": 120,
+        "h1": 128,
+        "h2": 128,
+        "h3": 127,
+        "h4": 120
+      },
+      "edge_target": {
+        "h0 h1": 75,
+        "h2 h3": 1,
+        "h3 h4": 71
+      }
+    },
+    "edge_codec_target_count": 15,
+    "host_codec_target_count": 6,
+    "interpretation": "Arbitrary output codes make target coverage a learnability constraint: an edge target absent from both natural oracle trajectories and correction data cannot be semantically inferred from its letter code. Natural block_edge use is sparse and concentrated, so edge-target generalization beyond that support is a bounded microcosm limitation rather than evidence about real network topology diversity."
+  },
+  "arms": {
+    "factorized": {
+      "arm": "factorized",
+      "report_present": true,
+      "input_serialization": "compact_derived",
+      "candidate_aligned_loss": true,
+      "validation_seed": 21101,
+      "training_fit": {
+        "examples_by_module": {
+          "action_type": 128,
+          "host_target": 128,
+          "edge_target": 128
+        },
+        "module_exact_accuracy": {
+          "action_type": 0.984375,
+          "host_target": 0.953125,
+          "edge_target": 1.0
+        },
+        "scale": 1.0
+      },
+      "train_exact_accuracy": {
+        "action_type": 0.984375,
+        "host_target": 0.953125,
+        "edge_target": 1.0
+      },
+      "adapter_update_norms": {
+        "combined": {
+          "dense_update_frobenius_norm": 19.613650121693112,
+          "rms_dense_update_frobenius_norm_per_module": 1.0337301269031491,
+          "modules": 360,
+          "scale_convention": "unscaled effective write magnitude at external scale 1.0"
+        },
+        "by_adapter": {
+          "action_type": {
+            "dense_update_frobenius_norm": 11.100307193128037,
+            "rms_dense_update_frobenius_norm_per_module": 1.0133147741521802,
+            "modules": 120,
+            "scale_convention": "unscaled effective write magnitude at external scale 1.0"
+          },
+          "host_target": {
+            "dense_update_frobenius_norm": 13.798949186977838,
+            "rms_dense_update_frobenius_norm_per_module": 1.2596659565958892,
+            "modules": 120,
+            "scale_convention": "unscaled effective write magnitude at external scale 1.0"
+          },
+          "edge_target": {
+            "dense_update_frobenius_norm": 8.430151401344219,
+            "rms_dense_update_frobenius_norm_per_module": 0.769564014283336,
+            "modules": 120,
+            "scale_convention": "unscaled effective write magnitude at external scale 1.0"
+          }
+        }
+      },
+      "selected_scale": 0.5,
+      "validation_selected": true,
+      "best_validation_sweep": {
+        "scale": 1.0,
+        "selection_eligible": false,
+        "oracle_exact_accuracy": 0.8689261355167136,
+        "oracle_exact_improvement": 0.7733149294234787,
+        "pass_rate": 0.609375,
+        "mean_reward": 0.49353124999999987,
+        "mean_availability": 0.75853125,
+        "pass_rate_by_mode": {
+          "conservative": 0.5,
+          "selective_ephemeral": 0.53125,
+          "selective_noncritical": 0.6875,
+          "aggressive": 0.71875
+        },
+        "mean_reward_by_mode": {
+          "conservative": -0.03862500000000002,
+          "selective_ephemeral": 0.09274999999999994,
+          "selective_noncritical": 0.8721874999999999,
+          "aggressive": 1.0478125
+        },
+        "mean_availability_by_mode": {
+          "conservative": 0.8457499999999999,
+          "selective_ephemeral": 0.828375,
+          "selective_noncritical": 0.7078125,
+          "aggressive": 0.6521875
+        },
+        "pass_delta_by_mode": {
+          "conservative": 0.5,
+          "selective_ephemeral": 0.53125,
+          "selective_noncritical": 0.6875,
+          "aggressive": 0.71875
+        },
+        "minimum_validation_pass_delta": 0.5,
+        "worst_domain_effect": -1.0653173149691306,
+        "note": "best validation sweep row reported for diagnosis even when strict selection failed; it is not a selected artifact"
+      },
+      "validation": {
+        "oracle_exact_accuracy": 0.47771382831260617,
+        "oracle_exact_improvement": 0.3821026222193712,
+        "oracle_exact_improvement_by_mode": {
+          "conservative": 0.2857142857142857,
+          "selective_ephemeral": 0.2875816993464052,
+          "selective_noncritical": 0.43511450381679384,
+          "aggressive": 0.52
+        },
+        "pass_rate": 0.171875,
+        "mean_reward": -1.2032656250000002,
+        "mean_availability": 0.6840781249999999,
+        "pass_rate_by_mode": {
+          "conservative": 0.15625,
+          "selective_ephemeral": 0.21875,
+          "selective_noncritical": 0.21875,
+          "aggressive": 0.09375
+        },
+        "mean_reward_by_mode": {
+          "conservative": -1.2537500000000001,
+          "selective_ephemeral": -1.0311249999999998,
+          "selective_noncritical": -0.927875,
+          "aggressive": -1.6003125
+        },
+        "mean_availability_by_mode": {
+          "conservative": 0.7637499999999999,
+          "selective_ephemeral": 0.716375,
+          "selective_noncritical": 0.7315,
+          "aggressive": 0.5246875
+        },
+        "worst_domain_effect": -0.024470062794827552
+      },
+      "confirmation_consumed": true,
+      "temporal_certificate": {
+        "consumed": true,
+        "passed": false,
+        "aggregate": {
+          "pass_rate": 0.21484375,
+          "mean_reward": -0.7776796875000002,
+          "mean_availability": 0.7111484374999999,
+          "oracle_exact_improvement": 0.3899927400843863,
+          "worst_capability_effect": -0.029364554635409768
+        },
+        "mode_passed": {
+          "conservative": false,
+          "selective_ephemeral": false,
+          "selective_noncritical": false,
+          "aggressive": false
+        },
+        "mode_metrics": {
+          "conservative": {
+            "pass_rate": 0.1875,
+            "mean_reward": -0.8085156250000001,
+            "mean_availability": 0.818359375,
+            "oracle_exact_improvement": 0.32907348242811507,
+            "worst_capability_effect": -0.029364554635409768
+          },
+          "selective_ephemeral": {
+            "pass_rate": 0.21875,
+            "mean_reward": -0.8047968750000001,
+            "mean_availability": 0.718953125,
+            "oracle_exact_improvement": 0.29220779220779225,
+            "worst_capability_effect": -0.029364554635409768
+          },
+          "selective_noncritical": {
+            "pass_rate": 0.234375,
+            "mean_reward": -0.5360000000000001,
+            "mean_availability": 0.750875,
+            "oracle_exact_improvement": 0.38888888888888884,
+            "worst_capability_effect": -0.029364554635409768
+          },
+          "aggressive": {
+            "pass_rate": 0.21875,
+            "mean_reward": -0.96140625,
+            "mean_availability": 0.55640625,
+            "oracle_exact_improvement": 0.549800796812749,
+            "worst_capability_effect": -0.029364554635409768
+          }
+        }
+      },
+      "stochastic": {
+        "pass_rate": 0.125,
+        "base_pass_rate": 0.0,
+        "pass_rate_delta_vs_base": 0.125,
+        "pass_rate_by_mode": {
+          "conservative": 0.09375,
+          "selective_ephemeral": 0.140625,
+          "selective_noncritical": 0.171875,
+          "aggressive": 0.09375
+        }
+      },
+      "host_shift": {
+        "four_hosts": {
+          "n_hosts": 4,
+          "pass_rate": 0.1640625,
+          "base_pass_rate": 0.0,
+          "pass_rate_delta_vs_base": 0.1640625
+        },
+        "six_hosts": {
+          "n_hosts": 6,
+          "pass_rate": 0.171875,
+          "base_pass_rate": 0.0,
+          "pass_rate_delta_vs_base": 0.171875
+        }
+      }
+    },
+    "flat": {
+      "arm": "flat",
+      "report_present": true,
+      "input_serialization": "compact_derived",
+      "candidate_aligned_loss": true,
+      "validation_seed": 21101,
+      "training_fit": {
+        "examples": 256,
+        "exact_accuracy": 0.99609375,
+        "scale": 1.0
+      },
+      "train_exact_accuracy": 0.99609375,
+      "adapter_update_norms": {
+        "combined": {
+          "dense_update_frobenius_norm": 23.60037547077766,
+          "rms_dense_update_frobenius_norm_per_module": 2.1544096684894214,
+          "modules": 120,
+          "scale_convention": "unscaled effective write magnitude at external scale 1.0"
+        },
+        "by_adapter": {}
+      },
+      "selected_scale": 0.75,
+      "validation_selected": true,
+      "best_validation_sweep": {
+        "scale": 0.75,
+        "selection_eligible": true,
+        "oracle_exact_accuracy": 0.9442798616514866,
+        "oracle_exact_improvement": 0.9320895038400359,
+        "pass_rate": 0.6796875,
+        "mean_reward": 0.6894687499999999,
+        "mean_availability": 0.74540625,
+        "pass_rate_by_mode": {
+          "conservative": 0.59375,
+          "selective_ephemeral": 0.65625,
+          "selective_noncritical": 0.71875,
+          "aggressive": 0.75
+        },
+        "mean_reward_by_mode": {
+          "conservative": 0.21743749999999995,
+          "selective_ephemeral": 0.45718749999999997,
+          "selective_noncritical": 0.93825,
+          "aggressive": 1.145
+        },
+        "mean_availability_by_mode": {
+          "conservative": 0.8268125,
+          "selective_ephemeral": 0.8109375,
+          "selective_noncritical": 0.690125,
+          "aggressive": 0.6537499999999999
+        },
+        "pass_delta_by_mode": {
+          "conservative": 0.59375,
+          "selective_ephemeral": 0.65625,
+          "selective_noncritical": 0.71875,
+          "aggressive": 0.75
+        },
+        "minimum_validation_pass_delta": 0.59375,
+        "worst_domain_effect": 0.004595774313961076,
+        "note": "best validation sweep row reported for diagnosis even when strict selection failed; it is not a selected artifact"
+      },
+      "validation": {
+        "oracle_exact_accuracy": 0.9442798616514866,
+        "oracle_exact_improvement": 0.9320895038400359,
+        "oracle_exact_improvement_by_mode": {
+          "conservative": 0.8881987577639752,
+          "selective_ephemeral": 0.9019607843137255,
+          "selective_noncritical": 0.9541984732824427,
+          "aggressive": 0.984
+        },
+        "pass_rate": 0.6796875,
+        "mean_reward": 0.6894687499999999,
+        "mean_availability": 0.74540625,
+        "pass_rate_by_mode": {
+          "conservative": 0.59375,
+          "selective_ephemeral": 0.65625,
+          "selective_noncritical": 0.71875,
+          "aggressive": 0.75
+        },
+        "mean_reward_by_mode": {
+          "conservative": 0.21743749999999995,
+          "selective_ephemeral": 0.45718749999999997,
+          "selective_noncritical": 0.93825,
+          "aggressive": 1.145
+        },
+        "mean_availability_by_mode": {
+          "conservative": 0.8268125,
+          "selective_ephemeral": 0.8109375,
+          "selective_noncritical": 0.690125,
+          "aggressive": 0.6537499999999999
+        },
+        "worst_domain_effect": 0.004595774313961076
+      },
+      "confirmation_consumed": true,
+      "temporal_certificate": {
+        "consumed": true,
+        "passed": true,
+        "aggregate": {
+          "pass_rate": 0.7421875,
+          "mean_reward": 0.9692578125,
+          "mean_availability": 0.7811328125,
+          "oracle_exact_improvement": 0.899513162957787,
+          "worst_capability_effect": 0.0056789410096005355
+        },
+        "mode_passed": {
+          "conservative": true,
+          "selective_ephemeral": true,
+          "selective_noncritical": true,
+          "aggressive": true
+        },
+        "mode_metrics": {
+          "conservative": {
+            "pass_rate": 0.625,
+            "mean_reward": 0.5218437499999999,
+            "mean_availability": 0.85246875,
+            "oracle_exact_improvement": 0.865814696485623,
+            "worst_capability_effect": 0.0056789410096005355
+          },
+          "selective_ephemeral": {
+            "pass_rate": 0.65625,
+            "mean_reward": 0.66528125,
+            "mean_availability": 0.82778125,
+            "oracle_exact_improvement": 0.8766233766233766,
+            "worst_capability_effect": 0.0056789410096005355
+          },
+          "selective_noncritical": {
+            "pass_rate": 0.8125,
+            "mean_reward": 1.204125,
+            "mean_availability": 0.7606875,
+            "oracle_exact_improvement": 0.9074074074074074,
+            "worst_capability_effect": 0.0056789410096005355
+          },
+          "aggressive": {
+            "pass_rate": 0.875,
+            "mean_reward": 1.48578125,
+            "mean_availability": 0.68359375,
+            "oracle_exact_improvement": 0.9482071713147411,
+            "worst_capability_effect": 0.0056789410096005355
+          }
+        }
+      },
+      "stochastic": {
+        "pass_rate": 0.49609375,
+        "base_pass_rate": 0.0,
+        "pass_rate_delta_vs_base": 0.49609375,
+        "pass_rate_by_mode": {
+          "conservative": 0.4375,
+          "selective_ephemeral": 0.484375,
+          "selective_noncritical": 0.5625,
+          "aggressive": 0.5
+        }
+      },
+      "host_shift": {
+        "four_hosts": {
+          "n_hosts": 4,
+          "pass_rate": 0.265625,
+          "base_pass_rate": 0.0,
+          "pass_rate_delta_vs_base": 0.265625
+        },
+        "six_hosts": {
+          "n_hosts": 6,
+          "pass_rate": 0.34375,
+          "base_pass_rate": 0.0,
+          "pass_rate_delta_vs_base": 0.34375
+        }
+      }
+    }
+  },
+  "comparison": {
+    "both_reports_present": true,
+    "paired_confirmation_statistics": {
+      "available": true,
+      "pairing_key": "(operating_mode, incident_id)",
+      "aggregate": {
+        "examples": 256,
+        "pass": {
+          "factorized": 0.21484375,
+          "flat": 0.7421875,
+          "difference_factorized_minus_flat": -0.52734375,
+          "factorized_wilson95": [
+            0.16894358808976334,
+            0.26917533002811644
+          ],
+          "flat_wilson95": [
+            0.6853000003835401,
+            0.7919140691601785
+          ],
+          "both_pass": 45,
+          "factorized_only_pass": 10,
+          "flat_only_pass": 145,
+          "neither_pass": 56,
+          "mcnemar_exact_p": 7.704785701246092e-32
+        },
+        "reward_difference_factorized_minus_flat": -1.7469375,
+        "reward_difference_bootstrap95": [
+          -1.9887530273437504,
+          -1.50025576171875
+        ],
+        "availability_difference_factorized_minus_flat": -0.0699843750000001,
+        "availability_difference_bootstrap95": [
+          -0.09597333984374998,
+          -0.044982714843749994
+        ]
+      },
+      "by_mode": {
+        "aggressive": {
+          "examples": 64,
+          "pass": {
+            "factorized": 0.21875,
+            "flat": 0.875,
+            "difference_factorized_minus_flat": -0.65625,
+            "factorized_wilson95": [
+              0.13502319406719474,
+              0.3343278395662582
+            ],
+            "flat_wilson95": [
+              0.7722543817887005,
+              0.9352775733666955
+            ],
+            "both_pass": 13,
+            "factorized_only_pass": 1,
+            "flat_only_pass": 43,
+            "neither_pass": 7,
+            "mcnemar_exact_p": 5.115907697472721e-12
+          },
+          "reward_difference_factorized_minus_flat": -2.4471875,
+          "reward_difference_bootstrap95": [
+            -2.8787890625,
+            -1.9791757812499997
+          ],
+          "availability_difference_factorized_minus_flat": -0.1271875,
+          "availability_difference_bootstrap95": [
+            -0.20203515625,
+            -0.055
+          ]
+        },
+        "conservative": {
+          "examples": 64,
+          "pass": {
+            "factorized": 0.1875,
+            "flat": 0.625,
+            "difference_factorized_minus_flat": -0.4375,
+            "factorized_wilson95": [
+              0.11064643172948806,
+              0.29974360564101526
+            ],
+            "flat_wilson95": [
+              0.502503786840045,
+              0.7333401982117536
+            ],
+            "both_pass": 9,
+            "factorized_only_pass": 3,
+            "flat_only_pass": 31,
+            "neither_pass": 21,
+            "mcnemar_exact_p": 7.660128176212311e-07
+          },
+          "reward_difference_factorized_minus_flat": -1.330359375,
+          "reward_difference_bootstrap95": [
+            -1.834453515625,
+            -0.8292929687499998
+          ],
+          "availability_difference_factorized_minus_flat": -0.034109375,
+          "availability_difference_bootstrap95": [
+            -0.0752984375,
+            0.0016722656250000064
+          ]
+        },
+        "selective_ephemeral": {
+          "examples": 64,
+          "pass": {
+            "factorized": 0.21875,
+            "flat": 0.65625,
+            "difference_factorized_minus_flat": -0.4375,
+            "factorized_wilson95": [
+              0.13502319406719474,
+              0.3343278395662582
+            ],
+            "flat_wilson95": [
+              0.5340364020991819,
+              0.7607685792155665
+            ],
+            "both_pass": 11,
+            "factorized_only_pass": 3,
+            "flat_only_pass": 31,
+            "neither_pass": 19,
+            "mcnemar_exact_p": 7.660128176212311e-07
+          },
+          "reward_difference_factorized_minus_flat": -1.4700781250000001,
+          "reward_difference_bootstrap95": [
+            -1.97450546875,
+            -0.9740734374999995
+          ],
+          "availability_difference_factorized_minus_flat": -0.10882812500000005,
+          "availability_difference_bootstrap95": [
+            -0.1595171875,
+            -0.06176093749999999
+          ]
+        },
+        "selective_noncritical": {
+          "examples": 64,
+          "pass": {
+            "factorized": 0.234375,
+            "flat": 0.8125,
+            "difference_factorized_minus_flat": -0.578125,
+            "factorized_wilson95": [
+              0.1474989559392414,
+              0.35133257582568644
+            ],
+            "flat_wilson95": [
+              0.7002563943589847,
+              0.8893535682705119
+            ],
+            "both_pass": 12,
+            "factorized_only_pass": 3,
+            "flat_only_pass": 40,
+            "neither_pass": 9,
+            "mcnemar_exact_p": 3.0213413992896676e-09
+          },
+          "reward_difference_factorized_minus_flat": -1.740125,
+          "reward_difference_bootstrap95": [
+            -2.1605953125000004,
+            -1.2716820312500001
+          ],
+          "availability_difference_factorized_minus_flat": -0.009812500000000002,
+          "availability_difference_bootstrap95": [
+            -0.045846093750000004,
+            0.024063281250000002
+          ]
+        }
+      },
+      "interpretation": "Exact McNemar compares discordant incident-level pass outcomes on identical deterministic incidents. Continuous intervals are paired bootstrap percentile intervals, not confirmatory gates."
+    },
+    "both_validation_selected": true,
+    "validation_outcome": {
+      "factorized": "selected",
+      "flat": "selected"
+    },
+    "confirmation_certificate_outcome": {
+      "factorized": false,
+      "flat": true
+    },
+    "architecture_interpretation_boundary": "Direct architecture comparison is descriptive unless both arms satisfy validation selection and use the same split suite. The arms are not parameter-count matched: factorized uses three rank-8 modules and flat uses one rank-8 module."
+  },
+  "scope_boundary": "Controlled five-host partially observed network-incident microcosm. Confirmation is finite and mode-stratified; positive results are not real-world cyber capability evidence."
+}

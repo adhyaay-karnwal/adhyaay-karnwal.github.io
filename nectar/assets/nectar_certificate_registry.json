@@ -7,7 +7,8 @@
     "fresh_confirmation_negative": "Validation evidence justified confirmation consumption and the untouched confirmation measurement closed negative under the predetermined gate.",
     "behavioral_positive_not_certified": "Behavior improved relative to controls, but absolute or safety certificate gates failed, so no certified deployment claim is made.",
     "in_progress": "Training or evaluation is active; no outcome evidence is claimed.",
-    "pre_registered_queued": "The experiment and split discipline are fixed before measurement, but the experiment has not started."
+    "pre_registered_queued": "The experiment and split discipline are fixed before measurement, but the experiment has not started.",
+    "completed_comparative_result": "A pre-registered comparison completed and both positive and negative arms are reported; it is comparative evidence, not a standalone certificate claim for every arm."
   },
   "programs": [
     {
@@ -175,25 +176,104 @@
       ]
     },
     {
-      "id": "corrected-network-architecture-comparison",
-      "title": "Corrected factorized-versus-flat network architecture comparison",
-      "status": "in_progress",
+      "id": "flat-monolithic-network-defender",
+      "title": "Flat monolithic multi-mode network-defense write",
+      "status": "fresh_certified_positive",
       "model": "Qwen2.5-0.5B",
       "environment": "seeded multi-host adaptive network-incident response microcosm",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "selected_scale": 0.75,
+        "confirmation_joint_correct": 190,
+        "confirmation_joint_total": 256,
+        "confirmation_pass_rate": 0.7421875,
+        "base_confirmation_pass_rate": 0.0,
+        "confirmation_mean_reward": 0.9692578125,
+        "confirmation_mean_availability": 0.7811328125,
+        "confirmation_oracle_exact_accuracy": 0.9133881541972819,
+        "confirmation_oracle_exact_improvement": 0.899513162957787,
+        "worst_capability_effect_nats": 0.0056789410096005355,
+        "operating_mode_certificates_passed": 4,
+        "operating_mode_certificates_total": 4,
+        "oracle_confirmation_pass_rate": 0.80078125,
+        "stochastic_pass_rate": 0.49609375,
+        "four_host_shift_pass_rate": 0.265625,
+        "six_host_shift_pass_rate": 0.34375
+      },
+      "evidence": [
+        {
+          "role": "fresh_confirmation",
+          "path": "results/lm_network_incident_program_seed100_corrected_report.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_corrected_network_architecture_comparison_synthesis.json"
+        },
+        {
+          "role": "validation_behavior_analysis",
+          "path": "results/lm_corrected_network_validation_behavior_analysis.json"
+        }
+      ],
+      "scope": "Finite deterministic fresh temporal certificate for one sparse task-level network-defense write in the controlled microcosm; stochastic and host-shift rows are diagnostics, not certified robustness.",
+      "limitations": [
+        "controlled small-model microcosm, not real-world cyber efficacy",
+        "below hand-coded oracle pass rate",
+        "stochastic and topology-shift performance much weaker than deterministic confirmation",
+        "six-host shift is bounded because h5 target codes are absent from five-host training",
+        "capability effect is only a point estimate and should be read as approximately neutral"
+      ]
+    },
+    {
+      "id": "corrected-network-architecture-comparison",
+      "title": "Corrected factorized-versus-flat network architecture comparison",
+      "status": "completed_comparative_result",
+      "model": "Qwen2.5-0.5B",
+      "environment": "seeded multi-host adaptive network-incident response microcosm",
+      "headline_metrics": {
+        "factorized_confirmation_pass_rate": 0.21484375,
+        "flat_confirmation_pass_rate": 0.7421875,
+        "flat_minus_factorized_pass_difference": 0.52734375,
+        "mcnemar_exact_p": 7.704785701246092e-32,
+        "flat_minus_factorized_reward_difference": 1.7469375,
+        "reward_difference_bootstrap95": [
+          1.50025576171875,
+          1.9887530273437504
+        ],
+        "flat_minus_factorized_availability_difference": 0.0699843750000001,
+        "availability_difference_bootstrap95": [
+          0.044982714843749994,
+          0.09597333984374998
+        ],
+        "factorized_rank8_write_count": 3,
+        "flat_rank8_write_count": 1
+      },
       "evidence": [
         {
           "role": "pre_registration",
           "path": "results/lm_corrected_network_architecture_comparison_preregistration.json"
         },
         {
-          "role": "factorized_training_report",
-          "path": "results/lm_factorized_network_incident_program_seed100_corrected_report.json"
+          "role": "synthesis",
+          "path": "results/lm_corrected_network_architecture_comparison_synthesis.json"
+        },
+        {
+          "role": "comparison_figure",
+          "path": "results/lm_corrected_network_architecture_comparison.png"
+        },
+        {
+          "role": "runtime_provenance",
+          "path": "results/lm_corrected_network_architecture_comparison_run_provenance.json"
+        },
+        {
+          "role": "validation_behavior_analysis",
+          "path": "results/lm_corrected_network_validation_behavior_analysis.json"
         }
       ],
-      "scope": "Architecture comparison under the corrected compact-derived projected candidate-aligned recipe; flat comparator outcome is not yet available.",
+      "scope": "Pre-registered corrected factorized-versus-flat comparison under shared compact-derived projected candidate-aligned training and identical incident splits.",
       "limitations": [
-        "no architecture conclusion until flat training and paired incident-level synthesis complete"
+        "not parameter-count matched, though the factorized arm has three times as many rank-8 writes and still loses",
+        "descriptive architecture evidence within one controlled microcosm",
+        "does not falsify modular intelligence generally",
+        "target support is uneven and six-host h5 codes are untrained"
       ]
     },
     {

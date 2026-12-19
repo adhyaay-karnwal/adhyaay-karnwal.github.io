@@ -1,0 +1,31 @@
+{
+  "experiment": "multi-host network defender training split exact-prompt overlap audit",
+  "audited_at_utc": "2026-12-19T13:09:56.703390+00:00",
+  "architecture": "flat",
+  "source_state": "artifacts/network_incident_program/seed100_corrected_network_incident_program_state.pt",
+  "operating_modes": [
+    "conservative",
+    "selective_ephemeral",
+    "selective_noncritical",
+    "aggressive"
+  ],
+  "validation_seed": 21101,
+  "confirmation_seed": 30201,
+  "input_serialization": "compact_derived",
+  "prompt_counts": {
+    "train_aggregated_unique": 11309,
+    "validation_unique": 570,
+    "confirmation_unique": 1142
+  },
+  "raw_prompt_counts": {
+    "train_aggregated": 11309,
+    "validation": 570,
+    "confirmation": 1142
+  },
+  "exact_prompt_intersections": {
+    "train_validation": 0,
+    "train_confirmation": 0,
+    "validation_confirmation": 0
+  },
+  "scope": "Exact prompt disjointness is necessary but not sufficient for statistical independence because incidents are procedurally generated; validation/confirmation incident seeds remain distinct finite machine-generated splits."
+}

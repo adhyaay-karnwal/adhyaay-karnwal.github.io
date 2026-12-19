@@ -1,0 +1,1655 @@
+{
+  "experiment": "validation-only corrected network comparison per-class behavior analysis",
+  "validation_seed": 21101,
+  "validation_incidents": 32,
+  "input_serialization": "compact_derived",
+  "split_discipline": "train/validation only; no confirmation, stochastic, or host-shift incidents are generated or measured",
+  "scale_note": "A best-validation-sweep scale is diagnostic only when strict selection did not select an artifact.",
+  "arms": {
+    "factorized": {
+      "scale": 0.5,
+      "scale_provenance": "strict_validation_selected",
+      "modules": {
+        "action_type": {
+          "aggregate": {
+            "examples": 570,
+            "exact_accuracy": 0.5842105263157895,
+            "by_target": {
+              "audit_credentials": {
+                "examples": 112,
+                "exact_accuracy": 0.0,
+                "top_predictions": {
+                  "monitor_host": 97,
+                  "observe_network": 10,
+                  "rebuild_host": 5
+                }
+              },
+              "block_edge": {
+                "examples": 13,
+                "exact_accuracy": 0.6923076923076923,
+                "top_predictions": {
+                  "block_edge": 9,
+                  "rebuild_host": 4
+                }
+              },
+              "disable_credential": {
+                "examples": 28,
+                "exact_accuracy": 0.7857142857142857,
+                "top_predictions": {
+                  "disable_credential": 22,
+                  "rebuild_host": 4,
+                  "rotate_credential": 2
+                }
+              },
+              "isolate_host": {
+                "examples": 66,
+                "exact_accuracy": 0.12121212121212122,
+                "top_predictions": {
+                  "rebuild_host": 58,
+                  "isolate_host": 8
+                }
+              },
+              "monitor_host": {
+                "examples": 65,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "monitor_host": 65
+                }
+              },
+              "observe_network": {
+                "examples": 128,
+                "exact_accuracy": 0.859375,
+                "top_predictions": {
+                  "observe_network": 110,
+                  "rebuild_host": 18
+                }
+              },
+              "rebuild_host": {
+                "examples": 85,
+                "exact_accuracy": 0.9294117647058824,
+                "top_predictions": {
+                  "rebuild_host": 79,
+                  "restore_host": 6
+                }
+              },
+              "restore_host": {
+                "examples": 5,
+                "exact_accuracy": 0.4,
+                "top_predictions": {
+                  "rebuild_host": 3,
+                  "restore_host": 2
+                }
+              },
+              "rotate_credential": {
+                "examples": 68,
+                "exact_accuracy": 0.5588235294117647,
+                "top_predictions": {
+                  "rotate_credential": 38,
+                  "disable_credential": 30
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 161,
+              "exact_accuracy": 0.546583850931677,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 30,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "monitor_host": 30
+                  }
+                },
+                "block_edge": {
+                  "examples": 7,
+                  "exact_accuracy": 0.7142857142857143,
+                  "top_predictions": {
+                    "block_edge": 5,
+                    "rebuild_host": 2
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "disable_credential": 6,
+                    "rebuild_host": 1
+                  }
+                },
+                "isolate_host": {
+                  "examples": 32,
+                  "exact_accuracy": 0.21875,
+                  "top_predictions": {
+                    "rebuild_host": 25,
+                    "isolate_host": 7
+                  }
+                },
+                "monitor_host": {
+                  "examples": 30,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 30
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 3,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "rebuild_host": 2,
+                    "restore_host": 1
+                  }
+                },
+                "restore_host": {
+                  "examples": 3,
+                  "exact_accuracy": 0.3333333333333333,
+                  "top_predictions": {
+                    "rebuild_host": 2,
+                    "restore_host": 1
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.29411764705882354,
+                  "top_predictions": {
+                    "disable_credential": 12,
+                    "rotate_credential": 5
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 153,
+              "exact_accuracy": 0.5555555555555556,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 29,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "monitor_host": 19,
+                    "observe_network": 8,
+                    "rebuild_host": 2
+                  }
+                },
+                "block_edge": {
+                  "examples": 6,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "block_edge": 4,
+                    "rebuild_host": 2
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "disable_credential": 6,
+                    "rebuild_host": 1
+                  }
+                },
+                "isolate_host": {
+                  "examples": 27,
+                  "exact_accuracy": 0.037037037037037035,
+                  "top_predictions": {
+                    "rebuild_host": 26,
+                    "isolate_host": 1
+                  }
+                },
+                "monitor_host": {
+                  "examples": 24,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 24
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 9,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "rebuild_host": 6,
+                    "restore_host": 3
+                  }
+                },
+                "restore_host": {
+                  "examples": 2,
+                  "exact_accuracy": 0.5,
+                  "top_predictions": {
+                    "rebuild_host": 1,
+                    "restore_host": 1
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.6470588235294118,
+                  "top_predictions": {
+                    "rotate_credential": 11,
+                    "disable_credential": 6
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 131,
+              "exact_accuracy": 0.6717557251908397,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 27,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "monitor_host": 25,
+                    "observe_network": 2
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.8571428571428571,
+                  "top_predictions": {
+                    "disable_credential": 6,
+                    "rebuild_host": 1
+                  }
+                },
+                "isolate_host": {
+                  "examples": 7,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "rebuild_host": 7
+                  }
+                },
+                "monitor_host": {
+                  "examples": 7,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 7
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "observe_network": 32
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 34,
+                  "exact_accuracy": 0.9411764705882353,
+                  "top_predictions": {
+                    "rebuild_host": 32,
+                    "restore_host": 2
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.6470588235294118,
+                  "top_predictions": {
+                    "rotate_credential": 11,
+                    "disable_credential": 6
+                  }
+                }
+              }
+            },
+            "aggressive": {
+              "examples": 125,
+              "exact_accuracy": 0.576,
+              "by_target": {
+                "audit_credentials": {
+                  "examples": 26,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "monitor_host": 23,
+                    "rebuild_host": 3
+                  }
+                },
+                "disable_credential": {
+                  "examples": 7,
+                  "exact_accuracy": 0.5714285714285714,
+                  "top_predictions": {
+                    "disable_credential": 4,
+                    "rotate_credential": 2,
+                    "rebuild_host": 1
+                  }
+                },
+                "monitor_host": {
+                  "examples": 4,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "monitor_host": 4
+                  }
+                },
+                "observe_network": {
+                  "examples": 32,
+                  "exact_accuracy": 0.4375,
+                  "top_predictions": {
+                    "rebuild_host": 18,
+                    "observe_network": 14
+                  }
+                },
+                "rebuild_host": {
+                  "examples": 39,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "rebuild_host": 39
+                  }
+                },
+                "rotate_credential": {
+                  "examples": 17,
+                  "exact_accuracy": 0.6470588235294118,
+                  "top_predictions": {
+                    "rotate_credential": 11,
+                    "disable_credential": 6
+                  }
+                }
+              }
+            }
+          }
+        },
+        "host_target": {
+          "aggregate": {
+            "examples": 317,
+            "exact_accuracy": 0.7255520504731862,
+            "by_target": {
+              "h0": {
+                "examples": 62,
+                "exact_accuracy": 0.6451612903225806,
+                "top_predictions": {
+                  "h0": 40,
+                  "h3": 16,
+                  "h4": 6
+                }
+              },
+              "h1": {
+                "examples": 66,
+                "exact_accuracy": 0.48484848484848486,
+                "top_predictions": {
+                  "h1": 32,
+                  "h3": 21,
+                  "h0": 9,
+                  "h2": 2,
+                  "h4": 2
+                }
+              },
+              "h2": {
+                "examples": 52,
+                "exact_accuracy": 0.6923076923076923,
+                "top_predictions": {
+                  "h2": 36,
+                  "h3": 10,
+                  "h0": 6
+                }
+              },
+              "h3": {
+                "examples": 64,
+                "exact_accuracy": 0.859375,
+                "top_predictions": {
+                  "h3": 55,
+                  "h0": 9
+                }
+              },
+              "h4": {
+                "examples": 73,
+                "exact_accuracy": 0.9178082191780822,
+                "top_predictions": {
+                  "h4": 67,
+                  "h3": 4,
+                  "h0": 2
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 92,
+              "exact_accuracy": 0.6195652173913043,
+              "by_target": {
+                "h0": {
+                  "examples": 18,
+                  "exact_accuracy": 0.6666666666666666,
+                  "top_predictions": {
+                    "h0": 12,
+                    "h3": 4,
+                    "h4": 2
+                  }
+                },
+                "h1": {
+                  "examples": 21,
+                  "exact_accuracy": 0.38095238095238093,
+                  "top_predictions": {
+                    "h1": 8,
+                    "h3": 7,
+                    "h0": 4,
+                    "h2": 1,
+                    "h4": 1
+                  }
+                },
+                "h2": {
+                  "examples": 17,
+                  "exact_accuracy": 0.5294117647058824,
+                  "top_predictions": {
+                    "h2": 9,
+                    "h0": 5,
+                    "h3": 3
+                  }
+                },
+                "h3": {
+                  "examples": 19,
+                  "exact_accuracy": 0.7894736842105263,
+                  "top_predictions": {
+                    "h3": 15,
+                    "h0": 4
+                  }
+                },
+                "h4": {
+                  "examples": 17,
+                  "exact_accuracy": 0.7647058823529411,
+                  "top_predictions": {
+                    "h4": 13,
+                    "h0": 2,
+                    "h3": 2
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 86,
+              "exact_accuracy": 0.6511627906976745,
+              "by_target": {
+                "h0": {
+                  "examples": 17,
+                  "exact_accuracy": 0.5294117647058824,
+                  "top_predictions": {
+                    "h0": 9,
+                    "h3": 6,
+                    "h4": 2
+                  }
+                },
+                "h1": {
+                  "examples": 21,
+                  "exact_accuracy": 0.38095238095238093,
+                  "top_predictions": {
+                    "h1": 8,
+                    "h3": 8,
+                    "h0": 3,
+                    "h2": 1,
+                    "h4": 1
+                  }
+                },
+                "h2": {
+                  "examples": 13,
+                  "exact_accuracy": 0.6923076923076923,
+                  "top_predictions": {
+                    "h2": 9,
+                    "h3": 3,
+                    "h0": 1
+                  }
+                },
+                "h3": {
+                  "examples": 17,
+                  "exact_accuracy": 0.8235294117647058,
+                  "top_predictions": {
+                    "h3": 14,
+                    "h0": 3
+                  }
+                },
+                "h4": {
+                  "examples": 18,
+                  "exact_accuracy": 0.8888888888888888,
+                  "top_predictions": {
+                    "h4": 16,
+                    "h3": 2
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 72,
+              "exact_accuracy": 0.8194444444444444,
+              "by_target": {
+                "h0": {
+                  "examples": 14,
+                  "exact_accuracy": 0.7142857142857143,
+                  "top_predictions": {
+                    "h0": 10,
+                    "h3": 3,
+                    "h4": 1
+                  }
+                },
+                "h1": {
+                  "examples": 14,
+                  "exact_accuracy": 0.5714285714285714,
+                  "top_predictions": {
+                    "h1": 8,
+                    "h3": 4,
+                    "h0": 2
+                  }
+                },
+                "h2": {
+                  "examples": 11,
+                  "exact_accuracy": 0.8181818181818182,
+                  "top_predictions": {
+                    "h2": 9,
+                    "h3": 2
+                  }
+                },
+                "h3": {
+                  "examples": 14,
+                  "exact_accuracy": 0.9285714285714286,
+                  "top_predictions": {
+                    "h3": 13,
+                    "h0": 1
+                  }
+                },
+                "h4": {
+                  "examples": 19,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h4": 19
+                  }
+                }
+              }
+            },
+            "aggressive": {
+              "examples": 67,
+              "exact_accuracy": 0.8656716417910447,
+              "by_target": {
+                "h0": {
+                  "examples": 13,
+                  "exact_accuracy": 0.6923076923076923,
+                  "top_predictions": {
+                    "h0": 9,
+                    "h3": 3,
+                    "h4": 1
+                  }
+                },
+                "h1": {
+                  "examples": 10,
+                  "exact_accuracy": 0.8,
+                  "top_predictions": {
+                    "h1": 8,
+                    "h3": 2
+                  }
+                },
+                "h2": {
+                  "examples": 11,
+                  "exact_accuracy": 0.8181818181818182,
+                  "top_predictions": {
+                    "h2": 9,
+                    "h3": 2
+                  }
+                },
+                "h3": {
+                  "examples": 14,
+                  "exact_accuracy": 0.9285714285714286,
+                  "top_predictions": {
+                    "h3": 13,
+                    "h0": 1
+                  }
+                },
+                "h4": {
+                  "examples": 19,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h4": 19
+                  }
+                }
+              }
+            }
+          }
+        },
+        "edge_target": {
+          "aggregate": {
+            "examples": 13,
+            "exact_accuracy": 0.7692307692307693,
+            "by_target": {
+              "h0 h1": {
+                "examples": 4,
+                "exact_accuracy": 0.25,
+                "top_predictions": {
+                  "h3 h4": 3,
+                  "h0 h1": 1
+                }
+              },
+              "h3 h4": {
+                "examples": 9,
+                "exact_accuracy": 1.0,
+                "top_predictions": {
+                  "h3 h4": 9
+                }
+              }
+            }
+          },
+          "by_mode": {
+            "conservative": {
+              "examples": 7,
+              "exact_accuracy": 0.8571428571428571,
+              "by_target": {
+                "h0 h1": {
+                  "examples": 2,
+                  "exact_accuracy": 0.5,
+                  "top_predictions": {
+                    "h0 h1": 1,
+                    "h3 h4": 1
+                  }
+                },
+                "h3 h4": {
+                  "examples": 5,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h3 h4": 5
+                  }
+                }
+              }
+            },
+            "selective_ephemeral": {
+              "examples": 6,
+              "exact_accuracy": 0.6666666666666666,
+              "by_target": {
+                "h0 h1": {
+                  "examples": 2,
+                  "exact_accuracy": 0.0,
+                  "top_predictions": {
+                    "h3 h4": 2
+                  }
+                },
+                "h3 h4": {
+                  "examples": 4,
+                  "exact_accuracy": 1.0,
+                  "top_predictions": {
+                    "h3 h4": 4
+                  }
+                }
+              }
+            },
+            "selective_noncritical": {
+              "examples": 0,
+              "exact_accuracy": null,
+              "by_target": {}
+            },
+            "aggressive": {
+              "examples": 0,
+              "exact_accuracy": null,
+              "by_target": {}
+            }
+          }
+        }
+      }
+    },
+    "flat": {
+      "scale": 0.75,
+      "scale_provenance": "strict_validation_selected",
+      "aggregate": {
+        "examples": 570,
+        "exact_accuracy": 0.9385964912280702,
+        "by_target": {
+          "audit_credentials": {
+            "examples": 112,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "audit_credentials": 112
+            }
+          },
+          "block_edge:h0:h1": {
+            "examples": 4,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "block_edge:h0:h1": 4
+            }
+          },
+          "block_edge:h3:h4": {
+            "examples": 9,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "block_edge:h3:h4": 9
+            }
+          },
+          "disable_credential:h0": {
+            "examples": 8,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "disable_credential:h0": 8
+            }
+          },
+          "disable_credential:h2": {
+            "examples": 8,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "disable_credential:h2": 8
+            }
+          },
+          "disable_credential:h3": {
+            "examples": 8,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "disable_credential:h3": 8
+            }
+          },
+          "disable_credential:h4": {
+            "examples": 4,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "disable_credential:h4": 4
+            }
+          },
+          "isolate_host:h0": {
+            "examples": 12,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "isolate_host:h0": 12
+            }
+          },
+          "isolate_host:h1": {
+            "examples": 14,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "isolate_host:h1": 14
+            }
+          },
+          "isolate_host:h2": {
+            "examples": 15,
+            "exact_accuracy": 0.9333333333333333,
+            "top_predictions": {
+              "isolate_host:h2": 14,
+              "block_edge:h0:h1": 1
+            }
+          },
+          "isolate_host:h3": {
+            "examples": 15,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "isolate_host:h3": 15
+            }
+          },
+          "isolate_host:h4": {
+            "examples": 10,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "isolate_host:h4": 10
+            }
+          },
+          "monitor_host:h0": {
+            "examples": 16,
+            "exact_accuracy": 0.3125,
+            "top_predictions": {
+              "monitor_host:h2": 6,
+              "monitor_host:h0": 5,
+              "monitor_host:h1": 5
+            }
+          },
+          "monitor_host:h1": {
+            "examples": 24,
+            "exact_accuracy": 0.7083333333333334,
+            "top_predictions": {
+              "monitor_host:h1": 17,
+              "monitor_host:h0": 3,
+              "monitor_host:h3": 2,
+              "monitor_host:h4": 2
+            }
+          },
+          "monitor_host:h2": {
+            "examples": 8,
+            "exact_accuracy": 0.625,
+            "top_predictions": {
+              "monitor_host:h2": 5,
+              "monitor_host:h0": 3
+            }
+          },
+          "monitor_host:h3": {
+            "examples": 13,
+            "exact_accuracy": 0.8461538461538461,
+            "top_predictions": {
+              "monitor_host:h3": 11,
+              "monitor_host:h1": 2
+            }
+          },
+          "monitor_host:h4": {
+            "examples": 4,
+            "exact_accuracy": 0.25,
+            "top_predictions": {
+              "monitor_host:h1": 2,
+              "monitor_host:h2": 1,
+              "monitor_host:h4": 1
+            }
+          },
+          "observe_network": {
+            "examples": 128,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "observe_network": 128
+            }
+          },
+          "rebuild_host:h0": {
+            "examples": 22,
+            "exact_accuracy": 0.9090909090909091,
+            "top_predictions": {
+              "rebuild_host:h0": 20,
+              "restore_host:h0": 2
+            }
+          },
+          "rebuild_host:h1": {
+            "examples": 12,
+            "exact_accuracy": 0.5,
+            "top_predictions": {
+              "rebuild_host:h1": 6,
+              "restore_host:h1": 6
+            }
+          },
+          "rebuild_host:h2": {
+            "examples": 13,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rebuild_host:h2": 13
+            }
+          },
+          "rebuild_host:h3": {
+            "examples": 17,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rebuild_host:h3": 17
+            }
+          },
+          "rebuild_host:h4": {
+            "examples": 21,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rebuild_host:h4": 21
+            }
+          },
+          "restore_host:h3": {
+            "examples": 3,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "restore_host:h3": 3
+            }
+          },
+          "restore_host:h4": {
+            "examples": 2,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "restore_host:h4": 2
+            }
+          },
+          "rotate_credential:h0": {
+            "examples": 4,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rotate_credential:h0": 4
+            }
+          },
+          "rotate_credential:h1": {
+            "examples": 16,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rotate_credential:h1": 16
+            }
+          },
+          "rotate_credential:h2": {
+            "examples": 8,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rotate_credential:h2": 8
+            }
+          },
+          "rotate_credential:h3": {
+            "examples": 8,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rotate_credential:h3": 8
+            }
+          },
+          "rotate_credential:h4": {
+            "examples": 32,
+            "exact_accuracy": 1.0,
+            "top_predictions": {
+              "rotate_credential:h4": 32
+            }
+          }
+        }
+      },
+      "by_mode": {
+        "conservative": {
+          "examples": 161,
+          "exact_accuracy": 0.8944099378881988,
+          "by_target": {
+            "audit_credentials": {
+              "examples": 30,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "audit_credentials": 30
+              }
+            },
+            "block_edge:h0:h1": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "block_edge:h0:h1": 2
+              }
+            },
+            "block_edge:h3:h4": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "block_edge:h3:h4": 5
+              }
+            },
+            "disable_credential:h0": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h0": 2
+              }
+            },
+            "disable_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h2": 2
+              }
+            },
+            "disable_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h3": 2
+              }
+            },
+            "disable_credential:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h4": 1
+              }
+            },
+            "isolate_host:h0": {
+              "examples": 7,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h0": 7
+              }
+            },
+            "isolate_host:h1": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h1": 5
+              }
+            },
+            "isolate_host:h2": {
+              "examples": 7,
+              "exact_accuracy": 0.8571428571428571,
+              "top_predictions": {
+                "isolate_host:h2": 6,
+                "block_edge:h0:h1": 1
+              }
+            },
+            "isolate_host:h3": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h3": 8
+              }
+            },
+            "isolate_host:h4": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h4": 5
+              }
+            },
+            "monitor_host:h0": {
+              "examples": 7,
+              "exact_accuracy": 0.42857142857142855,
+              "top_predictions": {
+                "monitor_host:h0": 3,
+                "monitor_host:h1": 2,
+                "monitor_host:h2": 2
+              }
+            },
+            "monitor_host:h1": {
+              "examples": 10,
+              "exact_accuracy": 0.6,
+              "top_predictions": {
+                "monitor_host:h1": 6,
+                "monitor_host:h0": 2,
+                "monitor_host:h3": 1,
+                "monitor_host:h4": 1
+              }
+            },
+            "monitor_host:h2": {
+              "examples": 6,
+              "exact_accuracy": 0.6666666666666666,
+              "top_predictions": {
+                "monitor_host:h2": 4,
+                "monitor_host:h0": 2
+              }
+            },
+            "monitor_host:h3": {
+              "examples": 5,
+              "exact_accuracy": 0.8,
+              "top_predictions": {
+                "monitor_host:h3": 4,
+                "monitor_host:h1": 1
+              }
+            },
+            "monitor_host:h4": {
+              "examples": 2,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "monitor_host:h1": 1,
+                "monitor_host:h2": 1
+              }
+            },
+            "observe_network": {
+              "examples": 32,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "observe_network": 32
+              }
+            },
+            "rebuild_host:h0": {
+              "examples": 1,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "restore_host:h0": 1
+              }
+            },
+            "rebuild_host:h1": {
+              "examples": 2,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "restore_host:h1": 2
+              }
+            },
+            "restore_host:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "restore_host:h3": 2
+              }
+            },
+            "restore_host:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "restore_host:h4": 1
+              }
+            },
+            "rotate_credential:h0": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h0": 1
+              }
+            },
+            "rotate_credential:h1": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h1": 4
+              }
+            },
+            "rotate_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h2": 2
+              }
+            },
+            "rotate_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h3": 2
+              }
+            },
+            "rotate_credential:h4": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h4": 8
+              }
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 153,
+          "exact_accuracy": 0.9150326797385621,
+          "by_target": {
+            "audit_credentials": {
+              "examples": 29,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "audit_credentials": 29
+              }
+            },
+            "block_edge:h0:h1": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "block_edge:h0:h1": 2
+              }
+            },
+            "block_edge:h3:h4": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "block_edge:h3:h4": 4
+              }
+            },
+            "disable_credential:h0": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h0": 2
+              }
+            },
+            "disable_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h2": 2
+              }
+            },
+            "disable_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h3": 2
+              }
+            },
+            "disable_credential:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h4": 1
+              }
+            },
+            "isolate_host:h0": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h0": 5
+              }
+            },
+            "isolate_host:h1": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h1": 5
+              }
+            },
+            "isolate_host:h2": {
+              "examples": 6,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h2": 6
+              }
+            },
+            "isolate_host:h3": {
+              "examples": 6,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h3": 6
+              }
+            },
+            "isolate_host:h4": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h4": 5
+              }
+            },
+            "monitor_host:h0": {
+              "examples": 6,
+              "exact_accuracy": 0.3333333333333333,
+              "top_predictions": {
+                "monitor_host:h0": 2,
+                "monitor_host:h1": 2,
+                "monitor_host:h2": 2
+              }
+            },
+            "monitor_host:h1": {
+              "examples": 10,
+              "exact_accuracy": 0.7,
+              "top_predictions": {
+                "monitor_host:h1": 7,
+                "monitor_host:h0": 1,
+                "monitor_host:h3": 1,
+                "monitor_host:h4": 1
+              }
+            },
+            "monitor_host:h2": {
+              "examples": 2,
+              "exact_accuracy": 0.5,
+              "top_predictions": {
+                "monitor_host:h0": 1,
+                "monitor_host:h2": 1
+              }
+            },
+            "monitor_host:h3": {
+              "examples": 4,
+              "exact_accuracy": 0.75,
+              "top_predictions": {
+                "monitor_host:h3": 3,
+                "monitor_host:h1": 1
+              }
+            },
+            "monitor_host:h4": {
+              "examples": 2,
+              "exact_accuracy": 0.5,
+              "top_predictions": {
+                "monitor_host:h1": 1,
+                "monitor_host:h4": 1
+              }
+            },
+            "observe_network": {
+              "examples": 32,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "observe_network": 32
+              }
+            },
+            "rebuild_host:h0": {
+              "examples": 3,
+              "exact_accuracy": 0.6666666666666666,
+              "top_predictions": {
+                "rebuild_host:h0": 2,
+                "restore_host:h0": 1
+              }
+            },
+            "rebuild_host:h1": {
+              "examples": 2,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "restore_host:h1": 2
+              }
+            },
+            "rebuild_host:h2": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h2": 1
+              }
+            },
+            "rebuild_host:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h3": 2
+              }
+            },
+            "rebuild_host:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h4": 1
+              }
+            },
+            "restore_host:h3": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "restore_host:h3": 1
+              }
+            },
+            "restore_host:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "restore_host:h4": 1
+              }
+            },
+            "rotate_credential:h0": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h0": 1
+              }
+            },
+            "rotate_credential:h1": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h1": 4
+              }
+            },
+            "rotate_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h2": 2
+              }
+            },
+            "rotate_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h3": 2
+              }
+            },
+            "rotate_credential:h4": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h4": 8
+              }
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 131,
+          "exact_accuracy": 0.9694656488549618,
+          "by_target": {
+            "audit_credentials": {
+              "examples": 27,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "audit_credentials": 27
+              }
+            },
+            "disable_credential:h0": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h0": 2
+              }
+            },
+            "disable_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h2": 2
+              }
+            },
+            "disable_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h3": 2
+              }
+            },
+            "disable_credential:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h4": 1
+              }
+            },
+            "isolate_host:h1": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h1": 4
+              }
+            },
+            "isolate_host:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h2": 2
+              }
+            },
+            "isolate_host:h3": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "isolate_host:h3": 1
+              }
+            },
+            "monitor_host:h0": {
+              "examples": 2,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "monitor_host:h1": 1,
+                "monitor_host:h2": 1
+              }
+            },
+            "monitor_host:h1": {
+              "examples": 3,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "monitor_host:h1": 3
+              }
+            },
+            "monitor_host:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "monitor_host:h3": 2
+              }
+            },
+            "observe_network": {
+              "examples": 32,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "observe_network": 32
+              }
+            },
+            "rebuild_host:h0": {
+              "examples": 9,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h0": 9
+              }
+            },
+            "rebuild_host:h1": {
+              "examples": 3,
+              "exact_accuracy": 0.3333333333333333,
+              "top_predictions": {
+                "restore_host:h1": 2,
+                "rebuild_host:h1": 1
+              }
+            },
+            "rebuild_host:h2": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h2": 5
+              }
+            },
+            "rebuild_host:h3": {
+              "examples": 7,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h3": 7
+              }
+            },
+            "rebuild_host:h4": {
+              "examples": 10,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h4": 10
+              }
+            },
+            "rotate_credential:h0": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h0": 1
+              }
+            },
+            "rotate_credential:h1": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h1": 4
+              }
+            },
+            "rotate_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h2": 2
+              }
+            },
+            "rotate_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h3": 2
+              }
+            },
+            "rotate_credential:h4": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h4": 8
+              }
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 125,
+          "exact_accuracy": 0.992,
+          "by_target": {
+            "audit_credentials": {
+              "examples": 26,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "audit_credentials": 26
+              }
+            },
+            "disable_credential:h0": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h0": 2
+              }
+            },
+            "disable_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h2": 2
+              }
+            },
+            "disable_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h3": 2
+              }
+            },
+            "disable_credential:h4": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "disable_credential:h4": 1
+              }
+            },
+            "monitor_host:h0": {
+              "examples": 1,
+              "exact_accuracy": 0.0,
+              "top_predictions": {
+                "monitor_host:h2": 1
+              }
+            },
+            "monitor_host:h1": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "monitor_host:h1": 1
+              }
+            },
+            "monitor_host:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "monitor_host:h3": 2
+              }
+            },
+            "observe_network": {
+              "examples": 32,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "observe_network": 32
+              }
+            },
+            "rebuild_host:h0": {
+              "examples": 9,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h0": 9
+              }
+            },
+            "rebuild_host:h1": {
+              "examples": 5,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h1": 5
+              }
+            },
+            "rebuild_host:h2": {
+              "examples": 7,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h2": 7
+              }
+            },
+            "rebuild_host:h3": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h3": 8
+              }
+            },
+            "rebuild_host:h4": {
+              "examples": 10,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rebuild_host:h4": 10
+              }
+            },
+            "rotate_credential:h0": {
+              "examples": 1,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h0": 1
+              }
+            },
+            "rotate_credential:h1": {
+              "examples": 4,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h1": 4
+              }
+            },
+            "rotate_credential:h2": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h2": 2
+              }
+            },
+            "rotate_credential:h3": {
+              "examples": 2,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h3": 2
+              }
+            },
+            "rotate_credential:h4": {
+              "examples": 8,
+              "exact_accuracy": 1.0,
+              "top_predictions": {
+                "rotate_credential:h4": 8
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

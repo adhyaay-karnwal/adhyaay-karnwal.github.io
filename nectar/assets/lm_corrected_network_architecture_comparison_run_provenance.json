@@ -1,0 +1,20 @@
+{
+  "experiment": "corrected network architecture comparison runtime provenance",
+  "recorded_at_utc": "2026-12-19T11:12:00Z",
+  "runner_started_at_utc": "2026-12-19T10:56:13Z",
+  "factorized_process_started_at_utc": "2026-12-19T10:56:13Z",
+  "initial_factorized_pid": 98124,
+  "recipe_selection_commit": "d1a74c8b8a97130db58b7c196fe9c50c0221c569",
+  "confirmation_split_discipline_fix_commit": "26c1d7ca886bbe96ee9b46aec091ad8c61ca2acf",
+  "implementation_note": "The train_network_incident_program.py and train_factorized_network_incident_program.py working-tree edits that defer base/oracle confirmation behavior until validation selection were saved at 2026-12-19T10:56:09Z, before the runner and first Python process started at 10:56:13Z. Later commits before completion may change documentation, plotting, or recovery infrastructure; they are not the executing training code unless the process is restarted. Report-level git_revision fields are therefore cross-checked against this sidecar.",
+  "selected_recipe": {
+    "input_serialization": "compact_derived",
+    "input_projector": true,
+    "learning_rate": 0.0001,
+    "epochs": 8,
+    "candidate_aligned_loss": true
+  },
+  "validation_seed": 21101,
+  "confirmation_seed": 30201,
+  "scope": "runtime provenance sidecar; not an experimental outcome"
+}

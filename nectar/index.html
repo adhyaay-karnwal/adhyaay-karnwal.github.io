@@ -310,7 +310,7 @@
         <figure class="heatmap-card" data-reveal>
           <img loading="lazy" decoding="async" src="assets/network_incident_benchmark.png" alt="Machine-verifiable multi-host network incident benchmark comparing pass rate, reward, availability, and oracle control mix" />
           <figcaption>
-            The cyber proving ground now has a multi-host abstract network incident environment with explicit topology, lateral movement, exfiltration, credential abuse, ransomware, edge controls, availability cost, partial observability, edge-blocking containment, and seeded stochastic noise. Across 64 generated incidents per suite, the hand-coded heuristic oracle passes <strong>75.0% deterministic / 51.6% stochastic</strong>, versus <strong>4.7% / 7.8%</strong> seeded-random and <strong>0%</strong> waiting. A defender-only training interface with fixed h0–h5 topology-stable action codes and DAgger-style correction is prepared; its first probe trains only on five-host incidents while reserving fresh four/six-host topology-size generalization rollouts, and the train/validation/confirmation prompt split is machine-tested for zero exact overlap. No neural network certificate is claimed yet. This is an environment baseline for training verifiable modular defenders, not a real-world cyber-capability claim. Raw evidence: <a href="assets/network_incident_benchmark.json">benchmark JSON</a>.
+            The cyber proving ground now has a multi-host abstract network incident environment with explicit topology, lateral movement, exfiltration, credential abuse, ransomware, edge controls, availability cost, partial observability, edge-blocking containment, and seeded stochastic noise. Rebuilds remove host execution compromise but do not revoke exposed credentials, and are priced as a disruptive availability/time tradeoff rather than a silver bullet. Across 64 generated incidents per suite, the hand-coded heuristic oracle passes <strong>75.0% deterministic / 50.0% stochastic</strong>, versus <strong>1.6% / 3.1%</strong> seeded-random and <strong>0%</strong> waiting. A defender-only training interface with fixed h0–h5 topology-stable action codes and DAgger-style correction is prepared; its first probe trains only on five-host incidents while reserving fresh four/six-host topology-size generalization rollouts, and the train/validation/confirmation prompt split is machine-tested for zero exact overlap. No neural network certificate is claimed yet. This is an environment baseline for training verifiable modular defenders, not a real-world cyber-capability claim. Raw evidence: <a href="assets/network_incident_benchmark.json">benchmark JSON</a>.
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
@@ -370,7 +370,7 @@
         <figure class="heatmap-card" data-reveal>
           <img loading="lazy" decoding="async" src="assets/network_incident_benchmark_host_scaling.png" alt="Heuristic oracle pass rate and reward scaling across three to six hosts per network incident" />
           <figcaption>
-            Host-count scaling is nontrivial but graceful in a deterministic 320-incident-per-count control: oracle pass rate moves <strong>83.4% / 73.4% / 71.6% / 70.6%</strong> across 3/4/5/6 hosts, while mean reward drops <strong>1.14 → 0.70</strong>. This is the scaling surface neural modular defenders will be asked to close.
+            Host-count scaling is nontrivial but graceful in a deterministic 320-incident-per-count control: oracle pass rate moves <strong>80.3% / 71.3% / 68.4% / 68.4%</strong> across 3/4/5/6 hosts, while mean reward drops <strong>1.12 → 0.69</strong>. This is the scaling surface neural modular defenders will be asked to close.
           </figcaption>
         </figure>
         <figure class="heatmap-card" data-reveal>
@@ -852,7 +852,7 @@
           </article>
           <article data-reveal>
             <h3>Incident response</h3>
-            <p>A seeded stochastic temporal incident environment verifies hidden-risk sensing, containment, attacker progression, reward, and availability cost; certified temporal weight programs replicate in distilgpt2 and Qwen. The next multi-host network environment now adds explicit topology, lateral movement, exfiltration, credentials, ransomware, edge controls, and noisy sensors: a hand-coded heuristic oracle passes 75.0% deterministic / 51.6% stochastic incidents versus 4.7% / 7.8% seeded-random and 0% waiting. That is a machine-verifiable benchmark foundation, not yet a trained cyber capability.</p>
+            <p>A seeded stochastic temporal incident environment verifies hidden-risk sensing, containment, attacker progression, reward, and availability cost; certified temporal weight programs replicate in distilgpt2 and Qwen. The next multi-host network environment now adds explicit topology, lateral movement, exfiltration, credentials, ransomware, edge controls, and noisy sensors: a hand-coded heuristic oracle passes 75.0% deterministic / 50.0% stochastic incidents versus 1.6% / 3.1% seeded-random and 0% waiting. That is a machine-verifiable benchmark foundation, not yet a trained cyber capability.</p>
           </article>
           <article data-reveal>
             <h3>Enterprise adaptation</h3>

@@ -19,34 +19,34 @@
         },
         "seeded_random": {
           "episodes": 64,
-          "pass_rate": 0.046875,
-          "mean_reward": -1.52015625,
-          "mean_availability": 0.8273437499999999,
+          "pass_rate": 0.015625,
+          "mean_reward": -1.6876875,
+          "mean_availability": 0.7854375,
           "failure_distribution": {
-            "data exfiltration": 31,
-            "lateral spread": 28,
+            "data exfiltration": 32,
+            "lateral spread": 27,
             "none": 3,
             "ransomware detonation": 2
           },
           "action_distribution": {
-            "audit_credentials": 4,
-            "block_edge": 22,
-            "disable_credential": 22,
-            "isolate_host": 18,
-            "monitor_host": 20,
+            "audit_credentials": 5,
+            "block_edge": 20,
+            "disable_credential": 28,
+            "isolate_host": 21,
+            "monitor_host": 21,
             "observe_network": 5,
             "rebuild_host": 22,
-            "restore_host": 20,
-            "rotate_credential": 24,
-            "throttle_edge": 16,
-            "wait": 8
+            "restore_host": 18,
+            "rotate_credential": 25,
+            "throttle_edge": 17,
+            "wait": 7
           }
         },
         "heuristic_oracle": {
           "episodes": 64,
           "pass_rate": 0.75,
-          "mean_reward": 0.886984375,
-          "mean_availability": 0.823546875,
+          "mean_reward": 0.881828125,
+          "mean_availability": 0.818390625,
           "failure_distribution": {
             "lateral spread": 6,
             "none": 49,
@@ -83,34 +83,34 @@
         },
         "seeded_random": {
           "episodes": 64,
-          "pass_rate": 0.078125,
-          "mean_reward": -1.3463359375,
-          "mean_availability": 0.8474140625,
+          "pass_rate": 0.03125,
+          "mean_reward": -1.5622500000000001,
+          "mean_availability": 0.80275,
           "failure_distribution": {
             "data exfiltration": 21,
-            "lateral spread": 35,
+            "lateral spread": 36,
             "none": 5,
-            "ransomware detonation": 3
+            "ransomware detonation": 2
           },
           "action_distribution": {
             "audit_credentials": 1,
-            "block_edge": 28,
-            "disable_credential": 14,
-            "isolate_host": 15,
-            "monitor_host": 27,
-            "observe_network": 3,
+            "block_edge": 29,
+            "disable_credential": 18,
+            "isolate_host": 16,
+            "monitor_host": 28,
+            "observe_network": 4,
             "rebuild_host": 22,
-            "restore_host": 20,
-            "rotate_credential": 19,
-            "throttle_edge": 23,
+            "restore_host": 25,
+            "rotate_credential": 22,
+            "throttle_edge": 27,
             "wait": 2
           }
         },
         "heuristic_oracle": {
           "episodes": 64,
-          "pass_rate": 0.515625,
-          "mean_reward": 0.096015625,
-          "mean_availability": 0.830703125,
+          "pass_rate": 0.5,
+          "mean_reward": 0.059921875,
+          "mean_availability": 0.829296875,
           "failure_distribution": {
             "data exfiltration": 1,
             "lateral spread": 19,
@@ -122,7 +122,7 @@
             "block_edge": 14,
             "disable_credential": 41,
             "isolate_host": 81,
-            "monitor_host": 34,
+            "monitor_host": 35,
             "observe_network": 64,
             "rebuild_host": 1
           }
@@ -130,5 +130,98 @@
       }
     }
   },
-  "scope": "A machine-verifiable multi-host partial-observability defensive cyber microcosm. The heuristic oracle is a strong hand-coded baseline, not an optimal planner; lower-than-perfect scores reflect sensing delay, availability cost, simultaneous attacker channels, and stochastic sensor noise."
+  "scope": "A machine-verifiable multi-host partial-observability defensive cyber microcosm. The heuristic oracle is a strong hand-coded baseline, not an optimal planner; lower-than-perfect scores reflect sensing delay, availability cost, simultaneous attacker channels, and stochastic sensor noise.",
+  "host_count_scaling": {
+    "scope": "deterministic heuristic-oracle scaling across 320 incidents per host count (16 incidents x seeds 100-119)",
+    "rows": [
+      {
+        "n_hosts": 3,
+        "episodes": 320,
+        "pass_rate": 0.803125,
+        "mean_reward": 1.1166375,
+        "mean_availability": 0.8203250000000001,
+        "failure_distribution": {
+          "lateral spread": 18,
+          "none": 269,
+          "ransomware detonation": 33
+        },
+        "action_distribution": {
+          "audit_credentials": 286,
+          "block_edge": 212,
+          "disable_credential": 226,
+          "isolate_host": 149,
+          "monitor_host": 275,
+          "observe_network": 320,
+          "rebuild_host": 25,
+          "restore_host": 72
+        }
+      },
+      {
+        "n_hosts": 4,
+        "episodes": 320,
+        "pass_rate": 0.7125,
+        "mean_reward": 0.7522,
+        "mean_availability": 0.8213874999999999,
+        "failure_distribution": {
+          "lateral spread": 32,
+          "none": 236,
+          "ransomware detonation": 52
+        },
+        "action_distribution": {
+          "audit_credentials": 294,
+          "block_edge": 113,
+          "disable_credential": 240,
+          "isolate_host": 247,
+          "monitor_host": 318,
+          "observe_network": 320,
+          "rebuild_host": 20,
+          "restore_host": 44
+        }
+      },
+      {
+        "n_hosts": 5,
+        "episodes": 320,
+        "pass_rate": 0.684375,
+        "mean_reward": 0.678734375,
+        "mean_availability": 0.8072968749999999,
+        "failure_distribution": {
+          "lateral spread": 42,
+          "none": 232,
+          "ransomware detonation": 46
+        },
+        "action_distribution": {
+          "audit_credentials": 284,
+          "block_edge": 60,
+          "disable_credential": 219,
+          "isolate_host": 294,
+          "monitor_host": 335,
+          "observe_network": 320,
+          "rebuild_host": 26,
+          "restore_host": 48
+        }
+      },
+      {
+        "n_hosts": 6,
+        "episodes": 320,
+        "pass_rate": 0.684375,
+        "mean_reward": 0.688740625,
+        "mean_availability": 0.8179281250000001,
+        "failure_distribution": {
+          "lateral spread": 42,
+          "none": 226,
+          "ransomware detonation": 52
+        },
+        "action_distribution": {
+          "audit_credentials": 286,
+          "block_edge": 35,
+          "disable_credential": 230,
+          "isolate_host": 308,
+          "monitor_host": 322,
+          "observe_network": 320,
+          "rebuild_host": 17,
+          "restore_host": 28
+        }
+      }
+    ]
+  }
 }

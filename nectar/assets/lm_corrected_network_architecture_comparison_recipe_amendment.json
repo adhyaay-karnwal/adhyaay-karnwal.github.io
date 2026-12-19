@@ -1,0 +1,34 @@
+{
+  "experiment": "corrected network architecture comparison recipe amendment",
+  "amended_at_utc": "2026-12-19T10:55:42.954718+00:00",
+  "status": "written before corrected network training or confirmation evaluation",
+  "original_fixed_recipe": {
+    "epochs": 4,
+    "input_serialization": "compact",
+    "input_projector": true,
+    "learning_rate": 0.0001,
+    "candidate_aligned_loss": true
+  },
+  "selected_recipe": {
+    "selection_key": "derived8",
+    "input_serialization": "compact_derived",
+    "input_projector": true,
+    "learning_rate": 0.0001,
+    "epochs": 8,
+    "candidate_aligned_loss": true
+  },
+  "changed_fields": {
+    "epochs": {
+      "pre_registered": 4,
+      "selected": 8
+    },
+    "input_serialization": {
+      "pre_registered": "compact",
+      "selected": "compact_derived"
+    }
+  },
+  "amendment_required": true,
+  "selection_basis": "results/lm_network_action_type_training_diagnostics_analysis.json",
+  "selection_reason": "derived visible logic rescued containment by at least 10 points without a greater than 2-point overall cost",
+  "scope": "validation-only recipe amendment; no confirmation incidents have been consumed by the corrected comparison"
+}

@@ -1,0 +1,1959 @@
+{
+  "experiment": "posthoc network action-type diagnostic artifact analysis",
+  "source": "results/lm_network_action_type_training_diagnostics.json",
+  "scope": "exploratory validation-only analysis; no confirmation incidents consumed",
+  "base_domain_losses": {
+    "validation_wikitext": 2.9976017822132515,
+    "validation_gutenberg_prose": 3.2259789828009806,
+    "validation_cpython_stdlib_code": 2.5920240376332795,
+    "validation_requests_library_code": 2.60599231663384
+  },
+  "base_choice_metrics": {
+    "verbose": {
+      "examples": 128,
+      "mean_target_choice_probability": 0.12987186329698217,
+      "mean_target_choice_rank": 4.890625,
+      "mean_target_vocab_logprob": -9.207275390625,
+      "mean_choice_margin": 0.17805099487304688
+    },
+    "compact": {
+      "examples": 128,
+      "mean_target_choice_probability": 0.1258232015122223,
+      "mean_target_choice_rank": 4.6953125,
+      "mean_target_vocab_logprob": -6.941925048828125,
+      "mean_choice_margin": 0.10677528381347656
+    },
+    "compact_derived": {
+      "examples": 128,
+      "mean_target_choice_probability": 0.11518570225755075,
+      "mean_target_choice_rank": 4.7109375,
+      "mean_target_vocab_logprob": -7.119537353515625,
+      "mean_choice_margin": 0.04558849334716797
+    }
+  },
+  "variants": {
+    "verbose_projected_lr1e4_candidate": {
+      "input_serialization": "verbose",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.553763440860215,
+      "train_exact_accuracy_256": 0.46484375,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 0.35294117647058826,
+        "block_edge": 0.28,
+        "disable_credential": 0.9166666666666666,
+        "isolate_host": 0.0,
+        "monitor_host": 0.4838709677419355,
+        "observe_network": 1.0,
+        "rebuild_host": 0.71875,
+        "restore_host": 0.5454545454545454,
+        "rotate_credential": 0.0
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.56,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 50,
+            "monitor_host": 25,
+            "restore_host": 5,
+            "disable_credential": 28,
+            "block_edge": 10
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.6785714285714286,
+            "block_edge": 0.5,
+            "disable_credential": 0.7272727272727273,
+            "isolate_host": 0.0,
+            "monitor_host": 0.65,
+            "observe_network": 1.0,
+            "rebuild_host": 0.0,
+            "restore_host": 1.0,
+            "rotate_credential": 0.0
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 19,
+              "block_edge": 5,
+              "disable_credential": 4
+            },
+            "block_edge": {
+              "audit_credentials": 1,
+              "block_edge": 1
+            },
+            "disable_credential": {
+              "disable_credential": 16,
+              "monitor_host": 6
+            },
+            "isolate_host": {
+              "audit_credentials": 28,
+              "block_edge": 3,
+              "disable_credential": 2,
+              "restore_host": 1
+            },
+            "monitor_host": {
+              "disable_credential": 4,
+              "monitor_host": 13,
+              "audit_credentials": 2,
+              "block_edge": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 3,
+              "restore_host": 1
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "monitor_host": 3
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.4527027027027027,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "monitor_host": 23,
+            "rebuild_host": 61,
+            "restore_host": 4,
+            "disable_credential": 28
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.0,
+            "block_edge": 0.0,
+            "disable_credential": 0.7272727272727273,
+            "isolate_host": 0.0,
+            "monitor_host": 0.631578947368421,
+            "observe_network": 1.0,
+            "rebuild_host": 0.625,
+            "restore_host": 0.6666666666666666,
+            "rotate_credential": 0.0
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 24,
+              "disable_credential": 4
+            },
+            "block_edge": {
+              "rebuild_host": 2
+            },
+            "disable_credential": {
+              "disable_credential": 16,
+              "monitor_host": 6
+            },
+            "isolate_host": {
+              "rebuild_host": 26,
+              "disable_credential": 2,
+              "restore_host": 1
+            },
+            "monitor_host": {
+              "disable_credential": 4,
+              "monitor_host": 12,
+              "rebuild_host": 3
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 2,
+              "rebuild_host": 5,
+              "restore_host": 1
+            },
+            "restore_host": {
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "monitor_host": 3
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.5615384615384615,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "monitor_host": 13,
+            "rebuild_host": 58,
+            "restore_host": 1,
+            "disable_credential": 26
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.0,
+            "disable_credential": 0.7272727272727273,
+            "isolate_host": 0.0,
+            "monitor_host": 0.4444444444444444,
+            "observe_network": 1.0,
+            "rebuild_host": 0.9130434782608695,
+            "rotate_credential": 0.0
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 22,
+              "disable_credential": 4
+            },
+            "disable_credential": {
+              "disable_credential": 16,
+              "monitor_host": 6
+            },
+            "isolate_host": {
+              "rebuild_host": 12,
+              "disable_credential": 1
+            },
+            "monitor_host": {
+              "rebuild_host": 3,
+              "disable_credential": 2,
+              "monitor_host": 4
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 21,
+              "disable_credential": 1,
+              "restore_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "monitor_host": 3
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.6538461538461539,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "monitor_host": 14,
+            "rebuild_host": 58,
+            "disable_credential": 26
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.0,
+            "disable_credential": 0.7272727272727273,
+            "monitor_host": 0.4444444444444444,
+            "observe_network": 1.0,
+            "rebuild_host": 0.9166666666666666,
+            "rotate_credential": 0.0
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 22,
+              "disable_credential": 4
+            },
+            "disable_credential": {
+              "disable_credential": 16,
+              "monitor_host": 6
+            },
+            "monitor_host": {
+              "rebuild_host": 3,
+              "disable_credential": 2,
+              "monitor_host": 4
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 33,
+              "disable_credential": 2,
+              "monitor_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "monitor_host": 3
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.494744463856707,
+        "mean_target_choice_rank": 1.8828125,
+        "mean_target_vocab_logprob": -2.6028032302856445,
+        "mean_choice_margin": 0.3563508987426758,
+        "delta_mean_target_vocab_logprob_vs_base": 6.6044721603393555,
+        "delta_mean_target_choice_probability_vs_base": 0.3648726005597248
+      },
+      "domain_losses": {
+        "validation_wikitext": 2.9904281504192247,
+        "validation_gutenberg_prose": 3.217421227152802,
+        "validation_cpython_stdlib_code": 2.566611754171776,
+        "validation_requests_library_code": 2.5862987499825563
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.007173631794026747,
+        "validation_gutenberg_prose": 0.0085577556481784,
+        "validation_cpython_stdlib_code": 0.02541228346150337,
+        "validation_requests_library_code": 0.019693566651283856
+      },
+      "worst_domain_effect": 0.007173631794026747
+    },
+    "compact_projected_lr1e4_candidate": {
+      "input_serialization": "compact",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6684587813620072,
+      "train_exact_accuracy_256": 0.578125,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 0.5882352941176471,
+        "block_edge": 0.0,
+        "disable_credential": 0.9583333333333334,
+        "isolate_host": 0.0,
+        "monitor_host": 0.7419354838709677,
+        "observe_network": 1.0,
+        "rebuild_host": 0.625,
+        "restore_host": 1.0,
+        "rotate_credential": 0.48
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.6333333333333333,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 49,
+            "monitor_host": 32,
+            "rebuild_host": 1,
+            "restore_host": 7,
+            "disable_credential": 22,
+            "rotate_credential": 7
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.8928571428571429,
+            "block_edge": 0.0,
+            "disable_credential": 0.6818181818181818,
+            "isolate_host": 0.0,
+            "monitor_host": 0.9,
+            "observe_network": 1.0,
+            "rebuild_host": 0.0,
+            "restore_host": 1.0,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 25,
+              "disable_credential": 3
+            },
+            "block_edge": {
+              "monitor_host": 1,
+              "audit_credentials": 1
+            },
+            "disable_credential": {
+              "disable_credential": 15,
+              "rotate_credential": 5,
+              "monitor_host": 2
+            },
+            "isolate_host": {
+              "monitor_host": 10,
+              "audit_credentials": 23,
+              "disable_credential": 1
+            },
+            "monitor_host": {
+              "disable_credential": 2,
+              "monitor_host": 18
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "restore_host": 4
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "monitor_host": 1,
+              "rebuild_host": 1,
+              "rotate_credential": 2
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.5878378378378378,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 22,
+            "monitor_host": 19,
+            "rebuild_host": 41,
+            "restore_host": 7,
+            "disable_credential": 20,
+            "rotate_credential": 7
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.5714285714285714,
+            "block_edge": 0.0,
+            "disable_credential": 0.7272727272727273,
+            "isolate_host": 0.0,
+            "monitor_host": 0.7368421052631579,
+            "observe_network": 1.0,
+            "rebuild_host": 0.5,
+            "restore_host": 1.0,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 11,
+              "audit_credentials": 16,
+              "rotate_credential": 1
+            },
+            "block_edge": {
+              "rebuild_host": 2
+            },
+            "disable_credential": {
+              "disable_credential": 16,
+              "rotate_credential": 4,
+              "monitor_host": 2
+            },
+            "isolate_host": {
+              "rebuild_host": 21,
+              "audit_credentials": 5,
+              "disable_credential": 1,
+              "monitor_host": 2
+            },
+            "monitor_host": {
+              "disable_credential": 2,
+              "monitor_host": 14,
+              "rebuild_host": 3
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "restore_host": 3,
+              "rebuild_host": 4,
+              "audit_credentials": 1
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "monitor_host": 1,
+              "restore_host": 1,
+              "rotate_credential": 2
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.7,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 26,
+            "monitor_host": 11,
+            "rebuild_host": 35,
+            "restore_host": 1,
+            "disable_credential": 21,
+            "rotate_credential": 4
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.6538461538461539,
+            "disable_credential": 0.8181818181818182,
+            "isolate_host": 0.0,
+            "monitor_host": 0.6666666666666666,
+            "observe_network": 1.0,
+            "rebuild_host": 0.6956521739130435,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 17,
+              "rebuild_host": 8,
+              "rotate_credential": 1
+            },
+            "disable_credential": {
+              "disable_credential": 18,
+              "monitor_host": 3,
+              "rotate_credential": 1
+            },
+            "isolate_host": {
+              "rebuild_host": 8,
+              "audit_credentials": 4,
+              "monitor_host": 1
+            },
+            "monitor_host": {
+              "rebuild_host": 3,
+              "monitor_host": 6
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 16,
+              "audit_credentials": 5,
+              "disable_credential": 1,
+              "monitor_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "restore_host": 1,
+              "rotate_credential": 2
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.7692307692307693,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 18,
+            "monitor_host": 15,
+            "rebuild_host": 39,
+            "disable_credential": 23,
+            "rotate_credential": 3
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.5384615384615384,
+            "disable_credential": 0.9090909090909091,
+            "monitor_host": 0.7777777777777778,
+            "observe_network": 1.0,
+            "rebuild_host": 0.6944444444444444,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 12,
+              "audit_credentials": 14
+            },
+            "disable_credential": {
+              "disable_credential": 20,
+              "rotate_credential": 1,
+              "monitor_host": 1
+            },
+            "monitor_host": {
+              "monitor_host": 7,
+              "rebuild_host": 2
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 6,
+              "rebuild_host": 25,
+              "audit_credentials": 4,
+              "disable_credential": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 2,
+              "monitor_host": 1,
+              "rotate_credential": 2
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.5581149300199157,
+        "mean_target_choice_rank": 1.5859375,
+        "mean_target_vocab_logprob": -2.081554561853409,
+        "mean_choice_margin": 0.4482450485229492,
+        "delta_mean_target_vocab_logprob_vs_base": 4.860370486974716,
+        "delta_mean_target_choice_probability_vs_base": 0.4322917285076935
+      },
+      "domain_losses": {
+        "validation_wikitext": 2.9901226367262614,
+        "validation_gutenberg_prose": 3.2193576997937776,
+        "validation_cpython_stdlib_code": 2.5732272806191685,
+        "validation_requests_library_code": 2.5942574520654316
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.007479145486990024,
+        "validation_gutenberg_prose": 0.006621283007202994,
+        "validation_cpython_stdlib_code": 0.018796757014110987,
+        "validation_requests_library_code": 0.011734864568408554
+      },
+      "worst_domain_effect": 0.006621283007202994
+    },
+    "compact_unprojected_lr1e4_candidate": {
+      "input_serialization": "compact",
+      "input_projector": false,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6863799283154122,
+      "train_exact_accuracy_256": 0.55859375,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 0.5,
+        "block_edge": 0.12,
+        "disable_credential": 0.9583333333333334,
+        "isolate_host": 0.0,
+        "monitor_host": 0.7741935483870968,
+        "observe_network": 1.0,
+        "rebuild_host": 0.71875,
+        "restore_host": 0.8636363636363636,
+        "rotate_credential": 0.24
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.68,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 49,
+            "isolate_host": 1,
+            "monitor_host": 31,
+            "rebuild_host": 2,
+            "restore_host": 4,
+            "disable_credential": 25,
+            "rotate_credential": 2,
+            "block_edge": 4
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.9642857142857143,
+            "block_edge": 0.5,
+            "disable_credential": 0.8636363636363636,
+            "isolate_host": 0.029411764705882353,
+            "monitor_host": 0.9,
+            "observe_network": 1.0,
+            "rebuild_host": 0.25,
+            "restore_host": 0.6666666666666666,
+            "rotate_credential": 0.2
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 27,
+              "block_edge": 1
+            },
+            "block_edge": {
+              "monitor_host": 1,
+              "block_edge": 1
+            },
+            "disable_credential": {
+              "disable_credential": 19,
+              "rotate_credential": 1,
+              "monitor_host": 2
+            },
+            "isolate_host": {
+              "monitor_host": 8,
+              "audit_credentials": 22,
+              "disable_credential": 1,
+              "block_edge": 2,
+              "isolate_host": 1
+            },
+            "monitor_host": {
+              "disable_credential": 2,
+              "monitor_host": 18
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 1,
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "restore_host": {
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 3,
+              "monitor_host": 1,
+              "rotate_credential": 1
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.6148648648648649,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 20,
+            "isolate_host": 1,
+            "monitor_host": 16,
+            "rebuild_host": 45,
+            "restore_host": 4,
+            "disable_credential": 26,
+            "rotate_credential": 3,
+            "block_edge": 1
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.5714285714285714,
+            "block_edge": 0.0,
+            "disable_credential": 0.9090909090909091,
+            "isolate_host": 0.034482758620689655,
+            "monitor_host": 0.7368421052631579,
+            "observe_network": 1.0,
+            "rebuild_host": 0.625,
+            "restore_host": 0.6666666666666666,
+            "rotate_credential": 0.2
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 12,
+              "audit_credentials": 16
+            },
+            "block_edge": {
+              "rebuild_host": 2
+            },
+            "disable_credential": {
+              "disable_credential": 20,
+              "rotate_credential": 2
+            },
+            "isolate_host": {
+              "rebuild_host": 22,
+              "audit_credentials": 4,
+              "disable_credential": 1,
+              "isolate_host": 1,
+              "block_edge": 1
+            },
+            "monitor_host": {
+              "disable_credential": 2,
+              "monitor_host": 14,
+              "rebuild_host": 3
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 1,
+              "rebuild_host": 5,
+              "restore_host": 2
+            },
+            "restore_host": {
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 3,
+              "monitor_host": 1,
+              "rotate_credential": 1
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.7307692307692307,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 18,
+            "isolate_host": 1,
+            "monitor_host": 6,
+            "rebuild_host": 44,
+            "disable_credential": 23,
+            "rotate_credential": 5,
+            "block_edge": 1
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.5384615384615384,
+            "disable_credential": 0.8636363636363636,
+            "isolate_host": 0.07692307692307693,
+            "monitor_host": 0.6666666666666666,
+            "observe_network": 1.0,
+            "rebuild_host": 0.9130434782608695,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 12,
+              "audit_credentials": 14
+            },
+            "disable_credential": {
+              "disable_credential": 19,
+              "rotate_credential": 3
+            },
+            "isolate_host": {
+              "rebuild_host": 8,
+              "audit_credentials": 4,
+              "isolate_host": 1
+            },
+            "monitor_host": {
+              "rebuild_host": 3,
+              "monitor_host": 6
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 21,
+              "disable_credential": 1,
+              "block_edge": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 3,
+              "rotate_credential": 2
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.7307692307692307,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 18,
+            "monitor_host": 19,
+            "rebuild_host": 33,
+            "disable_credential": 23,
+            "rotate_credential": 5
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.5384615384615384,
+            "disable_credential": 0.8181818181818182,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.5833333333333334,
+            "rotate_credential": 0.2
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "rebuild_host": 12,
+              "audit_credentials": 14
+            },
+            "disable_credential": {
+              "disable_credential": 18,
+              "rotate_credential": 4
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 10,
+              "rebuild_host": 21,
+              "audit_credentials": 4,
+              "disable_credential": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 4,
+              "rotate_credential": 1
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.5689815847343941,
+        "mean_target_choice_rank": 1.5703125,
+        "mean_target_vocab_logprob": -1.843177080154419,
+        "mean_choice_margin": 0.45891284942626953,
+        "delta_mean_target_vocab_logprob_vs_base": 5.098747968673706,
+        "delta_mean_target_choice_probability_vs_base": 0.4431583832221718
+      },
+      "domain_losses": {
+        "validation_wikitext": 2.933433699103734,
+        "validation_gutenberg_prose": 3.260410563782936,
+        "validation_cpython_stdlib_code": 2.4904854676940222,
+        "validation_requests_library_code": 2.5820216197001784
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.06416808310951749,
+        "validation_gutenberg_prose": -0.034431580981955534,
+        "validation_cpython_stdlib_code": 0.10153856993925725,
+        "validation_requests_library_code": 0.023970696933661717
+      },
+      "worst_domain_effect": -0.034431580981955534
+    },
+    "compact_projected_lr1e4_candidate8": {
+      "input_serialization": "compact",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.8082437275985663,
+      "train_exact_accuracy_256": 0.87109375,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 1.0,
+        "block_edge": 1.0,
+        "disable_credential": 1.0,
+        "isolate_host": 0.45714285714285713,
+        "monitor_host": 0.967741935483871,
+        "observe_network": 1.0,
+        "rebuild_host": 0.65625,
+        "restore_host": 1.0,
+        "rotate_credential": 0.92
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.8133333333333334,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 32,
+            "isolate_host": 17,
+            "monitor_host": 26,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "disable_credential": 17,
+            "rotate_credential": 4,
+            "block_edge": 15
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "block_edge": 1.0,
+            "disable_credential": 0.6818181818181818,
+            "isolate_host": 0.5,
+            "monitor_host": 0.95,
+            "observe_network": 1.0,
+            "rebuild_host": 1.0,
+            "restore_host": 1.0,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 28
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "disable_credential": 15,
+              "monitor_host": 5,
+              "block_edge": 1,
+              "rotate_credential": 1
+            },
+            "isolate_host": {
+              "isolate_host": 17,
+              "block_edge": 12,
+              "audit_credentials": 4,
+              "rotate_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 19,
+              "disable_credential": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 4
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "rotate_credential": 2,
+              "monitor_host": 2,
+              "disable_credential": 1
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.777027027027027,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 32,
+            "isolate_host": 10,
+            "monitor_host": 21,
+            "rebuild_host": 8,
+            "restore_host": 4,
+            "disable_credential": 21,
+            "rotate_credential": 4,
+            "block_edge": 16
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "block_edge": 1.0,
+            "disable_credential": 0.8636363636363636,
+            "isolate_host": 0.2413793103448276,
+            "monitor_host": 0.9473684210526315,
+            "observe_network": 1.0,
+            "rebuild_host": 0.5,
+            "restore_host": 1.0,
+            "rotate_credential": 0.4
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 28
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "disable_credential": 19,
+              "monitor_host": 1,
+              "block_edge": 1,
+              "rotate_credential": 1
+            },
+            "isolate_host": {
+              "rebuild_host": 4,
+              "block_edge": 13,
+              "isolate_host": 7,
+              "audit_credentials": 4,
+              "rotate_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 18,
+              "disable_credential": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 4,
+              "isolate_host": 3,
+              "restore_host": 1
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "rotate_credential": 2,
+              "monitor_host": 2,
+              "disable_credential": 1
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.7307692307692307,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 30,
+            "isolate_host": 10,
+            "monitor_host": 11,
+            "rebuild_host": 7,
+            "disable_credential": 22,
+            "rotate_credential": 5,
+            "block_edge": 13
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.9090909090909091,
+            "isolate_host": 0.0,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.21739130434782608,
+            "rotate_credential": 0.6
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "disable_credential": 20,
+              "monitor_host": 1,
+              "rotate_credential": 1
+            },
+            "isolate_host": {
+              "rebuild_host": 2,
+              "block_edge": 6,
+              "audit_credentials": 4,
+              "monitor_host": 1
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "block_edge": 7,
+              "isolate_host": 10,
+              "rebuild_host": 5,
+              "rotate_credential": 1
+            },
+            "rotate_credential": {
+              "rotate_credential": 3,
+              "disable_credential": 2
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.9153846153846154,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 30,
+            "isolate_host": 1,
+            "monitor_host": 10,
+            "rebuild_host": 28,
+            "disable_credential": 23,
+            "rotate_credential": 5,
+            "block_edge": 1
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.9545454545454546,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.7777777777777778,
+            "rotate_credential": 0.6
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "disable_credential": 21,
+              "rotate_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 28,
+              "block_edge": 1,
+              "audit_credentials": 4,
+              "rotate_credential": 1,
+              "monitor_host": 1,
+              "isolate_host": 1
+            },
+            "rotate_credential": {
+              "rotate_credential": 3,
+              "disable_credential": 2
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.7671270205308836,
+        "mean_target_choice_rank": 1.25,
+        "mean_target_vocab_logprob": -1.8120478987693787,
+        "mean_choice_margin": 0.7831830978393555,
+        "delta_mean_target_vocab_logprob_vs_base": 5.129877150058746,
+        "delta_mean_target_choice_probability_vs_base": 0.6413038190186613
+      },
+      "domain_losses": {
+        "validation_wikitext": 2.9818958125545567,
+        "validation_gutenberg_prose": 3.2136013750879284,
+        "validation_cpython_stdlib_code": 2.5471874490530806,
+        "validation_requests_library_code": 2.553313610297215
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.01570596965869475,
+        "validation_gutenberg_prose": 0.012377607713052186,
+        "validation_cpython_stdlib_code": 0.0448365885801989,
+        "validation_requests_library_code": 0.05267870633662497
+      },
+      "worst_domain_effect": 0.012377607713052186
+    },
+    "compact_unprojected_lr1e4_candidate8": {
+      "input_serialization": "compact",
+      "input_projector": false,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6774193548387096,
+      "train_exact_accuracy_256": 0.7578125,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 1.0,
+        "block_edge": 0.8,
+        "disable_credential": 0.4166666666666667,
+        "isolate_host": 0.42857142857142855,
+        "monitor_host": 0.7741935483870968,
+        "observe_network": 1.0,
+        "rebuild_host": 0.5,
+        "restore_host": 1.0,
+        "rotate_credential": 1.0
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.7,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 31,
+            "isolate_host": 21,
+            "monitor_host": 18,
+            "rebuild_host": 1,
+            "restore_host": 6,
+            "disable_credential": 3,
+            "rotate_credential": 25,
+            "block_edge": 13
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 0.9642857142857143,
+            "block_edge": 1.0,
+            "disable_credential": 0.09090909090909091,
+            "isolate_host": 0.5882352941176471,
+            "monitor_host": 0.75,
+            "observe_network": 1.0,
+            "rebuild_host": 0.25,
+            "restore_host": 1.0,
+            "rotate_credential": 0.6
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 27,
+              "block_edge": 1
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "disable_credential": 2,
+              "rotate_credential": 19,
+              "monitor_host": 1
+            },
+            "isolate_host": {
+              "isolate_host": 20,
+              "block_edge": 8,
+              "audit_credentials": 4,
+              "rotate_credential": 1,
+              "monitor_host": 1
+            },
+            "monitor_host": {
+              "rotate_credential": 2,
+              "monitor_host": 15,
+              "block_edge": 2,
+              "isolate_host": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 1,
+              "restore_host": 3
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "monitor_host": 1,
+              "rotate_credential": 3
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.6148648648648649,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 32,
+            "isolate_host": 7,
+            "monitor_host": 13,
+            "rebuild_host": 18,
+            "restore_host": 6,
+            "disable_credential": 5,
+            "rotate_credential": 26,
+            "block_edge": 9
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "block_edge": 1.0,
+            "disable_credential": 0.18181818181818182,
+            "isolate_host": 0.10344827586206896,
+            "monitor_host": 0.6842105263157895,
+            "observe_network": 1.0,
+            "rebuild_host": 0.25,
+            "restore_host": 1.0,
+            "rotate_credential": 0.8
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 28
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "disable_credential": 4,
+              "rotate_credential": 18
+            },
+            "isolate_host": {
+              "rebuild_host": 16,
+              "block_edge": 5,
+              "audit_credentials": 4,
+              "rotate_credential": 1,
+              "isolate_host": 3
+            },
+            "monitor_host": {
+              "rotate_credential": 3,
+              "monitor_host": 13,
+              "block_edge": 2,
+              "isolate_host": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "restore_host": 3,
+              "isolate_host": 3,
+              "rebuild_host": 2
+            },
+            "restore_host": {
+              "restore_host": 3
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "rotate_credential": 4
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.6384615384615384,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 30,
+            "isolate_host": 10,
+            "monitor_host": 6,
+            "rebuild_host": 18,
+            "disable_credential": 3,
+            "rotate_credential": 25,
+            "block_edge": 6
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.09090909090909091,
+            "isolate_host": 0.07692307692307693,
+            "monitor_host": 0.6666666666666666,
+            "observe_network": 1.0,
+            "rebuild_host": 0.5217391304347826,
+            "rotate_credential": 0.8
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "disable_credential": 2,
+              "rotate_credential": 20
+            },
+            "isolate_host": {
+              "rebuild_host": 5,
+              "block_edge": 3,
+              "audit_credentials": 4,
+              "isolate_host": 1
+            },
+            "monitor_host": {
+              "block_edge": 1,
+              "monitor_host": 6,
+              "rebuild_host": 1,
+              "isolate_host": 1
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 12,
+              "block_edge": 2,
+              "isolate_host": 8,
+              "rotate_credential": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "rotate_credential": 4
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.7615384615384615,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 30,
+            "monitor_host": 17,
+            "rebuild_host": 23,
+            "disable_credential": 6,
+            "rotate_credential": 22
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.22727272727272727,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.6388888888888888,
+            "rotate_credential": 0.8
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "disable_credential": 5,
+              "rotate_credential": 17
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "monitor_host": 8,
+              "rebuild_host": 23,
+              "audit_credentials": 4,
+              "rotate_credential": 1
+            },
+            "rotate_credential": {
+              "disable_credential": 1,
+              "rotate_credential": 4
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.6622708268184905,
+        "mean_target_choice_rank": 1.40625,
+        "mean_target_vocab_logprob": -1.5444938838481903,
+        "mean_choice_margin": 0.6147747039794922,
+        "delta_mean_target_vocab_logprob_vs_base": 5.397431164979935,
+        "delta_mean_target_choice_probability_vs_base": 0.5364476253062682
+      },
+      "domain_losses": {
+        "validation_wikitext": 3.883253000824503,
+        "validation_gutenberg_prose": 4.606118744666423,
+        "validation_cpython_stdlib_code": 3.059053787679383,
+        "validation_requests_library_code": 3.098473325937609
+      },
+      "domain_effects": {
+        "validation_wikitext": -0.8856512186112515,
+        "validation_gutenberg_prose": -1.3801397618654425,
+        "validation_cpython_stdlib_code": -0.4670297500461036,
+        "validation_requests_library_code": -0.49248100930376904
+      },
+      "worst_domain_effect": -1.3801397618654425
+    },
+    "derived_projected_lr1e4_candidate8": {
+      "input_serialization": "compact_derived",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.8261648745519713,
+      "train_exact_accuracy_256": 0.88671875,
+      "train_target_exact_accuracy": {
+        "audit_credentials": 1.0,
+        "block_edge": 1.0,
+        "disable_credential": 0.08333333333333333,
+        "isolate_host": 0.9714285714285714,
+        "monitor_host": 1.0,
+        "observe_network": 1.0,
+        "rebuild_host": 0.8125,
+        "restore_host": 1.0,
+        "rotate_credential": 1.0
+      },
+      "train_target_support": {
+        "audit_credentials": 34,
+        "block_edge": 25,
+        "disable_credential": 24,
+        "isolate_host": 35,
+        "monitor_host": 31,
+        "observe_network": 28,
+        "rebuild_host": 32,
+        "restore_host": 22,
+        "rotate_credential": 25
+      },
+      "validation_by_mode": {
+        "conservative": {
+          "examples": 150,
+          "exact_accuracy": 0.82,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 28,
+            "isolate_host": 33,
+            "monitor_host": 20,
+            "rebuild_host": 1,
+            "restore_host": 6,
+            "disable_credential": 2,
+            "rotate_credential": 26,
+            "block_edge": 2
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "block_edge": 1.0,
+            "disable_credential": 0.045454545454545456,
+            "isolate_host": 0.9705882352941176,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.0,
+            "restore_host": 0.6666666666666666,
+            "rotate_credential": 1.0
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 34,
+            "monitor_host": 20,
+            "observe_network": 32,
+            "rebuild_host": 4,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 28
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "rotate_credential": 21,
+              "disable_credential": 1
+            },
+            "isolate_host": {
+              "isolate_host": 33,
+              "disable_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 20
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "restore_host": 4
+            },
+            "restore_host": {
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "rotate_credential": {
+              "rotate_credential": 5
+            }
+          }
+        },
+        "selective_ephemeral": {
+          "examples": 148,
+          "exact_accuracy": 0.8243243243243243,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 28,
+            "isolate_host": 28,
+            "monitor_host": 19,
+            "rebuild_host": 6,
+            "restore_host": 5,
+            "disable_credential": 2,
+            "rotate_credential": 26,
+            "block_edge": 2
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "block_edge": 1.0,
+            "disable_credential": 0.045454545454545456,
+            "isolate_host": 0.9655172413793104,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.625,
+            "restore_host": 0.6666666666666666,
+            "rotate_credential": 1.0
+          },
+          "target_support": {
+            "audit_credentials": 28,
+            "block_edge": 2,
+            "disable_credential": 22,
+            "isolate_host": 29,
+            "monitor_host": 19,
+            "observe_network": 32,
+            "rebuild_host": 8,
+            "restore_host": 3,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 28
+            },
+            "block_edge": {
+              "block_edge": 2
+            },
+            "disable_credential": {
+              "rotate_credential": 21,
+              "disable_credential": 1
+            },
+            "isolate_host": {
+              "isolate_host": 28,
+              "disable_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 19
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "restore_host": 3,
+              "rebuild_host": 5
+            },
+            "restore_host": {
+              "restore_host": 2,
+              "rebuild_host": 1
+            },
+            "rotate_credential": {
+              "rotate_credential": 5
+            }
+          }
+        },
+        "selective_noncritical": {
+          "examples": 130,
+          "exact_accuracy": 0.823076923076923,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 26,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "rebuild_host": 23,
+            "rotate_credential": 26,
+            "block_edge": 1
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.0,
+            "isolate_host": 1.0,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 0.9565217391304348,
+            "rotate_credential": 1.0
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "isolate_host": 13,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 23,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "rotate_credential": 21,
+              "rebuild_host": 1
+            },
+            "isolate_host": {
+              "isolate_host": 13
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 22,
+              "block_edge": 1
+            },
+            "rotate_credential": {
+              "rotate_credential": 5
+            }
+          }
+        },
+        "aggressive": {
+          "examples": 130,
+          "exact_accuracy": 0.8384615384615385,
+          "prediction_distribution": {
+            "observe_network": 32,
+            "audit_credentials": 26,
+            "monitor_host": 9,
+            "rebuild_host": 37,
+            "disable_credential": 1,
+            "rotate_credential": 25
+          },
+          "target_exact_accuracy": {
+            "audit_credentials": 1.0,
+            "disable_credential": 0.045454545454545456,
+            "monitor_host": 1.0,
+            "observe_network": 1.0,
+            "rebuild_host": 1.0,
+            "rotate_credential": 1.0
+          },
+          "target_support": {
+            "audit_credentials": 26,
+            "disable_credential": 22,
+            "monitor_host": 9,
+            "observe_network": 32,
+            "rebuild_host": 36,
+            "rotate_credential": 5
+          },
+          "confusion": {
+            "audit_credentials": {
+              "audit_credentials": 26
+            },
+            "disable_credential": {
+              "rotate_credential": 20,
+              "rebuild_host": 1,
+              "disable_credential": 1
+            },
+            "monitor_host": {
+              "monitor_host": 9
+            },
+            "observe_network": {
+              "observe_network": 32
+            },
+            "rebuild_host": {
+              "rebuild_host": 36
+            },
+            "rotate_credential": {
+              "rotate_credential": 5
+            }
+          }
+        }
+      },
+      "choice_metrics": {
+        "examples": 128,
+        "mean_target_choice_probability": 0.867464471911308,
+        "mean_target_choice_rank": 1.15625,
+        "mean_target_vocab_logprob": -1.3884315490722656,
+        "mean_choice_margin": 0.8297538757324219,
+        "delta_mean_target_vocab_logprob_vs_base": 5.731105804443359,
+        "delta_mean_target_choice_probability_vs_base": 0.7522787696537573
+      },
+      "domain_losses": {
+        "validation_wikitext": 2.9854393768966205,
+        "validation_gutenberg_prose": 3.2225854620413434,
+        "validation_cpython_stdlib_code": 2.5700184624604505,
+        "validation_requests_library_code": 2.5837253102018862
+      },
+      "domain_effects": {
+        "validation_wikitext": 0.012162405316630931,
+        "validation_gutenberg_prose": 0.0033935207596371697,
+        "validation_cpython_stdlib_code": 0.022005575172828973,
+        "validation_requests_library_code": 0.022267006431953895
+      },
+      "worst_domain_effect": 0.0033935207596371697
+    }
+  }
+}

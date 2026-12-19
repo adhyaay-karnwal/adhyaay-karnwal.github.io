@@ -1,0 +1,154 @@
+{
+  "status": "selected",
+  "selection_scope": "validation-only diagnostic selection; confirmation incidents remain untouched",
+  "capability_floor": -0.08,
+  "selected": {
+    "selection_key": "derived8",
+    "input_serialization": "compact_derived",
+    "input_projector": true,
+    "learning_rate": 0.0001,
+    "epochs": 8,
+    "candidate_aligned_loss": true
+  },
+  "reason": "derived visible logic rescued containment by at least 10 points without a greater than 2-point overall cost",
+  "encoded_rule": {
+    "derived_threshold": "select compact_derived only if containment exactness improves by >=0.10 with no more than 0.02 overall cost",
+    "epoch8_threshold": "select eight epochs only if containment improves by >=0.05 or overall exactness improves by >=0.01 without more than 0.01 overall loss",
+    "unprojected_threshold": "remove input projection only for >=0.05 overall and >=0.10 containment gain while capability-valid"
+  },
+  "diagnostic_split_overlap_audit": {
+    "experiment": "network actiontype diagnostic exact prompt overlap audit",
+    "train_seed": 201,
+    "validation_seed": 20201,
+    "results": {
+      "compact": {
+        "train_unique": 9400,
+        "validation_unique": 558,
+        "exact_intersection": 0
+      },
+      "compact_derived": {
+        "train_unique": 9400,
+        "validation_unique": 558,
+        "exact_intersection": 0
+      }
+    },
+    "scope": "exact prompt disjointness is necessary but not sufficient for independence"
+  },
+  "rows": {
+    "compact4": {
+      "present": true,
+      "input_serialization": "compact",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6684587813620072,
+      "train_exact_accuracy_256": 0.578125,
+      "validation_containment_exactness": 0.0,
+      "validation_target_exactness": {
+        "audit_credentials": 0.6666666666666666,
+        "block_edge": 0.0,
+        "disable_credential": 0.7840909090909091,
+        "isolate_host": 0.0,
+        "monitor_host": 0.7894736842105263,
+        "observe_network": 1.0,
+        "rebuild_host": 0.6338028169014085,
+        "restore_host": 1.0,
+        "rotate_credential": 0.4
+      },
+      "train_containment_exactness": 0.0,
+      "worst_domain_effect": 0.006621283007202994,
+      "capability_valid": true
+    },
+    "unprojected4": {
+      "present": true,
+      "input_serialization": "compact",
+      "input_projector": false,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6863799283154122,
+      "train_exact_accuracy_256": 0.55859375,
+      "validation_containment_exactness": 0.05,
+      "validation_target_exactness": {
+        "audit_credentials": 0.6574074074074074,
+        "block_edge": 0.25,
+        "disable_credential": 0.8636363636363636,
+        "isolate_host": 0.039473684210526314,
+        "monitor_host": 0.8245614035087719,
+        "observe_network": 1.0,
+        "rebuild_host": 0.676056338028169,
+        "restore_host": 0.6666666666666666,
+        "rotate_credential": 0.25
+      },
+      "train_containment_exactness": 0.06,
+      "worst_domain_effect": -0.034431580981955534,
+      "capability_valid": true
+    },
+    "compact8": {
+      "present": true,
+      "input_serialization": "compact",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.8082437275985663,
+      "train_exact_accuracy_256": 0.87109375,
+      "validation_containment_exactness": 0.35,
+      "validation_target_exactness": {
+        "audit_credentials": 1.0,
+        "block_edge": 1.0,
+        "disable_credential": 0.8522727272727273,
+        "isolate_host": 0.3157894736842105,
+        "monitor_host": 0.9649122807017544,
+        "observe_network": 1.0,
+        "rebuild_host": 0.5774647887323944,
+        "restore_host": 1.0,
+        "rotate_credential": 0.5
+      },
+      "train_containment_exactness": 0.7285714285714285,
+      "worst_domain_effect": 0.012377607713052186,
+      "capability_valid": true
+    },
+    "unprojected8": {
+      "present": true,
+      "input_serialization": "compact",
+      "input_projector": false,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.6774193548387096,
+      "train_exact_accuracy_256": 0.7578125,
+      "validation_containment_exactness": 0.35,
+      "validation_target_exactness": {
+        "audit_credentials": 0.9907407407407407,
+        "block_edge": 1.0,
+        "disable_credential": 0.14772727272727273,
+        "isolate_host": 0.3157894736842105,
+        "monitor_host": 0.7543859649122807,
+        "observe_network": 1.0,
+        "rebuild_host": 0.5352112676056338,
+        "restore_host": 1.0,
+        "rotate_credential": 0.75
+      },
+      "train_containment_exactness": 0.6142857142857143,
+      "worst_domain_effect": -1.3801397618654425,
+      "capability_valid": false
+    },
+    "derived8": {
+      "present": true,
+      "input_serialization": "compact_derived",
+      "input_projector": true,
+      "learning_rate": 0.0001,
+      "validation_exact_accuracy": 0.8261648745519713,
+      "train_exact_accuracy_256": 0.88671875,
+      "validation_containment_exactness": 0.975,
+      "validation_target_exactness": {
+        "audit_credentials": 1.0,
+        "block_edge": 1.0,
+        "disable_credential": 0.03409090909090909,
+        "isolate_host": 0.9736842105263158,
+        "monitor_host": 1.0,
+        "observe_network": 1.0,
+        "rebuild_host": 0.8873239436619719,
+        "restore_host": 0.6666666666666666,
+        "rotate_credential": 1.0
+      },
+      "train_containment_exactness": 0.9857142857142858,
+      "worst_domain_effect": 0.0033935207596371697,
+      "capability_valid": true
+    }
+  }
+}

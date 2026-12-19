@@ -1,0 +1,182 @@
+{
+  "experiment": "x20 output-position error-structure diagnostic",
+  "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+  "split": "confirmation",
+  "eval_seed": 31700,
+  "contexts": 104,
+  "operation_count": 20,
+  "total_operation_errors": 18,
+  "total_operation_trials": 2080,
+  "overall_operation_error_rate": 0.008653846153846154,
+  "errors_by_output_position": [
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    1,
+    0,
+    1,
+    2,
+    2,
+    1,
+    2,
+    0,
+    1,
+    0
+  ],
+  "trials_by_output_position": [
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104,
+    104
+  ],
+  "error_rate_by_output_position": [
+    0.009615384615384616,
+    0.019230769230769232,
+    0.009615384615384616,
+    0.009615384615384616,
+    0.0,
+    0.0,
+    0.009615384615384616,
+    0.009615384615384616,
+    0.0,
+    0.009615384615384616,
+    0.009615384615384616,
+    0.0,
+    0.009615384615384616,
+    0.019230769230769232,
+    0.019230769230769232,
+    0.009615384615384616,
+    0.019230769230769232,
+    0.0,
+    0.009615384615384616,
+    0.0
+  ],
+  "expected_errors_per_position_if_uniform": 0.9,
+  "max_minus_min_position_error_rate": 0.019230769230769232,
+  "boundary_positions": {
+    "errors": 9,
+    "trials": 1040,
+    "error_rate": 0.008653846153846154
+  },
+  "middle_positions": {
+    "errors": 9,
+    "trials": 1040,
+    "error_rate": 0.008653846153846154
+  },
+  "error_cells": [
+    {
+      "operation": "data",
+      "position": 18,
+      "context_index": 0
+    },
+    {
+      "operation": "availability",
+      "position": 0,
+      "context_index": 4
+    },
+    {
+      "operation": "vulnerability",
+      "position": 1,
+      "context_index": 8
+    },
+    {
+      "operation": "infrastructure",
+      "position": 2,
+      "context_index": 14
+    },
+    {
+      "operation": "secrets",
+      "position": 16,
+      "context_index": 20
+    },
+    {
+      "operation": "model",
+      "position": 16,
+      "context_index": 32
+    },
+    {
+      "operation": "model",
+      "position": 3,
+      "context_index": 36
+    },
+    {
+      "operation": "secrets",
+      "position": 1,
+      "context_index": 38
+    },
+    {
+      "operation": "infrastructure",
+      "position": 13,
+      "context_index": 46
+    },
+    {
+      "operation": "containment",
+      "position": 6,
+      "context_index": 54
+    },
+    {
+      "operation": "isolation",
+      "position": 14,
+      "context_index": 59
+    },
+    {
+      "operation": "data",
+      "position": 9,
+      "context_index": 62
+    },
+    {
+      "operation": "forensic",
+      "position": 10,
+      "context_index": 66
+    },
+    {
+      "operation": "application",
+      "position": 13,
+      "context_index": 74
+    },
+    {
+      "operation": "data",
+      "position": 14,
+      "context_index": 81
+    },
+    {
+      "operation": "telemetry",
+      "position": 12,
+      "context_index": 87
+    },
+    {
+      "operation": "secrets",
+      "position": 7,
+      "context_index": 95
+    },
+    {
+      "operation": "secrets",
+      "position": 15,
+      "context_index": 100
+    }
+  ],
+  "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+}

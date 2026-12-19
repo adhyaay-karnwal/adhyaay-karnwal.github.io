@@ -624,11 +624,46 @@
     },
     {
       "id": "qwen15-x20-paired-control-fourth-marginal-position-iteration",
-      "title": "Paired-control fourth x20 marginal-position iteration",
-      "status": "in_progress",
+      "title": "Paired-control fourth x20 marginal-position few-for-many iteration",
+      "status": "fresh_certified_positive",
       "model": "Qwen2.5-1.5B",
-      "environment": "externally scheduled twenty-operation sparse modular execution microcosm",
-      "headline_metrics": null,
+      "environment": "controlled twenty-operation text transformation microcosm with external deterministic scheduling",
+      "headline_metrics": {
+        "selected_repair_epoch": 10,
+        "validation_joint_correct": 92,
+        "validation_joint_total": 104,
+        "validation_joint_exactness": 0.8846153846153846,
+        "paired_validation_control_joint_exactness": "81.7%",
+        "paired_validation_candidate_joint_exactness": "88.5%",
+        "paired_validation_improvement": 0.0673076923076923,
+        "paired_validation_improvement_points": 6.7,
+        "paired_validation_mcnemar_exact_two_sided_p": 0.015625,
+        "paired_validation_gate_passed": true,
+        "confirmation_split_consumed": true,
+        "confirmation_joint_exactness": 0.8846153846153846,
+        "paired_confirmation_control_joint_exactness": "82.7%",
+        "paired_confirmation_candidate_joint_exactness": "88.5%",
+        "paired_confirmation_improvement": 0.057692307692307696,
+        "paired_confirmation_improvement_points": 5.8,
+        "mcnemar_exact_two_sided_p": 0.03125,
+        "paired_confirmation_discordance": "6/0 candidate-only/control-only",
+        "confirmation_candidate_mean_write_exactness": "99.4%",
+        "confirmation_candidate_independent_mean_exactness": "99.9%",
+        "confirmation_candidate_worst_capability_effect_nats": "+0.0040 nats",
+        "confirmation_independence_product": "89.0%",
+        "targeted_joint_error_reduction_count": 6,
+        "untargeted_joint_exactness_delta_max_abs": 0.0,
+        "confirmation_residual_position_boundary_error_rate": "0.4%",
+        "confirmation_residual_position_middle_error_rate": "0.8%",
+        "shifted_robustness_consumed": true,
+        "shifted_robustness_certificates": "2/2",
+        "paired_control_fourth_marginal_position_iteration_certified": true,
+        "shifted_index20_joint_exactness": "90/104 = 86.5%",
+        "shifted_index21_joint_exactness": "95/104 = 91.3%",
+        "shifted_mean_write_exactness": "99.4%",
+        "shifted_independent_mean_exactness": "99.8%",
+        "shifted_worst_capability_effect_nats": "+0.0044 nats"
+      },
       "evidence": [
         {
           "role": "pre_registration",
@@ -639,8 +674,84 @@
           "path": "results/lm_qwen15_x20_marginalpos4_target_selection_diagnostic.json"
         },
         {
-          "role": "split_overlap_audit",
+          "role": "single_query_split_overlap_audit",
           "path": "results/lm_qwen15_x20_marginalpos4_split_overlap_audit.json"
+        },
+        {
+          "role": "epoch_selection",
+          "path": "results/lm_qwen15_x20_marginalpos4_epoch_selection.json"
+        },
+        {
+          "role": "write_update_provenance",
+          "path": "results/lm_qwen15_x20_marginalpos4_write_update_provenance.json"
+        },
+        {
+          "role": "paired_validation_control",
+          "path": "results/lm_qwen15_x20_marginalpos4_validation_control_epoch8_seed200_offset25000.json"
+        },
+        {
+          "role": "paired_validation_candidate",
+          "path": "results/lm_qwen15_x20_marginalpos4_validation_candidate_epoch10_seed200_offset25000.json"
+        },
+        {
+          "role": "paired_validation_comparison",
+          "path": "results/lm_qwen15_x20_marginalpos4_validation_paired_comparison.json"
+        },
+        {
+          "role": "paired_confirmation_control",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json"
+        },
+        {
+          "role": "fresh_confirmation",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json"
+        },
+        {
+          "role": "paired_confirmation_comparison",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_paired_comparison.json"
+        },
+        {
+          "role": "validation_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos4_validation_error_structure_analysis.json"
+        },
+        {
+          "role": "validation_target_mechanism",
+          "path": "results/lm_qwen15_x20_marginalpos4_validation_target_mechanism_analysis.json"
+        },
+        {
+          "role": "confirmation_control_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_control_error_structure_analysis.json"
+        },
+        {
+          "role": "confirmation_error_structure",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_error_structure_analysis.json"
+        },
+        {
+          "role": "confirmation_target_mechanism",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_target_mechanism_analysis.json"
+        },
+        {
+          "role": "confirmation_position_error_analysis",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_position_error_analysis.json"
+        },
+        {
+          "role": "confirmation_control_position_error_analysis",
+          "path": "results/lm_qwen15_x20_marginalpos4_confirmation_control_position_error_analysis.json"
+        },
+        {
+          "role": "shifted_robustness",
+          "path": "results/lm_qwen15_x20_marginalpos4_robustness_seed1700.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_qwen15_x20_marginalpos4_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_qwen15_x20_marginalpos4.png"
+        },
+        {
+          "role": "plot_data",
+          "path": "results/lm_qwen15_x20_marginalpos4_plot.json"
         },
         {
           "role": "robustness_corpus_extension",
@@ -651,11 +762,12 @@
           "path": "results/lm_qwen15_x20_semantic_locality_audit.json"
         }
       ],
-      "scope": "Conditionally queued few-for-many repair of network/recovery/model/secrets, selected as the largest sole-error marginal-rescue writes on the already-consumed marginalpos3 paired-validation split. It starts only if marginalpos3 establishes confirmation certificate pass plus McNemar-significant causal improvement.",
+      "scope": "Paired-control continuation targeted only at network, recovery, model, and secrets writes, with the unchanged marginalpos3 epoch8 artifact evaluated on identical validation and confirmation contexts.",
       "limitations": [
-        "pre-measurement implementation amendment records source-provenance/analysis-script hash updates before training; no experimental factor, target, epoch, gate, seed, or split changed",
-        "the source-state activation condition is explicit; a marginalpos3 causal negative blocks automatic execution",
-        "validation offset25000, confirmation seed1700, and shifted capability indexes20/21 remain untouched unless their gates activate",
+        "target selection was validation-adaptive on consumed residual-error rows and is disclosed",
+        "the causal comparison is against the unchanged marginalpos3 epoch8 predecessor on identical fresh contexts, not a random-write or all-write repair control under matched compute",
+        "because sparse execution activates exactly one write per operation and non-target writes are bitwise unchanged, non-target behavioral invariance is structural rather than independent evidence of dense interference-free composition",
+        "controlled small-model microcosm design, not dense composition, learned routing, or real-world cyber capability",
         "index20/21 capability probes use same-source source-line-disjoint phase-12 windows rather than independent corpora",
         "post-hoc semantic-locality audit: exact full logical contexts and exact printed orders are disjoint, but almost all label-relevant per-operation local sections recur in original flat-write/repair training (up to 99.3% of evaluated keys); x20 rows are fresh recombined joint behavioral contexts over largely trained local operation sections, not strict local-attribute holdouts"
       ]

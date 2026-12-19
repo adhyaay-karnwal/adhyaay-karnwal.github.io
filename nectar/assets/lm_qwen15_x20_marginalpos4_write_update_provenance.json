@@ -1,0 +1,146 @@
+{
+  "code_revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+  "code_provenance": {
+    "revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+    "source_tree_clean": false,
+    "source_status": [
+      "?? experiments/audit_qwen15_x20_write_allocation_controls_split_overlap.py",
+      "?? experiments/plot_qwen15_x20_write_allocation_controls.py",
+      "?? experiments/select_qwen15_x20_write_allocation_random_epoch.py",
+      "?? experiments/synthesize_qwen15_x20_write_allocation_controls.py",
+      "?? scripts/run_qwen15_x20_write_allocation_controls_fp16.sh",
+      "?? scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh"
+    ],
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "before": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+  "after": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos4_state_seed200_epochs10.pt",
+  "adapters": {
+    "patch_000": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_001": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_002": {
+      "keys": 280,
+      "bitwise_unchanged": false,
+      "max_abs_diff": 0.0056234365329146385,
+      "rms_diff": 0.0010145675804070068
+    },
+    "patch_003": {
+      "keys": 280,
+      "bitwise_unchanged": false,
+      "max_abs_diff": 0.006629439070820808,
+      "rms_diff": 0.0011607987357448377
+    },
+    "patch_004": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_005": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_006": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_007": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_008": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_009": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_010": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_011": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_012": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_013": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_014": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_015": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_016": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_017": {
+      "keys": 280,
+      "bitwise_unchanged": false,
+      "max_abs_diff": 0.0062950896099209785,
+      "rms_diff": 0.0011833372829236682
+    },
+    "patch_018": {
+      "keys": 280,
+      "bitwise_unchanged": true,
+      "max_abs_diff": 0.0,
+      "rms_diff": 0.0
+    },
+    "patch_019": {
+      "keys": 280,
+      "bitwise_unchanged": false,
+      "max_abs_diff": 0.006865210831165314,
+      "rms_diff": 0.0011254077807778997
+    }
+  },
+  "changed_adapters": [
+    "patch_002",
+    "patch_003",
+    "patch_017",
+    "patch_019"
+  ]
+}

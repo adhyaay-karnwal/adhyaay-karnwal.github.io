@@ -1,0 +1,3846 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position few-for-many iteration",
+  "pre_registration": {
+    "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position continuation",
+    "pre_registered_at_utc": "2026-12-19T15:43:27.459680+00:00",
+    "timing": "before any marginalpos4 training, validation, confirmation, robustness, or behavioral measurement; target selection uses only the already-consumed marginalpos3 paired-validation split",
+    "activation_condition": {
+      "start_after": "artifacts/logs/qwen15-x20-marginalpos3-complete",
+      "required_marginalpos3_outcome": "candidate confirmation certificate passed plus positive paired McNemar-significant causal improvement",
+      "if_condition_fails": "do not start marginalpos4 automatically; reassess the source-state causal validity and target selection instead",
+      "also_start_after": "artifacts/logs/network-target-validation-error-breakdown-complete",
+      "queue_position": "after the short consumed-validation network target diagnostic and before the long cap64 network-allocation experiment, preventing GPU queue collisions"
+    },
+    "source_state": {
+      "path": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+      "sha256": "4f524b9d08dfcb6119a4248753d1713196cbbefe0595d41848f6afedab02859a",
+      "rationale": "marginalpos3 epoch8 is the selected candidate whose validation repair left exactly network/secrets/model/recovery as the largest sole-error marginal-rescue targets"
+    },
+    "target_selection_evidence": {
+      "path": "results/lm_qwen15_x20_marginalpos4_target_selection_diagnostic.json",
+      "sha256": "b125c2f22700b28407710cbc6aceece04de77973f3f842ca1b3a640560ca5130",
+      "input_analysis": "results/lm_qwen15_x20_marginalpos3_validation_error_structure_analysis.json",
+      "selection_basis": "sole_error_marginal_rescue on consumed validation only; no seed1700 confirmation evidence inspected"
+    },
+    "patch_indices": [
+      2,
+      3,
+      17,
+      19
+    ],
+    "target_operations": [
+      "network",
+      "recovery",
+      "model",
+      "secrets"
+    ],
+    "candidate_epochs": [
+      9,
+      10
+    ],
+    "epoch_selection": "maximize target exactness product, then target mean/min exactness among otherwise eligible epoch9/10 candidates, using the same independent-retention and worst-domain eligibility discipline as marginalpos3",
+    "training_recipe": {
+      "seed": 200,
+      "operation_scale": "x20",
+      "torch_dtype": "float16",
+      "randomize_order": true,
+      "preserve_printed_order": true,
+      "independent_section_order": true,
+      "variable_subset_training": true,
+      "subset_sizes": [
+        1,
+        2,
+        5,
+        8,
+        10,
+        15,
+        20
+      ],
+      "subset_train_examples_per_context": 8,
+      "subsets_per_size": 8,
+      "joint_train_examples": 160,
+      "query_train_examples_per_write": 240,
+      "full_context_train_examples_per_write": 120,
+      "independent_train_examples": 40,
+      "independent_loss_weight": 3.0,
+      "repair_epochs_per_candidate": 1,
+      "learning_rate": 5e-05,
+      "batch_size": 2,
+      "eval_batch_size": 4,
+      "eval_examples": 52,
+      "domain_eval_examples": 8,
+      "replay_count": 8
+    },
+    "paired_validation": {
+      "seed": 200,
+      "eval_offset": 25000,
+      "eval_examples": 104,
+      "control_state": "source epoch8",
+      "candidate_joint_threshold": 0.7,
+      "gate": "candidate sparse-interface certificate passes and paired candidate-minus-control joint exactness is at least +0.05 on identical contexts",
+      "split_consumption": "offset25000 is consumed only for paired validation regardless of outcome"
+    },
+    "confirmation": {
+      "seed": 1700,
+      "eval_offset": 30000,
+      "eval_examples": 104,
+      "control_state": "source epoch8",
+      "candidate_joint_threshold": 0.7,
+      "activation_gate": "consume only if paired validation gate passes",
+      "causal_gate": "candidate sparse-interface certificate passes, paired candidate-minus-control joint exactness is positive, and exact two-sided McNemar p<0.05"
+    },
+    "robustness": {
+      "domain_index_offset": 20,
+      "shifted_domain_indexes": [
+        20,
+        21
+      ],
+      "eval_offsets": [
+        60000,
+        70000
+      ],
+      "eval_examples": 104,
+      "activation_gate": "consume only if both confirmation certificate and causal gates pass",
+      "final_certified_positive_requires": "both shifted rows pass the same full sparse-interface certificate gates",
+      "corpus_extension_preregistration": "results/lm_shifted_robustness_phase20_corpus_extension_preregistration.json",
+      "corpus_extension_scope_boundary": "phase-12 probes are same-source source-line-disjoint capability probes, not independent corpora; disclose this limitation",
+      "corpus_extension_preregistration_sha256": "9ed4f72ec2af2db2e38d9d774ea301c2662858164cdf66af764a383300723721",
+      "capability_evidence_separation_audit": "results/lm_shifted_robustness_phase20_evidence_separation_audit.json",
+      "capability_evidence_separation_audit_sha256": "6a0f59b2d223e44aef9c56721d802aeb908a826d4b83d959089f85b6f8e29b71",
+      "capability_evidence_separation_all_disjoint": true
+    },
+    "evidence_separation": {
+      "split_overlap_audit": "results/lm_qwen15_x20_marginalpos4_split_overlap_audit.json",
+      "split_overlap_audit_sha256": "4a27937f02c8ef7de70276c9682f15beee8a35d7ba4de864d539b5e0d3eec9da",
+      "audit_requires_all_exact_prompt_overlaps_zero": true,
+      "actual_observed_all_disjoint": true
+    },
+    "immutable_outcome_rules": [
+      "if epoch selection finds no eligible candidate, publish validation-selection negative and do not consume offset25000/seed1700/indexes20/21",
+      "if paired validation gate fails, publish paired-validation negative and do not consume seed1700/indexes20/21",
+      "if confirmation certificate or causal gate fails, publish confirmation/causal negative and do not consume indexes20/21",
+      "if robustness is gated in, final certified-positive requires both shifted rows to pass; otherwise publish robustness-partial or negative honestly",
+      "target operations, candidate epochs, seeds, thresholds, and gates may not be altered after inspecting marginalpos4 validation or confirmation outcomes"
+    ],
+    "supporting_artifacts_sha256": {
+      "experiments/select_qwen15_x20_marginalpos4_epoch.py": "8ae2219cf3ebc949dbd4a1b30a2f660a9e55bc40aaa6c99e9c04632f1b05d028",
+      "experiments/audit_qwen15_x20_marginalpos4_split_overlap.py": "52da0c4fb3e193a78e8589ab2ce0135448e3f6219bcecb6798e80a5702f49415",
+      "experiments/certify_qwen_x10_sparse_jointcontext.py": "be71de757cf51c3d7a40f01ace80cab75f6ba0d95758036603de77dd1874b203",
+      "experiments/synthesize_qwen15_x20_marginalpos4.py": "0974b21d1a80ef9d3f4b667141f0d30fddcc5d9fb4070d8cc5d1cb6ceba6aa8a",
+      "experiments/plot_qwen15_x20_marginalpos4.py": "0ccaab341c8813265e58a6609fa21c3b3840bc94f5e3667e04d08e5cbd208758"
+    },
+    "pre_measurement_amendments": [
+      {
+        "amended_at_utc": "2026-12-19T15:46:55.345845+00:00",
+        "amendment": "queue sequencing clarified before any marginalpos4 measurement: wait for the short network target-error diagnostic after marginalpos3, then run marginalpos4 before cap64 so concurrent GPU pipelines cannot collide",
+        "effective_before_any_behavioral_measurement": true
+      },
+      {
+        "amended_at_utc": "2026-12-19T16:52:52.647746+00:00",
+        "amendment": "supporting analysis scripts updated before any marginalpos4 training or behavioral measurement to record git source provenance in future artifacts and to analyze validation and confirmation mechanism/position structure separately; no experiment factors, target writes, epochs, gates, seeds, or split resources changed",
+        "changed_supporting_artifact_hashes": {
+          "experiments/select_qwen15_x20_marginalpos4_epoch.py": {
+            "old_sha256": "594fbaf9e4054764e84f7ef029ee580967908380fc758f5031323e2e0dade590",
+            "new_sha256": "8ae2219cf3ebc949dbd4a1b30a2f660a9e55bc40aaa6c99e9c04632f1b05d028"
+          },
+          "experiments/certify_qwen_x10_sparse_jointcontext.py": {
+            "old_sha256": "7024d826fdf6fb080538bec83de061bb523f42f5ec378813408387970af8fdd0",
+            "new_sha256": "be71de757cf51c3d7a40f01ace80cab75f6ba0d95758036603de77dd1874b203"
+          },
+          "experiments/synthesize_qwen15_x20_marginalpos4.py": {
+            "old_sha256": "315847ca9e9fc40c2cc3731ae12cae4d52318d5113eca3251f1299f4f62464f9",
+            "new_sha256": "0974b21d1a80ef9d3f4b667141f0d30fddcc5d9fb4070d8cc5d1cb6ceba6aa8a"
+          }
+        },
+        "effective_before_any_behavioral_measurement": true
+      }
+    ]
+  },
+  "repair_epoch_selection": {
+    "code_revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+    "code_provenance": {
+      "revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+      "source_tree_clean": false,
+      "source_status": [
+        "?? experiments/audit_qwen15_x20_write_allocation_controls_split_overlap.py",
+        "?? experiments/plot_qwen15_x20_write_allocation_controls.py",
+        "?? experiments/select_qwen15_x20_write_allocation_random_epoch.py",
+        "?? experiments/synthesize_qwen15_x20_write_allocation_controls.py",
+        "?? scripts/run_qwen15_x20_write_allocation_controls_fp16.sh",
+        "?? scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh"
+      ],
+      "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position continuation validation selection",
+    "pre_registration": "results/lm_qwen15_x20_marginalpos4_preregistration.json",
+    "selection_rule": "among epoch9/10 candidates with target independent retention within 0.05 of the established reference and worst validation capability effect at least -0.1, maximize target-write exactness product, then mean target exactness, then minimum target exactness; source epoch8 is the control and is ineligible as a new candidate",
+    "selection_scope": "target-write rows only; non-target writes are frozen and sparse execution isolates one write at a time, so inherited non-target rows are constant across candidates and are not needed for controlled candidate ranking",
+    "reference_independent_mean": 0.9942307692307691,
+    "reference_independent_min": 0.9615384615384616,
+    "target_operations": [
+      "network",
+      "recovery",
+      "model",
+      "secrets"
+    ],
+    "epochs": [
+      {
+        "repair_epochs": 9,
+        "target_exactness_product": 0.9807692307692307,
+        "target_mean_exact": 0.9951923076923077,
+        "target_min_exact": 0.9807692307692307,
+        "target_mean_independent": 0.9951923076923077,
+        "target_min_independent": 0.9807692307692307,
+        "target_worst_domain": 0.00803685188293457,
+        "target_exactness": {
+          "network": 1.0,
+          "recovery": 1.0,
+          "model": 1.0,
+          "secrets": 0.9807692307692307
+        },
+        "validation_selection_eligible": true
+      },
+      {
+        "repair_epochs": 10,
+        "target_exactness_product": 1.0,
+        "target_mean_exact": 1.0,
+        "target_min_exact": 1.0,
+        "target_mean_independent": 1.0,
+        "target_min_independent": 1.0,
+        "target_worst_domain": 0.02176690101623535,
+        "target_exactness": {
+          "network": 1.0,
+          "recovery": 1.0,
+          "model": 1.0,
+          "secrets": 1.0
+        },
+        "validation_selection_eligible": true
+      }
+    ],
+    "selected": {
+      "repair_epochs": 10,
+      "target_exactness_product": 1.0,
+      "target_mean_exact": 1.0,
+      "target_min_exact": 1.0,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.02176690101623535,
+      "target_exactness": {
+        "network": 1.0,
+        "recovery": 1.0,
+        "model": 1.0,
+        "secrets": 1.0
+      },
+      "validation_selection_eligible": true
+    },
+    "validation_candidate_selected": true
+  },
+  "selected_repair_epoch": 10,
+  "write_update_provenance": {
+    "code_revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+    "code_provenance": {
+      "revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+      "source_tree_clean": false,
+      "source_status": [
+        "?? experiments/audit_qwen15_x20_write_allocation_controls_split_overlap.py",
+        "?? experiments/plot_qwen15_x20_write_allocation_controls.py",
+        "?? experiments/select_qwen15_x20_write_allocation_random_epoch.py",
+        "?? experiments/synthesize_qwen15_x20_write_allocation_controls.py",
+        "?? scripts/run_qwen15_x20_write_allocation_controls_fp16.sh",
+        "?? scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh"
+      ],
+      "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "before": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "after": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos4_state_seed200_epochs10.pt",
+    "adapters": {
+      "patch_000": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_001": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_002": {
+        "keys": 280,
+        "bitwise_unchanged": false,
+        "max_abs_diff": 0.0056234365329146385,
+        "rms_diff": 0.0010145675804070068
+      },
+      "patch_003": {
+        "keys": 280,
+        "bitwise_unchanged": false,
+        "max_abs_diff": 0.006629439070820808,
+        "rms_diff": 0.0011607987357448377
+      },
+      "patch_004": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_005": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_006": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_007": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_008": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_009": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_010": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_011": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_012": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_013": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_014": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_015": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_016": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_017": {
+        "keys": 280,
+        "bitwise_unchanged": false,
+        "max_abs_diff": 0.0062950896099209785,
+        "rms_diff": 0.0011833372829236682
+      },
+      "patch_018": {
+        "keys": 280,
+        "bitwise_unchanged": true,
+        "max_abs_diff": 0.0,
+        "rms_diff": 0.0
+      },
+      "patch_019": {
+        "keys": 280,
+        "bitwise_unchanged": false,
+        "max_abs_diff": 0.006865210831165314,
+        "rms_diff": 0.0011254077807778997
+      }
+    },
+    "changed_adapters": [
+      "patch_002",
+      "patch_003",
+      "patch_017",
+      "patch_019"
+    ]
+  },
+  "paired_validation_control_epoch8": {
+    "joint_successes": [
+      85
+    ],
+    "joint_totals": [
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.7322037581041858,
+        0.8798057670056043
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.8173076923076923
+    ],
+    "operation_independence_product": [
+      0.8226322986776989
+    ],
+    "joint_minus_independence_product": [
+      -0.005324606370006646
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.01320020346052659
+    ],
+    "pairwise_correlation_count": [
+      36
+    ],
+    "correct_count_distribution": [
+      {
+        "18": 1,
+        "19": 18,
+        "20": 85
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.8173076923076923,
+    "min_joint_exact_accuracy": 0.8173076923076923,
+    "mean_operation_exact_accuracy": 0.9903846153846153,
+    "min_operation_exact_accuracy": 0.9519230769230769,
+    "mean_independent_exact_accuracy": 0.9995192307692309,
+    "min_independent_exact_accuracy": 0.9903846153846154,
+    "worst_domain_effect": 0.00032175498058828467,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "paired_validation_candidate": {
+    "joint_successes": [
+      92
+    ],
+    "joint_totals": [
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.8090795037039419,
+        0.9327502237018642
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.8846153846153846
+    ],
+    "operation_independence_product": [
+      0.8896786809844025
+    ],
+    "joint_minus_independence_product": [
+      -0.005063296369017922
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.017812739744761278
+    ],
+    "pairwise_correlation_count": [
+      15
+    ],
+    "correct_count_distribution": [
+      {
+        "19": 12,
+        "20": 92
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.8846153846153846,
+    "min_joint_exact_accuracy": 0.8846153846153846,
+    "mean_operation_exact_accuracy": 0.9942307692307691,
+    "min_operation_exact_accuracy": 0.9615384615384616,
+    "mean_independent_exact_accuracy": 1.0,
+    "min_independent_exact_accuracy": 1.0,
+    "worst_domain_effect": 0.0035905098850150807,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "paired_validation_comparison": {
+    "experiment": "paired x20 sparse-interface joint-correctness comparison",
+    "code_revision": "b260362a2a89cc4564c617ef7cc2319b4639ea55",
+    "code_provenance": {
+      "revision": "b260362a2a89cc4564c617ef7cc2319b4639ea55",
+      "source_tree_clean": true,
+      "source_status": [],
+      "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline_certificate": "results/lm_qwen15_x20_marginalpos4_validation_control_epoch8_seed200_offset25000.json",
+    "candidate_certificate": "results/lm_qwen15_x20_marginalpos4_validation_candidate_epoch10_seed200_offset25000.json",
+    "baseline_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "candidate_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos4_state_seed200_epochs10.pt",
+    "eval_seed": 25200,
+    "comparison": {
+      "contexts": 104,
+      "baseline_joint_correct": 85,
+      "candidate_joint_correct": 92,
+      "baseline_joint_exactness": 0.8173076923076923,
+      "candidate_joint_exactness": 0.8846153846153846,
+      "candidate_minus_baseline": 0.0673076923076923,
+      "both_correct": 85,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 7,
+      "neither_correct": 12,
+      "discordant_pairs": 7,
+      "mcnemar_exact_two_sided_p": 0.015625,
+      "paired_bootstrap95_difference": [
+        0.028846153846153744,
+        0.11538461538461542
+      ]
+    },
+    "interpretation": "Contexts are paired because both artifacts are evaluated with the same generated behavioral seed, split, count, and ordering. The exact McNemar test conditions on discordant joint-correct outcomes."
+  },
+  "paired_validation_certificate_passed": true,
+  "paired_validation_gate_passed": true,
+  "confirmation_split_consumed": true,
+  "paired_confirmation_control_epoch8": {
+    "joint_successes": [
+      86
+    ],
+    "joint_totals": [
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.7429326899825908,
+        0.8876225783123446
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.8269230769230769
+    ],
+    "operation_independence_product": [
+      0.8394900594678162
+    ],
+    "joint_minus_independence_product": [
+      -0.012566982544739314
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.014767622785187425
+    ],
+    "pairwise_correlation_count": [
+      55
+    ],
+    "correct_count_distribution": [
+      {
+        "19": 18,
+        "20": 86
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.8269230769230769,
+    "min_joint_exact_accuracy": 0.8269230769230769,
+    "mean_operation_exact_accuracy": 0.9913461538461539,
+    "min_operation_exact_accuracy": 0.9615384615384616,
+    "mean_independent_exact_accuracy": 0.9990384615384615,
+    "min_independent_exact_accuracy": 0.9903846153846154,
+    "worst_domain_effect": 0.0010675521861758241,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "paired_confirmation_candidate": {
+    "joint_successes": [
+      92
+    ],
+    "joint_totals": [
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.8090795037039419,
+        0.9327502237018642
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.8846153846153846
+    ],
+    "operation_independence_product": [
+      0.8901886748239117
+    ],
+    "joint_minus_independence_product": [
+      -0.0055732902085271485
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.012318617338078581
+    ],
+    "pairwise_correlation_count": [
+      36
+    ],
+    "correct_count_distribution": [
+      {
+        "19": 12,
+        "20": 92
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.8846153846153846,
+    "min_joint_exact_accuracy": 0.8846153846153846,
+    "mean_operation_exact_accuracy": 0.9942307692307691,
+    "min_operation_exact_accuracy": 0.9711538461538461,
+    "mean_independent_exact_accuracy": 0.9990384615384615,
+    "min_independent_exact_accuracy": 0.9903846153846154,
+    "worst_domain_effect": 0.003961348729791592,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "paired_confirmation_comparison": {
+    "experiment": "paired x20 sparse-interface joint-correctness comparison",
+    "code_revision": "c960b6817aedf0003ba61c81de30f585b9db410e",
+    "code_provenance": {
+      "revision": "c960b6817aedf0003ba61c81de30f585b9db410e",
+      "source_tree_clean": true,
+      "source_status": [],
+      "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline_certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+    "candidate_certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "baseline_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "candidate_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos4_state_seed200_epochs10.pt",
+    "eval_seed": 31700,
+    "comparison": {
+      "contexts": 104,
+      "baseline_joint_correct": 86,
+      "candidate_joint_correct": 92,
+      "baseline_joint_exactness": 0.8269230769230769,
+      "candidate_joint_exactness": 0.8846153846153846,
+      "candidate_minus_baseline": 0.057692307692307696,
+      "both_correct": 86,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 6,
+      "neither_correct": 12,
+      "discordant_pairs": 6,
+      "mcnemar_exact_two_sided_p": 0.03125,
+      "paired_bootstrap95_difference": [
+        0.019230769230769162,
+        0.10576923076923073
+      ]
+    },
+    "interpretation": "Contexts are paired because both artifacts are evaluated with the same generated behavioral seed, split, count, and ordering. The exact McNemar test conditions on discordant joint-correct outcomes."
+  },
+  "paired_confirmation_certificate_passed": true,
+  "paired_causal_improvement_passed": true,
+  "shifted_robustness_consumed": true,
+  "shifted_robustness_seed1700_domain_indexes20_21": {
+    "joint_successes": [
+      90,
+      95
+    ],
+    "joint_totals": [
+      104,
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.786649411801308,
+        0.9180888292342079
+      ],
+      [
+        0.8436629055250897,
+        0.9538040514361519
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.8653846153846154,
+      0.9134615384615384
+    ],
+    "operation_independence_product": [
+      0.8632525815492222,
+      0.9166299225909588
+    ],
+    "joint_minus_independence_product": [
+      0.0021320338353931767,
+      -0.003168384129420332
+    ],
+    "mean_pairwise_correctness_correlation": [
+      0.007178409336508095,
+      -0.01073089580911614
+    ],
+    "pairwise_correlation_count": [
+      15,
+      28
+    ],
+    "correct_count_distribution": [
+      {
+        "18": 1,
+        "19": 13,
+        "20": 90
+      },
+      {
+        "19": 9,
+        "20": 95
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.8894230769230769,
+    "min_joint_exact_accuracy": 0.8653846153846154,
+    "mean_operation_exact_accuracy": 0.9942307692307691,
+    "min_operation_exact_accuracy": 0.9423076923076923,
+    "mean_independent_exact_accuracy": 0.998076923076923,
+    "min_independent_exact_accuracy": 0.9711538461538461,
+    "worst_domain_effect": 0.0043903529203119795,
+    "certificates_passed": 2,
+    "certificates_total": 2
+  },
+  "shifted_robustness_passed": true,
+  "paired_control_fourth_marginal_position_iteration_certified": true,
+  "validation_control_error_structure": {
+    "experiment": "x20 marginal-position error-structure analysis",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_validation_control_epoch8_seed200_offset25000.json",
+    "contexts": 104,
+    "observed_joint_correct": 85,
+    "observed_joint_exactness": 0.8173076923076923,
+    "product_of_marginals": 0.8226322986776989,
+    "mean_pairwise_correctness_correlation": -0.0132002034605266,
+    "operation_exactness": {
+      "isolation": 1.0,
+      "credential": 0.9903846153846154,
+      "network": 0.9807692307692307,
+      "recovery": 0.9903846153846154,
+      "telemetry": 1.0,
+      "containment": 1.0,
+      "identity": 1.0,
+      "vulnerability": 0.9711538461538461,
+      "data": 0.9807692307692307,
+      "deception": 1.0,
+      "application": 0.9903846153846154,
+      "endpoint": 0.9903846153846154,
+      "email": 1.0,
+      "supplychain": 1.0,
+      "insider": 1.0,
+      "forensic": 1.0,
+      "infrastructure": 0.9615384615384616,
+      "model": 0.9519230769230769,
+      "availability": 1.0,
+      "secrets": 1.0
+    },
+    "target_operations": [
+      "model",
+      "network",
+      "recovery",
+      "secrets"
+    ],
+    "contexts_failing_solely_because_of_target_set": 7,
+    "counterfactual_target_perfect_joint_correct": 92,
+    "counterfactual_target_perfect_joint_exactness": 0.8846153846153846,
+    "target_nontarget_error_pattern_counts": {
+      "target0_nontarget0": 85,
+      "target0_nontarget1": 11,
+      "target1_nontarget0": 7,
+      "target1_nontarget1": 1
+    },
+    "per_operation_marginal_rescue": {
+      "isolation": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "credential": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "network": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "recovery": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "telemetry": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "containment": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "identity": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "vulnerability": {
+        "errors": 3,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "data": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "deception": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "application": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "endpoint": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "email": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "supplychain": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "insider": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "forensic": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "infrastructure": {
+        "errors": 4,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 0.75
+      },
+      "model": {
+        "errors": 5,
+        "contexts_where_operation_is_the_only_error": 4,
+        "sole_error_fraction_of_operation_errors": 0.8
+      },
+      "availability": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "secrets": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      }
+    },
+    "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+  },
+  "validation_error_structure": {
+    "experiment": "x20 marginal-position error-structure analysis",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_validation_candidate_epoch10_seed200_offset25000.json",
+    "contexts": 104,
+    "observed_joint_correct": 92,
+    "observed_joint_exactness": 0.8846153846153846,
+    "product_of_marginals": 0.8896786809844025,
+    "mean_pairwise_correctness_correlation": -0.017812739744761316,
+    "operation_exactness": {
+      "isolation": 1.0,
+      "credential": 0.9903846153846154,
+      "network": 1.0,
+      "recovery": 1.0,
+      "telemetry": 1.0,
+      "containment": 1.0,
+      "identity": 1.0,
+      "vulnerability": 0.9711538461538461,
+      "data": 0.9807692307692307,
+      "deception": 1.0,
+      "application": 0.9903846153846154,
+      "endpoint": 0.9903846153846154,
+      "email": 1.0,
+      "supplychain": 1.0,
+      "insider": 1.0,
+      "forensic": 1.0,
+      "infrastructure": 0.9615384615384616,
+      "model": 1.0,
+      "availability": 1.0,
+      "secrets": 1.0
+    },
+    "target_operations": [
+      "model",
+      "network",
+      "recovery",
+      "secrets"
+    ],
+    "contexts_failing_solely_because_of_target_set": 0,
+    "counterfactual_target_perfect_joint_correct": 92,
+    "counterfactual_target_perfect_joint_exactness": 0.8846153846153846,
+    "target_nontarget_error_pattern_counts": {
+      "target0_nontarget0": 92,
+      "target0_nontarget1": 12
+    },
+    "per_operation_marginal_rescue": {
+      "isolation": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "credential": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "network": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "recovery": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "telemetry": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "containment": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "identity": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "vulnerability": {
+        "errors": 3,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "data": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "deception": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "application": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "endpoint": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "email": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "supplychain": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "insider": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "forensic": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "infrastructure": {
+        "errors": 4,
+        "contexts_where_operation_is_the_only_error": 4,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "model": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "availability": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "secrets": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      }
+    },
+    "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+  },
+  "confirmation_control_error_structure": {
+    "experiment": "x20 marginal-position error-structure analysis",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+    "contexts": 104,
+    "observed_joint_correct": 86,
+    "observed_joint_exactness": 0.8269230769230769,
+    "product_of_marginals": 0.8394900594678162,
+    "mean_pairwise_correctness_correlation": -0.01476762278518744,
+    "operation_exactness": {
+      "isolation": 0.9903846153846154,
+      "credential": 1.0,
+      "network": 1.0,
+      "recovery": 1.0,
+      "telemetry": 0.9903846153846154,
+      "containment": 0.9903846153846154,
+      "identity": 1.0,
+      "vulnerability": 0.9903846153846154,
+      "data": 0.9711538461538461,
+      "deception": 1.0,
+      "application": 0.9903846153846154,
+      "endpoint": 1.0,
+      "email": 1.0,
+      "supplychain": 1.0,
+      "insider": 1.0,
+      "forensic": 0.9903846153846154,
+      "infrastructure": 0.9807692307692307,
+      "model": 0.9807692307692307,
+      "availability": 0.9903846153846154,
+      "secrets": 0.9615384615384616
+    },
+    "target_operations": [
+      "model",
+      "network",
+      "recovery",
+      "secrets"
+    ],
+    "contexts_failing_solely_because_of_target_set": 6,
+    "counterfactual_target_perfect_joint_correct": 92,
+    "counterfactual_target_perfect_joint_exactness": 0.8846153846153846,
+    "target_nontarget_error_pattern_counts": {
+      "target0_nontarget0": 86,
+      "target0_nontarget1": 12,
+      "target1_nontarget0": 6
+    },
+    "per_operation_marginal_rescue": {
+      "isolation": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "credential": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "network": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "recovery": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "telemetry": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "containment": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "identity": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "vulnerability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "data": {
+        "errors": 3,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "deception": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "application": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "endpoint": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "email": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "supplychain": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "insider": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "forensic": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "infrastructure": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "model": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "availability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "secrets": {
+        "errors": 4,
+        "contexts_where_operation_is_the_only_error": 4,
+        "sole_error_fraction_of_operation_errors": 1.0
+      }
+    },
+    "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+  },
+  "confirmation_error_structure": {
+    "experiment": "x20 marginal-position error-structure analysis",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "contexts": 104,
+    "observed_joint_correct": 92,
+    "observed_joint_exactness": 0.8846153846153846,
+    "product_of_marginals": 0.8901886748239117,
+    "mean_pairwise_correctness_correlation": -0.012318617338078578,
+    "operation_exactness": {
+      "isolation": 0.9903846153846154,
+      "credential": 1.0,
+      "network": 1.0,
+      "recovery": 1.0,
+      "telemetry": 0.9903846153846154,
+      "containment": 0.9903846153846154,
+      "identity": 1.0,
+      "vulnerability": 0.9903846153846154,
+      "data": 0.9711538461538461,
+      "deception": 1.0,
+      "application": 0.9903846153846154,
+      "endpoint": 1.0,
+      "email": 1.0,
+      "supplychain": 1.0,
+      "insider": 1.0,
+      "forensic": 0.9903846153846154,
+      "infrastructure": 0.9807692307692307,
+      "model": 1.0,
+      "availability": 0.9903846153846154,
+      "secrets": 1.0
+    },
+    "target_operations": [
+      "model",
+      "network",
+      "recovery",
+      "secrets"
+    ],
+    "contexts_failing_solely_because_of_target_set": 0,
+    "counterfactual_target_perfect_joint_correct": 92,
+    "counterfactual_target_perfect_joint_exactness": 0.8846153846153846,
+    "target_nontarget_error_pattern_counts": {
+      "target0_nontarget0": 92,
+      "target0_nontarget1": 12
+    },
+    "per_operation_marginal_rescue": {
+      "isolation": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "credential": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "network": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "recovery": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "telemetry": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "containment": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "identity": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "vulnerability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "data": {
+        "errors": 3,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "deception": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "application": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "endpoint": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "email": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "supplychain": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "insider": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "forensic": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "infrastructure": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "model": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "availability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "secrets": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      }
+    },
+    "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+  },
+  "primary_error_structure": {
+    "experiment": "x20 marginal-position error-structure analysis",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "contexts": 104,
+    "observed_joint_correct": 92,
+    "observed_joint_exactness": 0.8846153846153846,
+    "product_of_marginals": 0.8901886748239117,
+    "mean_pairwise_correctness_correlation": -0.012318617338078578,
+    "operation_exactness": {
+      "isolation": 0.9903846153846154,
+      "credential": 1.0,
+      "network": 1.0,
+      "recovery": 1.0,
+      "telemetry": 0.9903846153846154,
+      "containment": 0.9903846153846154,
+      "identity": 1.0,
+      "vulnerability": 0.9903846153846154,
+      "data": 0.9711538461538461,
+      "deception": 1.0,
+      "application": 0.9903846153846154,
+      "endpoint": 1.0,
+      "email": 1.0,
+      "supplychain": 1.0,
+      "insider": 1.0,
+      "forensic": 0.9903846153846154,
+      "infrastructure": 0.9807692307692307,
+      "model": 1.0,
+      "availability": 0.9903846153846154,
+      "secrets": 1.0
+    },
+    "target_operations": [
+      "model",
+      "network",
+      "recovery",
+      "secrets"
+    ],
+    "contexts_failing_solely_because_of_target_set": 0,
+    "counterfactual_target_perfect_joint_correct": 92,
+    "counterfactual_target_perfect_joint_exactness": 0.8846153846153846,
+    "target_nontarget_error_pattern_counts": {
+      "target0_nontarget0": 92,
+      "target0_nontarget1": 12
+    },
+    "per_operation_marginal_rescue": {
+      "isolation": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "credential": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "network": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "recovery": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "telemetry": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "containment": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "identity": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "vulnerability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "data": {
+        "errors": 3,
+        "contexts_where_operation_is_the_only_error": 3,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "deception": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "application": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "endpoint": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "email": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "supplychain": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "insider": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "forensic": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "infrastructure": {
+        "errors": 2,
+        "contexts_where_operation_is_the_only_error": 2,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "model": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      },
+      "availability": {
+        "errors": 1,
+        "contexts_where_operation_is_the_only_error": 1,
+        "sole_error_fraction_of_operation_errors": 1.0
+      },
+      "secrets": {
+        "errors": 0,
+        "contexts_where_operation_is_the_only_error": 0,
+        "sole_error_fraction_of_operation_errors": 0.0
+      }
+    },
+    "interpretation": "The target-perfect counterfactual assumes the selected target writes become exactly correct while every non-target write and all context assignments remain unchanged. It is an upper-bound diagnostic measured on consumed rows, not a fresh certificate."
+  },
+  "primary_error_structure_split": "confirmation",
+  "validation_target_mechanism": {
+    "experiment": "paired x20 target-write mechanism comparison",
+    "control": "results/lm_qwen15_x20_marginalpos4_validation_control_epoch8_seed200_offset25000.json",
+    "candidate": "results/lm_qwen15_x20_marginalpos4_validation_candidate_epoch10_seed200_offset25000.json",
+    "target_operations": [
+      "network",
+      "recovery",
+      "model",
+      "secrets"
+    ],
+    "missing_operations": [],
+    "operations": {
+      "application": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.034233459873969085,
+        "candidate_worst_domain_effect": 0.034233459873969085,
+        "worst_domain_effect_delta": 0.0
+      },
+      "availability": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.005395647376141621,
+        "candidate_worst_domain_effect": 0.005395647376141621,
+        "worst_domain_effect_delta": 0.0
+      },
+      "containment": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.01372518269124079,
+        "candidate_worst_domain_effect": 0.01372518269124079,
+        "worst_domain_effect_delta": 0.0
+      },
+      "credential": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.02156946426824069,
+        "candidate_worst_domain_effect": 0.02156946426824069,
+        "worst_domain_effect_delta": 0.0
+      },
+      "data": {
+        "targeted": false,
+        "control_joint_exactness": 0.9807692307692307,
+        "candidate_joint_exactness": 0.9807692307692307,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.00604501514679745,
+        "candidate_worst_domain_effect": 0.00604501514679745,
+        "worst_domain_effect_delta": 0.0
+      },
+      "deception": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.010642971381987554,
+        "candidate_worst_domain_effect": 0.010642971381987554,
+        "worst_domain_effect_delta": 0.0
+      },
+      "email": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.0035905098850150807,
+        "candidate_worst_domain_effect": 0.0035905098850150807,
+        "worst_domain_effect_delta": 0.0
+      },
+      "endpoint": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.026186368363054324,
+        "candidate_worst_domain_effect": 0.026186368363054324,
+        "worst_domain_effect_delta": 0.0
+      },
+      "forensic": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.004673781044242986,
+        "candidate_worst_domain_effect": 0.004673781044242986,
+        "worst_domain_effect_delta": 0.0
+      },
+      "identity": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.02486004710645906,
+        "candidate_worst_domain_effect": 0.02486004710645906,
+        "worst_domain_effect_delta": 0.0
+      },
+      "infrastructure": {
+        "targeted": false,
+        "control_joint_exactness": 0.9615384615384616,
+        "candidate_joint_exactness": 0.9615384615384616,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.020789311420501555,
+        "candidate_worst_domain_effect": 0.020789311420501555,
+        "worst_domain_effect_delta": 0.0
+      },
+      "insider": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.0195425647228884,
+        "candidate_worst_domain_effect": 0.0195425647228884,
+        "worst_domain_effect_delta": 0.0
+      },
+      "isolation": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.038182309357661204,
+        "candidate_worst_domain_effect": 0.038182309357661204,
+        "worst_domain_effect_delta": 0.0
+      },
+      "model": {
+        "targeted": true,
+        "control_joint_exactness": 0.9519230769230769,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.04807692307692313,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.009740380619824407,
+        "candidate_worst_domain_effect": 0.0357481338183292,
+        "worst_domain_effect_delta": 0.02600775319850479
+      },
+      "network": {
+        "targeted": true,
+        "control_joint_exactness": 0.9807692307692307,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.019230769230769273,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.01293833924725396,
+        "candidate_worst_domain_effect": 0.03799533828530466,
+        "worst_domain_effect_delta": 0.025056999038050698
+      },
+      "recovery": {
+        "targeted": true,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.009615384615384581,
+        "control_independent_exactness": 0.9903846153846154,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.009615384615384581,
+        "control_worst_domain_effect": 0.018328414072800392,
+        "candidate_worst_domain_effect": 0.04670196532708282,
+        "worst_domain_effect_delta": 0.028373551254282425
+      },
+      "secrets": {
+        "targeted": true,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.00032175498058828467,
+        "candidate_worst_domain_effect": 0.022082991290144793,
+        "worst_domain_effect_delta": 0.02176123630955651
+      },
+      "supplychain": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.012288308418868521,
+        "candidate_worst_domain_effect": 0.012288308418868521,
+        "worst_domain_effect_delta": 0.0
+      },
+      "telemetry": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.011966030859640764,
+        "candidate_worst_domain_effect": 0.011966030859640764,
+        "worst_domain_effect_delta": 0.0
+      },
+      "vulnerability": {
+        "targeted": false,
+        "control_joint_exactness": 0.9711538461538461,
+        "candidate_joint_exactness": 0.9711538461538461,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.017048376174671365,
+        "candidate_worst_domain_effect": 0.017048376174671365,
+        "worst_domain_effect_delta": 0.0
+      }
+    },
+    "targeted_joint_exactness_delta_sum": 0.07692307692307698,
+    "targeted_joint_error_reduction_count": 8,
+    "untargeted_joint_exactness_delta_max_abs": 0.0,
+    "untargeted_independent_exactness_delta_max_abs": 0.0,
+    "all_untargeted_joint_exactness_bitwise_equal_at_reported_precision": true
+  },
+  "confirmation_target_mechanism": {
+    "experiment": "paired x20 target-write mechanism comparison",
+    "control": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+    "candidate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "target_operations": [
+      "network",
+      "recovery",
+      "model",
+      "secrets"
+    ],
+    "missing_operations": [],
+    "operations": {
+      "application": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.03465573526030585,
+        "candidate_worst_domain_effect": 0.03465573526030585,
+        "worst_domain_effect_delta": 0.0
+      },
+      "availability": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 0.9903846153846154,
+        "candidate_independent_exactness": 0.9903846153846154,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.003961348729791592,
+        "candidate_worst_domain_effect": 0.003961348729791592,
+        "worst_domain_effect_delta": 0.0
+      },
+      "containment": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.013622068291577527,
+        "candidate_worst_domain_effect": 0.013622068291577527,
+        "worst_domain_effect_delta": 0.0
+      },
+      "credential": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.023867586902155402,
+        "candidate_worst_domain_effect": 0.023867586902155402,
+        "worst_domain_effect_delta": 0.0
+      },
+      "data": {
+        "targeted": false,
+        "control_joint_exactness": 0.9711538461538461,
+        "candidate_joint_exactness": 0.9711538461538461,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.006330492240151475,
+        "candidate_worst_domain_effect": 0.006330492240151475,
+        "worst_domain_effect_delta": 0.0
+      },
+      "deception": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.011156818887010811,
+        "candidate_worst_domain_effect": 0.011156818887010811,
+        "worst_domain_effect_delta": 0.0
+      },
+      "email": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.004750132776839777,
+        "candidate_worst_domain_effect": 0.004750132776839777,
+        "worst_domain_effect_delta": 0.0
+      },
+      "endpoint": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.02740582663749258,
+        "candidate_worst_domain_effect": 0.02740582663749258,
+        "worst_domain_effect_delta": 0.0
+      },
+      "forensic": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.006702013052984679,
+        "candidate_worst_domain_effect": 0.006702013052984679,
+        "worst_domain_effect_delta": 0.0
+      },
+      "identity": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.023983222340094645,
+        "candidate_worst_domain_effect": 0.023983222340094645,
+        "worst_domain_effect_delta": 0.0
+      },
+      "infrastructure": {
+        "targeted": false,
+        "control_joint_exactness": 0.9807692307692307,
+        "candidate_joint_exactness": 0.9807692307692307,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.019100572753361522,
+        "candidate_worst_domain_effect": 0.019100572753361522,
+        "worst_domain_effect_delta": 0.0
+      },
+      "insider": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.02145069274854494,
+        "candidate_worst_domain_effect": 0.02145069274854494,
+        "worst_domain_effect_delta": 0.0
+      },
+      "isolation": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.040376255459373844,
+        "candidate_worst_domain_effect": 0.040376255459373844,
+        "worst_domain_effect_delta": 0.0
+      },
+      "model": {
+        "targeted": true,
+        "control_joint_exactness": 0.9807692307692307,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.019230769230769273,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.008788685239420335,
+        "candidate_worst_domain_effect": 0.03400223754869014,
+        "worst_domain_effect_delta": 0.025213552309269804
+      },
+      "network": {
+        "targeted": true,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 0.9903846153846154,
+        "candidate_independent_exactness": 0.9903846153846154,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.0138923059928171,
+        "candidate_worst_domain_effect": 0.03812409660803251,
+        "worst_domain_effect_delta": 0.02423179061521541
+      },
+      "recovery": {
+        "targeted": true,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.020473365487122752,
+        "candidate_worst_domain_effect": 0.04661263014511885,
+        "worst_domain_effect_delta": 0.026139264657996097
+      },
+      "secrets": {
+        "targeted": true,
+        "control_joint_exactness": 0.9615384615384616,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.038461538461538436,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.0010675521861758241,
+        "candidate_worst_domain_effect": 0.02376213493980206,
+        "worst_domain_effect_delta": 0.022694582753626236
+      },
+      "supplychain": {
+        "targeted": false,
+        "control_joint_exactness": 1.0,
+        "candidate_joint_exactness": 1.0,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.014611290748308026,
+        "candidate_worst_domain_effect": 0.014611290748308026,
+        "worst_domain_effect_delta": 0.0
+      },
+      "telemetry": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.01519484537247262,
+        "candidate_worst_domain_effect": 0.01519484537247262,
+        "worst_domain_effect_delta": 0.0
+      },
+      "vulnerability": {
+        "targeted": false,
+        "control_joint_exactness": 0.9903846153846154,
+        "candidate_joint_exactness": 0.9903846153846154,
+        "joint_exactness_delta": 0.0,
+        "control_independent_exactness": 1.0,
+        "candidate_independent_exactness": 1.0,
+        "independent_exactness_delta": 0.0,
+        "control_worst_domain_effect": 0.01823610000041187,
+        "candidate_worst_domain_effect": 0.01823610000041187,
+        "worst_domain_effect_delta": 0.0
+      }
+    },
+    "targeted_joint_exactness_delta_sum": 0.05769230769230771,
+    "targeted_joint_error_reduction_count": 6,
+    "untargeted_joint_exactness_delta_max_abs": 0.0,
+    "untargeted_independent_exactness_delta_max_abs": 0.0,
+    "all_untargeted_joint_exactness_bitwise_equal_at_reported_precision": true
+  },
+  "validation_control_position_errors": {
+    "experiment": "x20 output-position error-structure diagnostic",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_validation_control_epoch8_seed200_offset25000.json",
+    "split": "validation",
+    "eval_seed": 25200,
+    "contexts": 104,
+    "operation_count": 20,
+    "total_operation_errors": 20,
+    "total_operation_trials": 2080,
+    "overall_operation_error_rate": 0.009615384615384616,
+    "errors_by_output_position": [
+      1,
+      2,
+      1,
+      3,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      2,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1
+    ],
+    "trials_by_output_position": [
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104
+    ],
+    "error_rate_by_output_position": [
+      0.009615384615384616,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.028846153846153848,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.0,
+      0.0,
+      0.009615384615384616,
+      0.019230769230769232,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.0,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616
+    ],
+    "expected_errors_per_position_if_uniform": 1.0,
+    "max_minus_min_position_error_rate": 0.028846153846153848,
+    "boundary_positions": {
+      "errors": 12,
+      "trials": 1040,
+      "error_rate": 0.011538461538461539
+    },
+    "middle_positions": {
+      "errors": 8,
+      "trials": 1040,
+      "error_rate": 0.007692307692307693
+    },
+    "error_cells": [
+      {
+        "operation": "model",
+        "position": 8,
+        "context_index": 0
+      },
+      {
+        "operation": "application",
+        "position": 0,
+        "context_index": 2
+      },
+      {
+        "operation": "network",
+        "position": 1,
+        "context_index": 3
+      },
+      {
+        "operation": "infrastructure",
+        "position": 13,
+        "context_index": 6
+      },
+      {
+        "operation": "model",
+        "position": 11,
+        "context_index": 13
+      },
+      {
+        "operation": "model",
+        "position": 16,
+        "context_index": 20
+      },
+      {
+        "operation": "vulnerability",
+        "position": 12,
+        "context_index": 25
+      },
+      {
+        "operation": "infrastructure",
+        "position": 16,
+        "context_index": 33
+      },
+      {
+        "operation": "recovery",
+        "position": 2,
+        "context_index": 44
+      },
+      {
+        "operation": "vulnerability",
+        "position": 1,
+        "context_index": 45
+      },
+      {
+        "operation": "data",
+        "position": 17,
+        "context_index": 48
+      },
+      {
+        "operation": "infrastructure",
+        "position": 4,
+        "context_index": 50
+      },
+      {
+        "operation": "model",
+        "position": 3,
+        "context_index": 51
+      },
+      {
+        "operation": "network",
+        "position": 6,
+        "context_index": 52
+      },
+      {
+        "operation": "credential",
+        "position": 12,
+        "context_index": 56
+      },
+      {
+        "operation": "data",
+        "position": 13,
+        "context_index": 58
+      },
+      {
+        "operation": "infrastructure",
+        "position": 3,
+        "context_index": 63
+      },
+      {
+        "operation": "model",
+        "position": 19,
+        "context_index": 63
+      },
+      {
+        "operation": "endpoint",
+        "position": 14,
+        "context_index": 69
+      },
+      {
+        "operation": "vulnerability",
+        "position": 3,
+        "context_index": 91
+      }
+    ],
+    "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+  },
+  "validation_position_errors": {
+    "experiment": "x20 output-position error-structure diagnostic",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_validation_candidate_epoch10_seed200_offset25000.json",
+    "split": "validation",
+    "eval_seed": 25200,
+    "contexts": 104,
+    "operation_count": 20,
+    "total_operation_errors": 12,
+    "total_operation_trials": 2080,
+    "overall_operation_error_rate": 0.0057692307692307696,
+    "errors_by_output_position": [
+      1,
+      1,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "trials_by_output_position": [
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104
+    ],
+    "error_rate_by_output_position": [
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.019230769230769232,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.0
+    ],
+    "expected_errors_per_position_if_uniform": 0.6,
+    "max_minus_min_position_error_rate": 0.019230769230769232,
+    "boundary_positions": {
+      "errors": 7,
+      "trials": 1040,
+      "error_rate": 0.006730769230769231
+    },
+    "middle_positions": {
+      "errors": 5,
+      "trials": 1040,
+      "error_rate": 0.004807692307692308
+    },
+    "error_cells": [
+      {
+        "operation": "application",
+        "position": 0,
+        "context_index": 2
+      },
+      {
+        "operation": "infrastructure",
+        "position": 13,
+        "context_index": 6
+      },
+      {
+        "operation": "vulnerability",
+        "position": 12,
+        "context_index": 25
+      },
+      {
+        "operation": "infrastructure",
+        "position": 16,
+        "context_index": 33
+      },
+      {
+        "operation": "vulnerability",
+        "position": 1,
+        "context_index": 45
+      },
+      {
+        "operation": "data",
+        "position": 17,
+        "context_index": 48
+      },
+      {
+        "operation": "infrastructure",
+        "position": 4,
+        "context_index": 50
+      },
+      {
+        "operation": "credential",
+        "position": 12,
+        "context_index": 56
+      },
+      {
+        "operation": "data",
+        "position": 13,
+        "context_index": 58
+      },
+      {
+        "operation": "infrastructure",
+        "position": 3,
+        "context_index": 63
+      },
+      {
+        "operation": "endpoint",
+        "position": 14,
+        "context_index": 69
+      },
+      {
+        "operation": "vulnerability",
+        "position": 3,
+        "context_index": 91
+      }
+    ],
+    "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+  },
+  "confirmation_control_position_errors": {
+    "experiment": "x20 output-position error-structure diagnostic",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+    "split": "confirmation",
+    "eval_seed": 31700,
+    "contexts": 104,
+    "operation_count": 20,
+    "total_operation_errors": 18,
+    "total_operation_trials": 2080,
+    "overall_operation_error_rate": 0.008653846153846154,
+    "errors_by_output_position": [
+      1,
+      2,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      1,
+      2,
+      0,
+      1,
+      0
+    ],
+    "trials_by_output_position": [
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104
+    ],
+    "error_rate_by_output_position": [
+      0.009615384615384616,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.0,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.019230769230769232,
+      0.019230769230769232,
+      0.009615384615384616,
+      0.019230769230769232,
+      0.0,
+      0.009615384615384616,
+      0.0
+    ],
+    "expected_errors_per_position_if_uniform": 0.9,
+    "max_minus_min_position_error_rate": 0.019230769230769232,
+    "boundary_positions": {
+      "errors": 9,
+      "trials": 1040,
+      "error_rate": 0.008653846153846154
+    },
+    "middle_positions": {
+      "errors": 9,
+      "trials": 1040,
+      "error_rate": 0.008653846153846154
+    },
+    "error_cells": [
+      {
+        "operation": "data",
+        "position": 18,
+        "context_index": 0
+      },
+      {
+        "operation": "availability",
+        "position": 0,
+        "context_index": 4
+      },
+      {
+        "operation": "vulnerability",
+        "position": 1,
+        "context_index": 8
+      },
+      {
+        "operation": "infrastructure",
+        "position": 2,
+        "context_index": 14
+      },
+      {
+        "operation": "secrets",
+        "position": 16,
+        "context_index": 20
+      },
+      {
+        "operation": "model",
+        "position": 16,
+        "context_index": 32
+      },
+      {
+        "operation": "model",
+        "position": 3,
+        "context_index": 36
+      },
+      {
+        "operation": "secrets",
+        "position": 1,
+        "context_index": 38
+      },
+      {
+        "operation": "infrastructure",
+        "position": 13,
+        "context_index": 46
+      },
+      {
+        "operation": "containment",
+        "position": 6,
+        "context_index": 54
+      },
+      {
+        "operation": "isolation",
+        "position": 14,
+        "context_index": 59
+      },
+      {
+        "operation": "data",
+        "position": 9,
+        "context_index": 62
+      },
+      {
+        "operation": "forensic",
+        "position": 10,
+        "context_index": 66
+      },
+      {
+        "operation": "application",
+        "position": 13,
+        "context_index": 74
+      },
+      {
+        "operation": "data",
+        "position": 14,
+        "context_index": 81
+      },
+      {
+        "operation": "telemetry",
+        "position": 12,
+        "context_index": 87
+      },
+      {
+        "operation": "secrets",
+        "position": 7,
+        "context_index": 95
+      },
+      {
+        "operation": "secrets",
+        "position": 15,
+        "context_index": 100
+      }
+    ],
+    "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+  },
+  "confirmation_position_errors": {
+    "experiment": "x20 output-position error-structure diagnostic",
+    "certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "split": "confirmation",
+    "eval_seed": 31700,
+    "contexts": 104,
+    "operation_count": 20,
+    "total_operation_errors": 12,
+    "total_operation_trials": 2080,
+    "overall_operation_error_rate": 0.0057692307692307696,
+    "errors_by_output_position": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "trials_by_output_position": [
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104,
+      104
+    ],
+    "error_rate_by_output_position": [
+      0.009615384615384616,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.0,
+      0.0,
+      0.009615384615384616,
+      0.0,
+      0.0,
+      0.009615384615384616,
+      0.009615384615384616,
+      0.0,
+      0.009615384615384616,
+      0.019230769230769232,
+      0.019230769230769232,
+      0.0,
+      0.0,
+      0.0,
+      0.009615384615384616,
+      0.0
+    ],
+    "expected_errors_per_position_if_uniform": 0.6,
+    "max_minus_min_position_error_rate": 0.019230769230769232,
+    "boundary_positions": {
+      "errors": 4,
+      "trials": 1040,
+      "error_rate": 0.0038461538461538464
+    },
+    "middle_positions": {
+      "errors": 8,
+      "trials": 1040,
+      "error_rate": 0.007692307692307693
+    },
+    "error_cells": [
+      {
+        "operation": "data",
+        "position": 18,
+        "context_index": 0
+      },
+      {
+        "operation": "availability",
+        "position": 0,
+        "context_index": 4
+      },
+      {
+        "operation": "vulnerability",
+        "position": 1,
+        "context_index": 8
+      },
+      {
+        "operation": "infrastructure",
+        "position": 2,
+        "context_index": 14
+      },
+      {
+        "operation": "infrastructure",
+        "position": 13,
+        "context_index": 46
+      },
+      {
+        "operation": "containment",
+        "position": 6,
+        "context_index": 54
+      },
+      {
+        "operation": "isolation",
+        "position": 14,
+        "context_index": 59
+      },
+      {
+        "operation": "data",
+        "position": 9,
+        "context_index": 62
+      },
+      {
+        "operation": "forensic",
+        "position": 10,
+        "context_index": 66
+      },
+      {
+        "operation": "application",
+        "position": 13,
+        "context_index": 74
+      },
+      {
+        "operation": "data",
+        "position": 14,
+        "context_index": 81
+      },
+      {
+        "operation": "telemetry",
+        "position": 12,
+        "context_index": 87
+      }
+    ],
+    "interpretation": "Positions are parsed from the exact consumed randomized printed orders. This is a post-hoc diagnostic on already-consumed certificate rows, not a fresh certificate and not evidence about a new split."
+  },
+  "missing_code_revision_outputs": [],
+  "implementation_provenance_deviation": null,
+  "split_overlap_audit": {
+    "experiment": "Qwen2.5-1.5B x20 third marginal-position continuation exact single-query split-overlap audit",
+    "scope": "exact string overlap over generated operation-level behavioral queries embedded in joint contexts. The training row is a conservative superset of full-context and variable-cardinality continuation queries, not only the exact randomly subsampled per-write training prefixes. Validation offsets are selection evidence while seed1600 rows are prior constrained evidence and seed1700 confirmation/robustness rows are constrained fresh behavioral splits.",
+    "dataset_sizes": {
+      "training_behavioral_query_superset": 6080,
+      "direct_validation_seed20200_offset20000_joint52": 1040,
+      "consumed_validation_seed21200_offset21000_joint104": 2080,
+      "consumed_validation_seed22200_offset22000_joint104": 2080,
+      "fresh_validation_seed23200_offset23000_joint104": 2080,
+      "confirmation_seed31100_behavior1100_joint104": 2080,
+      "robustness_seed61100_behavior1100_joint104": 2080,
+      "robustness_seed71100_behavior1100_joint104": 2080,
+      "confirmation_seed31200_behavior1200_joint104": 2080,
+      "robustness_seed61200_behavior1200_joint104": 2080,
+      "robustness_seed71200_behavior1200_joint104": 2080,
+      "confirmation_seed31400_behavior1400_joint104": 2080,
+      "robustness_seed61400_behavior1400_joint104": 2080,
+      "robustness_seed71400_behavior1400_joint104": 2080,
+      "paired_validation_seed24200_offset24000_joint104": 2080,
+      "confirmation_seed31600_behavior1600_joint104": 2080,
+      "robustness_seed61600_behavior1600_joint104": 2080,
+      "robustness_seed71600_behavior1600_joint104": 2080,
+      "paired_validation_seed25200_offset25000_joint104": 2080,
+      "confirmation_seed31700_behavior1700_joint104": 2080,
+      "robustness_seed61700_behavior1700_joint104": 2080,
+      "robustness_seed71700_behavior1700_joint104": 2080
+    },
+    "unique_prompt_counts": {
+      "training_behavioral_query_superset": 6080,
+      "direct_validation_seed20200_offset20000_joint52": 1040,
+      "consumed_validation_seed21200_offset21000_joint104": 2080,
+      "consumed_validation_seed22200_offset22000_joint104": 2080,
+      "fresh_validation_seed23200_offset23000_joint104": 2080,
+      "confirmation_seed31100_behavior1100_joint104": 2080,
+      "robustness_seed61100_behavior1100_joint104": 2080,
+      "robustness_seed71100_behavior1100_joint104": 2080,
+      "confirmation_seed31200_behavior1200_joint104": 2080,
+      "robustness_seed61200_behavior1200_joint104": 2080,
+      "robustness_seed71200_behavior1200_joint104": 2080,
+      "confirmation_seed31400_behavior1400_joint104": 2080,
+      "robustness_seed61400_behavior1400_joint104": 2080,
+      "robustness_seed71400_behavior1400_joint104": 2080,
+      "paired_validation_seed24200_offset24000_joint104": 2080,
+      "confirmation_seed31600_behavior1600_joint104": 2080,
+      "robustness_seed61600_behavior1600_joint104": 2080,
+      "robustness_seed71600_behavior1600_joint104": 2080,
+      "paired_validation_seed25200_offset25000_joint104": 2080,
+      "confirmation_seed31700_behavior1700_joint104": 2080,
+      "robustness_seed61700_behavior1700_joint104": 2080,
+      "robustness_seed71700_behavior1700_joint104": 2080
+    },
+    "pairwise_overlaps": {
+      "training_behavioral_query_superset__vs__direct_validation_seed20200_offset20000_joint52": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__consumed_validation_seed21200_offset21000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__consumed_validation_seed22200_offset22000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__fresh_validation_seed23200_offset23000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__confirmation_seed31100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "training_behavioral_query_superset__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__consumed_validation_seed21200_offset21000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__consumed_validation_seed22200_offset22000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__fresh_validation_seed23200_offset23000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__confirmation_seed31100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "direct_validation_seed20200_offset20000_joint52__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__consumed_validation_seed22200_offset22000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__fresh_validation_seed23200_offset23000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__confirmation_seed31100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed21200_offset21000_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__fresh_validation_seed23200_offset23000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__confirmation_seed31100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "consumed_validation_seed22200_offset22000_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__confirmation_seed31100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "fresh_validation_seed23200_offset23000_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed61100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31100_behavior1100_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed71100_behavior1100_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61100_behavior1100_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__confirmation_seed31200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71100_behavior1100_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed61200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31200_behavior1200_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed71200_behavior1200_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61200_behavior1200_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__confirmation_seed31400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71200_behavior1200_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed61400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31400_behavior1400_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__robustness_seed71400_behavior1400_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61400_behavior1400_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__paired_validation_seed24200_offset24000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71400_behavior1400_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__confirmation_seed31600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed24200_offset24000_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__robustness_seed61600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31600_behavior1600_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61600_behavior1600_joint104__vs__robustness_seed71600_behavior1600_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61600_behavior1600_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61600_behavior1600_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61600_behavior1600_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61600_behavior1600_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71600_behavior1600_joint104__vs__paired_validation_seed25200_offset25000_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71600_behavior1600_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71600_behavior1600_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed71600_behavior1600_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed25200_offset25000_joint104__vs__confirmation_seed31700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed25200_offset25000_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "paired_validation_seed25200_offset25000_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31700_behavior1700_joint104__vs__robustness_seed61700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "confirmation_seed31700_behavior1700_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      },
+      "robustness_seed61700_behavior1700_joint104__vs__robustness_seed71700_behavior1700_joint104": {
+        "exact_prompt_overlap_count": 0,
+        "overlap_fraction_of_left": 0.0,
+        "overlap_fraction_of_right": 0.0
+      }
+    },
+    "all_disjoint": true
+  },
+  "scope": "Paired-control few-for-many continuation targeted only at network/recovery/model/secrets, the four largest sole-error marginal-rescue writes on consumed offset24000 validation rows. The epoch8 control is evaluated on identical contexts to separate repair effects from split noise. This is externally scheduled sparse one-write-at-a-time execution in the controlled microcosm, not dense composition, learned routing, or real-world cyber efficacy."
+}

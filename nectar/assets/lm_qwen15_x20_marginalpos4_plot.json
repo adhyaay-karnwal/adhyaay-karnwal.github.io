@@ -1,0 +1,81 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position continuation plot",
+  "categories": [
+    "marginalpos2\nseed1400",
+    "validation\nepoch8 control",
+    "validation\nselected",
+    "seed1700\nepoch8 control",
+    "seed1700\nselected",
+    "shift20\nrobustness",
+    "shift21\nrobustness"
+  ],
+  "operation_exactness": [
+    0.9802884615384613,
+    0.9903846153846153,
+    0.9942307692307691,
+    0.9913461538461539,
+    0.9942307692307691,
+    null,
+    null
+  ],
+  "externally_routed_joint_exactness": [
+    0.6538461538461539,
+    0.8173076923076923,
+    0.8846153846153846,
+    0.8269230769230769,
+    0.8846153846153846,
+    0.8653846153846154,
+    0.9134615384615384
+  ],
+  "capability_labels": [
+    "marginalpos2\nseed1400",
+    "validation\nepoch8 control",
+    "validation\nselected",
+    "seed1700\nepoch8 control",
+    "seed1700\nselected",
+    "shift20/21\nworst"
+  ],
+  "capability_values": [
+    -0.000240898119025168,
+    0.00032175498058828467,
+    0.0035905098850150807,
+    0.0010675521861758241,
+    0.003961348729791592,
+    0.0043903529203119795
+  ],
+  "paired_confirmation_comparison": {
+    "experiment": "paired x20 sparse-interface joint-correctness comparison",
+    "code_revision": "c960b6817aedf0003ba61c81de30f585b9db410e",
+    "code_provenance": {
+      "revision": "c960b6817aedf0003ba61c81de30f585b9db410e",
+      "source_tree_clean": true,
+      "source_status": [],
+      "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline_certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_control_epoch8_seed1700.json",
+    "candidate_certificate": "results/lm_qwen15_x20_marginalpos4_confirmation_candidate_epoch10_seed1700.json",
+    "baseline_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+    "candidate_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos4_state_seed200_epochs10.pt",
+    "eval_seed": 31700,
+    "comparison": {
+      "contexts": 104,
+      "baseline_joint_correct": 86,
+      "candidate_joint_correct": 92,
+      "baseline_joint_exactness": 0.8269230769230769,
+      "candidate_joint_exactness": 0.8846153846153846,
+      "candidate_minus_baseline": 0.057692307692307696,
+      "both_correct": 86,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 6,
+      "neither_correct": 12,
+      "discordant_pairs": 6,
+      "mcnemar_exact_two_sided_p": 0.03125,
+      "paired_bootstrap95_difference": [
+        0.019230769230769162,
+        0.10576923076923073
+      ]
+    },
+    "interpretation": "Contexts are paired because both artifacts are evaluated with the same generated behavioral seed, split, count, and ordering. The exact McNemar test conditions on discordant joint-correct outcomes."
+  },
+  "certified": true
+}

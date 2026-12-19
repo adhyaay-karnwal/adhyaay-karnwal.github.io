@@ -1,0 +1,79 @@
+{
+  "code_revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+  "code_provenance": {
+    "revision": "c1f9f65fdebc90cbb63917d6ef8ff1daa96ffb88",
+    "source_tree_clean": false,
+    "source_status": [
+      "?? experiments/audit_qwen15_x20_write_allocation_controls_split_overlap.py",
+      "?? experiments/plot_qwen15_x20_write_allocation_controls.py",
+      "?? experiments/select_qwen15_x20_write_allocation_random_epoch.py",
+      "?? experiments/synthesize_qwen15_x20_write_allocation_controls.py",
+      "?? scripts/run_qwen15_x20_write_allocation_controls_fp16.sh",
+      "?? scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh"
+    ],
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "experiment": "Qwen2.5-1.5B x20 paired-control fourth marginal-position continuation validation selection",
+  "pre_registration": "results/lm_qwen15_x20_marginalpos4_preregistration.json",
+  "selection_rule": "among epoch9/10 candidates with target independent retention within 0.05 of the established reference and worst validation capability effect at least -0.1, maximize target-write exactness product, then mean target exactness, then minimum target exactness; source epoch8 is the control and is ineligible as a new candidate",
+  "selection_scope": "target-write rows only; non-target writes are frozen and sparse execution isolates one write at a time, so inherited non-target rows are constant across candidates and are not needed for controlled candidate ranking",
+  "reference_independent_mean": 0.9942307692307691,
+  "reference_independent_min": 0.9615384615384616,
+  "target_operations": [
+    "network",
+    "recovery",
+    "model",
+    "secrets"
+  ],
+  "epochs": [
+    {
+      "repair_epochs": 9,
+      "target_exactness_product": 0.9807692307692307,
+      "target_mean_exact": 0.9951923076923077,
+      "target_min_exact": 0.9807692307692307,
+      "target_mean_independent": 0.9951923076923077,
+      "target_min_independent": 0.9807692307692307,
+      "target_worst_domain": 0.00803685188293457,
+      "target_exactness": {
+        "network": 1.0,
+        "recovery": 1.0,
+        "model": 1.0,
+        "secrets": 0.9807692307692307
+      },
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 10,
+      "target_exactness_product": 1.0,
+      "target_mean_exact": 1.0,
+      "target_min_exact": 1.0,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.02176690101623535,
+      "target_exactness": {
+        "network": 1.0,
+        "recovery": 1.0,
+        "model": 1.0,
+        "secrets": 1.0
+      },
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 10,
+    "target_exactness_product": 1.0,
+    "target_mean_exact": 1.0,
+    "target_min_exact": 1.0,
+    "target_mean_independent": 1.0,
+    "target_min_independent": 1.0,
+    "target_worst_domain": 0.02176690101623535,
+    "target_exactness": {
+      "network": 1.0,
+      "recovery": 1.0,
+      "model": 1.0,
+      "secrets": 1.0
+    },
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

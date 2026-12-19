@@ -1,0 +1,104 @@
+{
+  "experiment": "x20 joint-context direct write repair validation",
+  "seed": 200,
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "torch_dtype": "float16",
+  "epoch_offset": 3,
+  "reuse_control_report": null,
+  "source_state": "artifacts/composed_behavior_repair/qwen15_x20_jointcontext_independentorder_state_seed200_epochs3.pt",
+  "training_mixture": {
+    "torch_dtype": "float16",
+    "joint_train_examples": 160,
+    "randomize_order": true,
+    "independent_section_order": true,
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "train_factors": "lora_A,lora_B",
+    "replay_count": 8,
+    "domain_eval_examples": 8,
+    "patch_indices": [
+      12
+    ],
+    "operation_scale": "x20",
+    "preserve_printed_order": true,
+    "variable_subset_training": true,
+    "subset_train_examples_per_context": 8,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subsets_per_size": 8
+  },
+  "validation_control_rows": [
+    {
+      "adapter": "patch_012",
+      "operation": "email",
+      "joint_context_exact_accuracy": 0.8269230769230769,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 0.7079707169539222,
+      "independent_exact_accuracy": 1.0,
+      "domain_effects": {
+        "validation_wikitext": 0.002190113067626953,
+        "validation_gutenberg_prose": 0.011524438858032227,
+        "validation_cpython_stdlib_code": 0.004811763763427734,
+        "validation_requests_library_code": 0.002110719680786133,
+        "validation_json_shift": -0.002382040023803711,
+        "validation_stdlib_shift": 0.006012439727783203
+      },
+      "worst_domain_effect": -0.002382040023803711,
+      "repair_epochs": 3
+    }
+  ],
+  "validation_control_aggregate": {
+    "mean_joint_context_exact_accuracy": 0.8269230769230769,
+    "mean_joint_context_majority_normalized_accuracy": 0.7079707169539222,
+    "min_joint_context_majority_normalized_accuracy": 0.7079707169539222,
+    "mean_independent_exact_accuracy": 1.0,
+    "min_independent_exact_accuracy": 1.0,
+    "worst_domain_effect": -0.002382040023803711
+  },
+  "epoch_rows": [
+    {
+      "repair_epochs": 4,
+      "rows": [
+        {
+          "adapter": "patch_012",
+          "operation": "email",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "validation_wikitext": 0.006608724594116211,
+            "validation_gutenberg_prose": 0.01962566375732422,
+            "validation_cpython_stdlib_code": 0.015032052993774414,
+            "validation_requests_library_code": 0.012072563171386719,
+            "validation_json_shift": 0.0054552555084228516,
+            "validation_stdlib_shift": 0.016665220260620117
+          },
+          "worst_domain_effect": 0.0054552555084228516,
+          "repair_epochs": 4
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 1.0,
+        "mean_joint_context_majority_normalized_accuracy": 1.0,
+        "min_joint_context_majority_normalized_accuracy": 1.0,
+        "mean_independent_exact_accuracy": 1.0,
+        "min_independent_exact_accuracy": 1.0,
+        "worst_domain_effect": 0.0054552555084228516
+      }
+    }
+  ],
+  "training_losses": {
+    "patch_012_epoch4": 0.37806172523556686
+  },
+  "interpretation": "Each certified source write is trained separately on explicit operation-specific queries embedded in full joint contexts. Positive majority-normalized binding with preserved independent accuracy would support direct contextual write repair; failure would favor data scaling, routing, or correction capacity instead. This validation diagnostic does not measure full cross-policy write certificates or co-active composition safety."
+}

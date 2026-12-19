@@ -1,0 +1,104 @@
+{
+  "experiment": "x20 joint-context direct write repair validation",
+  "seed": 200,
+  "model_name": "Qwen/Qwen2.5-1.5B",
+  "torch_dtype": "float16",
+  "epoch_offset": 4,
+  "reuse_control_report": null,
+  "source_state": "artifacts/composed_behavior_repair/qwen15_x20_emailcontinuation_state_seed200_epochs4.pt",
+  "training_mixture": {
+    "torch_dtype": "float16",
+    "joint_train_examples": 160,
+    "randomize_order": true,
+    "independent_section_order": true,
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "train_factors": "lora_A,lora_B",
+    "replay_count": 8,
+    "domain_eval_examples": 8,
+    "patch_indices": [
+      12
+    ],
+    "operation_scale": "x20",
+    "preserve_printed_order": true,
+    "variable_subset_training": true,
+    "subset_train_examples_per_context": 8,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subsets_per_size": 8
+  },
+  "validation_control_rows": [
+    {
+      "adapter": "patch_012",
+      "operation": "email",
+      "joint_context_exact_accuracy": 1.0,
+      "joint_context_majority_baseline": 0.4073302469135802,
+      "joint_context_majority_normalized_accuracy": 1.0,
+      "independent_exact_accuracy": 1.0,
+      "domain_effects": {
+        "validation_wikitext": 0.006697416305541992,
+        "validation_gutenberg_prose": 0.020057201385498047,
+        "validation_cpython_stdlib_code": 0.01498270034790039,
+        "validation_requests_library_code": 0.012043952941894531,
+        "validation_json_shift": 0.005425453186035156,
+        "validation_stdlib_shift": 0.01660466194152832
+      },
+      "worst_domain_effect": 0.005425453186035156,
+      "repair_epochs": 4
+    }
+  ],
+  "validation_control_aggregate": {
+    "mean_joint_context_exact_accuracy": 1.0,
+    "mean_joint_context_majority_normalized_accuracy": 1.0,
+    "min_joint_context_majority_normalized_accuracy": 1.0,
+    "mean_independent_exact_accuracy": 1.0,
+    "min_independent_exact_accuracy": 1.0,
+    "worst_domain_effect": 0.005425453186035156
+  },
+  "epoch_rows": [
+    {
+      "repair_epochs": 5,
+      "rows": [
+        {
+          "adapter": "patch_012",
+          "operation": "email",
+          "joint_context_exact_accuracy": 1.0,
+          "joint_context_majority_baseline": 0.4073302469135802,
+          "joint_context_majority_normalized_accuracy": 1.0,
+          "independent_exact_accuracy": 1.0,
+          "domain_effects": {
+            "validation_wikitext": 0.021824121475219727,
+            "validation_gutenberg_prose": 0.04582357406616211,
+            "validation_cpython_stdlib_code": 0.06160402297973633,
+            "validation_requests_library_code": 0.06399106979370117,
+            "validation_json_shift": 0.04265737533569336,
+            "validation_stdlib_shift": 0.06939983367919922
+          },
+          "worst_domain_effect": 0.021824121475219727,
+          "repair_epochs": 5
+        }
+      ],
+      "aggregate": {
+        "mean_joint_context_exact_accuracy": 1.0,
+        "mean_joint_context_majority_normalized_accuracy": 1.0,
+        "min_joint_context_majority_normalized_accuracy": 1.0,
+        "mean_independent_exact_accuracy": 1.0,
+        "min_independent_exact_accuracy": 1.0,
+        "worst_domain_effect": 0.021824121475219727
+      }
+    }
+  ],
+  "training_losses": {
+    "patch_012_epoch5": 0.3409905509977806
+  },
+  "interpretation": "Each certified source write is trained separately on explicit operation-specific queries embedded in full joint contexts. Positive majority-normalized binding with preserved independent accuracy would support direct contextual write repair; failure would favor data scaling, routing, or correction capacity instead. This validation diagnostic does not measure full cross-policy write certificates or co-active composition safety."
+}

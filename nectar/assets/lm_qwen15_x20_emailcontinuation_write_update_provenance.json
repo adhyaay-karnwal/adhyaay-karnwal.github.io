@@ -1,0 +1,65 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email continuation write-update provenance",
+  "method": "CPU comparison of adapter_state tensors; max/rms differences across all LoRA A/B keys grouped by patch adapter",
+  "epoch4_vs_epoch3": {
+    "changed_adapters": [
+      "patch_012"
+    ],
+    "unchanged_adapters": [
+      "patch_000",
+      "patch_001",
+      "patch_002",
+      "patch_003",
+      "patch_004",
+      "patch_005",
+      "patch_006",
+      "patch_007",
+      "patch_008",
+      "patch_009",
+      "patch_010",
+      "patch_011",
+      "patch_013",
+      "patch_014",
+      "patch_015",
+      "patch_016",
+      "patch_017",
+      "patch_018",
+      "patch_019"
+    ],
+    "patch_012": {
+      "max_absolute_difference": 0.003398618195205927,
+      "rms_difference": 0.0006249204834091033
+    }
+  },
+  "epoch5_vs_epoch4": {
+    "changed_adapters": [
+      "patch_012"
+    ],
+    "unchanged_adapters": [
+      "patch_000",
+      "patch_001",
+      "patch_002",
+      "patch_003",
+      "patch_004",
+      "patch_005",
+      "patch_006",
+      "patch_007",
+      "patch_008",
+      "patch_009",
+      "patch_010",
+      "patch_011",
+      "patch_013",
+      "patch_014",
+      "patch_015",
+      "patch_016",
+      "patch_017",
+      "patch_018",
+      "patch_019"
+    ],
+    "patch_012": {
+      "max_absolute_difference": 0.00362651189789176,
+      "rms_difference": 0.0006429518844260098
+    }
+  },
+  "interpretation": "The continuation altered only the intended email write (patch_012); all other x20 writes were bitwise unchanged. Epoch4 was selected because epoch4/5 validation summaries tied and the pre-registered maximization tie order selected the first/maximum epoch4 row."
+}

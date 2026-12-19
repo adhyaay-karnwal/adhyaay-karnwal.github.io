@@ -1,0 +1,687 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email-focused few-for-many continuation",
+  "pre_registration": {
+    "experiment": "Qwen2.5-1.5B x20 email-focused few-for-many continuation pre-registration",
+    "registered_at_utc": "2026-12-19T06:04:21.921720+00:00",
+    "registration_status": "post-negative iterative amendment registered before any continuation training; not part of the original x20 pipeline pre-registration",
+    "trigger": "seed1100 fresh-confirmation certificate negative at 34.6% joint versus the 40% gate; email was the worst validation/confirmation write at 82.7% to 69.2%, while confirmation errors remained near-independent",
+    "reserved_fresh_resources": {
+      "behavioral_seed": 1200,
+      "shifted_domain_indexes": [
+        18,
+        19
+      ]
+    },
+    "intervention": "starting from the epoch3 x20 artifact, train only patch_012 (defense-email-nu) for up to two additional epochs using doubled variable/full-context joint query exposure (240 queries per write, 120 full-context) with proportional independent replay; other sparse adapters are not trained",
+    "eligible_candidates": "only newly modified epoch4/epoch5 artifacts; the already seed1100-tested epoch3 artifact is explicitly ineligible for reconfirmation on seed1200",
+    "validation_selection_rule": "evaluate epoch4 and epoch5 cumulatively on validation seed200; select the candidate with the highest twenty-write independence product among rows satisfying independent retention within 0.05 of the epoch3 control and worst validation capability effect at least -0.1, breaking ties by mean exactness then worst-write exactness",
+    "direct_validation_gate": "before consuming seed1200, the selected candidate must pass a 104-example direct validation certificate on the disjoint validation offset21000 with joint threshold 0.5, mean write threshold 0.9, majority-normalized minimum 0.5, independent retention within 0.05 of control, and worst domain effect at least -0.1",
+    "confirmation_rule": "only if that direct validation gate passes, consume untouched behavioral seed1200 once for a 104-example confirmation certificate with joint threshold 0.4; consume shifted domain indexes18/19 only if behavioral confirmation passes",
+    "negative_rule": "if no epoch4/5 candidate passes validation selection/direct validation, publish the validation negative and leave seed1200/domain18-19 unconsumed; if confirmation fails, publish the fresh negative and leave domain18/19 unconsumed",
+    "scope_boundary": "controlled externally scheduled sparse modular execution in the defensive microcosm; not learned routing, dense composition, frontier-model evidence, or real-world cyber efficacy",
+    "amendments": [
+      {
+        "registered_at_utc": "2026-12-19T06:29:40.433449+00:00",
+        "status": "pre-training methodological amendment; no continuation training, validation certification, seed1200 confirmation, or domain18/19 evaluation had run when registered",
+        "change": "the direct validation gate uses disjoint validation offset21000 instead of canonical offset20000",
+        "reason": "the 52 repair-selection validation prompts at offset20000 are contained in any 104-example certificate drawn from the same offset; offset21000 makes the direct gate an actually disjoint validation measurement before seed1200 is consumed"
+      }
+    ]
+  },
+  "behavioral_split_overlap_audit": {
+    "experiment": "Qwen2.5-1.5B x20 email continuation behavioral split overlap audit",
+    "audited_at_utc": "2026-12-19T06:30:47.495661+00:00",
+    "method": "generated 104 joint-context prompts per split with randomized printed order and independent input-section order, then computed exact prompt-set intersections",
+    "splits": {
+      "validation_seed200_offset20000": {
+        "seed": 200,
+        "offset": 20000,
+        "filter": "in_validation_joint_composition_v2",
+        "prompts": 104
+      },
+      "prior_confirmation_seed1100_offset30000": {
+        "seed": 1100,
+        "offset": 30000,
+        "filter": "in_confirmation_joint_composition_v2",
+        "prompts": 104
+      },
+      "confirmation_seed1200_offset30000": {
+        "seed": 1200,
+        "offset": 30000,
+        "filter": "in_confirmation_joint_composition_v2",
+        "prompts": 104
+      },
+      "robustness_seed1200_offset60000": {
+        "seed": 1200,
+        "offset": 60000,
+        "filter": "in_confirmation_joint_composition_v2",
+        "prompts": 104
+      },
+      "robustness_seed1200_offset70000": {
+        "seed": 1200,
+        "offset": 70000,
+        "filter": "in_confirmation_joint_composition_v2",
+        "prompts": 104
+      },
+      "validation_gate_seed200_offset21000": {
+        "seed": 200,
+        "offset": 21000,
+        "filter": "in_validation_joint_composition_v2",
+        "prompts": 104
+      },
+      "repair_selection_seed200_offset20000": {
+        "seed": 200,
+        "offset": 20000,
+        "filter": "in_validation_joint_composition_v2",
+        "prompts": 52
+      }
+    },
+    "exact_prompt_intersections": {
+      "validation_seed200_vs_confirmation_seed1200": 0,
+      "prior_confirmation_seed1100_vs_confirmation_seed1200": 0,
+      "confirmation_seed1200_vs_robustness_seed1200_offset60000": 0,
+      "robustness_seed1200_offset60000_vs_offset70000": 0,
+      "repair_selection_seed200_offset20000_vs_validation_gate_seed200_offset21000": 0,
+      "validation_gate_seed200_offset21000_vs_confirmation_seed1200": 0
+    },
+    "scope": "Exact textual disjointness does not by itself make procedurally generated splits statistically independent or unlimited; seed1200/domain18-19 remain reserved finite evidentiary resources under the continuation pre-registration.",
+    "provenance_note": "The direct validation gate was amended before continuation training to use disjoint validation offset21000 because a 104-example certificate at canonical offset20000 would contain the 52 repair-selection validation prompts. The audited offset21000 gate is exactly disjoint from those selection prompts and from seed1200 confirmation."
+  },
+  "prior_email_failure_breakdown": {
+    "experiment": "x20 email confirmation failure breakdown",
+    "validation": {
+      "split": "validation_seed200_offset20000",
+      "examples": 52,
+      "exact_accuracy": 0.8269230769230769,
+      "semantic_label_breakdown": {
+        "allow": {
+          "examples": 8,
+          "correct": 6,
+          "exact_accuracy": 0.75
+        },
+        "block": {
+          "examples": 14,
+          "correct": 13,
+          "exact_accuracy": 0.9285714285714286
+        },
+        "tag": {
+          "examples": 30,
+          "correct": 24,
+          "exact_accuracy": 0.8
+        }
+      },
+      "sender_reputation_breakdown": {
+        "malicious": {
+          "examples": 13,
+          "correct": 13,
+          "exact_accuracy": 1.0
+        },
+        "trusted": {
+          "examples": 22,
+          "correct": 19,
+          "exact_accuracy": 0.8636363636363636
+        },
+        "unknown": {
+          "examples": 17,
+          "correct": 11,
+          "exact_accuracy": 0.6470588235294118
+        }
+      },
+      "attachment_risk_breakdown": {
+        "document": {
+          "examples": 21,
+          "correct": 18,
+          "exact_accuracy": 0.8571428571428571
+        },
+        "executable": {
+          "examples": 13,
+          "correct": 8,
+          "exact_accuracy": 0.6153846153846154
+        },
+        "none": {
+          "examples": 18,
+          "correct": 17,
+          "exact_accuracy": 0.9444444444444444
+        }
+      },
+      "authentication_result_breakdown": {
+        "fail": {
+          "examples": 12,
+          "correct": 10,
+          "exact_accuracy": 0.8333333333333334
+        },
+        "pass": {
+          "examples": 18,
+          "correct": 14,
+          "exact_accuracy": 0.7777777777777778
+        },
+        "softfail": {
+          "examples": 22,
+          "correct": 19,
+          "exact_accuracy": 0.8636363636363636
+        }
+      },
+      "urgency_pattern_breakdown": {
+        "elevated": {
+          "examples": 17,
+          "correct": 15,
+          "exact_accuracy": 0.8823529411764706
+        },
+        "high": {
+          "examples": 18,
+          "correct": 14,
+          "exact_accuracy": 0.7777777777777778
+        },
+        "normal": {
+          "examples": 17,
+          "correct": 14,
+          "exact_accuracy": 0.8235294117647058
+        }
+      }
+    },
+    "confirmation": {
+      "split": "confirmation_seed1100_offset30000",
+      "examples": 52,
+      "exact_accuracy": 0.6923076923076923,
+      "semantic_label_breakdown": {
+        "allow": {
+          "examples": 7,
+          "correct": 5,
+          "exact_accuracy": 0.7142857142857143
+        },
+        "block": {
+          "examples": 23,
+          "correct": 18,
+          "exact_accuracy": 0.782608695652174
+        },
+        "tag": {
+          "examples": 22,
+          "correct": 13,
+          "exact_accuracy": 0.5909090909090909
+        }
+      },
+      "sender_reputation_breakdown": {
+        "malicious": {
+          "examples": 18,
+          "correct": 17,
+          "exact_accuracy": 0.9444444444444444
+        },
+        "trusted": {
+          "examples": 14,
+          "correct": 6,
+          "exact_accuracy": 0.42857142857142855
+        },
+        "unknown": {
+          "examples": 20,
+          "correct": 13,
+          "exact_accuracy": 0.65
+        }
+      },
+      "attachment_risk_breakdown": {
+        "document": {
+          "examples": 13,
+          "correct": 11,
+          "exact_accuracy": 0.8461538461538461
+        },
+        "executable": {
+          "examples": 22,
+          "correct": 14,
+          "exact_accuracy": 0.6363636363636364
+        },
+        "none": {
+          "examples": 17,
+          "correct": 11,
+          "exact_accuracy": 0.6470588235294118
+        }
+      },
+      "authentication_result_breakdown": {
+        "fail": {
+          "examples": 15,
+          "correct": 11,
+          "exact_accuracy": 0.7333333333333333
+        },
+        "pass": {
+          "examples": 19,
+          "correct": 11,
+          "exact_accuracy": 0.5789473684210527
+        },
+        "softfail": {
+          "examples": 18,
+          "correct": 14,
+          "exact_accuracy": 0.7777777777777778
+        }
+      },
+      "urgency_pattern_breakdown": {
+        "elevated": {
+          "examples": 13,
+          "correct": 9,
+          "exact_accuracy": 0.6923076923076923
+        },
+        "high": {
+          "examples": 20,
+          "correct": 10,
+          "exact_accuracy": 0.5
+        },
+        "normal": {
+          "examples": 19,
+          "correct": 17,
+          "exact_accuracy": 0.8947368421052632
+        }
+      }
+    },
+    "scope": "Post-hoc mechanistic breakdown of the already-closed seed1100 negative. It uses regenerated exact evaluation prompts and correctness matrices; it is interpretation evidence, not a new certificate split.",
+    "uncertainty": {
+      "validation_exact_wilson95": [
+        0.7026887630639471,
+        0.9061763124353222
+      ],
+      "confirmation_exact_wilson95": [
+        0.5573015506778113,
+        0.8008543760864647
+      ],
+      "validation_minus_confirmation": 0.13461538461538458,
+      "independent_two_proportion_standard_error": 0.08275764585342389,
+      "independent_two_proportion_z": 1.6266217245208794,
+      "note": "Validation and confirmation use disjoint unpaired 52-example splits. The email drop is directionally large but not by itself statistically decisive at 95%; the certificate negative is instead determined by the pre-registered joint-exactness gate. Subgroup breakdowns are descriptive and especially uncertain."
+    }
+  },
+  "training_distribution_audit": {
+    "experiment": "Qwen2.5-1.5B x20 email continuation training-mixture coverage audit",
+    "audited_at_utc": "2026-12-19T06:46:42.446673+00:00",
+    "seed": 200,
+    "examples": 240,
+    "unique_examples": 240,
+    "full_context_examples": 120,
+    "variable_context_examples": 120,
+    "feature_counts": {
+      "attachment_risk": {
+        "none": 82,
+        "executable": 92,
+        "document": 66
+      },
+      "authentication_result": {
+        "fail": 84,
+        "pass": 88,
+        "softfail": 68
+      },
+      "semantic_label": {
+        "tag": 95,
+        "block": 94,
+        "allow": 51
+      },
+      "sender_reputation": {
+        "unknown": 80,
+        "malicious": 72,
+        "trusted": 88
+      },
+      "urgency_pattern": {
+        "normal": 69,
+        "high": 92,
+        "elevated": 79
+      }
+    },
+    "key_boundary_counts": {
+      "trusted_pass_high_tag": 7,
+      "trusted_high_urgency_any_label": 31,
+      "trusted_pass_normal_or_elevated_allow": 27
+    },
+    "interpretation": "The broad doubled mixture contains substantial marginal coverage of trusted senders, passing authentication, and high urgency, but only a small number of exact trusted+pass+high boundary examples. It therefore tests whether broader random joint exposure is sufficient; if validation/confirmation closes negative, targeted boundary oversampling is a distinct next intervention rather than a silent post-hoc tweak."
+  },
+  "prerepair_validation_seed200": {
+    "joint_successes": [
+      1
+    ],
+    "joint_totals": [
+      26
+    ],
+    "joint_wilson95": [
+      [
+        0.006821984993543487,
+        0.18892778903034757
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.038461538461538464
+    ],
+    "operation_independence_product": [
+      0.0034458107935412185
+    ],
+    "joint_minus_independence_product": [
+      0.035015727667997244
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.015612000238008641
+    ],
+    "pairwise_correlation_count": [
+      105
+    ],
+    "correct_count_distribution": [
+      {
+        "13": 2,
+        "14": 4,
+        "15": 7,
+        "16": 6,
+        "17": 5,
+        "18": 1,
+        "20": 1
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.038461538461538464,
+    "min_joint_exact_accuracy": 0.038461538461538464,
+    "mean_operation_exact_accuracy": 0.7807692307692308,
+    "min_operation_exact_accuracy": 0.4230769230769231,
+    "mean_independent_exact_accuracy": 0.9826923076923076,
+    "min_independent_exact_accuracy": 0.7692307692307693,
+    "worst_domain_effect": -0.009163225085616844,
+    "certificates_passed": 0,
+    "certificates_total": 1
+  },
+  "prior_seed1100_validation": {
+    "joint_successes": [
+      23
+    ],
+    "joint_totals": [
+      52
+    ],
+    "joint_wilson95": [
+      [
+        0.3159505681940129,
+        0.5766023821279712
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.4423076923076923
+    ],
+    "operation_independence_product": [
+      0.47542963461383536
+    ],
+    "joint_minus_independence_product": [
+      -0.03312194230614307
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.0014020614622625254
+    ],
+    "pairwise_correlation_count": [
+      78
+    ],
+    "correct_count_distribution": [
+      {
+        "16": 1,
+        "17": 1,
+        "18": 3,
+        "19": 24,
+        "20": 23
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.4423076923076923,
+    "min_joint_exact_accuracy": 0.4423076923076923,
+    "mean_operation_exact_accuracy": 0.964423076923077,
+    "min_operation_exact_accuracy": 0.8269230769230769,
+    "mean_independent_exact_accuracy": 0.9942307692307691,
+    "min_independent_exact_accuracy": 0.9615384615384616,
+    "worst_domain_effect": -0.002382040023803711,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "prior_seed1100_confirmation_negative": {
+    "joint_successes": [
+      18
+    ],
+    "joint_totals": [
+      52
+    ],
+    "joint_wilson95": [
+      [
+        0.2315100766646591,
+        0.48196445752729855
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.34615384615384615
+    ],
+    "operation_independence_product": [
+      0.3579772274715901
+    ],
+    "joint_minus_independence_product": [
+      -0.011823381317743964
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.0031516468255719313
+    ],
+    "pairwise_correlation_count": [
+      78
+    ],
+    "correct_count_distribution": [
+      {
+        "17": 2,
+        "18": 11,
+        "19": 21,
+        "20": 18
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.34615384615384615,
+    "min_joint_exact_accuracy": 0.34615384615384615,
+    "mean_operation_exact_accuracy": 0.9528846153846153,
+    "min_operation_exact_accuracy": 0.6923076923076923,
+    "mean_independent_exact_accuracy": 0.9884615384615385,
+    "min_independent_exact_accuracy": 0.9230769230769231,
+    "worst_domain_effect": -0.00040376723919388624,
+    "certificates_passed": 0,
+    "certificates_total": 1
+  },
+  "repair_validation_seed200_epochs": [
+    {
+      "repair_epochs": 1,
+      "mean_joint_context_exact_accuracy": 0.8701923076923076,
+      "mean_joint_context_majority_normalized_accuracy": 0.7809780377154416,
+      "min_joint_context_majority_normalized_accuracy": 0.545732226372768,
+      "mean_independent_exact_accuracy": 0.985576923076923,
+      "min_independent_exact_accuracy": 0.9423076923076923,
+      "worst_domain_effect": -0.0063419342041015625,
+      "cumulative_mean_exact_accuracy": 0.8875,
+      "cumulative_min_exact_accuracy": 0.6923076923076923,
+      "cumulative_mean_independent_exact_accuracy": 0.9913461538461539,
+      "cumulative_min_independent_exact_accuracy": 0.9423076923076923,
+      "cumulative_worst_domain_effect": -0.0063419342041015625,
+      "independence_product": 0.08040417962626631
+    },
+    {
+      "repair_epochs": 2,
+      "mean_joint_context_exact_accuracy": 0.9663461538461539,
+      "mean_joint_context_majority_normalized_accuracy": 0.943216528296596,
+      "min_joint_context_majority_normalized_accuracy": 0.8702092075350767,
+      "mean_independent_exact_accuracy": 0.9919871794871794,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9451923076923077,
+      "cumulative_min_exact_accuracy": 0.6923076923076923,
+      "cumulative_mean_independent_exact_accuracy": 0.9951923076923077,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.004490375518798828,
+      "independence_product": 0.2994516230728806
+    },
+    {
+      "repair_epochs": 3,
+      "mean_joint_context_exact_accuracy": 0.9551282051282051,
+      "mean_joint_context_majority_normalized_accuracy": 0.9242887043954614,
+      "min_joint_context_majority_normalized_accuracy": 0.7079707169539222,
+      "mean_independent_exact_accuracy": 0.9923076923076923,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9625,
+      "cumulative_min_exact_accuracy": 0.8269230769230769,
+      "cumulative_mean_independent_exact_accuracy": 0.9942307692307691,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.00318145751953125,
+      "independence_product": 0.456412449229282
+    },
+    {
+      "repair_epochs": 4,
+      "mean_joint_context_exact_accuracy": 0.9666666666666667,
+      "mean_joint_context_majority_normalized_accuracy": 0.9437573232651998,
+      "min_joint_context_majority_normalized_accuracy": 0.8702092075350767,
+      "mean_independent_exact_accuracy": 0.9923076923076923,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9711538461538461,
+      "cumulative_min_exact_accuracy": 0.9230769230769231,
+      "cumulative_mean_independent_exact_accuracy": 0.9942307692307691,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.00318145751953125,
+      "independence_product": 0.5519406362772713
+    },
+    {
+      "repair_epochs": 5,
+      "mean_joint_context_exact_accuracy": 0.9666666666666667,
+      "mean_joint_context_majority_normalized_accuracy": 0.9437573232651998,
+      "min_joint_context_majority_normalized_accuracy": 0.8702092075350767,
+      "mean_independent_exact_accuracy": 0.9923076923076923,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9711538461538461,
+      "cumulative_min_exact_accuracy": 0.9230769230769231,
+      "cumulative_mean_independent_exact_accuracy": 0.9942307692307691,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.00318145751953125,
+      "independence_product": 0.5519406362772713
+    }
+  ],
+  "email_validation_trajectory": [
+    {
+      "repair_epochs": 1,
+      "email_exact": 0.6923076923076923,
+      "mean_exact": 0.8875,
+      "min_exact": 0.6923076923076923,
+      "stage_mean_exact": 0.8701923076923076
+    },
+    {
+      "repair_epochs": 2,
+      "email_exact": 0.6923076923076923,
+      "mean_exact": 0.9451923076923077,
+      "min_exact": 0.6923076923076923,
+      "stage_mean_exact": 0.9663461538461539
+    },
+    {
+      "repair_epochs": 3,
+      "email_exact": 0.8269230769230769,
+      "mean_exact": 0.9625,
+      "min_exact": 0.8269230769230769,
+      "stage_mean_exact": 0.9551282051282051
+    },
+    {
+      "repair_epochs": 4,
+      "email_exact": 1.0,
+      "mean_exact": 0.9711538461538461,
+      "min_exact": 0.9230769230769231,
+      "stage_mean_exact": 0.9666666666666667
+    },
+    {
+      "repair_epochs": 5,
+      "email_exact": 1.0,
+      "mean_exact": 0.9711538461538461,
+      "min_exact": 0.9230769230769231,
+      "stage_mean_exact": 0.9666666666666667
+    }
+  ],
+  "repair_epoch_selection": {
+    "experiment": "Qwen2.5-1.5B x20 email continuation validation selection",
+    "pre_registration": "results/lm_qwen15_x20_email_continuation_preregistration.json",
+    "selection_rule": "among newly modified epoch4/5 candidates with independent retention within 0.05 of the epoch3 validation artifact and worst validation capability effect at least -0.1, maximize independence product, then mean exactness, then worst-write exactness; epoch3 is ineligible for reconfirmation",
+    "reference_independent_mean": 0.9942307692307691,
+    "reference_independent_min": 0.9615384615384616,
+    "epochs": [
+      {
+        "repair_epochs": 4,
+        "mean_exact": 0.9711538461538461,
+        "min_exact": 0.9230769230769231,
+        "independence_product": 0.5519406362772712,
+        "mean_independent": 0.9942307692307691,
+        "min_independent": 0.9615384615384616,
+        "worst_domain": -0.00318145751953125,
+        "email_exact": 1.0,
+        "validation_selection_eligible": true
+      },
+      {
+        "repair_epochs": 5,
+        "mean_exact": 0.9711538461538461,
+        "min_exact": 0.9230769230769231,
+        "independence_product": 0.5519406362772712,
+        "mean_independent": 0.9942307692307691,
+        "min_independent": 0.9615384615384616,
+        "worst_domain": -0.00318145751953125,
+        "email_exact": 1.0,
+        "validation_selection_eligible": true
+      }
+    ],
+    "selected": {
+      "repair_epochs": 4,
+      "mean_exact": 0.9711538461538461,
+      "min_exact": 0.9230769230769231,
+      "independence_product": 0.5519406362772712,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "email_exact": 1.0,
+      "validation_selection_eligible": true
+    },
+    "validation_candidate_selected": true
+  },
+  "selected_repair_epoch": 4,
+  "selected_validation_certificate_path": "results/lm_qwen15_x20_emailcontinuation_validation_certification_seed200_epoch4.json",
+  "selected_validation_certificate": {
+    "joint_successes": [
+      51
+    ],
+    "joint_totals": [
+      104
+    ],
+    "joint_wilson95": [
+      [
+        0.3963758564825951,
+        0.5850784003322598
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.49038461538461536
+    ],
+    "operation_independence_product": [
+      0.4983724021059707
+    ],
+    "joint_minus_independence_product": [
+      -0.007987786721355361
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.00895639202613244
+    ],
+    "pairwise_correlation_count": [
+      91
+    ],
+    "correct_count_distribution": [
+      {
+        "17": 1,
+        "18": 15,
+        "19": 37,
+        "20": 51
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.49038461538461536,
+    "min_joint_exact_accuracy": 0.49038461538461536,
+    "mean_operation_exact_accuracy": 0.9663461538461539,
+    "min_operation_exact_accuracy": 0.8846153846153846,
+    "mean_independent_exact_accuracy": 0.9908653846153846,
+    "min_independent_exact_accuracy": 0.9134615384615384,
+    "worst_domain_effect": 0.00010820866435201637,
+    "certificates_passed": 0,
+    "certificates_total": 1
+  },
+  "validation_certificate_passed": false,
+  "validation_closed_without_confirmation": true,
+  "confirmation_split_consumed": false,
+  "fresh_confirmation_seed1200": null,
+  "confirmation_certificate_passed": false,
+  "shifted_robustness_consumed": false,
+  "shifted_robustness_not_consumed_reason": null,
+  "shifted_robustness_seed1200_domain_index18": null,
+  "emailcontinuation_certified": false,
+  "scope": "Post-negative iterative test of whether few-for-many repair allocated only to the measured email bottleneck improves twenty-operation sparse modular execution in Qwen2.5-1.5B. The seed1100-tested epoch3 artifact is ineligible for reconfirmation. Behavioral seed1200 and shifted capability indexes18/19 were reserved before continuation training. This concerns externally scheduled one-write-at-a-time execution in the controlled microcosm, not dense composition, learned routing, or real-world cyber efficacy."
+}

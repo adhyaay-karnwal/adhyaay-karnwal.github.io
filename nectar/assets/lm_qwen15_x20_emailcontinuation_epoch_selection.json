@@ -1,0 +1,43 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email continuation validation selection",
+  "pre_registration": "results/lm_qwen15_x20_email_continuation_preregistration.json",
+  "selection_rule": "among newly modified epoch4/5 candidates with independent retention within 0.05 of the epoch3 validation artifact and worst validation capability effect at least -0.1, maximize independence product, then mean exactness, then worst-write exactness; epoch3 is ineligible for reconfirmation",
+  "reference_independent_mean": 0.9942307692307691,
+  "reference_independent_min": 0.9615384615384616,
+  "epochs": [
+    {
+      "repair_epochs": 4,
+      "mean_exact": 0.9711538461538461,
+      "min_exact": 0.9230769230769231,
+      "independence_product": 0.5519406362772712,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "email_exact": 1.0,
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 5,
+      "mean_exact": 0.9711538461538461,
+      "min_exact": 0.9230769230769231,
+      "independence_product": 0.5519406362772712,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "email_exact": 1.0,
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 4,
+    "mean_exact": 0.9711538461538461,
+    "min_exact": 0.9230769230769231,
+    "independence_product": 0.5519406362772712,
+    "mean_independent": 0.9942307692307691,
+    "min_independent": 0.9615384615384616,
+    "worst_domain": -0.00318145751953125,
+    "email_exact": 1.0,
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

@@ -1,6 +1,6 @@
 {
   "experiment": "evaluation split provenance audit",
-  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 remain unconsumed after the trainable-rank96 validation negative; 14/15 have now been consumed by the pre-registered seed300 hardening replication; 16/17 are reserved for the Qwen2.5-1.5B x20 replication.",
+  "scope": "Machine-readable scan of result artifacts. Validation splits are intentionally reusable selection splits; confirmation seeds and shifted domain indexes are the constrained fresh-evidence resources. Reuse is not automatically invalid, but future certificates must disclose it. Indexes 12/13 remain unconsumed after the trainable-rank96 validation negative; 14/15 have now been consumed by the pre-registered seed300 hardening replication; behavioral seed1100 has been consumed by the Qwen2.5-1.5B x20 fresh-confirmation negative. The email continuation validation negative correctly did not consume seed1200 or indexes18/19. The first marginal-position continuation then consumed seed1200 only after passing validation offset22000 and is consuming indexes16/17 for robustness under a pre-confirmation amendment; the second marginal-position iteration reserves seed1400, validation offset23000, and indexes18/19 with a pre-consumption short-window corpus extension.",
   "behavioral_seed_usage": {
     "100": {
       "validation_reports": [
@@ -1237,6 +1237,10 @@
           "state": "artifacts/projected_subspace_training/seed100_broad_first-position-extended_scale0.5_state.pt"
         },
         {
+          "file": "results/lm_factorized_network_incident_program_seed100_report.json",
+          "state": "artifacts/network_incident_program/seed100_factorized_network_incident_program_state.pt"
+        },
+        {
           "file": "results/lm_incident_modular_composition_robustness_seed100.json",
           "state": "artifacts/incident_response_program/seed100_incident_composition_repair_confirmed_state.pt"
         },
@@ -1355,6 +1359,14 @@
         {
           "file": "results/lm_multidomain_projected_scale_sweep_seed100_report.json",
           "state": "artifacts/sweeps/first_position_spaced_mlp_diverse_replay_e30_weights/multidomain_projected_energy_0.8_scale_1.25_state.pt"
+        },
+        {
+          "file": "results/lm_network_action_type_training_diagnostics.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_network_action_type_training_diagnostics_fullvocab_control.json",
+          "state": null
         },
         {
           "file": "results/lm_per_adapter_magnitude_selection_seed100_defense-policy-shared_report.json",
@@ -1915,6 +1927,62 @@
         {
           "file": "results/lm_qwen15_x10_risk_field_scorer_validation_seed200_fp16.json",
           "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_emailcontinuation_merged_validation_seed200_epoch4.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_emailcontinuation_merged_validation_seed200_epoch5.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_emailcontinuation_validation_certification_seed200_epoch4.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_emailcontinuation_state_seed200_epochs4.pt"
+        },
+        {
+          "file": "results/lm_qwen15_x20_emailcontinuation_validation_seed200_epoch4.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_emailcontinuation_validation_seed200_epoch5.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_jointcontext_independentorder_validation_seed200.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_jointcontext_independentorder_validation_seed200_epoch1.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_jointcontext_independentorder_validation_seed200_epoch2.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_jointcontext_independentorder_validation_seed200_epoch3.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_validation_certification_seed200_epoch5.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt"
+        },
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_validation_seed200_epoch5.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_validation_seed200_epoch6.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_sparse_jointcontext_prerepair_validation_seed200.json",
+          "state": "artifacts/projected_subspace_training/seed200_qwen15_x20_lowrate_independent_state.pt"
+        },
+        {
+          "file": "results/lm_qwen15_x20_sparse_jointcontext_validation_certification_seed200_epoch3.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_jointcontext_independentorder_state_seed200_epochs3.pt"
         },
         {
           "file": "results/lm_qwen_isolation_nodistill_validation_seed200.json",
@@ -2821,6 +2889,14 @@
           "state": "artifacts/composed_behavior_repair/qwen15_x10_jointcontext_independentorder_state_seed200_epochs2.pt"
         },
         {
+          "file": "results/lm_qwen15_x20_emailcontinuation_training_distribution_audit.json",
+          "state": null
+        },
+        {
+          "file": "results/lm_qwen15_x20_lowrate_merged_independent_control_seed200.json",
+          "state": "artifacts/projected_subspace_training/seed200_qwen15_x20_lowrate_independent_state.pt"
+        },
+        {
           "file": "results/lm_qwen_isolation_seed200_training_report.json",
           "state": "artifacts/projected_subspace_training/seed200_broad_Qwen_Qwen2.5_0.5B_modulesab0dbce1_defense-policy-shared-noise_combination_holdout_v2_qweniso156v2_trained_projected_state.pt"
         },
@@ -3071,6 +3147,10 @@
         {
           "file": "results/lm_subspace_training_qwen15_x20c_lowrate_seed200_report.json",
           "state": "artifacts/projected_subspace_training/seed200_none_Qwen_Qwen2.5_1.5B_modulesab0dbce1_defense-policy-shared-noise-x20_combination_holdout_v2_qwen15x20c_lowrate156v2r4seed200_r4a8_trained_projected_state.pt"
+        },
+        {
+          "file": "results/lm_subspace_training_qwen15_x20d_lowrate_seed200_report.json",
+          "state": "artifacts/projected_subspace_training/seed200_none_Qwen_Qwen2.5_1.5B_modulesab0dbce1_defense-policy-shared-noise-x20_combination_holdout_v2_qwen15x20d_lowrate156v2r4seed200_r4a8_trained_projected_state.pt"
         },
         {
           "file": "results/lm_subspace_training_seed200_report.json",
@@ -3373,6 +3453,31 @@
           "state": "artifacts/projected_subspace_training/seed400_none_Qwen_Qwen2.5_0.5B_modulesab0dbce1_defense-policy-shared-noise-x10_combination_holdout_v2_qwenx10b_lowrate156v2r4seed400_r4a8_trained_projected_state.pt"
         }
       ]
+    },
+    "1200": {
+      "validation_reports": [],
+      "confirmation_reports": [
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_confirmation_seed1200.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt"
+        }
+      ],
+      "other_reports": [
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_robustness_seed1200.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt"
+        }
+      ]
+    },
+    "1100": {
+      "validation_reports": [],
+      "confirmation_reports": [
+        {
+          "file": "results/lm_qwen15_x20_sparse_jointcontext_confirmation_seed1100.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_jointcontext_independentorder_state_seed200_epochs3.pt"
+        }
+      ],
+      "other_reports": []
     },
     "500": {
       "validation_reports": [],
@@ -4320,6 +4425,11 @@
       "domain_conflict_count": 0,
       "behavioral_confirmation_conflicts": [],
       "domain_conflicts": {},
+      "behavioral_seed_consumed": false,
+      "unconsumed_domain_indexes": [
+        12,
+        13
+      ],
       "currently_unconsumed": true
     },
     {
@@ -4353,6 +4463,8 @@
           }
         ]
       },
+      "behavioral_seed_consumed": true,
+      "unconsumed_domain_indexes": [],
       "currently_unconsumed": false
     },
     {
@@ -4364,10 +4476,93 @@
       ],
       "purpose": "fresh independent certification split for the pending Qwen2.5-1.5B x20 sparse-interface replication; amended before shard completion/confirmation so replication evidence is not reused from prior x20 or dense-interface experiments",
       "name": "qwen15_x20_sparse_replication_fresh_certification",
+      "behavioral_confirmation_conflict_count": 1,
+      "domain_conflict_count": 0,
+      "behavioral_confirmation_conflicts": [
+        {
+          "file": "results/lm_qwen15_x20_sparse_jointcontext_confirmation_seed1100.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_jointcontext_independentorder_state_seed200_epochs3.pt"
+        }
+      ],
+      "domain_conflicts": {},
+      "behavioral_seed_consumed": true,
+      "unconsumed_domain_indexes": [
+        16,
+        17
+      ],
+      "currently_unconsumed": false
+    },
+    {
+      "status": "closed_validation_negative_before_confirmation",
+      "behavioral_seed": 1200,
+      "domain_indexes": [
+        18,
+        19
+      ],
+      "direct_validation_offset": 21000,
+      "purpose": "post-negative iterative certification split for the email-focused x20 continuation; validation failed at 49.0% versus the 50% gate, so seed1200 and indexes18/19 were not consumed by that experiment",
+      "name": "qwen15_x20_email_continuation_fresh_certification",
+      "behavioral_confirmation_conflict_count": 1,
+      "domain_conflict_count": 0,
+      "behavioral_confirmation_conflicts": [
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_confirmation_seed1200.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt"
+        }
+      ],
+      "domain_conflicts": {},
+      "behavioral_seed_consumed": true,
+      "unconsumed_domain_indexes": [
+        18,
+        19
+      ],
+      "currently_unconsumed": false
+    },
+    {
+      "status": "confirmation_consumed_after_validation_passed_robustness_pending",
+      "behavioral_seed": 1200,
+      "domain_indexes": [
+        16,
+        17
+      ],
+      "direct_validation_offset": 22000,
+      "purpose": "pre-registered fresh certification resources for the targeted containment/application/model marginal-position continuation; validation offset22000 and a stricter 55% gate are used before any consumption because offset21000 was already consumed; a pre-confirmation amendment uses still-untouched feasible indexes16/17 because the originally reserved 18/19 windows exceed finite capability corpora",
+      "name": "qwen15_x20_marginal_position_continuation_fresh_certification",
+      "behavioral_confirmation_conflict_count": 1,
+      "domain_conflict_count": 0,
+      "behavioral_confirmation_conflicts": [
+        {
+          "file": "results/lm_qwen15_x20_marginalpos_confirmation_seed1200.json",
+          "state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos_state_seed200_epochs5.pt"
+        }
+      ],
+      "domain_conflicts": {},
+      "behavioral_seed_consumed": true,
+      "unconsumed_domain_indexes": [
+        16,
+        17
+      ],
+      "currently_unconsumed": false
+    },
+    {
+      "status": "reserved_before_second_marginal_position_training",
+      "behavioral_seed": 1400,
+      "domain_indexes": [
+        18,
+        19
+      ],
+      "direct_validation_offset": 23000,
+      "purpose": "pre-registered fresh certification resources for the second marginal-position continuation targeting network/supplychain/forensic/infrastructure; validation offset23000 and strict 65%/70% improvement gates protect seed1400 and indexes18/19; indexes18/19 use the pre-registered disjoint short-window corpus extension",
+      "name": "qwen15_x20_second_marginal_position_continuation",
       "behavioral_confirmation_conflict_count": 0,
       "domain_conflict_count": 0,
       "behavioral_confirmation_conflicts": [],
       "domain_conflicts": {},
+      "behavioral_seed_consumed": false,
+      "unconsumed_domain_indexes": [
+        18,
+        19
+      ],
       "currently_unconsumed": true
     }
   ]

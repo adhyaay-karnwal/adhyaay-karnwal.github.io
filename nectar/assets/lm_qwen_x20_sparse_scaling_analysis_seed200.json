@@ -88,7 +88,7 @@
       "new_write_heldout_exact_accuracy": 0.9423076923076923,
       "prerepair_joint_context_exact_accuracy": 0.4230769230769231,
       "repair_control_joint_context_exact_accuracy": 0.46153846153846156,
-      "postrepair_joint_context_exact_accuracy": 0.6923076923076923
+      "postrepair_joint_context_exact_accuracy": 0.8076923076923077
     },
     {
       "operation": "endpoint",
@@ -120,7 +120,7 @@
       "new_write_heldout_exact_accuracy": 0.9807692307692307,
       "prerepair_joint_context_exact_accuracy": 0.3076923076923077,
       "repair_control_joint_context_exact_accuracy": 0.38461538461538464,
-      "postrepair_joint_context_exact_accuracy": 0.8846153846153846
+      "postrepair_joint_context_exact_accuracy": 0.9230769230769231
     },
     {
       "operation": "forensic",
@@ -128,7 +128,7 @@
       "new_write_heldout_exact_accuracy": 0.9423076923076923,
       "prerepair_joint_context_exact_accuracy": 0.34615384615384615,
       "repair_control_joint_context_exact_accuracy": 0.4230769230769231,
-      "postrepair_joint_context_exact_accuracy": 0.8461538461538461
+      "postrepair_joint_context_exact_accuracy": 0.8846153846153846
     },
     {
       "operation": "infrastructure",
@@ -136,7 +136,7 @@
       "new_write_heldout_exact_accuracy": 0.9423076923076923,
       "prerepair_joint_context_exact_accuracy": 0.6538461538461539,
       "repair_control_joint_context_exact_accuracy": 0.5384615384615384,
-      "postrepair_joint_context_exact_accuracy": 0.8076923076923077
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616
     },
     {
       "operation": "model",
@@ -144,7 +144,7 @@
       "new_write_heldout_exact_accuracy": 0.9230769230769231,
       "prerepair_joint_context_exact_accuracy": 0.46153846153846156,
       "repair_control_joint_context_exact_accuracy": 0.4230769230769231,
-      "postrepair_joint_context_exact_accuracy": 0.8846153846153846
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616
     },
     {
       "operation": "availability",
@@ -152,7 +152,7 @@
       "new_write_heldout_exact_accuracy": 0.8461538461538461,
       "prerepair_joint_context_exact_accuracy": 0.5,
       "repair_control_joint_context_exact_accuracy": 0.38461538461538464,
-      "postrepair_joint_context_exact_accuracy": 0.8846153846153846
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616
     },
     {
       "operation": "secrets",
@@ -160,7 +160,7 @@
       "new_write_heldout_exact_accuracy": 1.0,
       "prerepair_joint_context_exact_accuracy": 0.6923076923076923,
       "repair_control_joint_context_exact_accuracy": 0.38461538461538464,
-      "postrepair_joint_context_exact_accuracy": 0.7307692307692307
+      "postrepair_joint_context_exact_accuracy": 0.9615384615384616
     }
   ],
   "prerepair_full_context": {
@@ -174,9 +174,45 @@
   },
   "repair_validation_selected_writes": {
     "control_mean_joint_context_exact_accuracy": 0.5115384615384617,
-    "postrepair_mean_joint_context_exact_accuracy": 0.8576923076923076,
-    "postrepair_mean_independent_exact_accuracy": 0.9846153846153847,
-    "postrepair_worst_domain_effect": -0.007850417431364498
+    "epoch2_mean_joint_context_exact_accuracy": 0.8576923076923076,
+    "epoch2_mean_independent_exact_accuracy": 0.9846153846153847,
+    "epoch2_worst_domain_effect": -0.007850417431364498,
+    "best_available_mean_joint_context_exact_accuracy": 0.9307692307692308,
+    "best_available_min_joint_context_exact_accuracy": 0.8076923076923077,
+    "targeted_epoch4_mean_joint_context_exact_accuracy": 0.9230769230769231,
+    "targeted_epoch4_worst_domain_effect": 0.003177080749460437
   },
-  "interpretation": "Validation-side scaling analysis. Independent exactness is operation-local; pre-repair rows measure zero-shot generalization of writes inside full x20 joint contexts; post-repair rows cover only writes selected for x20 joint-context repair."
+  "strict_joint_scaling_budget": {
+    "prerepair_allwrite_independence_product": 0.00038791555178598655,
+    "postrepair_selected_independence_product": 0.12691828855413737,
+    "postrepair_selected_mean_exact_accuracy": 0.9057692307692309,
+    "uniform_perwrite_exactness_needed_for_40pct_joint": 0.955219103952324,
+    "lowest_best_available_writes": [
+      {
+        "operation": "containment",
+        "best_available_joint_context_exact_accuracy": 0.6923076923076923
+      },
+      {
+        "operation": "data",
+        "best_available_joint_context_exact_accuracy": 0.7692307692307693
+      },
+      {
+        "operation": "identity",
+        "best_available_joint_context_exact_accuracy": 0.8076923076923077
+      },
+      {
+        "operation": "application",
+        "best_available_joint_context_exact_accuracy": 0.8076923076923077
+      },
+      {
+        "operation": "recovery",
+        "best_available_joint_context_exact_accuracy": 0.8461538461538461
+      },
+      {
+        "operation": "vulnerability",
+        "best_available_joint_context_exact_accuracy": 0.8846153846153846
+      }
+    ]
+  },
+  "interpretation": "Validation-side scaling analysis. Independent exactness is operation-local; pre-repair rows measure zero-shot generalization of writes inside full x20 joint contexts; post-repair rows are best available validation rows, using epoch-4 targeted continuations where present and epoch-2 rows for bitwise-unchanged writes. Independence products are arithmetic ceilings under independent marginal errors, not predictions when correctness correlations are positive."
 }

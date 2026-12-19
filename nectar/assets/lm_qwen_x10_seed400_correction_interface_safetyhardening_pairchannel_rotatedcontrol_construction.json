@@ -98,5 +98,47 @@
     }
   },
   "first_module_max_reconstruction_error": 9.313225746154785e-09,
-  "interpretation_scope": "The state removes each write's residual hardening component along the normalized direction shared with its semantic pair while preserving other components; in rotated-control mode the same projection magnitude instead uses directions from rotated nonsemantic pairs. It is a weight-space causal ablation probe, not a new certified artifact."
+  "interpretation_scope": "The state removes each write's residual hardening component along the normalized direction shared with its semantic pair while preserving other components; in rotated-control mode the same projection magnitude instead uses directions from rotated nonsemantic pairs. It is a weight-space causal ablation probe, not a new certified artifact.",
+  "rotated_direction_pairing": {
+    "isolation": [
+      "credential",
+      "identity"
+    ],
+    "credential": [
+      "network",
+      "vulnerability"
+    ],
+    "network": [
+      "recovery",
+      "data"
+    ],
+    "recovery": [
+      "telemetry",
+      "deception"
+    ],
+    "telemetry": [
+      "isolation",
+      "containment"
+    ],
+    "containment": [
+      "credential",
+      "identity"
+    ],
+    "identity": [
+      "network",
+      "vulnerability"
+    ],
+    "vulnerability": [
+      "recovery",
+      "data"
+    ],
+    "data": [
+      "telemetry",
+      "deception"
+    ],
+    "deception": [
+      "isolation",
+      "containment"
+    ]
+  }
 }

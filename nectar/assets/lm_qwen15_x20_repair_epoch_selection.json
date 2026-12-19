@@ -1,0 +1,53 @@
+{
+  "selection_rule": "among validation stages with worst domain effect at least -0.1 and independent retention within 0.05 of the prerepair control, maximize independence product, then mean exactness, then worst domain effect; consume seed1100/domain16-17 only if that selected artifact then passes the full sparse-interface certificate gate on held-out validation examples",
+  "base_summary": {
+    "mean_exact": 0.7807692307692308,
+    "independence_product": 0.0034458107935412185,
+    "mean_independent": 0.9826923076923076,
+    "min_independent": 0.7692307692307693
+  },
+  "reference_independence_product": 0.4,
+  "epochs": [
+    {
+      "repair_epochs": 1,
+      "mean_exact": 0.8875,
+      "min_exact": 0.6923076923076923,
+      "independence_product": 0.0804041796262663,
+      "mean_independent": 0.9913461538461539,
+      "min_independent": 0.9423076923076923,
+      "worst_domain": -0.0063419342041015625,
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 2,
+      "mean_exact": 0.9451923076923077,
+      "min_exact": 0.6923076923076923,
+      "independence_product": 0.2994516230728806,
+      "mean_independent": 0.9951923076923077,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.004490375518798828,
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 3,
+      "mean_exact": 0.9625,
+      "min_exact": 0.8269230769230769,
+      "independence_product": 0.45641244922928204,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 3,
+    "mean_exact": 0.9625,
+    "min_exact": 0.8269230769230769,
+    "independence_product": 0.45641244922928204,
+    "mean_independent": 0.9942307692307691,
+    "min_independent": 0.9615384615384616,
+    "worst_domain": -0.00318145751953125,
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

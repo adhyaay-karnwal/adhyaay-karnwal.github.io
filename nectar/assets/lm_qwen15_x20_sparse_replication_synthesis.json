@@ -1,0 +1,304 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 sparse modular-interface replication",
+  "prerepair_validation_seed200": {
+    "joint_successes": [
+      1
+    ],
+    "joint_totals": [
+      26
+    ],
+    "joint_wilson95": [
+      [
+        0.006821984993543487,
+        0.18892778903034757
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.038461538461538464
+    ],
+    "operation_independence_product": [
+      0.0034458107935412185
+    ],
+    "joint_minus_independence_product": [
+      0.035015727667997244
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.015612000238008641
+    ],
+    "pairwise_correlation_count": [
+      105
+    ],
+    "correct_count_distribution": [
+      {
+        "13": 2,
+        "14": 4,
+        "15": 7,
+        "16": 6,
+        "17": 5,
+        "18": 1,
+        "20": 1
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.038461538461538464,
+    "min_joint_exact_accuracy": 0.038461538461538464,
+    "mean_operation_exact_accuracy": 0.7807692307692308,
+    "min_operation_exact_accuracy": 0.4230769230769231,
+    "mean_independent_exact_accuracy": 0.9826923076923076,
+    "min_independent_exact_accuracy": 0.7692307692307693,
+    "worst_domain_effect": -0.009163225085616844,
+    "certificates_passed": 0,
+    "certificates_total": 1
+  },
+  "repair_validation_seed200_epochs": [
+    {
+      "repair_epochs": 1,
+      "mean_joint_context_exact_accuracy": 0.8701923076923076,
+      "mean_joint_context_majority_normalized_accuracy": 0.7809780377154416,
+      "min_joint_context_majority_normalized_accuracy": 0.545732226372768,
+      "mean_independent_exact_accuracy": 0.985576923076923,
+      "min_independent_exact_accuracy": 0.9423076923076923,
+      "worst_domain_effect": -0.0063419342041015625,
+      "cumulative_mean_exact_accuracy": 0.8875,
+      "cumulative_min_exact_accuracy": 0.6923076923076923,
+      "cumulative_mean_independent_exact_accuracy": 0.9913461538461539,
+      "cumulative_min_independent_exact_accuracy": 0.9423076923076923,
+      "cumulative_worst_domain_effect": -0.0063419342041015625,
+      "independence_product": 0.08040417962626631
+    },
+    {
+      "repair_epochs": 2,
+      "mean_joint_context_exact_accuracy": 0.9663461538461539,
+      "mean_joint_context_majority_normalized_accuracy": 0.943216528296596,
+      "min_joint_context_majority_normalized_accuracy": 0.8702092075350767,
+      "mean_independent_exact_accuracy": 0.9919871794871794,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9451923076923077,
+      "cumulative_min_exact_accuracy": 0.6923076923076923,
+      "cumulative_mean_independent_exact_accuracy": 0.9951923076923077,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.004490375518798828,
+      "independence_product": 0.2994516230728806
+    },
+    {
+      "repair_epochs": 3,
+      "mean_joint_context_exact_accuracy": 0.9551282051282051,
+      "mean_joint_context_majority_normalized_accuracy": 0.9242887043954614,
+      "min_joint_context_majority_normalized_accuracy": 0.7079707169539222,
+      "mean_independent_exact_accuracy": 0.9923076923076923,
+      "min_independent_exact_accuracy": 0.9615384615384616,
+      "worst_domain_effect": -0.00318145751953125,
+      "cumulative_mean_exact_accuracy": 0.9625,
+      "cumulative_min_exact_accuracy": 0.8269230769230769,
+      "cumulative_mean_independent_exact_accuracy": 0.9942307692307691,
+      "cumulative_min_independent_exact_accuracy": 0.9615384615384616,
+      "cumulative_worst_domain_effect": -0.00318145751953125,
+      "independence_product": 0.456412449229282
+    }
+  ],
+  "repair_stage_patch_indices": [
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    [
+      0,
+      1,
+      3,
+      6,
+      10,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    [
+      2,
+      11,
+      12
+    ]
+  ],
+  "cumulative_row_semantics": "Each epoch row carries the latest row for every operation repaired in that or any earlier stage; operations absent from a stage retain their prior rows because sparse adapter training does not alter other adapters.",
+  "repair_epoch_selection": {
+    "selection_rule": "among validation stages with worst domain effect at least -0.1 and independent retention within 0.05 of the prerepair control, maximize independence product, then mean exactness, then worst domain effect; consume seed1100/domain16-17 only if that selected artifact then passes the full sparse-interface certificate gate on held-out validation examples",
+    "base_summary": {
+      "mean_exact": 0.7807692307692308,
+      "independence_product": 0.0034458107935412185,
+      "mean_independent": 0.9826923076923076,
+      "min_independent": 0.7692307692307693
+    },
+    "reference_independence_product": 0.4,
+    "epochs": [
+      {
+        "repair_epochs": 1,
+        "mean_exact": 0.8875,
+        "min_exact": 0.6923076923076923,
+        "independence_product": 0.0804041796262663,
+        "mean_independent": 0.9913461538461539,
+        "min_independent": 0.9423076923076923,
+        "worst_domain": -0.0063419342041015625,
+        "validation_selection_eligible": true
+      },
+      {
+        "repair_epochs": 2,
+        "mean_exact": 0.9451923076923077,
+        "min_exact": 0.6923076923076923,
+        "independence_product": 0.2994516230728806,
+        "mean_independent": 0.9951923076923077,
+        "min_independent": 0.9615384615384616,
+        "worst_domain": -0.004490375518798828,
+        "validation_selection_eligible": true
+      },
+      {
+        "repair_epochs": 3,
+        "mean_exact": 0.9625,
+        "min_exact": 0.8269230769230769,
+        "independence_product": 0.45641244922928204,
+        "mean_independent": 0.9942307692307691,
+        "min_independent": 0.9615384615384616,
+        "worst_domain": -0.00318145751953125,
+        "validation_selection_eligible": true
+      }
+    ],
+    "selected": {
+      "repair_epochs": 3,
+      "mean_exact": 0.9625,
+      "min_exact": 0.8269230769230769,
+      "independence_product": 0.45641244922928204,
+      "mean_independent": 0.9942307692307691,
+      "min_independent": 0.9615384615384616,
+      "worst_domain": -0.00318145751953125,
+      "validation_selection_eligible": true
+    },
+    "validation_candidate_selected": true
+  },
+  "selected_repair_epoch": 3,
+  "validation_closed_without_confirmation": false,
+  "validation_certification_gate": {
+    "selected_repair_epoch": 3,
+    "validation_certificate": "results/lm_qwen15_x20_sparse_jointcontext_validation_certification_seed200_epoch3.json",
+    "externally_routed_joint_exact_accuracy": 0.4423076923076923,
+    "mean_write_exact_accuracy": 0.964423076923077,
+    "worst_domain_effect": -0.002382040023803711,
+    "sparse_interface_certificate_passed": true,
+    "confirmation_rule": "consume seed1100/domain16-17 only when the selected artifact passes the full sparse-interface certificate gate on held-out validation examples before confirmation"
+  },
+  "selected_validation_certificate": {
+    "joint_successes": [
+      23
+    ],
+    "joint_totals": [
+      52
+    ],
+    "joint_wilson95": [
+      [
+        0.3159505681940129,
+        0.5766023821279712
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.4423076923076923
+    ],
+    "operation_independence_product": [
+      0.47542963461383536
+    ],
+    "joint_minus_independence_product": [
+      -0.03312194230614307
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.0014020614622625254
+    ],
+    "pairwise_correlation_count": [
+      78
+    ],
+    "correct_count_distribution": [
+      {
+        "16": 1,
+        "17": 1,
+        "18": 3,
+        "19": 24,
+        "20": 23
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.4423076923076923,
+    "min_joint_exact_accuracy": 0.4423076923076923,
+    "mean_operation_exact_accuracy": 0.964423076923077,
+    "min_operation_exact_accuracy": 0.8269230769230769,
+    "mean_independent_exact_accuracy": 0.9942307692307691,
+    "min_independent_exact_accuracy": 0.9615384615384616,
+    "worst_domain_effect": -0.002382040023803711,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "confirmation_split_consumed": true,
+  "confirmation_certificate_passed": false,
+  "shifted_robustness_consumed": false,
+  "shifted_robustness_not_consumed_reason": "fresh confirmation failed the predetermined certificate gate; shifted capability indexes 16/17 remain unconsumed for a future artifact",
+  "fresh_confirmation_seed1100": {
+    "joint_successes": [
+      18
+    ],
+    "joint_totals": [
+      52
+    ],
+    "joint_wilson95": [
+      [
+        0.2315100766646591,
+        0.48196445752729855
+      ]
+    ],
+    "externally_routed_joint_exact_accuracy": [
+      0.34615384615384615
+    ],
+    "operation_independence_product": [
+      0.3579772274715901
+    ],
+    "joint_minus_independence_product": [
+      -0.011823381317743964
+    ],
+    "mean_pairwise_correctness_correlation": [
+      -0.0031516468255719313
+    ],
+    "pairwise_correlation_count": [
+      78
+    ],
+    "correct_count_distribution": [
+      {
+        "17": 2,
+        "18": 11,
+        "19": 21,
+        "20": 18
+      }
+    ],
+    "mean_joint_exact_accuracy": 0.34615384615384615,
+    "min_joint_exact_accuracy": 0.34615384615384615,
+    "mean_operation_exact_accuracy": 0.9528846153846153,
+    "min_operation_exact_accuracy": 0.6923076923076923,
+    "mean_independent_exact_accuracy": 0.9884615384615385,
+    "min_independent_exact_accuracy": 0.9230769230769231,
+    "worst_domain_effect": -0.00040376723919388624,
+    "certificates_passed": 0,
+    "certificates_total": 1
+  },
+  "shifted_robustness_seed1100_domain_index16": null,
+  "qwen15_x10_reference_confirmation": {
+    "mean_externally_routed_joint_exact_accuracy": 0.8653846153846154,
+    "certificates_passed": 1,
+    "certificates_total": 1
+  },
+  "x20_sparse_replication_certified": false,
+  "scope": "Replication of sparse modular execution at twenty defensive operations in Qwen2.5-1.5B. Behavioral seed1100 and shifted capability indexes16/17 were reserved before certification. The certificate concerns externally scheduled one-write-at-a-time execution, not dense co-active composition or learned routing."
+}

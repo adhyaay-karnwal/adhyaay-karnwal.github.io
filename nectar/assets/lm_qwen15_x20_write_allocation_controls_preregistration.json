@@ -125,5 +125,17 @@
     "scripts/run_qwen15_x20_write_allocation_controls_fp16.sh": "13a3b23401595591b36f1e09e164b2601fafe2fc5c4d6225fdded19d0631d20c",
     "scripts/watch_qwen15_x20_write_allocation_controls_after_targetcap64.sh": "4a1bdc27eab56ea3e261be00fa6f11daa7ebc05f2fe3a3dc3c5d4d7ffdd3be2c"
   },
-  "queue_position": "after marginalpos4 and after the already-queued targetcap64 network allocation experiment; do not start early or concurrently on the GPU"
+  "queue_position": "after marginalpos4 and after the already-queued targetcap64 network allocation experiment; do not start early or concurrently on the GPU",
+  "pre_measurement_amendments": [
+    {
+      "recorded_at_utc": "2026-12-19T17:38:07.671372+00:00",
+      "effective_before_any_behavioral_measurement": true,
+      "change": "dependency-closure provenance added before control-arm/candidate behavioral measurement: transitive local Python imports and their sha256 hashes are frozen in results/lm_qwen15_x20_write_allocation_controls_dependency_closure.json (artifact sha256 b9d3bb573a8082b622ebb050300807b14379ebbdffd5fdf0b0f37352973a17ff)",
+      "reason": "the original entry-script hashes did not by themselves freeze transitive local Python dependencies; this supplementary manifest makes later implementation edits visible without changing the pre-registered hypotheses, splits, gates, or statistics"
+    }
+  ],
+  "implementation_provenance": {
+    "dependency_closure": "results/lm_qwen15_x20_write_allocation_controls_dependency_closure.json",
+    "dependency_closure_sha256": "b9d3bb573a8082b622ebb050300807b14379ebbdffd5fdf0b0f37352973a17ff"
+  }
 }

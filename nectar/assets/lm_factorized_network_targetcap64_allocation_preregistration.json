@@ -154,6 +154,16 @@
       "effective_before_any_behavioral_measurement": true,
       "change": "operational queue-race disclosure: a transient marginalpos4 preflight-failure marker briefly released the targetcap64 watcher; the premature process completed only initial patch_000 training and was killed before any validation, confirmation, stochastic, or host-shift behavioral measurement. The recipe, source data, splits, gates, and target cap were unchanged; the checkpoint is preserved for --resume, and the watcher now releases after transient failures only when no marginalpos4 process is active.",
       "reason": "preserve exact operational provenance while preventing concurrent GPU execution from violating the intended marginalpos4-before-targetcap64 queue order"
+    },
+    {
+      "recorded_at_utc": "2026-12-19T17:38:07.672048+00:00",
+      "effective_before_any_behavioral_measurement": true,
+      "change": "dependency-closure provenance added before control-arm/candidate behavioral measurement: transitive local Python imports and their sha256 hashes are frozen in results/lm_factorized_network_targetcap64_dependency_closure.json (artifact sha256 dc0c1cb511f3ea5839730111c9365688ba8765883d1ff5f52578fb6f4487b2c9)",
+      "reason": "the original entry-script hashes did not by themselves freeze transitive local Python dependencies; this supplementary manifest makes later implementation edits visible without changing the pre-registered hypotheses, splits, gates, or statistics"
     }
-  ]
+  ],
+  "implementation_provenance": {
+    "dependency_closure": "results/lm_factorized_network_targetcap64_dependency_closure.json",
+    "dependency_closure_sha256": "dc0c1cb511f3ea5839730111c9365688ba8765883d1ff5f52578fb6f4487b2c9"
+  }
 }

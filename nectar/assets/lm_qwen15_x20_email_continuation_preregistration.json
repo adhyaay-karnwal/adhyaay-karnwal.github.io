@@ -1,0 +1,20 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email-focused few-for-many continuation pre-registration",
+  "registered_at_utc": "2026-12-19T06:04:21.921720+00:00",
+  "registration_status": "post-negative iterative amendment registered before any continuation training; not part of the original x20 pipeline pre-registration",
+  "trigger": "seed1100 fresh-confirmation certificate negative at 34.6% joint versus the 40% gate; email was the worst validation/confirmation write at 82.7% to 69.2%, while confirmation errors remained near-independent",
+  "reserved_fresh_resources": {
+    "behavioral_seed": 1200,
+    "shifted_domain_indexes": [
+      18,
+      19
+    ]
+  },
+  "intervention": "starting from the epoch3 x20 artifact, train only patch_012 (defense-email-nu) for up to two additional epochs using doubled variable/full-context joint query exposure (240 queries per write, 120 full-context) with proportional independent replay; other sparse adapters are not trained",
+  "eligible_candidates": "only newly modified epoch4/epoch5 artifacts; the already seed1100-tested epoch3 artifact is explicitly ineligible for reconfirmation on seed1200",
+  "validation_selection_rule": "evaluate epoch4 and epoch5 cumulatively on validation seed200; select the candidate with the highest twenty-write independence product among rows satisfying independent retention within 0.05 of the epoch3 control and worst validation capability effect at least -0.1, breaking ties by mean exactness then worst-write exactness",
+  "direct_validation_gate": "before consuming seed1200, the selected candidate must pass a 104-example direct validation certificate with joint threshold 0.5, mean write threshold 0.9, majority-normalized minimum 0.5, independent retention within 0.05 of control, and worst domain effect at least -0.1",
+  "confirmation_rule": "only if that direct validation gate passes, consume untouched behavioral seed1200 once for a 104-example confirmation certificate with joint threshold 0.4; consume shifted domain indexes18/19 only if behavioral confirmation passes",
+  "negative_rule": "if no epoch4/5 candidate passes validation selection/direct validation, publish the validation negative and leave seed1200/domain18-19 unconsumed; if confirmation fails, publish the fresh negative and leave domain18/19 unconsumed",
+  "scope_boundary": "controlled externally scheduled sparse modular execution in the defensive microcosm; not learned routing, dense composition, frontier-model evidence, or real-world cyber efficacy"
+}

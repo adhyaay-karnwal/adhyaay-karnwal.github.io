@@ -1,0 +1,65 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 paired-control third marginal-position continuation validation selection",
+  "pre_registration": "results/lm_qwen15_x20_marginalpos3_preregistration.json",
+  "selection_rule": "among epoch7/8 candidates with target independent retention within 0.05 of the established reference and worst validation capability effect at least -0.1, maximize target-write exactness product, then mean target exactness, then minimum target exactness; epoch6 is ineligible as a new candidate",
+  "selection_scope": "target-write rows only; non-target writes are frozen and sparse execution isolates one write at a time, so inherited non-target rows are constant across candidates and are not needed for controlled candidate ranking",
+  "reference_independent_mean": 0.9942307692307691,
+  "reference_independent_min": 0.9615384615384616,
+  "target_operations": [
+    "isolation",
+    "application",
+    "endpoint",
+    "insider"
+  ],
+  "epochs": [
+    {
+      "repair_epochs": 7,
+      "target_exactness_product": 0.9619082840236686,
+      "target_mean_exact": 0.9903846153846154,
+      "target_min_exact": 0.9807692307692307,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.0025701522827148438,
+      "target_exactness": {
+        "isolation": 0.9807692307692307,
+        "application": 0.9807692307692307,
+        "endpoint": 1.0,
+        "insider": 1.0
+      },
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 8,
+      "target_exactness_product": 1.0,
+      "target_mean_exact": 1.0,
+      "target_min_exact": 1.0,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.017969846725463867,
+      "target_exactness": {
+        "isolation": 1.0,
+        "application": 1.0,
+        "endpoint": 1.0,
+        "insider": 1.0
+      },
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 8,
+    "target_exactness_product": 1.0,
+    "target_mean_exact": 1.0,
+    "target_min_exact": 1.0,
+    "target_mean_independent": 1.0,
+    "target_min_independent": 1.0,
+    "target_worst_domain": 0.017969846725463867,
+    "target_exactness": {
+      "isolation": 1.0,
+      "application": 1.0,
+      "endpoint": 1.0,
+      "insider": 1.0
+    },
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}

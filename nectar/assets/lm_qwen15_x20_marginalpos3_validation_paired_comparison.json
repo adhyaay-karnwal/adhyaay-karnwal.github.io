@@ -1,0 +1,27 @@
+{
+  "experiment": "paired x20 sparse-interface joint-correctness comparison",
+  "baseline_certificate": "results/lm_qwen15_x20_marginalpos3_validation_control_epoch6_seed200_offset24000.json",
+  "candidate_certificate": "results/lm_qwen15_x20_marginalpos3_validation_candidate_epoch8_seed200_offset24000.json",
+  "baseline_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos2_state_seed200_epochs6.pt",
+  "candidate_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos3_state_seed200_epochs8.pt",
+  "eval_seed": 24200,
+  "comparison": {
+    "contexts": 104,
+    "baseline_joint_correct": 82,
+    "candidate_joint_correct": 88,
+    "baseline_joint_exactness": 0.7884615384615384,
+    "candidate_joint_exactness": 0.8461538461538461,
+    "candidate_minus_baseline": 0.057692307692307696,
+    "both_correct": 82,
+    "baseline_only_correct": 0,
+    "candidate_only_correct": 6,
+    "neither_correct": 16,
+    "discordant_pairs": 6,
+    "mcnemar_exact_two_sided_p": 0.03125,
+    "paired_bootstrap95_difference": [
+      0.019230769230769162,
+      0.10576923076923084
+    ]
+  },
+  "interpretation": "Contexts are paired because both artifacts are evaluated with the same generated behavioral seed, split, count, and ordering. The exact McNemar test conditions on discordant joint-correct outcomes."
+}

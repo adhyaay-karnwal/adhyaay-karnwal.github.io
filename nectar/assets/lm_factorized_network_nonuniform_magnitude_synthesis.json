@@ -8,6 +8,167 @@
     "host_target": 0.6,
     "edge_target": 0.6
   },
+  "validation_mode_sensitivity_among_eligible_candidates": {
+    "aggressive": {
+      "minimum_pass_rate": 0.625,
+      "maximum_pass_rate": 0.6875,
+      "minimum_mean_reward": 0.6796874999999998,
+      "maximum_mean_reward": 0.8278125
+    },
+    "conservative": {
+      "minimum_pass_rate": 0.3125,
+      "maximum_pass_rate": 0.40625,
+      "minimum_mean_reward": -0.6487812500000001,
+      "maximum_mean_reward": -0.3381562500000001
+    },
+    "selective_ephemeral": {
+      "minimum_pass_rate": 0.40625,
+      "maximum_pass_rate": 0.46875,
+      "minimum_mean_reward": -0.30581250000000004,
+      "maximum_mean_reward": -0.10406250000000006
+    },
+    "selective_noncritical": {
+      "minimum_pass_rate": 0.59375,
+      "maximum_pass_rate": 0.65625,
+      "minimum_mean_reward": 0.3762499999999999,
+      "maximum_mean_reward": 0.6521874999999999
+    }
+  },
+  "selected_validation_by_mode": {
+    "conservative": {
+      "pass_rate": 0.40625,
+      "mean_reward": -0.3437812500000001,
+      "mean_availability": 0.8380937499999999,
+      "mean_actions": 5.25,
+      "action_distribution": {
+        "audit_credentials": 30,
+        "block_edge:h0:h1": 2,
+        "block_edge:h3:h4": 5,
+        "disable_credential:h0": 1,
+        "disable_credential:h1": 1,
+        "disable_credential:h2": 3,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 8,
+        "isolate_host:h0": 6,
+        "isolate_host:h1": 5,
+        "isolate_host:h2": 7,
+        "isolate_host:h3": 7,
+        "isolate_host:h4": 5,
+        "monitor_host:h0": 22,
+        "monitor_host:h2": 5,
+        "monitor_host:h3": 13,
+        "observe_network": 32,
+        "restore_host:h0": 1,
+        "rotate_credential:h1": 3,
+        "rotate_credential:h2": 1,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 7
+      },
+      "failure_counts": {
+        "lateral spread": 6,
+        "ransomware detonation": 12
+      }
+    },
+    "selective_ephemeral": {
+      "pass_rate": 0.46875,
+      "mean_reward": -0.1050000000000001,
+      "mean_availability": 0.8274999999999999,
+      "mean_actions": 4.96875,
+      "action_distribution": {
+        "audit_credentials": 29,
+        "block_edge:h0:h1": 1,
+        "block_edge:h3:h4": 6,
+        "disable_credential:h0": 1,
+        "disable_credential:h1": 1,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 6,
+        "isolate_host:h0": 4,
+        "isolate_host:h1": 5,
+        "isolate_host:h2": 6,
+        "isolate_host:h3": 5,
+        "isolate_host:h4": 5,
+        "monitor_host:h0": 17,
+        "monitor_host:h2": 5,
+        "monitor_host:h3": 13,
+        "observe_network": 32,
+        "rebuild_host:h0": 2,
+        "rebuild_host:h2": 1,
+        "rebuild_host:h3": 2,
+        "rotate_credential:h1": 3,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 3,
+        "rotate_credential:h4": 7
+      },
+      "failure_counts": {
+        "lateral spread": 7,
+        "ransomware detonation": 9
+      }
+    },
+    "selective_noncritical": {
+      "pass_rate": 0.65625,
+      "mean_reward": 0.6521874999999999,
+      "mean_availability": 0.7103125,
+      "mean_actions": 4.15625,
+      "action_distribution": {
+        "audit_credentials": 27,
+        "disable_credential:h0": 2,
+        "disable_credential:h1": 1,
+        "disable_credential:h2": 3,
+        "disable_credential:h3": 2,
+        "disable_credential:h4": 2,
+        "isolate_host:h1": 4,
+        "isolate_host:h2": 2,
+        "isolate_host:h3": 1,
+        "monitor_host:h0": 5,
+        "monitor_host:h2": 5,
+        "monitor_host:h3": 4,
+        "observe_network": 32,
+        "rebuild_host:h0": 7,
+        "rebuild_host:h1": 1,
+        "rebuild_host:h2": 5,
+        "rebuild_host:h3": 7,
+        "rebuild_host:h4": 10,
+        "rotate_credential:h1": 3,
+        "rotate_credential:h2": 1,
+        "rotate_credential:h3": 2,
+        "rotate_credential:h4": 7
+      },
+      "failure_counts": {
+        "lateral spread": 7,
+        "ransomware detonation": 2
+      }
+    },
+    "aggressive": {
+      "pass_rate": 0.6875,
+      "mean_reward": 0.8278125,
+      "mean_availability": 0.6546875000000001,
+      "mean_actions": 3.875,
+      "action_distribution": {
+        "audit_credentials": 26,
+        "disable_credential:h0": 1,
+        "disable_credential:h1": 1,
+        "disable_credential:h2": 2,
+        "disable_credential:h3": 1,
+        "disable_credential:h4": 2,
+        "monitor_host:h0": 2,
+        "monitor_host:h3": 4,
+        "observe_network": 32,
+        "rebuild_host:h0": 8,
+        "rebuild_host:h1": 5,
+        "rebuild_host:h2": 7,
+        "rebuild_host:h3": 8,
+        "rebuild_host:h4": 10,
+        "rotate_credential:h1": 3,
+        "rotate_credential:h2": 2,
+        "rotate_credential:h3": 3,
+        "rotate_credential:h4": 7
+      },
+      "failure_counts": {
+        "lateral spread": 7
+      }
+    }
+  },
   "selected_validation": {
     "pass_rate": 0.5546875,
     "mean_reward": 0.25780468749999996,
@@ -523,5 +684,5 @@
     "available": false,
     "reason": "nonuniform confirmation or uniform-scale control is absent"
   },
-  "interpretation": "This tests independent write-level magnitude allocation for the already trained factorized network defender. A positive deterministic confirmation would certify the selected nonuniform artifact in this finite environment; causal attribution to magnitude allocation depends on the paired uniform-scale control. A negative would show that the trained write directions remain too entangled even when magnitudes are independently allocated."
+  "interpretation": "This tests independent write-level magnitude allocation for the already trained factorized network defender. A positive deterministic confirmation would certify the selected nonuniform artifact in this finite environment; causal attribution to magnitude allocation depends on the paired uniform-scale control. A negative would show that the trained write directions remain too entangled even when magnitudes are independently allocated. Mode sensitivity is part of the evidence: conservative validation performance remains marginal across every eligible magnitude candidate, so a confirmation conservative-mode miss should not be read as a surprising aggregate-only failure."
 }

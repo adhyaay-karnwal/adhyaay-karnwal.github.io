@@ -1,0 +1,111 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 paired-control third marginal-position few-for-many iteration",
+  "pre_registered_at_utc": "2026-12-19T14:23:07.203494+00:00",
+  "status": "pre-registered before any third marginal-position continuation training and before validation offset24000 or behavioral seed1600/domain indexes18-19 are consumed",
+  "motivation": "The second marginal-position iteration passed fresh validation but missed the stricter untouched seed1400 confirmation gate at 68/104=65.4% versus 70%. Because no paired pre-repair seed1400 control was pre-registered, that outcome cannot estimate the improvement magnitude. Sparse one-write-at-a-time execution plus exact tensor provenance does rule out repair-induced redistribution into bitwise-unchanged non-target writes, so the next iteration must use a paired baseline control on the same fresh behavioral split rather than another unpaired confirmation.",
+  "consumed_seed1400_target_selection": {
+    "measured_at": "after consuming the marginalpos2 seed1400 confirmation certificate and before any new training",
+    "selected_writes": [
+      {
+        "operation": "application",
+        "patch_index": 10,
+        "confirmation_errors": 6,
+        "confirmation_exactness": 0.9423076923076923
+      },
+      {
+        "operation": "endpoint",
+        "patch_index": 11,
+        "confirmation_errors": 6,
+        "confirmation_exactness": 0.9423076923076923
+      },
+      {
+        "operation": "insider",
+        "patch_index": 14,
+        "confirmation_errors": 6,
+        "confirmation_exactness": 0.9423076923076923
+      },
+      {
+        "operation": "isolation",
+        "patch_index": 0,
+        "confirmation_errors": 5,
+        "confirmation_exactness": 0.9519230769230769
+      }
+    ],
+    "selection_rule": "target the four largest remaining marginal error counts on the consumed seed1400 rows; leave all other writes frozen",
+    "exact_counterfactual_if_targets_exact_and_others_unchanged": "88/104 = 0.8461538461538461",
+    "counterfactual_interpretation": "On consumed seed1400 rows, perfecting these four writes while leaving all others unchanged would upper-bound joint exactness at 84.6%. This is adaptive target-selection evidence, not a fresh certificate.",
+    "architectural_caveat": "Only patch_002/patch_013/patch_015/patch_016 changed in marginalpos2 and all other writes are bitwise unchanged. Because execution activates exactly one write per operation, repair-induced redistribution into non-target behavior is architecturally impossible; residual non-target variation is split composition/noise rather than collateral behavioral redistribution."
+  },
+  "fixed_training_recipe": {
+    "source_state": "artifacts/composed_behavior_repair/qwen15_x20_marginalpos2_state_seed200_epochs6.pt",
+    "patch_indices": [
+      0,
+      10,
+      11,
+      14
+    ],
+    "operation_scale": "x20",
+    "torch_dtype": "float16",
+    "query_train_examples_per_write": 240,
+    "full_context_train_examples_per_write": 120,
+    "independent_train_examples": 40,
+    "independent_loss_weight": 3.0,
+    "learning_rate": 5e-05,
+    "batch_size": 2,
+    "variable_subset_training": true,
+    "subset_sizes": [
+      1,
+      2,
+      5,
+      8,
+      10,
+      15,
+      20
+    ],
+    "subset_train_examples_per_context": 8,
+    "subsets_per_size": 8,
+    "replay_count": 8,
+    "candidate_epochs": [
+      7,
+      8
+    ],
+    "epoch_offsets": "first continuation uses epoch-offset 6 and produces repair epoch 7; second uses epoch-offset 7 and produces repair epoch 8"
+  },
+  "validation_epoch_selection_rule": "Use only the ordinary 52-example training-validation rows. Because non-target writes are frozen and sparse execution isolates one write at a time, compare epoch7/8 candidates through the four target-write rows rather than mixed-denominator inherited rows. Candidates require worst validation capability effect at least -0.1 nats and independent mean/min within 0.05 of the established reference (0.9942307692307691/0.9615384615384616). Among eligible candidates maximize target-write exactness product, then mean target exactness, then minimum target exactness. Epoch6 is ineligible as a new candidate. If neither candidate is eligible, close as validation negative without consuming offset24000 or seed1600.",
+  "paired_validation_gate": {
+    "split": "validation seed200 offset24000, 104 examples",
+    "control": "paired evaluation of the unchanged marginalpos2 epoch6 baseline artifact on the same examples",
+    "rule": "evaluate the single selected epoch7/8 artifact and the epoch6 control. Consume no seed1600 confirmation unless the selected artifact passes the full sparse-interface certificate gate with joint exactness at least 0.70 and its paired joint exactness exceeds the epoch6 control by at least 0.05. The control is mandatory and is not a selection dimension beyond this predetermined gate.",
+    "negative_rule": "if the gate fails, close as a paired-validation negative and consume no behavioral seed1600 or domain indexes18/19"
+  },
+  "paired_confirmation_rule": {
+    "split": "untouched behavioral seed1600, 104 examples",
+    "control": "paired evaluation of the unchanged marginalpos2 epoch6 baseline artifact on identical confirmation contexts; this control is a replication/impact reference, not a reconfirmation attempt that erases the seed1400 negative",
+    "certificate_rule": "the selected artifact must pass the predetermined sparse-interface certificate with joint exactness at least 0.70, mean write exactness at least 0.9, minimum majority-normalized accuracy at least 0.5, independent retention within 0.05, and worst scoped capability effect at least -0.1 nats",
+    "causal_improvement_rule": "to claim few-for-many improvement rather than mere split noise, selected-minus-control joint exactness must be positive and the exact paired McNemar test on discordant joint-correct outcomes must have two-sided p < 0.05",
+    "robustness_gate": "consume shifted robustness indexes18/19 only if both the certificate rule and causal-improvement rule pass"
+  },
+  "robustness_rule": "If gated in, evaluate the selected artifact on robustness seed1600 offsets60000/70000 with domain indexes18/19 under the pre-registered short-window corpus extension. The unchanged baseline control is not evaluated for robustness unless separately pre-registered.",
+  "honest_negative_rule": "Publish validation-selection negative, paired-validation negative, confirmation negative, causal-control negative, partial, or positive outcomes exactly. Do not alter target writes, epochs, thresholds, seeds, or split offsets after inspecting validation outcomes; any further iteration requires another explicit amendment.",
+  "implementation_provenance": "All outputs must record code_revision. Exact adapter-state provenance must verify that only patch_000/patch_010/patch_011/patch_014 differ from the epoch6 source before outcome publication. Exact split-overlap audit is results/lm_qwen15_x20_marginalpos3_split_overlap_audit.json.",
+  "implementation_amendments_before_measurement": [
+    {
+      "amended_at_utc": "2026-12-19T14:25:27.237303+00:00",
+      "status": "before any paired validation or seed1600 measurement",
+      "rule": "The certification harness allow-list is extended to validation offset24000 so the pre-registered split can run; this is mechanical split enablement and does not alter thresholds or outcomes.",
+      "selection_effect": "none"
+    },
+    {
+      "amended_at_utc": "2026-12-19T14:25:27.237324+00:00",
+      "status": "before any third marginal-position training",
+      "rule": "The paired-control runner is queued behind the active nonuniform network magnitude experiment by scripts/watch_qwen15_x20_marginalpos3_after_nonuniform.sh to avoid GPU contention or duplicate measurement.",
+      "selection_effect": "none"
+    },
+    {
+      "amended_at_utc": "2026-12-19T14:30:20.874312+00:00",
+      "status": "before any paired validation or seed1600 measurement",
+      "rule": "The split-overlap audit is strengthened to compare actual operation-level evaluation queries against a conservative superset of full-context and variable-cardinality training queries, rather than comparing only full joint-context prompts. Across the x20 lineage and reserved splits all 153 pairwise exact overlaps are zero.",
+      "selection_effect": "none; this is stricter provenance evidence, not a behavioral measurement"
+    }
+  ]
+}

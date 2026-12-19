@@ -1,0 +1,42 @@
+{
+  "experiment": "Qwen2.5-1.5B x20 email continuation training-mixture coverage audit",
+  "audited_at_utc": "2026-12-19T06:46:42.446673+00:00",
+  "seed": 200,
+  "examples": 240,
+  "unique_examples": 240,
+  "full_context_examples": 120,
+  "variable_context_examples": 120,
+  "feature_counts": {
+    "attachment_risk": {
+      "none": 82,
+      "executable": 92,
+      "document": 66
+    },
+    "authentication_result": {
+      "fail": 84,
+      "pass": 88,
+      "softfail": 68
+    },
+    "semantic_label": {
+      "tag": 95,
+      "block": 94,
+      "allow": 51
+    },
+    "sender_reputation": {
+      "unknown": 80,
+      "malicious": 72,
+      "trusted": 88
+    },
+    "urgency_pattern": {
+      "normal": 69,
+      "high": 92,
+      "elevated": 79
+    }
+  },
+  "key_boundary_counts": {
+    "trusted_pass_high_tag": 7,
+    "trusted_high_urgency_any_label": 31,
+    "trusted_pass_normal_or_elevated_allow": 27
+  },
+  "interpretation": "The broad doubled mixture contains substantial marginal coverage of trusted senders, passing authentication, and high urgency, but only a small number of exact trusted+pass+high boundary examples. It therefore tests whether broader random joint exposure is sufficient; if validation/confirmation closes negative, targeted boundary oversampling is a distinct next intervention rather than a silent post-hoc tweak."
+}

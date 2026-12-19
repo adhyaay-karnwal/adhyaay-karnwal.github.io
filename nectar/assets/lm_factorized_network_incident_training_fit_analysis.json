@@ -1,0 +1,136 @@
+{
+  "experiment": "factorized network defender supervised training-fit analysis",
+  "state": "artifacts/network_incident_program/seed100_factorized_network_incident_program_state.pt",
+  "sample_size": 256,
+  "training_losses": {
+    "action_type": 1.5081837400514981,
+    "host_target": 1.4729688690929879,
+    "edge_target": 2.1402406489595456
+  },
+  "base_mean_target_next_token_logprob": -9.5502968467772,
+  "scale_rows": {
+    "1.0": {
+      "train_exact_accuracy": 0.1015625,
+      "prediction_distribution": {
+        "b": 193,
+        "i": 63
+      },
+      "mean_target_choice_probability": 0.11712901292776223,
+      "mean_target_choice_rank": 4.7734375,
+      "mean_target_next_token_logprob": -2.2748755239881575,
+      "mean_target_next_token_logprob_minus_base": 7.275421322789043
+    },
+    "0.4": {
+      "train_exact_accuracy": 0.11328125,
+      "prediction_distribution": {
+        "b": 256
+      },
+      "mean_target_choice_probability": 0.10998355809715576,
+      "mean_target_choice_rank": 5.09765625,
+      "mean_target_next_token_logprob": -2.6385846035555005,
+      "mean_target_next_token_logprob_minus_base": 6.9117122432217
+    },
+    "0.1": {
+      "train_exact_accuracy": 0.109375,
+      "prediction_distribution": {
+        "a": 256
+      },
+      "mean_target_choice_probability": 0.11000128281011712,
+      "mean_target_choice_rank": 4.8984375,
+      "mean_target_next_token_logprob": -2.9331802101805806,
+      "mean_target_next_token_logprob_minus_base": 6.61711663659662
+    }
+  },
+  "target_distribution": {
+    "a": 28,
+    "b": 29,
+    "d": 19,
+    "e": 31,
+    "f": 37,
+    "g": 28,
+    "h": 33,
+    "i": 33,
+    "j": 18
+  },
+  "prompt_token_length": {
+    "min": 485,
+    "mean": 498.640625,
+    "max": 530
+  },
+  "adapter_dense_update_norms": {
+    "patch_000": {
+      "dense_update_frobenius_norm": 196.93901137338318,
+      "rms_dense_update_frobenius_norm_per_module": 17.977989830328074,
+      "modules": 120
+    },
+    "patch_001": {
+      "dense_update_frobenius_norm": 114.79150695731977,
+      "rms_dense_update_frobenius_norm_per_module": 10.478982961755875,
+      "modules": 120
+    },
+    "patch_002": {
+      "dense_update_frobenius_norm": 68.13224827852439,
+      "rms_dense_update_frobenius_norm_per_module": 6.219594879281721,
+      "modules": 120
+    }
+  },
+  "relative_update_norm_summary": {
+    "patch_000": {
+      "mean_update_to_base_frobenius_ratio": 0.6223925850035437,
+      "max_update_to_base_frobenius_ratio": 1.420740690123279
+    },
+    "patch_001": {
+      "mean_update_to_base_frobenius_ratio": 0.36032246989124095,
+      "max_update_to_base_frobenius_ratio": 0.809352793881835
+    },
+    "patch_002": {
+      "mean_update_to_base_frobenius_ratio": 0.21690080133817669,
+      "max_update_to_base_frobenius_ratio": 0.36097993843922327
+    }
+  },
+  "validation_scale_summary": [
+    {
+      "scale": 0.1,
+      "action_type_exact_accuracy": 0.22939068100358423,
+      "joint_exact_accuracy": 0.23046431046431048,
+      "worst_domain_effect": -0.10209499342669881
+    },
+    {
+      "scale": 0.2,
+      "action_type_exact_accuracy": 0.22939068100358423,
+      "joint_exact_accuracy": 0.23046431046431048,
+      "worst_domain_effect": -5.978905584737825
+    },
+    {
+      "scale": 0.3,
+      "action_type_exact_accuracy": 0.22939068100358423,
+      "joint_exact_accuracy": 0.23046431046431048,
+      "worst_domain_effect": -6.434472154004537
+    },
+    {
+      "scale": 0.4,
+      "action_type_exact_accuracy": 0.1935483870967742,
+      "joint_exact_accuracy": 0.19396396396396398,
+      "worst_domain_effect": -6.328225817473269
+    },
+    {
+      "scale": 0.5,
+      "action_type_exact_accuracy": 0.1935483870967742,
+      "joint_exact_accuracy": 0.19396396396396398,
+      "worst_domain_effect": -6.26437031014725
+    },
+    {
+      "scale": 0.75,
+      "action_type_exact_accuracy": 0.1935483870967742,
+      "joint_exact_accuracy": 0.19396396396396398,
+      "worst_domain_effect": -6.36492624248322
+    },
+    {
+      "scale": 1.0,
+      "action_type_exact_accuracy": 0.13082437275985664,
+      "joint_exact_accuracy": 0.12584199584199585,
+      "worst_domain_effect": -7.879624886524509
+    }
+  ],
+  "interpretation": "The factorized artifact did not fit even its own supervised action-type training distribution, so the validation negative is an optimization/interface failure rather than clean evidence against sparse modular factorization. Correct-target vocabulary logprobs improve substantially while candidate-normalized target probability and exactness do not, indicating that training learned input-insensitive letter-channel amplification rather than conditional control. Large dense LoRA update norms and sharply negative broad-domain effects indicate a high-magnitude interference regime that must be controlled before architecture comparison evidence is meaningful."
+}

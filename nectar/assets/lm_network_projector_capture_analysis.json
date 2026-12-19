@@ -1,0 +1,107 @@
+{
+  "experiment": "network defender input-projector activation capture analysis",
+  "state": "artifacts/network_incident_program/seed100_factorized_network_incident_program_state.pt",
+  "prompts_analyzed": 24,
+  "projector_energy": 0.8,
+  "projector_fit_corpora": "wikitext + cpython + requests + prose, without network defender prompts",
+  "layer_probe_indices": [
+    0,
+    11,
+    23
+  ],
+  "max_token_positions_per_forward_per_module": 128,
+  "mean_projected_energy_fraction": 0.32737842823777374,
+  "min_projected_energy_fraction": 0.2169523941783447,
+  "max_projected_energy_fraction": 0.41040735168503595,
+  "by_module_type": {
+    "q_proj": {
+      "mean_projected_energy_fraction": 0.25596747218112814,
+      "min_projected_energy_fraction": 0.2169523941783447,
+      "max_projected_energy_fraction": 0.295915255170477
+    },
+    "v_proj": {
+      "mean_projected_energy_fraction": 0.25596747218112814,
+      "min_projected_energy_fraction": 0.2169523941783447,
+      "max_projected_energy_fraction": 0.295915255170477
+    },
+    "o_proj": {
+      "mean_projected_energy_fraction": 0.35915187159096956,
+      "min_projected_energy_fraction": 0.28463085390399767,
+      "max_projected_energy_fraction": 0.40775120261728226
+    },
+    "gate_proj": {
+      "mean_projected_energy_fraction": 0.3829026626178215,
+      "min_projected_energy_fraction": 0.3526633547512572,
+      "max_projected_energy_fraction": 0.41040735168503595
+    },
+    "up_proj": {
+      "mean_projected_energy_fraction": 0.3829026626178215,
+      "min_projected_energy_fraction": 0.3526633547512572,
+      "max_projected_energy_fraction": 0.41040735168503595
+    }
+  },
+  "interpretation": "The training projector is the orthogonal complement of the top broad-corpus activation directions, so only about 20% of fit-corpus energy is expected to remain by construction. Observed network capture of 32.7% mean (21.7% minimum) is materially above that residual level, so the projector does not appear to starve the interface of novel input-dependent signal; projector starvation is therefore not supported as the sole explanation for the collapsed factorized validation behavior.",
+  "rows": {
+    "base_model.model.model.layers.0.self_attn.q_proj": {
+      "projected_energy_fraction": 0.2550347671945627,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.0.self_attn.v_proj": {
+      "projected_energy_fraction": 0.2550347671945627,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.0.self_attn.o_proj": {
+      "projected_energy_fraction": 0.28463085390399767,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.0.mlp.gate_proj": {
+      "projected_energy_fraction": 0.41040735168503595,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.0.mlp.up_proj": {
+      "projected_energy_fraction": 0.41040735168503595,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.11.self_attn.q_proj": {
+      "projected_energy_fraction": 0.2169523941783447,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.11.self_attn.v_proj": {
+      "projected_energy_fraction": 0.2169523941783447,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.11.self_attn.o_proj": {
+      "projected_energy_fraction": 0.40775120261728226,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.11.mlp.gate_proj": {
+      "projected_energy_fraction": 0.3526633547512572,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.11.mlp.up_proj": {
+      "projected_energy_fraction": 0.3526633547512572,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.23.self_attn.q_proj": {
+      "projected_energy_fraction": 0.295915255170477,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.23.self_attn.v_proj": {
+      "projected_energy_fraction": 0.295915255170477,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.23.self_attn.o_proj": {
+      "projected_energy_fraction": 0.3850735582516288,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.23.mlp.gate_proj": {
+      "projected_energy_fraction": 0.3856372814171714,
+      "token_positions": 3072
+    },
+    "base_model.model.model.layers.23.mlp.up_proj": {
+      "projected_energy_fraction": 0.3856372814171714,
+      "token_positions": 3072
+    }
+  },
+  "nominal_fit_corpus_residual_energy_ceiling": 0.19999999999999996
+}

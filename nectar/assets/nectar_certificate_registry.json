@@ -821,10 +821,55 @@
     {
       "id": "qwen15-x20-write-allocation-controls",
       "title": "Matched random-write and all-write allocation controls",
-      "status": "pre_registered_queued",
+      "status": "completed_comparative_result",
       "model": "Qwen2.5-1.5B",
       "environment": "externally scheduled twenty-operation sparse modular execution microcosm",
-      "headline_metrics": null,
+      "headline_metrics": {
+        "random_selected_epoch": 7,
+        "validation_control_joint_exactness": 0.7884615384615384,
+        "validation_targeted_joint_exactness": 0.8461538461538461,
+        "validation_random_joint_exactness": 0.7884615384615384,
+        "validation_allwrite_joint_exactness": 0.9038461538461539,
+        "confirmation_control_joint_exactness": 0.75,
+        "confirmation_targeted_joint_exactness": 0.8269230769230769,
+        "confirmation_random_joint_exactness": 0.7403846153846154,
+        "confirmation_allwrite_joint_exactness": 0.8173076923076923,
+        "validation_targeted_minus_random": 0.057692307692307696,
+        "validation_targeted_minus_random_mcnemar_p": 0.03125,
+        "confirmation_targeted_minus_random": 0.08653846153846154,
+        "confirmation_targeted_minus_random_mcnemar_p": 0.00390625,
+        "primary_confirmation_random_comparison_passed": true,
+        "validation_targeted_minus_allwrite": -0.057692307692307696,
+        "validation_targeted_minus_allwrite_mcnemar_p": 0.30745625495910645,
+        "confirmation_targeted_minus_allwrite": 0.009615384615384616,
+        "confirmation_targeted_minus_allwrite_mcnemar_p": 1.0,
+        "primary_confirmation_allwrite_comparison_passed": false,
+        "validation_direction_replicates": false,
+        "targeted_allocation_advantage_supported": false,
+        "validation_random_minus_control": 0.0,
+        "validation_random_minus_control_mcnemar_p": 1.0,
+        "confirmation_random_minus_control": -0.009615384615384616,
+        "confirmation_random_minus_control_mcnemar_p": 1.0,
+        "validation_allwrite_minus_control": 0.11538461538461539,
+        "validation_allwrite_minus_control_mcnemar_p": 0.028959274291992188,
+        "confirmation_allwrite_minus_control": 0.0673076923076923,
+        "confirmation_allwrite_minus_control_mcnemar_p": 0.1670684814453125,
+        "validation_random_mean_write_exactness": 0.9879807692307692,
+        "validation_random_independent_mean_exactness": 0.9995192307692309,
+        "validation_random_worst_capability_effect_nats": 0.00010820866435201637,
+        "validation_allwrite_mean_write_exactness": 0.9951923076923077,
+        "validation_allwrite_independent_mean_exactness": 0.9966346153846153,
+        "validation_allwrite_worst_capability_effect_nats": 0.004764093593766283,
+        "confirmation_random_mean_write_exactness": 0.9850961538461538,
+        "confirmation_random_independent_mean_exactness": 0.9961538461538462,
+        "confirmation_random_worst_capability_effect_nats": -0.000240898119025168,
+        "confirmation_allwrite_mean_write_exactness": 0.9899038461538462,
+        "confirmation_allwrite_independent_mean_exactness": 0.9927884615384615,
+        "confirmation_allwrite_worst_capability_effect_nats": 0.004804005268444378,
+        "measurement_rows_are_already_consumed": true,
+        "new_behavioral_split_consumed": false,
+        "shifted_robustness_consumed": false
+      },
       "evidence": [
         {
           "role": "pre_registration",
@@ -835,24 +880,97 @@
           "path": "results/lm_qwen15_x20_write_allocation_controls_split_overlap_audit.json"
         },
         {
-          "role": "targeted_positive_synthesis",
-          "path": "results/lm_qwen15_x20_marginalpos3_synthesis.json"
-        },
-        {
           "role": "dependency_closure",
           "path": "results/lm_qwen15_x20_write_allocation_controls_dependency_closure.json"
         },
         {
           "role": "semantic_locality_audit",
           "path": "results/lm_qwen15_x20_semantic_locality_audit.json"
+        },
+        {
+          "role": "targeted_positive_synthesis",
+          "path": "results/lm_qwen15_x20_marginalpos3_synthesis.json"
+        },
+        {
+          "role": "random_epoch_selection",
+          "path": "results/lm_qwen15_x20_writealloc_random_epoch_selection.json"
+        },
+        {
+          "role": "random_write_update_provenance",
+          "path": "results/lm_qwen15_x20_writealloc_random_write_update_provenance.json"
+        },
+        {
+          "role": "allwrite_write_update_provenance",
+          "path": "results/lm_qwen15_x20_writealloc_allwrite_write_update_provenance.json"
+        },
+        {
+          "role": "validation_random_certificate",
+          "path": "results/lm_qwen15_x20_writealloc_random_validation_candidate_epoch7_seed200_offset24000.json"
+        },
+        {
+          "role": "confirmation_random_certificate",
+          "path": "results/lm_qwen15_x20_writealloc_random_confirmation_candidate_epoch7_seed1600.json"
+        },
+        {
+          "role": "validation_allwrite_certificate",
+          "path": "results/lm_qwen15_x20_writealloc_allwrite_validation_candidate_epoch1_seed200_offset24000.json"
+        },
+        {
+          "role": "confirmation_allwrite_certificate",
+          "path": "results/lm_qwen15_x20_writealloc_allwrite_confirmation_candidate_epoch1_seed1600.json"
+        },
+        {
+          "role": "validation_targeted_minus_random",
+          "path": "results/lm_qwen15_x20_writealloc_validation_targeted_minus_random_comparison.json"
+        },
+        {
+          "role": "validation_targeted_minus_allwrite",
+          "path": "results/lm_qwen15_x20_writealloc_validation_targeted_minus_allwrite_comparison.json"
+        },
+        {
+          "role": "validation_random_minus_control",
+          "path": "results/lm_qwen15_x20_writealloc_validation_random_minus_control_comparison.json"
+        },
+        {
+          "role": "validation_allwrite_minus_control",
+          "path": "results/lm_qwen15_x20_writealloc_validation_allwrite_minus_control_comparison.json"
+        },
+        {
+          "role": "confirmation_targeted_minus_random",
+          "path": "results/lm_qwen15_x20_writealloc_confirmation_targeted_minus_random_comparison.json"
+        },
+        {
+          "role": "confirmation_targeted_minus_allwrite",
+          "path": "results/lm_qwen15_x20_writealloc_confirmation_targeted_minus_allwrite_comparison.json"
+        },
+        {
+          "role": "confirmation_random_minus_control",
+          "path": "results/lm_qwen15_x20_writealloc_confirmation_random_minus_control_comparison.json"
+        },
+        {
+          "role": "confirmation_allwrite_minus_control",
+          "path": "results/lm_qwen15_x20_writealloc_confirmation_allwrite_minus_control_comparison.json"
+        },
+        {
+          "role": "synthesis",
+          "path": "results/lm_qwen15_x20_write_allocation_controls_synthesis.json"
+        },
+        {
+          "role": "plot",
+          "path": "results/lm_qwen15_x20_write_allocation_controls.png"
+        },
+        {
+          "role": "plot_data",
+          "path": "results/lm_qwen15_x20_write_allocation_controls_plot.json"
         }
       ],
-      "scope": "Pre-registered matched-contrast test of whether the certified marginalpos3 benefit comes from validation-selected marginal write allocation rather than generic repair compute. A deterministic random four-write arm uses the same recipe, while an all-twenty-write arm uses approximately matched total per-write supervision; both are compared against the existing targeted arm on already-consumed paired rows.",
+      "scope": "Completed pre-registered matched-contrast test of whether the certified marginalpos3 benefit comes from validation-selected marginal write allocation rather than generic repair compute. A deterministic random four-write arm used the same recipe, while an all-twenty-write arm used approximately matched total per-write supervision; both were compared against the existing targeted arm on already-consumed paired rows.",
       "limitations": [
-        "queued behind marginalpos4 and targetcap64; no control-arm training or behavioral measurement has started",
-        "uses already-consumed paired validation offset24000 and confirmation seed1600 rows, so it is a causal-control diagnostic rather than a fresh certificate for the control arms",
+        "measurement used already-consumed paired validation offset24000 and confirmation seed1600 rows, so this is a matched-contrast causal diagnostic rather than a fresh certificate for the control arms",
+        "the random arm is one deterministic allocation, not a distribution over random allocations",
         "all-write matching is approximate supervision/update-count matching, not exact wall-clock or optimizer-step matching",
-        "tests only the pre-registered random and all-write controls, not every possible alternative repair recipe",
+        "the all-write arm is not evidence that untargeted repair is generally superior: targeted-minus-all-write validation replication is negative and the consumed-confirmation difference is nonsignificant",
+        "the experiment tests only the pre-registered random and all-write controls, not every possible alternative repair recipe",
         "post-hoc semantic-locality audit: exact full logical contexts and exact printed orders are disjoint, but almost all label-relevant per-operation local sections recur in original flat-write/repair training (up to 99.3% of evaluated keys); x20 rows are fresh recombined joint behavioral contexts over largely trained local operation sections, not strict local-attribute holdouts"
       ]
     }

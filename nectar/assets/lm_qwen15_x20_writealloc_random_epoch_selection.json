@@ -1,0 +1,71 @@
+{
+  "code_revision": "94a50f923ee040d4d854b5d4a3a4b14151f0c981",
+  "code_provenance": {
+    "revision": "94a50f923ee040d4d854b5d4a3a4b14151f0c981",
+    "source_tree_clean": true,
+    "source_status": [],
+    "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "experiment": "Qwen2.5-1.5B x20 write-allocation random-control validation selection",
+  "pre_registration": "results/lm_qwen15_x20_write_allocation_controls_preregistration.json",
+  "selection_rule": "same eligibility and lexicographic target-exactness rule as the targeted marginalpos3 arm, applied to the pre-registered random write set",
+  "reference_independent_mean": 0.9942307692307691,
+  "reference_independent_min": 0.9615384615384616,
+  "target_operations": [
+    "containment",
+    "supplychain",
+    "forensic",
+    "availability"
+  ],
+  "epochs": [
+    {
+      "repair_epochs": 7,
+      "target_exactness_product": 1.0,
+      "target_mean_exact": 1.0,
+      "target_min_exact": 1.0,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.01155853271484375,
+      "target_exactness": {
+        "containment": 1.0,
+        "supplychain": 1.0,
+        "forensic": 1.0,
+        "availability": 1.0
+      },
+      "validation_selection_eligible": true
+    },
+    {
+      "repair_epochs": 8,
+      "target_exactness_product": 1.0,
+      "target_mean_exact": 1.0,
+      "target_min_exact": 1.0,
+      "target_mean_independent": 1.0,
+      "target_min_independent": 1.0,
+      "target_worst_domain": 0.030977249145507812,
+      "target_exactness": {
+        "containment": 1.0,
+        "supplychain": 1.0,
+        "forensic": 1.0,
+        "availability": 1.0
+      },
+      "validation_selection_eligible": true
+    }
+  ],
+  "selected": {
+    "repair_epochs": 7,
+    "target_exactness_product": 1.0,
+    "target_mean_exact": 1.0,
+    "target_min_exact": 1.0,
+    "target_mean_independent": 1.0,
+    "target_min_independent": 1.0,
+    "target_worst_domain": 0.01155853271484375,
+    "target_exactness": {
+      "containment": 1.0,
+      "supplychain": 1.0,
+      "forensic": 1.0,
+      "availability": 1.0
+    },
+    "validation_selection_eligible": true
+  },
+  "validation_candidate_selected": true
+}
